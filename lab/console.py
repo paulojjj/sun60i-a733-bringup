@@ -79,7 +79,19 @@ def cmd_boot(args, conf):
     con = Console(conf["SERIAL_DEV"], conf.get("SERIAL_BAUD", 115200), args.log)
     con.note(f"boot entrada={args.entry}")
     if args.power:
-        subprocess.run(args.power, shell=True, check=True)
+        # Em ~1 de cada 4 partidas a placa não chega ao BOOT0 (serial muda); outro ciclo resolve.
+        # Ver docs/achados/0003-m0-lab.md.
+        tries = int(conf.get("BOOT0_RETRIES", 3))
+        for i in range(1, tries + 1):
+            con.buf = b""
+            subprocess.run(args.power, shell=True, check=True)
+            if con.expect(r"HELLO! BOOT0", int(conf.get("BOOT0_TIMEOUT", 20))):
+                break
+            con.note(f"BOOT0 não apareceu (tentativa {i}/{tries}); religando")
+        else:
+            con.note("FALHA: BOOT0 não apareceu em nenhuma tentativa")
+            print("FALHA: placa não iniciou (sem BOOT0 na serial)")
+            return 2
     if not con.expect(r"Enter choice:", 90):
         con.note("FALHA: menu do extlinux não apareceu")
         print("FALHA: menu do extlinux não apareceu (ver serial.log)")
