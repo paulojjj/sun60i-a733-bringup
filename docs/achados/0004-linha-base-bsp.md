@@ -89,3 +89,19 @@ O humano pôs a placa na mesma sub-rede da VM. Depois de `nmcli con down/up` pel
 ## Pendências
 
 - Leitura dos registradores do PHY por MDIO: fica para o M3, se necessário.
+
+## Anexo: PCIe no BSP (29/11/2026 ~21:30 UTC, `lab/coleta-bsp-pcie.sh`, dados em [`0004-bsp/pcie/`](0004-bsp/pcie/))
+
+- **Nenhum dispositivo PCIe.** O `lspci` mostra só a ponte raiz `00:00.0 PCI bridge [0604]: Device [1f6d:abcd]`
+  e nada no barramento 01. Não há `/dev/nvme*`; o `nvme.ko` existe (`CONFIG_BLK_DEV_NVME=m`), mas não carregou.
+  Na ponte raiz: `LnkCap 8GT/s x1` e `LnkSta 2.5GT/s (downgraded)`. No dmesg aparece
+  `sunxi:pcie-rc-6000000.pcie:[ERR]: Speed change timeout` / `PCIe speed of Gen1`, e o U-Boot já mostrava
+  `Link up timeout`. Isso combina com um slot vazio, mas não dá para diferenciar de um link que não treina.
+- Nó do DT do BSP (`21-dt-completo.dts`, `pcie@6000000`): `compatible = "allwinner,sunxi-pcie-v300-rc"`,
+  `num-lanes = 1`, `max-link-speed = 3`, `phys = <&combo1-pcie-phy>` (combophy `6c00000.serdes`),
+  `reset-gpios` **PE13**, `power-gpios` **PE11**, `wake-gpios` **PE12** (flags 0),
+  `pcie3v3-supply` = AXP8191 `dcdc1` (3,3 V), `pcie1v8-supply` = `bldo1` (1,8 V). A combophy usa `serdes1v8`.
+- Clocks (`30-clk-pcie.txt`): `pcie0-aux` 24 MHz, `pcie0-axi-slv` 400 MHz, `dcxo-serdes0/1` 200 MHz,
+  `serdes-phy-cfg` 100 MHz, `its-pcie0-aclk` 26 MHz.
+- **Decisão do humano (29/11/2026):** não há adaptador M.2/NVMe, então **o teste de PCIe/NVMe fica para o
+  futuro**. Fica esta linha de base sem dispositivo como referência.

@@ -1,0 +1,12 @@
+total 0
+drwxr-xr-x 2 root root 0 Jan  1  1970 .
+drwxr-xr-x 5 root root 0 Jan  1  1970 ..
+lrwxrwxrwx 1 root root 0 Jan  1  1970 0000:00:00.0 -> ../../../devices/platform/soc@3000000/6000000.pcie/pci0000:00/0000:00:00.0
+== /sys/bus/pci/devices/0000:00:00.0
+vendor: 0x1f6d
+device: 0xabcd
+class: 0x060400
+current_link_speed: 2.5 GT/s PCIe
+current_link_width: 1
+max_link_speed: 8.0 GT/s PCIe
+max_link_width: 1
