@@ -65,8 +65,27 @@ Data: 29/11/2026, 21:16 UTC. Papel **lab**. Issue #5. Branch `t/5-linha-base-bsp
 - **Reset do PHY:** PH16, com os tempos de 10 ms / 150 ms do BSP. É a fonte para a hipótese 3 do 0001.
 - **Alimentação:** `dc1sw1` e `dc1sw2` do AXP8191 a 3,3 V. Mexer nisso no DT é gate humano.
 
+## Vazão no BSP (`[60]`, 29/11/2026 21:23 UTC)
+
+O humano pôs a placa na mesma sub-rede da VM. Depois de `nmcli con down/up` pela serial, o DHCP deu
+**10.1.50.113** à placa (antes 10.1.91.114; `BOARD_HOST` do `lab.conf` atualizado). O servidor foi o
+`iperf3 3.20` da VM (10.1.50.102) e o cliente, o `iperf3 3.9` da placa. Mesmo switch, ping de 0,44 ms.
+
+| Teste | Resultado |
+|---|---|
+| TCP placa → VM (TX da placa), 30 s | **940 Mbit/s**, 0 retransmissões |
+| TCP VM → placa (RX, `-R`), 30 s | **939 Mbit/s**, 19 retransmissões |
+| UDP placa → VM, `-b 900M`, 10 s | 900 Mbit/s, perda 92/776 869 (0,012%) |
+| UDP VM → placa, `-b 900M -R`, 10 s | 867 Mbit/s, perda 28 886/777 010 (**3,7%**) |
+| `ethtool -S eth0` depois dos testes | nenhum erro, drop, underflow ou overflow ≠ 0 |
+
+- O TCP fica no limite prático do gigabit nos dois sentidos. **Esta é a meta de referência para o M3
+  no mainline.**
+- Perda de 3,7% no UDP de recepção, com os contadores do MAC zerados: provavelmente a pilha ou a CPU
+  da placa não acompanham a 900 Mbit/s com um único fluxo, e não um problema de enlace. Não investigado.
+- A pendência de rede do achado 0003 (o `iperf3` da placa para a VM não transferia) **sumiu** com as
+  duas na mesma sub-rede.
+
 ## Pendências
 
-- Vazão (`iperf3`) no BSP: bloqueada pela rede entre 10.1.91.x e 10.1.50.x. Opção: servidor `iperf3`
-  na mesma sub-rede da placa, ou liberar o tráfego da placa para a VM.
-- Leitura dos registradores do PHY por MDIO (`phytool`/`mii-tool`): não instalados; fica para o M3, se necessário.
+- Leitura dos registradores do PHY por MDIO: fica para o M3, se necessário.
