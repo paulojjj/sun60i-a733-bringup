@@ -1,0 +1,4 @@
+make[1]: Entering directory '/home/paulo/IA/cubie-a7a/wt/build-t6'
+  DTC     arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dtb
+arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi:297.6-1105.4: Warning (unit_address_vs_reg): /soc: node has a reg or ranges property, but no unit name
+make[1]: Leaving directory '/home/paulo/IA/cubie-a7a/wt/build-t6'

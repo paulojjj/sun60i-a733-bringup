@@ -1,0 +1,3 @@
+# Avisos do dtbs_check: cubie-a7a menos stub (só dtsi), 2026-11-29T21:43:59Z
+# cubie-a7a: 65 | stub: 64 | orangepi-4-pro: 75
+pmic@36 (x-powers,axp318w): 'oneOf' conditional failed, one must be fixed:
