@@ -1,0 +1,39 @@
+name: Tarefa
+description: Trabalho com critério de aceite mensurável
+labels: ["status:backlog"]
+body:
+  - type: dropdown
+    id: marco
+    attributes:
+      label: Marco
+      options: [M0 Infraestrutura, M1 Linha de base, M2 Kernel próprio, M3 Ethernet, M4 Comunidade, M5 PCIe/NVMe]
+    validations: {required: true}
+  - type: dropdown
+    id: papel
+    attributes:
+      label: Papel responsável
+      options: [kernel-dev, lab, pesquisador, upstream, humano]
+    validations: {required: true}
+  - type: textarea
+    id: objetivo
+    attributes:
+      label: Objetivo
+    validations: {required: true}
+  - type: textarea
+    id: aceite
+    attributes:
+      label: Critério de aceite (mensurável)
+      placeholder: "- [ ] link 1000 Mb/s full em 20/20 boots (ethtool)\n- [ ] ..."
+    validations: {required: true}
+  - type: textarea
+    id: evidencia
+    attributes:
+      label: Evidência esperada
+      placeholder: "logs do lab (resultado.json + serial.log) do commit testado"
+    validations: {required: true}
+  - type: checkboxes
+    id: gates
+    attributes:
+      label: Toca algum gate humano?
+      options:
+        - label: tensão/regulador, gravação SPI/eMMC, envio público, base do kernel, porte de driver ou gasto

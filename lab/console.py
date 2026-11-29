@@ -1,0 +1,139 @@
+#!/usr/bin/env python3
+"""Controle da placa pela serial.
+
+  console.py boot --entry N [--power "cmd"] --log arq     escolhe a entrada do extlinux e espera o boot
+  console.py exec --log arq [--timeout s] -- comando...   roda um comando no shell da serial
+
+Configuração lida de lab/lab.conf. Requer python3-serial (pyserial).
+"""
+import argparse
+import os
+import re
+import shlex
+import subprocess
+import sys
+import time
+
+try:
+    import serial  # pyserial
+except ImportError:
+    sys.exit("ERRO: instale python3-serial (pyserial)")
+
+LAB = os.path.dirname(os.path.abspath(__file__))
+
+
+def load_conf():
+    conf = {}
+    path = os.path.join(LAB, "lab.conf")
+    with open(path, encoding="utf-8") as fh:
+        for line in fh:
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, val = line.split("=", 1)
+            val = val.split(" #", 1)[0].strip()
+            try:
+                val = shlex.split(val)[0] if val else ""
+            except ValueError:
+                pass
+            conf[key.strip()] = val
+    return conf
+
+
+class Console:
+    def __init__(self, dev, baud, log_path):
+        self.port = serial.Serial(dev, int(baud), timeout=0.2)
+        self.log = open(log_path, "ab")
+        self.buf = b""
+
+    def _pump(self):
+        data = self.port.read(4096)
+        if data:
+            self.log.write(data)
+            self.log.flush()
+            self.buf += data
+            self.buf = self.buf[-65536:]
+        return data
+
+    def expect(self, regex, timeout):
+        pat = re.compile(regex.encode(), re.M)
+        end = time.time() + timeout
+        while time.time() < end:
+            self._pump()
+            m = pat.search(self.buf)
+            if m:
+                self.buf = self.buf[m.end():]
+                return m
+        return None
+
+    def send(self, text):
+        self.port.write(text.encode())
+        self.port.flush()
+
+    def note(self, msg):
+        self.log.write(f"\n[lab {time.strftime('%H:%M:%S')}] {msg}\n".encode())
+        self.log.flush()
+
+
+def cmd_boot(args, conf):
+    con = Console(conf["SERIAL_DEV"], conf.get("SERIAL_BAUD", 115200), args.log)
+    con.note(f"boot entrada={args.entry}")
+    if args.power:
+        subprocess.run(args.power, shell=True, check=True)
+    if not con.expect(r"Enter choice:", 90):
+        con.note("FALHA: menu do extlinux não apareceu")
+        print("FALHA: menu do extlinux não apareceu (ver serial.log)")
+        return 3
+    con.send(f"{args.entry}\r")
+    ok = con.expect(conf.get("BOOT_OK_REGEX", r"login:"), int(conf.get("BOOT_TIMEOUT", 240)))
+    if not ok:
+        con.note("FALHA: boot não chegou ao shell/login")
+        print("FALHA: boot não chegou ao shell/login no tempo limite")
+        return 4
+    con.note("boot OK")
+    print("OK")
+    return 0
+
+
+def cmd_exec(args, conf):
+    con = Console(conf["SERIAL_DEV"], conf.get("SERIAL_BAUD", 115200), args.log)
+    cmd = " ".join(args.command)
+    tag = f"__A733_{int(time.time())}__"
+    con.note(f"exec: {cmd}")
+    con.buf = b""
+    con.send(f"echo {tag}BEGIN; {cmd}; echo {tag}RC=$?\r")
+    m = con.expect(rf"{tag}RC=(\d+)", args.timeout)
+    if not m:
+        print("FALHA: comando não terminou no tempo limite", file=sys.stderr)
+        return 124
+    # A saída fica no log; extrai o trecho entre os marcadores.
+    with open(args.log, "rb") as fh:
+        text = fh.read().decode(errors="replace")
+    start = text.rfind(f"{tag}BEGIN\r")
+    start = text.rfind(f"{tag}BEGIN") if start < 0 else start
+    seg = text[start:].split("\n", 1)[1] if start >= 0 else ""
+    seg = seg.split(f"{tag}RC=")[0]
+    sys.stdout.write(seg.replace("\r", ""))
+    return int(m.group(1))
+
+
+def main():
+    p = argparse.ArgumentParser()
+    sub = p.add_subparsers(dest="cmd", required=True)
+    b = sub.add_parser("boot")
+    b.add_argument("--entry", required=True)
+    b.add_argument("--power")
+    b.add_argument("--log", required=True)
+    e = sub.add_parser("exec")
+    e.add_argument("--log", required=True)
+    e.add_argument("--timeout", type=int, default=120)
+    e.add_argument("command", nargs=argparse.REMAINDER)
+    args = p.parse_args()
+    if args.cmd == "exec" and args.command and args.command[0] == "--":
+        args.command = args.command[1:]
+    conf = load_conf()
+    return {"boot": cmd_boot, "exec": cmd_exec}[args.cmd](args, conf)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

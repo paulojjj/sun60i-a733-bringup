@@ -1,0 +1,85 @@
+name: Build e lab
+
+# Compila no runner self-hosted da VM (repo privado: economiza minutos do Actions).
+# O job de lab só roda em PR com o rótulo `teste:pedido`.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: lab-placa
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: >
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.pull_request.head.repo.full_name == github.repository &&
+       (github.event.action != 'labeled' || github.event.label.name == 'teste:pedido'))
+    runs-on: [self-hosted, linux, build]
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compilar
+        env:
+          WORK: ${{ runner.temp }}/../a733-work   # persiste entre execuções (cache da árvore)
+        run: scripts/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kernel-${{ github.sha }}
+          path: out/
+          retention-days: 14
+
+  lab:
+    needs: build
+    if: >
+      github.event_name == 'workflow_dispatch' ||
+      contains(github.event.pull_request.labels.*.name, 'teste:pedido')
+    runs-on: [self-hosted, linux, lab]
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: kernel-${{ github.sha }}
+          path: out
+      - name: Preparar lab.conf
+        run: cp "$HOME/a733-lab.conf" lab/lab.conf
+      - name: Rodar testes
+        id: run
+        run: |
+          TESTS=$(echo '${{ toJSON(github.event.pull_request.labels.*.name) }}' \
+            | grep -oE 'teste-[a-z0-9]+' | sed 's/^teste-//' | tr '\n' ' ')
+          lab/run.sh out boot $TESTS | tee lab-saida.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: logs-${{ github.sha }}
+          path: logs/
+          retention-days: 30
+      - name: Comentar no PR
+        if: always() && github.event_name == 'pull_request'
+        env:
+          # Rótulos aplicados com o GITHUB_TOKEN padrão NÃO disparam outros workflows.
+          # Para o gerente acordar sozinho, crie o segredo LAB_GH_TOKEN (PAT fine-grained,
+          # só este repo, permissões issues/pull-requests: write).
+          GH_TOKEN: ${{ secrets.LAB_GH_TOKEN || github.token }}
+        run: |
+          R=$(ls -d logs/*/ | tail -n1)
+          {
+            echo "### Resultado do lab — \`${GITHUB_SHA::12}\`"
+            echo
+            echo '```json'
+            cat "$R/resultado.json" 2>/dev/null || echo '{"erro": "sem resultado.json"}'
+            echo '```'
+            echo "Logs completos: artefato \`logs-${GITHUB_SHA}\` em ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          } > comentario.md
+          gh pr comment ${{ github.event.pull_request.number }} --body-file comentario.md
+          gh pr edit ${{ github.event.pull_request.number }} --remove-label teste:pedido --add-label status:em-revisao

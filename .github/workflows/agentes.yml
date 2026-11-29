@@ -1,0 +1,109 @@
+name: Agentes Claude
+
+# Requer o segredo CLAUDE_CODE_OAUTH_TOKEN (gerado com `claude setup-token`).
+# Coordenador: diário e ao abrir issue · Dev: issue com status:pronta · Gerente: PR com status:em-revisao
+# @claude em comentários: interação direta do humano.
+
+on:
+  schedule:
+    - cron: "40 10 * * *"        # 07:40 em Maceió (UTC-3)
+  issues:
+    types: [opened, labeled]
+  pull_request:
+    types: [labeled]
+  issue_comment:
+    types: [created]
+  workflow_dispatch:
+    inputs:
+      papel:
+        description: "coordenador | pesquisador"
+        default: coordenador
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+  id-token: write
+  actions: read
+
+concurrency:
+  group: agentes-${{ github.event.issue.number || github.event.pull_request.number || 'geral' }}
+  cancel-in-progress: false
+
+jobs:
+  coordenador:
+    if: >
+      (github.event_name == 'schedule') ||
+      (github.event_name == 'issues' && github.event.action == 'opened') ||
+      (github.event_name == 'workflow_dispatch' && inputs.papel == 'coordenador')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: |
+            Atue exclusivamente como o subagente "coordenador" (.claude/agents/coordenador.md),
+            seguindo CLAUDE.md. Evento: ${{ github.event_name }} ${{ github.event.issue.html_url }}.
+            Faça a rodada de coordenação: organize o backlog do marco atual, mova rótulos,
+            escale o que for gate e atualize a issue "Status do projeto".
+          claude_args: "--max-turns 40"
+
+  pesquisador:
+    if: github.event_name == 'workflow_dispatch' && inputs.papel == 'pesquisador'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: |
+            Atue exclusivamente como o subagente "pesquisador" (.claude/agents/pesquisador.md),
+            seguindo CLAUDE.md. Gere o relatório semanal e proponha mudanças por PR.
+          claude_args: "--max-turns 40"
+
+  dev:
+    if: github.event_name == 'issues' && github.event.action == 'labeled' && github.event.label.name == 'status:pronta'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: |
+            Atue exclusivamente como o subagente "kernel-dev" (.claude/agents/kernel-dev.md),
+            seguindo CLAUDE.md, na issue ${{ github.event.issue.html_url }}.
+            Mova a issue para status:em-desenvolvimento, trabalhe num branch t/<número>-<slug>
+            e abra o PR com hipótese, plano de teste e o rótulo teste:pedido.
+          claude_args: "--max-turns 80"
+
+  gerente:
+    if: github.event_name == 'pull_request' && github.event.label.name == 'status:em-revisao'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: |
+            Atue exclusivamente como o subagente "gerente" (.claude/agents/gerente.md),
+            seguindo CLAUDE.md. Revise o PR ${{ github.event.pull_request.html_url }}
+            de forma independente, usando apenas diff, comentários do lab e artefatos.
+          claude_args: "--max-turns 40"
+
+  interativo:
+    if: github.event_name == 'issue_comment' && contains(github.event.comment.body, '@claude') && github.event.comment.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          claude_args: "--max-turns 60"

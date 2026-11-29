@@ -1,0 +1,29 @@
+# Copie para lab/lab.conf (não versionado) e ajuste. Lido por lab/*.sh e lab/console.py.
+
+# Placa (acessada pela rede enquanto está no kernel seguro)
+BOARD_HOST=192.168.1.50
+BOARD_USER=root
+SSH_OPTS="-o BatchMode=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=10"
+
+# Serial (adaptador USB-UART 3,3 V; TX/RX cruzados)
+SERIAL_DEV=/dev/ttyUSB0
+SERIAL_BAUD=115200
+
+# Entradas do menu extlinux do U-Boot (número que se digita em "Enter choice:")
+# A CONFIRMAR NO M0 olhando o serial.log de um boot real.
+SAFE_ENTRY=1
+TEST_ENTRY=2
+DTB_NAME=sun60i-a733-cubie-a7a.dtb
+
+# Quando o boot terminou (regex procurada na serial)
+BOOT_OK_REGEX='(root@[^ ]+:[^#]*# ?$|login:)'
+BOOT_TIMEOUT=240
+
+# Energia. Exemplo para tomada com firmware Tasmota:
+POWER_ON_CMD="curl -fsS 'http://192.168.1.60/cm?cmnd=Power%20On'"
+POWER_OFF_CMD="curl -fsS 'http://192.168.1.60/cm?cmnd=Power%20Off'"
+POWER_OFF_SECONDS=5
+
+# Testes de rede
+IPERF_SERVER=192.168.1.10   # a própria VM, com `iperf3 -s` rodando
+IPERF_SECONDS=30

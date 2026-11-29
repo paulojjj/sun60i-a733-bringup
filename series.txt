@@ -1,0 +1,12 @@
+# Séries externas aplicadas com `b4 shazam`, na ordem, antes de patches/.
+# Uma por linha: message-id (sem <>) ou URL do lore.kernel.org. '#' = comentário.
+# O pesquisador mantém esta lista (via PR). Dependências conhecidas, em ordem provável:
+#
+# 1. clk: sun6i-rtc — A733 RTC (v6, jul/2026)                 -> pendente: message-id
+# 2. clk: sunxi-ng — A733 CCU e PRCM (Junhui Liu, v6)          -> pendente: message-id
+# 3. pinctrl: sunxi — A733 (Andre Przywara)                    -> pendente: versão mais recente
+# 4. dmaengine: sun6i-dma — A733 (Yuanshen Cao, v5)            -> pendente: message-id
+# 5. arm64: dts — A733 + Cubie A7S (Enzo Adriano, v1)          -> pendente: message-id
+#
+# Device tree da Cubie A7A: ainda não existe upstream; virá de patches/ (nosso) ou da
+# árvore da comunidade, conforme a decisão de base.

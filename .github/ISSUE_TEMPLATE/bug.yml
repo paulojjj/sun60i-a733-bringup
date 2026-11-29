@@ -1,0 +1,25 @@
+name: Falha / bug
+description: Algo que não funciona como esperado (na placa, no build ou no lab)
+labels: ["status:backlog", "tipo:bug"]
+body:
+  - type: input
+    id: commit
+    attributes:
+      label: Commit / artefato
+    validations: {required: true}
+  - type: textarea
+    id: observado
+    attributes:
+      label: O que acontece (com trecho de log)
+      render: text
+    validations: {required: true}
+  - type: textarea
+    id: esperado
+    attributes:
+      label: O que era esperado
+    validations: {required: true}
+  - type: textarea
+    id: reproduzir
+    attributes:
+      label: Como reproduzir
+    validations: {required: true}
