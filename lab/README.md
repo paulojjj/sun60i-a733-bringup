@@ -26,14 +26,19 @@ scripts. Esta preparação é a issue do **M0** e precisa de mãos humanas uma �
    Confira no `serial.log` do primeiro boot se aparece `Enter choice:` e quais números o U-Boot
    dá a cada entrada. Ajuste `SAFE_ENTRY` e `TEST_ENTRY` em `lab.conf`.
    O nome do DTB depende da base escolhida; ajuste `DTB_NAME`.
-3. Login automático de root na serial (o lab precisa de shell sem senha **só na serial**):
+3. Login automático de root na serial (o lab precisa de shell sem senha **só na serial**).
+   O kernel BSP da Radxa chama a serial de **`ttyAS0`**; o kernel mainline, de **`ttyS0`**.
+   Configure as duas:
 
    ```
-   mkdir -p /etc/systemd/system/serial-getty@ttyS0.service.d
-   printf '[Service]\nExecStart=\nExecStart=-/sbin/agetty --autologin root --keep-baud 115200,57600,38400,9600 %%I $TERM\n' \
-     > /etc/systemd/system/serial-getty@ttyS0.service.d/autologin.conf
+   for t in ttyAS0 ttyS0; do
+     mkdir -p /etc/systemd/system/serial-getty@$t.service.d
+     printf '[Service]\nExecStart=\nExecStart=-/sbin/agetty --autologin root --keep-baud 115200,57600,38400,9600 %%I $TERM\n' \
+       > /etc/systemd/system/serial-getty@$t.service.d/autologin.conf
+     systemctl enable serial-getty@$t.service
+   done
    ```
-   Confirme o nome da porta (`ttyS0` ou outro) no `console=` da entrada original.
+   Confira o `console=` da entrada original para ver o nome usado pelo kernel seguro.
 4. Instale na placa: `apt install iperf3 ethtool`.
 5. Coloque a chave SSH pública da VM em `/root/.ssh/authorized_keys` da placa.
 

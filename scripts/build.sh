@@ -37,11 +37,17 @@ else
 fi
 BASE_SHA=$(git -C "$SRC" rev-parse HEAD)
 
+shopt -s nullglob
+for vd in ${VENDOR_DIRS:-}; do
+    echo "==> Fila de terceiros: $vd"
+    VP=("$ROOT/$vd"/*.patch)
+    [ ${#VP[@]} -gt 0 ] && git "${GIT_ID[@]}" -C "$SRC" am --3way "${VP[@]}"
+done
+
 echo "==> Séries externas (series.txt)"
 "$ROOT/scripts/apply-series.sh" "$SRC"
 
 echo "==> Patches locais"
-shopt -s nullglob
 PATCHES=("$ROOT"/patches/*.patch)
 if [ ${#PATCHES[@]} -gt 0 ]; then
     git "${GIT_ID[@]}" -C "$SRC" am --3way "${PATCHES[@]}"
@@ -49,7 +55,11 @@ fi
 
 echo "==> Configuração"
 mkdir -p "$BLD"
-make -C "$SRC" O="$BLD" defconfig >/dev/null
+if [ -n "${BASE_CONFIG:-}" ]; then
+    cp "$ROOT/$BASE_CONFIG" "$BLD/.config"
+else
+    make -C "$SRC" O="$BLD" defconfig >/dev/null
+fi
 "$SRC/scripts/kconfig/merge_config.sh" -m -O "$BLD" "$BLD/.config" "$ROOT"/config/*.config
 make -C "$SRC" O="$BLD" olddefconfig >/dev/null
 "$SRC/scripts/config" --file "$BLD/.config" --set-str LOCALVERSION "$LOCALVERSION" --disable LOCALVERSION_AUTO

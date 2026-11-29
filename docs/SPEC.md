@@ -76,7 +76,7 @@ tentativas por issue); exposição pelo runner (VM isolada, jobs só de PRs do p
 - [x] Repositório `paulojjj/sun60i-a733-bringup`, privado por enquanto (29/11/2026).
 - [ ] Host/hypervisor da VM Linux e como o adaptador UART chega até ela.
 - [ ] Modelo da tomada inteligente ou relé USB.
-- [ ] Base do kernel: árvore da comunidade (Nick A / alexc) ou mainline + séries via `b4`.
+- [ ] Base do kernel: proposta v7.2.7 + fila do Armbian PR #10712 (decisão 0002, aguardando merge).
 - [ ] Manter ou ajustar as metas da seção 2.
 - [ ] Orçamento semanal de uso do plano Claude.
 - [ ] Quando tornar o repositório público (sugestão: M4).

@@ -1,6 +1,11 @@
 # Séries externas aplicadas com `b4 shazam`, na ordem, antes de patches/.
 # Uma por linha: message-id (sem <>) ou URL do lore.kernel.org. '#' = comentário.
-# O pesquisador mantém esta lista (via PR). Dependências conhecidas, em ordem provável:
+# O pesquisador mantém esta lista (via PR).
+#
+# Desde a decisão 0002, as séries abaixo JÁ vêm na fila vendor/armbian-pr10712.
+# Use este arquivo só para séries NOVAS que ainda não estejam lá.
+#
+# Referência (não aplicar):
 #
 # 1. clk: sun6i-rtc — A733 RTC (v6, jul/2026)                 -> pendente: message-id
 # 2. clk: sunxi-ng — A733 CCU e PRCM (Junhui Liu, v6)          -> pendente: message-id
