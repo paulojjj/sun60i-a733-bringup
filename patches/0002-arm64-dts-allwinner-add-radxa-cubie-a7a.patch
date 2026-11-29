@@ -1,0 +1,166 @@
+From bb097393248e74cdfc686b6dbe9664b237db340f Mon Sep 17 00:00:00 2001
+From: paulojjj <paulojjj@users.noreply.github.com>
+Date: Sun, 29 Nov 2026 18:43:04 -0300
+Subject: [PATCH 2/2] arm64: dts: allwinner: Add Radxa Cubie A7A
+
+The Radxa Cubie A7A is a single board computer based on the Allwinner
+A733 SoC.
+
+Add a minimal device tree to boot from the microSD card with a serial
+console and wired Ethernet:
+- UART0 on PB9/PB10 as console,
+- microSD on MMC0, card detect on PF6,
+- the 26MHz DCXO crystal,
+- the X-Powers AXP318W PMIC on R_I2C0 (address 0x36), with only the
+  DCDC1 3.3V rail and its two switched outputs described, and without
+  voltage constraints, so the voltages set by the bootloader are kept,
+- GMAC0 in RGMII mode with a Maxio MAE0621A PHY at MDIO
+  address 1, reset on PH16. The MAC provides the RGMII delays: 1.62ns on
+  TX and 1.8ns on RX. EEE is disabled in the PHY, since the link drops
+  after long LPI periods.
+
+The PMIC interrupt is not described yet, as the SoC .dtsi lacks the NMI
+interrupt controller node.
+
+Assisted-by: Claude:claude-opus-5-5 [Claude Code]
+---
+ arch/arm64/boot/dts/allwinner/Makefile        |   1 +
+ .../dts/allwinner/sun60i-a733-cubie-a7a.dts   | 117 ++++++++++++++++++
+ 2 files changed, 118 insertions(+)
+ create mode 100644 arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
+
+diff --git a/arch/arm64/boot/dts/allwinner/Makefile b/arch/arm64/boot/dts/allwinner/Makefile
+index 53e6b701e..3f97330e8 100644
+--- a/arch/arm64/boot/dts/allwinner/Makefile
++++ b/arch/arm64/boot/dts/allwinner/Makefile
+@@ -66,3 +66,4 @@ dtb-$(CONFIG_ARCH_SUNXI) += sun55i-a527-cubie-a5e.dtb
+ dtb-$(CONFIG_ARCH_SUNXI) += sun55i-h728-x96qpro+.dtb
+ dtb-$(CONFIG_ARCH_SUNXI) += sun55i-t527-avaota-a1.dtb
+ dtb-$(CONFIG_ARCH_SUNXI) += sun55i-t527-orangepi-4a.dtb
++dtb-$(CONFIG_ARCH_SUNXI) += sun60i-a733-cubie-a7a.dtb
+diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
+new file mode 100644
+index 000000000..43fe03b25
+--- /dev/null
++++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
+@@ -0,0 +1,117 @@
++// SPDX-License-Identifier: (GPL-2.0-only OR MIT)
++
++/dts-v1/;
++
++#include "sun60i-a733.dtsi"
++
++#include <dt-bindings/gpio/gpio.h>
++
++/ {
++	model = "Radxa Cubie A7A";
++	compatible = "radxa,cubie-a7a", "allwinner,sun60i-a733";
++
++	aliases {
++		ethernet0 = &gmac0;
++		mmc0 = &mmc0;
++		serial0 = &uart0;
++	};
++
++	chosen {
++		stdout-path = "serial0:115200n8";
++	};
++};
++
++&gmac0 {
++	pinctrl-names = "default";
++	pinctrl-0 = <&gmac0_rgmii_pins>;
++	/*
++	 * The board has no RGMII delay lines; the delays are provided by
++	 * the MAC. The 25MHz reference and 125MHz clock outputs of the SoC
++	 * are not connected to the PHY, which runs from its own crystal.
++	 */
++	phy-mode = "rgmii-id";
++	phy-handle = <&ext_rgmii_phy>;
++	phy-supply = <&reg_swout1>;
++	tx-internal-delay-ps = <1620>;
++	rx-internal-delay-ps = <1800>;
++	status = "okay";
++
++	mdio0: mdio {
++		compatible = "snps,dwmac-mdio";
++		#address-cells = <1>;
++		#size-cells = <0>;
++
++		ext_rgmii_phy: ethernet-phy@1 {
++			compatible = "ethernet-phy-ieee802.3-c22";
++			reg = <1>;
++			reset-gpios = <&pio 7 16 GPIO_ACTIVE_LOW>; /* PH16 */
++			reset-assert-us = <10000>;
++			reset-deassert-us = <150000>;
++			/* The link drops after long LPI periods. */
++			eee-broken-100tx;
++			eee-broken-1000t;
++		};
++	};
++};
++
++&mmc0 {
++	vmmc-supply = <&reg_swout2>;
++	cd-gpios = <&pio 5 6 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>; /* PF6 */
++	bus-width = <4>;
++	status = "okay";
++};
++
++/* The board uses a 26MHz DCXO crystal. */
++&osc24M {
++	clock-frequency = <26000000>;
++};
++
++&pio {
++	vcc-ph-supply = <&reg_swout2>;
++};
++
++&r_i2c0 {
++	pinctrl-names = "default";
++	pinctrl-0 = <&r_i2c0_pins>;
++	clock-frequency = <400000>;
++	status = "okay";
++
++	axp318: pmic@36 {
++		compatible = "x-powers,axp318w";
++		reg = <0x36>;
++		interrupt-controller;
++		#interrupt-cells = <1>;
++
++		/*
++		 * Only the 3.3V rails needed by the peripherals enabled below
++		 * are described. No voltage constraints are given on purpose:
++		 * the kernel keeps the voltages programmed by the bootloader.
++		 */
++		regulators {
++			reg_dcdc1: dcdc1 {
++				regulator-name = "vcc-wifi-hub-pci-gpio-led";
++				regulator-always-on;
++			};
++
++			reg_swout1: swout1 {
++				regulator-name = "vcc-pd-pj-lcd-ephy";
++				regulator-always-on;
++			};
++
++			reg_swout2: swout2 {
++				regulator-name = "vcc-io-sd-emmc-ph-usb";
++				regulator-always-on;
++			};
++		};
++	};
++};
++
++&r_pio {
++	status = "okay";
++};
++
++&uart0 {
++	pinctrl-names = "default";
++	pinctrl-0 = <&uart0_pb_pins>;
++	status = "okay";
++};
+-- 
+2.54.1
+

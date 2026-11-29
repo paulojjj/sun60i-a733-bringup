@@ -1,0 +1,554 @@
+make[1]: Entering directory '/home/paulo/IA/cubie-a7a/wt/build-t6'
+  DTC [C] arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: / (xunlong,orangepi-4-pro): compatible: 'oneOf' conditional failed, one must be fixed:
+	['xunlong,orangepi-4-pro', 'allwinner,sun60i-a733'] is too short
+	'allwinner,a100-perf1' was expected
+	'allwinner,sun8i-a23-evb' was expected
+	'allwinner,app4-evb1' was expected
+	'allwinner,h8homlet-v2' was expected
+	'allwinner,ga10h-v1.1' was expected
+	'allwinner,gt90h-v4' was expected
+	'allwinner,parrot' was expected
+	'anbernic,rg-nano' was expected
+	'anbernic,rg35xx-2024' was expected
+	'anbernic,rg35xx-h' was expected
+	'anbernic,rg35xx-plus' was expected
+	'anbernic,rg35xx-sp' was expected
+	'amarula,a64-relic' was expected
+	'allwinner,auxtek-t003' was expected
+	'allwinner,auxtek-t004' was expected
+	'allwinner,ba10-tvbox' was expected
+	'lemaker,bananapi' was expected
+	'sinovoip,bpi-m1-plus' was expected
+	'sinovoip,bpi-m2' was expected
+	'sinovoip,bpi-m2-berry' was expected
+	'sinovoip,bpi-m2-plus' was expected
+	'bananapi,bpi-m2-plus-v1.2' was expected
+	'sinovoip,bananapi-m2m' was expected
+	'sinovoip,bpi-m2-ultra' was expected
+	'sinovoip,bpi-m2-zero' was expected
+	'sinovoip,bpi-m3' was expected
+	'sinovoip,bananapi-m64' was expected
+	'lemaker,bananapro' was expected
+	'azw,beelink-gs1' was expected
+	'roofull,beelink-x2' was expected
+	'bigtreetech,cb1-manta' was expected
+	'bigtreetech,pi' was expected
+	'chuwi,v7-cw0825' was expected
+	'colorfly,e708-q1' was expected
+	'csq,cs908' was expected
+	'cubietech,a10-cubieboard' was expected
+	'cubietech,cubieboard2' was expected
+	'cubietech,a80-cubieboard4' was expected
+	'cubietech,cubietruck' was expected
+	'cubietech,cubietruck-plus' was expected
+	'difrnce,dit4350' was expected
+	'dserve,dsrv9703c' was expected
+	'elimo,impetus' was expected
+	'elimo,initium' was expected
+	'empire-electronix,d709' was expected
+	'empire-electronix,m712' was expected
+	'forlinx,oka40i-c' was expected
+	'friendlyarm,nanopi-a64' was expected
+	'friendlyarm,nanopi-duo2' was expected
+	'friendlyarm,nanopi-m1' was expected
+	'friendlyarm,nanopi-m1-plus' was expected
+	'friendlyarm,nanopi-neo' was expected
+	'friendlyarm,nanopi-neo2' was expected
+	'friendlyarm,nanopi-neo-air' was expected
+	'friendlyarm,nanopi-neo-plus2' was expected
+	'friendlyarm,nanopi-r1' was expected
+	'friendlyarm,nanopi-r1s-h5' was expected
+	'friendlyarm,zeropi' was expected
+	'gemei,g9' was expected
+	'hyundai,a7hd' was expected
+	'hsg,h702' was expected
+	'allwinner,i12-tvbox' was expected
+	'xunlong,orangepi-4-pro' is not one of ['incircuit,icnova-a20-adb4006', 'incircuit,icnova-a20-swac']
+	'inet-tek,inet1' was expected
+	'primux,inet86dz' was expected
+	'inet-tek,inet9f-rev03' was expected
+	'primux,inet97fv2' was expected
+	'primux,inet98v-rev2' was expected
+	'primux,inet-d978-rev2' was expected
+	'inet-tek,inet-q972' was expected
+	'itead,itead-ibox-a20' was expected
+	'itead,iteaduino-plus-a10' was expected
+	'jesurun,q5' was expected
+	'lamobo,lamobo-r1' was expected
+	'lctech,pi-f1c200s' was expected
+	'libretech,all-h3-cc-h2-plus' was expected
+	'libretech,all-h3-cc-h3' was expected
+	'libretech,all-h3-cc-h5' was expected
+	'libretech,all-h3-it-h5' was expected
+	'libretech,all-h5-cc-h5' was expected
+	'licheepi,licheepi-nano' was expected
+	'licheepi,licheepi-one' was expected
+	'licheepi,licheepi-zero' was expected
+	'licheepi,licheepi-zero-dock' was expected
+	'sipeed,lichee-zero-plus' was expected
+	'linksprite,a10-pcduino' was expected
+	'linksprite,a10-pcduino2' was expected
+	'linksprite,pcduino3' was expected
+	'linksprite,pcduino3-nano' was expected
+	'linutronix,testbox-v2' was expected
+	'liontron,h-a133l' was expected
+	'haoyu,a10-marsboard' was expected
+	'haoyu,a20-marsboard' was expected
+	'mapleboard,mp130' was expected
+	'mele,a1000' was expected
+	'mele,a1000g-quad' was expected
+	'mele,i7' was expected
+	'mele,m3' was expected
+	'mele,m9' was expected
+	'merrii,a20-hummingbird' was expected
+	'merrii,a31-hummingbird' was expected
+	'merrii,a80-optimus' was expected
+	'miniand,hackberry' was expected
+	'allwinner,mk802' was expected
+	'allwinner,a10s-mk802' was expected
+	'allwinner,mk802ii' was expected
+	'allwinner,mk808c' was expected
+	'msi,primo81' was expected
+	'emlid,neutis-n5-devboard' was expected
+	'emlid,neutis-n5h3-devboard' was expected
+	'netcube,kumquat' was expected
+	'xunlong,orangepi-4-pro' is not one of ['netcube,nagami-basic-carrier', 'netcube,nagami-keypad-carrier']
+	'nextthing,chip' was expected
+	'nextthing,chip-pro' was expected
+	'nextthing,gr8-evb' was expected
+	'nintendo,nes-classic' was expected
+	'nintendo,super-nes-classic' was expected
+	'oceanic,5205-5inmfd' was expected
+	'olimex,a10-olinuxino-lime' was expected
+	'olimex,a10s-olinuxino-micro' was expected
+	'olimex,a13-olinuxino' was expected
+	'olimex,a13-olinuxino-micro' was expected
+	'olimex,a20-olimex-som-evb' was expected
+	'olimex,a20-olimex-som-evb-emmc' was expected
+	'olimex,a20-olinuxino-lime' was expected
+	'olimex,a20-olinuxino-lime-emmc' was expected
+	'olimex,a20-olinuxino-lime2' was expected
+	'olimex,a20-olinuxino-lime2-emmc' was expected
+	'olimex,a20-olinuxino-micro' was expected
+	'olimex,a20-olinuxino-micro-emmc' was expected
+	'olimex,a20-olimex-som204-evb' was expected
+	'olimex,a20-olimex-som204-evb-emmc' was expected
+	'olimex,a33-olinuxino' was expected
+	'olimex,a64-olinuxino' was expected
+	'olimex,a64-olinuxino-emmc' was expected
+	'olimex,a64-teres-i' was expected
+	'pine64,pine64' was expected
+	'pine64,pine64-plus' was expected
+	'pine64,pinecube' was expected
+	'pine64,pine-h64' was expected
+	'pine64,pine-h64-model-b' was expected
+	'pine64,pine64-lts' was expected
+	'pine64,pinebook' was expected
+	'xunlong,orangepi-4-pro' is not one of ['pine64,pinephone-1.0', 'pine64,pinephone-1.1', 'pine64,pinephone-1.2']
+	'pine64,pinetab' was expected
+	'pine64,pinetab-early-adopter' was expected
+	'pine64,sopine-baseboard' was expected
+	'pineriver,mini-xplus' was expected
+	'pocketbook,touch-lux-3' was expected
+	'pocketbook,614-plus' was expected
+	'pov,protab2-ips9' was expected
+	'polaroid,mid2407pxe03' was expected
+	'polaroid,mid2809pxe04' was expected
+	'allwinner,q8-a13' was expected
+	'allwinner,q8-a23' was expected
+	'allwinner,q8-a33' was expected
+	'qihua,t3-cqa3t-bv3' was expected
+	'allwinner,r7-tv-dongle' was expected
+	'radxa,cubie-a5e' was expected
+	'radxa,cubie-a7a' was expected
+	'jide,remix-mini-pc' was expected
+	'rervision,a33-vstar' was expected
+	'rervision,h3-dvk' was expected
+	'sinlinx,sina31s' was expected
+	'sinlinx,sina31s-sdk' was expected
+	'sinlinx,sina33' was expected
+	'sipeed,longan-pi-3h' was expected
+	'sourceparts,popstick-v1.1' was expected
+	'allwinner,sl631-imx179' was expected
+	'ultrapower,taiqicat-a01' was expected
+	'oranth,tanix-tx1' was expected
+	'oranth,tanix-tx6' was expected
+	'oranth,tanix-tx6-mini' was expected
+	'tbs-biometrics,a711' was expected
+	'topwise,a721' was expected
+	'transpeed,8k618-t' was expected
+	'utoo,p66' was expected
+	'wexler,tab7200' was expected
+	'widora,mangopi-mq-r-t113' was expected
+	'wits,colombus' was expected
+	'wits,pro-a20-dkt' was expected
+	'wobo,a10s-wobo-i5' was expected
+	'yones-toptech,bs1078-v2' was expected
+	'hechuang,x96-mate' was expected
+	'amediatech,x96q' was expected
+	'amediatech,x96q-pro-plus' was expected
+	'xunlong,orangepi' was expected
+	'xunlong,orangepi-2' was expected
+	'xunlong,orangepi-3' was expected
+	'xunlong,orangepi-4a' was expected
+	'xunlong,orangepi-lite' was expected
+	'xunlong,orangepi-lite2' was expected
+	'xunlong,orangepi-mini' was expected
+	'xunlong,orangepi-one' was expected
+	'xunlong,orangepi-one-plus' was expected
+	'xunlong,orangepi-pc' was expected
+	'xunlong,orangepi-pc2' was expected
+	'xunlong,orangepi-pc-plus' was expected
+	'xunlong,orangepi-plus' was expected
+	'xunlong,orangepi-plus2e' was expected
+	'xunlong,orangepi-prime' was expected
+	'xunlong,orangepi-r1' was expected
+	'xunlong,orangepi-win' was expected
+	'xunlong,orangepi-zero' was expected
+	'xunlong,orangepi-zero-plus' was expected
+	'xunlong,orangepi-zero-plus2' was expected
+	'xunlong,orangepi-zero-plus2-h3' was expected
+	'xunlong,orangepi-zero2' was expected
+	'xunlong,orangepi-zero2w' was expected
+	'xunlong,orangepi-zero3' was expected
+	'yuzukihd,avaota-a1' was expected
+	'yuzukihd,chameleon' was expected
+	'allwinner,sun50i-a100' was expected
+	'allwinner,sun8i-a23' was expected
+	'allwinner,sun6i-a31' was expected
+	'allwinner,sun8i-a83t' was expected
+	'allwinner,sun8i-a33' was expected
+	'allwinner,sun8i-v3s' was expected
+	'allwinner,sun50i-h700' was expected
+	'allwinner,sun50i-a64' was expected
+	'allwinner,sun5i-a10s' was expected
+	'allwinner,sun4i-a10' was expected
+	'allwinner,sun7i-a20' was expected
+	'allwinner,sun6i-a31s' was expected
+	'allwinner,sun8i-r40' was expected
+	'allwinner,sun8i-h3' was expected
+	'allwinner,sun50i-h5' was expected
+	'allwinner,sun8i-h2-plus' was expected
+	'allwinner,sun50i-h6' was expected
+	'bigtreetech,cb1' was expected
+	'allwinner,sun50i-h616' was expected
+	'allwinner,sun9i-a80' was expected
+	'allwinner,sun5i-a13' was expected
+	'sochip,s3' was expected
+	'forlinx,feta40i-c' was expected
+	'incircuit,icnova-a20' was expected
+	'allwinner,suniv-f1c200s' was expected
+	'allwinner,suniv-f1c100s' was expected
+	'emlid,neutis-n5' was expected
+	'emlid,neutis-n5h3' was expected
+	'netcube,nagami' was expected
+	'allwinner,sun5i-r8' was expected
+	'nextthing,gr8' was expected
+	'allwinner,sun8i-r16' was expected
+	'allwinner,sun50i-r18' was expected
+	'pine64,pinephone' was expected
+	'pine64,sopine' was expected
+	'allwinner,sun8i-t3' was expected
+	'allwinner,sun55i-a527' was expected
+	'allwinner,sun50i-h64' was expected
+	'rervision,a33-core1' was expected
+	'sipeed,longan-module-3h' was expected
+	'sourceparts,popstick' was expected
+	'allwinner,sl631' was expected
+	'allwinner,sun50i-h618' was expected
+	'allwinner,sun8i-t113s' was expected
+	'allwinner,sun55i-h728' was expected
+	'allwinner,sun55i-t527' was expected
+	from schema $id: http://devicetree.org/schemas/arm/sunxi.yaml
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: /: failed to match any schema with compatible: ['xunlong,orangepi-4-pro', 'allwinner,sun60i-a733']
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: /soc/npu@3600000: failed to match any schema with compatible: ['allwinner,npu']
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: pinctrl@2000000 (allwinner,sun60i-a733-pinctrl): compatible: ['allwinner,sun60i-a733-pinctrl', 'allwinner,sun55i-a523-pinctrl'] is too long
+	from schema $id: http://devicetree.org/schemas/pinctrl/allwinner,sun55i-a523-pinctrl.yaml
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: /soc/clock-controller@8870000: failed to match any schema with compatible: ['allwinner,sun60iw2-cpupll']
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: pinctrl@7025000 (allwinner,sun60i-a733-r-pinctrl): compatible: ['allwinner,sun60i-a733-r-pinctrl', 'allwinner,sun55i-a523-r-pinctrl'] is too long
+	from schema $id: http://devicetree.org/schemas/pinctrl/allwinner,sun55i-a523-pinctrl.yaml
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: clock-controller@7010000 (allwinner,sun55i-a523-r-ccu): clock-names: ['hosc', 'losc', 'iosc', 'pll-periph'] is too short
+	from schema $id: http://devicetree.org/schemas/clock/allwinner,sun55i-a523-ccu.yaml
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: clock-controller@7010000 (allwinner,sun55i-a523-r-ccu): clocks: [[7], [8], [8], [5, 10]] is too short
+	from schema $id: http://devicetree.org/schemas/clock/allwinner,sun55i-a523-ccu.yaml
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: watchdog@2050000 (allwinner,sun55i-a523-wdt): clocks: [[7]] is too short
+	from schema $id: http://devicetree.org/schemas/watchdog/allwinner,sun4i-a10-wdt.yaml
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: watchdog@2050000 (allwinner,sun55i-a523-wdt): compatible: 'oneOf' conditional failed, one must be fixed:
+	['allwinner,sun55i-a523-wdt', 'allwinner,sun20i-d1-wdt'] is too long
+	'allwinner,sun4i-a10-wdt' was expected
+	'allwinner,sun6i-a31-wdt' was expected
+	'allwinner,sun55i-a523-wdt' is not one of ['allwinner,sun50i-a64-wdt', 'allwinner,sun50i-a100-wdt', 'allwinner,sun50i-h6-wdt', 'allwinner,sun50i-h616-wdt', 'allwinner,sun50i-r329-wdt', 'allwinner,sun50i-r329-wdt-reset', 'allwinner,suniv-f1c100s-wdt']
+	'allwinner,sun20i-d1-wdt' was expected
+	'allwinner,sun20i-d1-wdt-reset' was expected
+	from schema $id: http://devicetree.org/schemas/watchdog/allwinner,sun4i-a10-wdt.yaml
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: mmc@4020000 (allwinner,sun60i-a733-mmc): compatible: 'oneOf' conditional failed, one must be fixed:
+	['allwinner,sun60i-a733-mmc', 'allwinner,sun55i-a523-mmc', 'allwinner,sun20i-d1-mmc'] is too long
+	'allwinner,sun4i-a10-mmc' was expected
+	'allwinner,sun5i-a13-mmc' was expected
+	'allwinner,sun7i-a20-mmc' was expected
+	'allwinner,sun8i-a83t-emmc' was expected
+	'allwinner,sun9i-a80-mmc' was expected
+	'allwinner,sun20i-d1-mmc' was expected
+	'allwinner,sun50i-a64-emmc' was expected
+	'allwinner,sun50i-a64-mmc' was expected
+	'allwinner,sun50i-a100-emmc' was expected
+	'allwinner,sun50i-a100-mmc' was expected
+	'allwinner,sun60i-a733-mmc' is not one of ['allwinner,sun8i-a83t-mmc', 'allwinner,suniv-f1c100s-mmc']
+	'allwinner,sun60i-a733-mmc' is not one of ['allwinner,sun8i-r40-emmc', 'allwinner,sun50i-h5-emmc', 'allwinner,sun50i-h6-emmc']
+	'allwinner,sun60i-a733-mmc' is not one of ['allwinner,sun8i-r40-mmc', 'allwinner,sun50i-h5-mmc', 'allwinner,sun50i-h6-mmc']
+	'allwinner,sun60i-a733-mmc' is not one of ['allwinner,sun20i-d1-emmc', 'allwinner,sun50i-h616-emmc', 'allwinner,sun55i-a523-emmc']
+	'allwinner,sun50i-h616-mmc' was expected
+	'allwinner,sun55i-a523-mmc' was expected
+	from schema $id: http://devicetree.org/schemas/mmc/allwinner,sun4i-a10-mmc.yaml
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: mmc@4021000 (allwinner,sun60i-a733-mmc): compatible: 'oneOf' conditional failed, one must be fixed:
+	['allwinner,sun60i-a733-mmc', 'allwinner,sun55i-a523-mmc', 'allwinner,sun20i-d1-mmc'] is too long
+	'allwinner,sun4i-a10-mmc' was expected
+	'allwinner,sun5i-a13-mmc' was expected
+	'allwinner,sun7i-a20-mmc' was expected
+	'allwinner,sun8i-a83t-emmc' was expected
+	'allwinner,sun9i-a80-mmc' was expected
+	'allwinner,sun20i-d1-mmc' was expected
+	'allwinner,sun50i-a64-emmc' was expected
+	'allwinner,sun50i-a64-mmc' was expected
+	'allwinner,sun50i-a100-emmc' was expected
+	'allwinner,sun50i-a100-mmc' was expected
+	'allwinner,sun60i-a733-mmc' is not one of ['allwinner,sun8i-a83t-mmc', 'allwinner,suniv-f1c100s-mmc']
+	'allwinner,sun60i-a733-mmc' is not one of ['allwinner,sun8i-r40-emmc', 'allwinner,sun50i-h5-emmc', 'allwinner,sun50i-h6-emmc']
+	'allwinner,sun60i-a733-mmc' is not one of ['allwinner,sun8i-r40-mmc', 'allwinner,sun50i-h5-mmc', 'allwinner,sun50i-h6-mmc']
+	'allwinner,sun60i-a733-mmc' is not one of ['allwinner,sun20i-d1-emmc', 'allwinner,sun50i-h616-emmc', 'allwinner,sun55i-a523-emmc']
+	'allwinner,sun50i-h616-mmc' was expected
+	'allwinner,sun55i-a523-mmc' was expected
+	from schema $id: http://devicetree.org/schemas/mmc/allwinner,sun4i-a10-mmc.yaml
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: mmc@4022000 (allwinner,sun60i-a733-mmc): compatible: 'oneOf' conditional failed, one must be fixed:
+	['allwinner,sun60i-a733-mmc', 'allwinner,sun55i-a523-mmc', 'allwinner,sun20i-d1-mmc'] is too long
+	'allwinner,sun4i-a10-mmc' was expected
+	'allwinner,sun5i-a13-mmc' was expected
+	'allwinner,sun7i-a20-mmc' was expected
+	'allwinner,sun8i-a83t-emmc' was expected
+	'allwinner,sun9i-a80-mmc' was expected
+	'allwinner,sun20i-d1-mmc' was expected
+	'allwinner,sun50i-a64-emmc' was expected
+	'allwinner,sun50i-a64-mmc' was expected
+	'allwinner,sun50i-a100-emmc' was expected
+	'allwinner,sun50i-a100-mmc' was expected
+	'allwinner,sun60i-a733-mmc' is not one of ['allwinner,sun8i-a83t-mmc', 'allwinner,suniv-f1c100s-mmc']
+	'allwinner,sun60i-a733-mmc' is not one of ['allwinner,sun8i-r40-emmc', 'allwinner,sun50i-h5-emmc', 'allwinner,sun50i-h6-emmc']
+	'allwinner,sun60i-a733-mmc' is not one of ['allwinner,sun8i-r40-mmc', 'allwinner,sun50i-h5-mmc', 'allwinner,sun50i-h6-mmc']
+	'allwinner,sun60i-a733-mmc' is not one of ['allwinner,sun20i-d1-emmc', 'allwinner,sun50i-h616-emmc', 'allwinner,sun55i-a523-emmc']
+	'allwinner,sun50i-h616-mmc' was expected
+	'allwinner,sun55i-a523-mmc' was expected
+	from schema $id: http://devicetree.org/schemas/mmc/allwinner,sun4i-a10-mmc.yaml
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: phy@4100400 (allwinner,sun55i-a523-usb-phy): compatible: 'oneOf' conditional failed, one must be fixed:
+	['allwinner,sun55i-a523-usb-phy'] is too short
+	'allwinner,sun55i-a523-usb-phy' is not one of ['allwinner,sun20i-d1-usb-phy', 'allwinner,sun50i-a64-usb-phy']
+	from schema $id: http://devicetree.org/schemas/phy/allwinner,sun50i-a64-usb-phy.yaml
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: /soc/phy@6b00000: failed to match any schema with compatible: ['allwinner,sunxi-plat-phy']
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: phy@6b00000 (allwinner,sunxi-plat-phy): aw,rext_mode: b'\x00\x00\x00\x02' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: phy@6b00000 (allwinner,sunxi-plat-phy): aw,phy_tune_param: b'\x1438\xd6' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: phy@6b00000 (allwinner,sunxi-plat-phy): 'aw,phy_tune_param', 'aw,rext_mode' do not match any of the regexes: '^#.*', '^(at25|bm|devbus|dmacap|dsa|exynos|fsi[ab]|gpio-fan|gpio-key|gpio|gpmc|hdmi|i2c-gpio),.*', '^(keypad|m25p|max8952|max8997|max8998|mpmc),.*', '^(pciclass|pinctrl-single|#pinctrl-single|PowerPC),.*', '^(pl022|pxa-mmc|rcar_sound|rotary-encoder|s5m8767|sdhci),.*', '^(simple-audio-card|st-plgpio|st-spics|ts|vsc8531),.*', '^100ask,.*', '^70mai,.*', '^8dev,.*', '^9tripod,.*', '^GEFanuc,.*', '^IBM,.*', '^ORCL,.*', '^SUNW,.*', '^[a-zA-Z0-9#_][a-zA-Z0-9#+\\-._@]{0,63}$', '^[a-zA-Z0-9+\\-._]*@[0-9a-zA-Z,]*$', '^abb,.*', '^abilis,.*', '^abracon,.*', '^abt,.*', '^acbel,.*', '^acelink,.*', '^acer,.*', '^acme,.*', '^actions,.*', '^actiontec,.*', '^active-semi,.*', '^ad,.*', '^adafruit,.*', '^adapteva,.*', '^adaptrum,.*', '^adh,.*', '^adi,.*', '^adieng,.*', '^admatec,.*', '^advantech,.*', '^aeroflexgaisler,.*', '^aesop,.*', '^airoha,.*', '^al,.*', '^alcatel,.*', '^aldec,.*', '^alfa-network,.*', '^algoltek,.*', '^allegro,.*', '^allegromicro,.*', '^alliedtelesis,.*', '^alliedvision,.*', '^allo,.*', '^allwinner,.*', '^alphascale,.*', '^alps,.*', '^alt,.*', '^altr,.*', '^amarula,.*', '^amazon,.*', '^amcc,.*', '^amd,.*', '^amediatech,.*', '^amlogic,.*', '^ampere,.*', '^amphenol,.*', '^ampire,.*', '^ams,.*', '^amstaos,.*', '^analogix,.*', '^anbernic,.*', '^andestech,.*', '^anlogic,.*', '^anvo,.*', '^aoly,.*', '^aosong,.*', '^apm,.*', '^apple,.*', '^aptina,.*', '^arasan,.*', '^archermind,.*', '^arcom,.*', '^arctic,.*', '^arcx,.*', '^arduino,.*', '^argon40,.*', '^ariaboard,.*', '^aries,.*', '^arm,.*', '^armadeus,.*', '^armchina,.*', '^armsom,.*', '^arrow,.*', '^artesyn,.*', '^asahi-kasei,.*', '^asc,.*', '^asix,.*', '^asl-tek,.*', '^aspeed,.*', '^asrock,.*', '^asteralabs,.*', '^asus,.*', '^atheros,.*', '^atlas,.*', '^atmel,.*', '^auo,.*', '^auvidea,.*', '^avago,.*', '^avia,.*', '^avic,.*', '^avnet,.*', '^awinic,.*', '^axentia,.*', '^axiado,.*', '^axis,.*', '^ayaneo,.*', '^azoteq,.*', '^azw,.*', '^baikal,.*', '^bananapi,.*', '^beacon,.*', '^beagle,.*', '^belling,.*', '^bestar,.*', '^bhf,.*', '^bigtreetech,.*', '^bitmain,.*', '^blaize,.*', '^bluegiga,.*', '^blutek,.*', '^boe,.*', '^bosch,.*', '^boundary,.*', '^brcm,.*', '^broadmobi,.*', '^bsh,.*', '^bst,.*', '^bticino,.*', '^buffalo,.*', '^buglabs,.*', '^bur,.*', '^bytedance,.*', '^calamp,.*', '^calao,.*', '^calaosystems,.*', '^calxeda,.*', '^cameo,.*', '^canaan,.*', '^caninos,.*', '^capella,.*', '^cascoda,.*', '^catalyst,.*', '^cavium,.*', '^cct,.*', '^cdns,.*', '^cdtech,.*', '^cellwise,.*', '^ceva,.*', '^chargebyte,.*', '^checkpoint,.*', '^chefree,.*', '^chipidea,.*', '^chipone,.*', '^chipspark,.*', '^chongzhou,.*', '^chrontel,.*', '^chrp,.*', '^chunghwa,.*', '^chuwi,.*', '^ciaa,.*', '^cirrus,.*', '^cisco,.*', '^cix,.*', '^clockwork,.*', '^cloos,.*', '^cloudengines,.*', '^cnm,.*', '^cnxt,.*', '^colorfly,.*', '^compal,.*', '^compulab,.*', '^comvetia,.*', '^congatec,.*', '^coolpi,.*', '^corechips,.*', '^coreriver,.*', '^corpro,.*', '^cortina,.*', '^cosmic,.*', '^crane,.*', '^creative,.*', '^crystalfontz,.*', '^csky,.*', '^csot,.*', '^csq,.*', '^csr,.*', '^ctera,.*', '^ctu,.*', '^cubietech,.*', '^cudy,.*', '^cui,.*', '^cypress,.*', '^cyx,.*', '^cznic,.*', '^dallas,.*', '^dataimage,.*', '^davicom,.*', '^deepcomputing,.*', '^dell,.*', '^delta,.*', '^densitron,.*', '^denx,.*', '^devantech,.*', '^dfi,.*', '^dfrobot,.*', '^dh,.*', '^difrnce,.*', '^digi,.*', '^digilent,.*', '^dimonoff,.*', '^diodes,.*', '^dioo,.*', '^displaytech,.*', '^djn,.*', '^dlc,.*', '^dlg,.*', '^dlink,.*', '^dmo,.*', '^doestek,.*', '^domintech,.*', '^dongwoon,.*', '^dptechnics,.*', '^dragino,.*', '^dream,.*', '^ds,.*', '^dserve,.*', '^dynaimage,.*', '^ea,.*', '^ebang,.*', '^ebbg,.*', '^ebs-systart,.*', '^ebv,.*', '^eckelmann,.*', '^econet,.*', '^edgeble,.*', '^edimax,.*', '^edt,.*', '^ees,.*', '^eeti,.*', '^efinix,.*', '^egnite,.*', '^einfochips,.*', '^eink,.*', '^elan,.*', '^element14,.*', '^elgin,.*', '^elida,.*', '^elimo,.*', '^elpida,.*', '^embedfire,.*', '^embest,.*', '^emcraft,.*', '^emlid,.*', '^emmicro,.*', '^empire-electronix,.*', '^emtrion,.*', '^enbw,.*', '^enclustra,.*', '^endian,.*', '^endless,.*', '^ene,.*', '^energymicro,.*', '^engicam,.*', '^engleder,.*', '^epcos,.*', '^epfl,.*', '^epson,.*', '^esp,.*', '^est,.*', '^eswin,.*', '^etekmicro,.*', '^ettus,.*', '^eukrea,.*', '^everest,.*', '^everspin,.*', '^evervision,.*', '^exar,.*', '^excito,.*', '^exegin,.*', '^ezchip,.*', '^ezurio,.*', '^facebook,.*', '^fairchild,.*', '^fairphone,.*', '^faraday,.*', '^fascontek,.*', '^fastrax,.*', '^fcs,.*', '^feixin,.*', '^feiyang,.*', '^fii,.*', '^firefly,.*', '^fitipower,.*', '^flipkart,.*', '^focaltech,.*', '^forlinx,.*', '^foursemi,.*', '^foxlink,.*', '^freebox,.*', '^freecom,.*', '^frida,.*', '^friendlyarm,.*', '^fsl,.*', '^fujitsu,.*', '^fxtec,.*', '^galaxycore,.*', '^gameforce,.*', '^gardena,.*', '^gateway,.*', '^gateworks,.*', '^gcw,.*', '^ge,.*', '^geekbuying,.*', '^gef,.*', '^gehc,.*', '^gemei,.*', '^gemtek,.*', '^genesys,.*', '^genexis,.*', '^geniatech,.*', '^giantec,.*', '^giantplus,.*', '^gira,.*', '^glinet,.*', '^globalscale,.*', '^globaltop,.*', '^gmt,.*', '^gocontroll,.*', '^goldelico,.*', '^goodix,.*', '^google,.*', '^goramo,.*', '^gplus,.*', '^grinn,.*', '^grmn,.*', '^gumstix,.*', '^gw,.*', '^hannstar,.*', '^haochuangyi,.*', '^haoyu,.*', '^hardkernel,.*', '^hce,.*', '^headacoustics,.*', '^hechuang,.*', '^hideep,.*', '^himax,.*', '^hinlink,.*', '^hirschmann,.*', '^hisi,.*', '^hisilicon,.*', '^hit,.*', '^hitex,.*', '^hitron,.*', '^holitech,.*', '^holt,.*', '^holtek,.*', '^honestar,.*', '^honeywell,.*', '^hoperf,.*', '^hoperun,.*', '^hp,.*', '^hpe,.*', '^hsg,.*', '^htc,.*', '^huawei,.*', '^hugsun,.*', '^huiling,.*', '^hwacom,.*', '^hxt,.*', '^hycon,.*', '^hydis,.*', '^hynetek,.*', '^hynitron,.*', '^hynix,.*', '^hyundai,.*', '^i2se,.*', '^ibm,.*', '^icplus,.*', '^idt,.*', '^iei,.*', '^ifi,.*', '^ifm,.*', '^ilitek,.*', '^imagis,.*', '^img,.*', '^imi,.*', '^inanbo,.*', '^incircuit,.*', '^incostartec,.*', '^indiedroid,.*', '^inet-tek,.*', '^infineon,.*', '^inforce,.*', '^ingenic,.*', '^ingrasys,.*', '^injoinic,.*', '^innocomm,.*', '^innolux,.*', '^inside-secure,.*', '^insignal,.*', '^inspur,.*', '^intel,.*', '^intercontrol,.*', '^invensense,.*', '^inventec,.*', '^inversepath,.*', '^iom,.*', '^irondevice,.*', '^isee,.*', '^isil,.*', '^issi,.*', '^ite,.*', '^itead,.*', '^itian,.*', '^ivo,.*', '^iwave,.*', '^jadard,.*', '^jasonic,.*', '^jdi,.*', '^jedec,.*', '^jenson,.*', '^jesurun,.*', '^jethome,.*', '^jianda,.*', '^jide,.*', '^joz,.*', '^jty,.*', '^jutouch,.*', '^kam,.*', '^karo,.*', '^keithkoep,.*', '^keymile,.*', '^khadas,.*', '^kiebackpeter,.*', '^kinetic,.*', '^kingdisplay,.*', '^kingnovel,.*', '^kionix,.*', '^kobo,.*', '^kobol,.*', '^koe,.*', '^kontron,.*', '^kosagi,.*', '^kvg,.*', '^kyo,.*', '^lacie,.*', '^laird,.*', '^lamobo,.*', '^lantiq,.*', '^lattice,.*', '^lckfb,.*', '^lctech,.*', '^leadtek,.*', '^leez,.*', '^lego,.*', '^lemaker,.*', '^lenovo,.*', '^lg,.*', '^lgphilips,.*', '^libretech,.*', '^licheepi,.*', '^linaro,.*', '^lincolntech,.*', '^lineartechnology,.*', '^linkease,.*', '^linksprite,.*', '^linksys,.*', '^linutronix,.*', '^linux,.*', '^linx,.*', '^liontron,.*', '^liteon,.*', '^litex,.*', '^lltc,.*', '^logicpd,.*', '^logictechno,.*', '^longcheer,.*', '^lontium,.*', '^loongmasses,.*', '^loongson,.*', '^lsi,.*', '^luckfox,.*', '^lunzn,.*', '^luxshare,.*', '^luxul,.*', '^lwn,.*', '^lxa,.*', '^lxd,.*', '^m5stack,.*', '^macnica,.*', '^mantix,.*', '^mapleboard,.*', '^marantec,.*', '^marvell,.*', '^maxbotix,.*', '^maxim,.*', '^maxlinear,.*', '^maxtor,.*', '^mayqueen,.*', '^mbvl,.*', '^mcube,.*', '^meas,.*', '^mecer,.*', '^mediatek,.*', '^medion,.*', '^megachips,.*', '^mele,.*', '^melexis,.*', '^melfas,.*', '^mellanox,.*', '^memsensing,.*', '^memsic,.*', '^menlo,.*', '^mentor,.*', '^meraki,.*', '^merrii,.*', '^methode,.*', '^micrel,.*', '^microchip,.*', '^microcrystal,.*', '^micron,.*', '^microsoft,.*', '^microsys,.*', '^microtips,.*', '^mikroe,.*', '^mikrotik,.*', '^milianke,.*', '^milkv,.*', '^miniand,.*', '^minix,.*', '^mips,.*', '^miramems,.*', '^mitsubishi,.*', '^mitsumi,.*', '^mixel,.*', '^miyoo,.*', '^mntre,.*', '^mobileye,.*', '^modtronix,.*', '^moortec,.*', '^mosaixtech,.*', '^motorcomm,.*', '^motorola,.*', '^moxa,.*', '^mpl,.*', '^mps,.*', '^mqmaker,.*', '^mrvl,.*', '^mscc,.*', '^msi,.*', '^mstar,.*', '^mti,.*', '^multi-inno,.*', '^mundoreader,.*', '^murata,.*', '^mxic,.*', '^mxicy,.*', '^myir,.*', '^national,.*', '^neardi,.*', '^nec,.*', '^neofidelity,.*', '^neonode,.*', '^netcube,.*', '^netgear,.*', '^netlogic,.*', '^netron-dy,.*', '^netronix,.*', '^netxeon,.*', '^neweast,.*', '^newhaven,.*', '^newvision,.*', '^nexbox,.*', '^nextthing,.*', '^ni,.*', '^nicera,.*', '^nintendo,.*', '^nlt,.*', '^nokia,.*', '^nordic,.*', '^nothing,.*', '^novatech,.*', '^novatek,.*', '^novtech,.*', '^nuclei,.*', '^numonyx,.*', '^nutsboard,.*', '^nuvoton,.*', '^nvd,.*', '^nvidia,.*', '^nxp,.*', '^oceanic,.*', '^ocs,.*', '^oct,.*', '^okaya,.*', '^oki,.*', '^olimex,.*', '^olpc,.*', '^oneplus,.*', '^onething,.*', '^onie,.*', '^onion,.*', '^onnn,.*', '^ontat,.*', '^opalkelly,.*', '^openailab,.*', '^opencores,.*', '^openembed,.*', '^openpandora,.*', '^openrisc,.*', '^openwrt,.*', '^option,.*', '^oranth,.*', '^orisetech,.*', '^ortustech,.*', '^osddisplays,.*', '^osmc,.*', '^ouya,.*', '^overkiz,.*', '^ovti,.*', '^oxsemi,.*', '^ozzmaker,.*', '^panasonic,.*', '^parade,.*', '^parallax,.*', '^particle,.*', '^pda,.*', '^pegatron,.*', '^pericom,.*', '^pervasive,.*', '^phicomm,.*', '^phontech,.*', '^phytec,.*', '^picochip,.*', '^pinctrl-[0-9]+$', '^pine64,.*', '^pineriver,.*', '^pixcir,.*', '^plantower,.*', '^plathome,.*', '^plda,.*', '^plx,.*', '^ply,.*', '^pni,.*', '^pocketbook,.*', '^polaroid,.*', '^polyhex,.*', '^pool[0-3],.*', '^portwell,.*', '^poslab,.*', '^pov,.*', '^powertip,.*', '^powervr,.*', '^powkiddy,.*', '^pri,.*', '^primeview,.*', '^primux,.*', '^probox2,.*', '^prt,.*', '^pulsedlight,.*', '^purism,.*', '^puya,.*', '^qca,.*', '^qcom,.*', '^qemu,.*', '^qi,.*', '^qiaodian,.*', '^qihua,.*', '^qishenglong,.*', '^qnap,.*', '^quanta,.*', '^radxa,.*', '^raidsonic,.*', '^ralink,.*', '^ramtron,.*', '^raspberrypi,.*', '^raumfeld,.*', '^raydium,.*', '^raystar,.*', '^rda,.*', '^realtek,.*', '^relfor,.*', '^remarkable,.*', '^renesas,.*', '^rervision,.*', '^retronix,.*', '^revotics,.*', '^rex,.*', '^rfdigital,.*', '^richtek,.*', '^ricoh,.*', '^rikomagic,.*', '^riot,.*', '^riscv,.*', '^rockchip,.*', '^rocktech,.*', '^rohm,.*', '^ronbo,.*', '^ronetix,.*', '^roofull,.*', '^roseapplepi,.*', '^rve,.*', '^saef,.*', '^sakurapi,.*', '^samsung,.*', '^samtec,.*', '^sancloud,.*', '^sandisk,.*', '^satoz,.*', '^sbs,.*', '^schindler,.*', '^schneider,.*', '^schulercontrol,.*', '^sciosense,.*', '^sdmc,.*', '^seagate,.*', '^seeed,.*', '^seirobotics,.*', '^semtech,.*', '^senseair,.*', '^sensirion,.*', '^sensortek,.*', '^sercomm,.*', '^sff,.*', '^sgd,.*', '^sgmicro,.*', '^sgx,.*', '^sharp,.*', '^shift,.*', '^shimafuji,.*', '^shineworld,.*', '^shiratech,.*', '^si-en,.*', '^si-linux,.*', '^sielaff,.*', '^siemens,.*', '^sifive,.*', '^siflower,.*', '^sigma,.*', '^sii,.*', '^sil,.*', '^silabs,.*', '^silan,.*', '^silead,.*', '^silergy,.*', '^silex-insight,.*', '^siliconfile,.*', '^siliconmitus,.*', '^silvaco,.*', '^simtek,.*', '^sinlinx,.*', '^sinovoip,.*', '^sinowealth,.*', '^sipeed,.*', '^sirf,.*', '^sis,.*', '^sitronix,.*', '^skov,.*', '^skyworks,.*', '^smartfiber,.*', '^smartlabs,.*', '^smartrg,.*', '^smi,.*', '^smsc,.*', '^snps,.*', '^sochip,.*', '^socionext,.*', '^solidrun,.*', '^solomon,.*', '^somfy,.*', '^sony,.*', '^sophgo,.*', '^sourceparts,.*', '^spacemit,.*', '^spansion,.*', '^sparkfun,.*', '^spinalhdl,.*', '^sprd,.*', '^square,.*', '^ssi,.*', '^sst,.*', '^sstar,.*', '^st,.*', '^st-ericsson,.*', '^starfive,.*', '^starry,.*', '^startek,.*', '^starterkit,.*', '^ste,.*', '^stericsson,.*', '^storlink,.*', '^storm,.*', '^storopack,.*', '^summit,.*', '^sunchip,.*', '^sundance,.*', '^sunplus,.*', '^supermicro,.*', '^swir,.*', '^syna,.*', '^synaptics,.*', '^synology,.*', '^synopsys,.*', '^taiguanck,.*', '^taos,.*', '^tbs,.*', '^tbs-biometrics,.*', '^tcg,.*', '^tcl,.*', '^tcs,.*', '^tcu,.*', '^tdo,.*', '^team-source-display,.*', '^technexion,.*', '^technologic,.*', '^techstar,.*', '^techwell,.*', '^teejet,.*', '^teltonika,.*', '^tempo,.*', '^tenda,.*', '^tenstorrent,.*', '^terasic,.*', '^tesla,.*', '^test,.*', '^tfc,.*', '^thead,.*', '^thine,.*', '^thingyjp,.*', '^thundercomm,.*', '^thwc,.*', '^ti,.*', '^tianma,.*', '^tlm,.*', '^tmt,.*', '^topeet,.*', '^topic,.*', '^topland,.*', '^toppoly,.*', '^topwise,.*', '^toradex,.*', '^toshiba,.*', '^toumaz,.*', '^tpk,.*', '^tplink,.*', '^tpo,.*', '^tq,.*', '^transpeed,.*', '^traverse,.*', '^tronfy,.*', '^tronsmart,.*', '^truly,.*', '^tsd,.*', '^turing,.*', '^tuxedo,.*', '^tyan,.*', '^tyhx,.*', '^u-blox,.*', '^u-boot,.*', '^ubnt,.*', '^ucrobotics,.*', '^udoo,.*', '^ufispace,.*', '^ugoos,.*', '^ultrapower,.*', '^ultrarisc,.*', '^ultratronik,.*', '^uni-t,.*', '^uniwest,.*', '^upisemi,.*', '^urt,.*', '^usi,.*', '^usr,.*', '^utoo,.*', '^v3,.*', '^vaisala,.*', '^valve,.*', '^vamrs,.*', '^variscite,.*', '^vdl,.*', '^verbatim,.*', '^verisilicon,.*', '^vertexcom,.*', '^via,.*', '^vialab,.*', '^vicor,.*', '^videostrong,.*', '^virtio,.*', '^virtual,.*', '^vishay,.*', '^visionox,.*', '^vitesse,.*', '^vivante,.*', '^vivax,.*', '^vocore,.*', '^voipac,.*', '^voltafield,.*', '^vot,.*', '^vscom,.*', '^vxt,.*', '^wacom,.*', '^wanchanglong,.*', '^wand,.*', '^waveshare,.*', '^wd,.*', '^we,.*', '^welltech,.*', '^wetek,.*', '^wexler,.*', '^whwave,.*', '^wi2wi,.*', '^widora,.*', '^wiko,.*', '^wiligear,.*', '^willsemi,.*', '^winbond,.*', '^wingtech,.*', '^winlink,.*', '^winsen,.*', '^winstar,.*', '^wirelesstag,.*', '^wits,.*', '^wlf,.*', '^wm,.*', '^wobo,.*', '^wolfvision,.*', '^x-powers,.*', '^xen,.*', '^xes,.*', '^xiaomi,.*', '^xicor,.*', '^xillybus,.*', '^xingbangda,.*', '^xinpeng,.*', '^xiphera,.*', '^xlnx,.*', '^xnano,.*', '^xunlong,.*', '^xylon,.*', '^yadro,.*', '^yamaha,.*', '^yes-optoelectronics,.*', '^yic,.*', '^yiming,.*', '^ylm,.*', '^yna,.*', '^yones-toptech,.*', '^ys,.*', '^ysoft,.*', '^yuridenki,.*', '^yuzukihd,.*', '^zarlink,.*', '^zealz,.*', '^zeitec,.*', '^zidoo,.*', '^zii,.*', '^zinitix,.*', '^zkmagic,.*', '^zte,.*', '^zyxel,.*'
+	from schema $id: http://devicetree.org/schemas/vendor-prefixes.yaml
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: usb@6a00000 (snps,dwc3): resets: [[5, 85], [5, 89]] is too long
+	from schema $id: http://devicetree.org/schemas/usb/snps,dwc3.yaml
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: usb@6a00000 (snps,dwc3): Unevaluated properties are not allowed ('reset-names', 'vbus-supply' were unexpected)
+	from schema $id: http://devicetree.org/schemas/usb/snps,dwc3.yaml
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: usb@4200000 (allwinner,sun55i-a523-ehci): Unevaluated properties are not allowed ('vbus-supply' was unexpected)
+	from schema $id: http://devicetree.org/schemas/usb/generic-ehci.yaml
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: usb@4200400 (allwinner,sun55i-a523-ohci): Unevaluated properties are not allowed ('vbus-supply' was unexpected)
+	from schema $id: http://devicetree.org/schemas/usb/generic-ohci.yaml
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: ethernet@4500000 (allwinner,sun60i-a733-gmac210): tx-internal-delay-ps:0: 1200 is not a multiple of 180
+	from schema $id: http://devicetree.org/schemas/net/allwinner,sun8i-a83t-emac.yaml
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: ethernet@4500000 (allwinner,sun60i-a733-gmac210): Unevaluated properties are not allowed ('allwinner,rgmii-clk-ext', 'allwinner,rx-delay-ps', 'allwinner,tx-delay-ps' were unexpected)
+	from schema $id: http://devicetree.org/schemas/net/allwinner,sun8i-a83t-emac.yaml
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: i2c@7083000 (allwinner,sun6i-a31-i2c): clock-names:0: 'core' was expected
+	from schema $id: http://devicetree.org/schemas/i2c/marvell,mv64xxx-i2c.yaml
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: /soc/i2c@7083000/pmic@36: failed to match any schema with compatible: ['x-powers,axp8191']
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: /soc/serdes@6c00000: failed to match any schema with compatible: ['allwinner,cadence-combophy']
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: combo-phy0@6c01000: lane_remap: b'\x00\x00\x00\x00\x00\x00\x00\x01\x00\x00\x00\x02\x00\x00\x00\x03' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: combo-phy0@6c01000: lane_invert: b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: combo-phy1@6c02000: lane_remap: b'\x00\x00\x00\x00\x00\x00\x00\x01\x00\x00\x00\x02\x00\x00\x00\x03' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: combo-phy1@6c02000: lane_invert: b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: efuse@3006000 (allwinner,sun60i-a733-sid): compatible: 'oneOf' conditional failed, one must be fixed:
+	['allwinner,sun60i-a733-sid', 'allwinner,sun55i-a523-sid', 'allwinner,sun50i-a64-sid'] is too long
+	'allwinner,sun4i-a10-sid' was expected
+	'allwinner,sun7i-a20-sid' was expected
+	'allwinner,sun8i-a83t-sid' was expected
+	'allwinner,sun8i-h3-sid' was expected
+	'allwinner,sun20i-d1-sid' was expected
+	'allwinner,sun50i-a64-sid' was expected
+	'allwinner,sun60i-a733-sid' is not one of ['allwinner,sun50i-a100-sid', 'allwinner,sun50i-h616-sid', 'allwinner,sun55i-a523-sid']
+	'allwinner,sun50i-h5-sid' was expected
+	'allwinner,sun50i-h6-sid' was expected
+	from schema $id: http://devicetree.org/schemas/nvmem/allwinner,sun4i-a10-sid.yaml
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: /soc/efuse@3006000: failed to match any schema with compatible: ['allwinner,sun60i-a733-sid', 'allwinner,sun55i-a523-sid', 'allwinner,sun50i-a64-sid']
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: dma-controller@4601000 (allwinner,sun60i-a733-dma): compatible: 'oneOf' conditional failed, one must be fixed:
+	['allwinner,sun60i-a733-dma', 'allwinner,sun55i-a523-dma', 'allwinner,sun50i-a100-dma'] is too long
+	'allwinner,sun8i-r40-dma' was expected
+	'allwinner,sun60i-a733-dma' is not one of ['allwinner,sun50i-h616-dma', 'allwinner,sun55i-a523-dma', 'allwinner,sun55i-a523-mcu-dma']
+	'allwinner,sun50i-a64-dma' was expected
+	'allwinner,sun50i-a100-dma' was expected
+	from schema $id: http://devicetree.org/schemas/dma/allwinner,sun50i-a64-dma.yaml
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: /soc/thermal-sensor@2522000: failed to match any schema with compatible: ['allwinner,sun60i-a733-ths']
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: /soc/pwm@2527000: failed to match any schema with compatible: ['allwinner,sun60i-a733-pwm', 'allwinner,sun55i-a523-pwm', 'allwinner,sun50i-h616-pwm']
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: /soc/pwm@2527000: failed to match any schema with compatible: ['allwinner,sun60i-a733-pwm', 'allwinner,sun55i-a523-pwm', 'allwinner,sun50i-h616-pwm']
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: /soc/pwm@2527000: failed to match any schema with compatible: ['allwinner,sun60i-a733-pwm', 'allwinner,sun55i-a523-pwm', 'allwinner,sun50i-h616-pwm']
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: pwm@2527000 (allwinner,sun60i-a733-pwm): pwm-number: b'\x00\x00\x00\n' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: pwm@2527000 (allwinner,sun60i-a733-pwm): pwm-base: b'\x00\x00\x00\x00' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: /soc/pwm@2528000: failed to match any schema with compatible: ['allwinner,sun60i-a733-pwm', 'allwinner,sun55i-a523-pwm', 'allwinner,sun50i-h616-pwm']
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: /soc/pwm@2528000: failed to match any schema with compatible: ['allwinner,sun60i-a733-pwm', 'allwinner,sun55i-a523-pwm', 'allwinner,sun50i-h616-pwm']
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: /soc/pwm@2528000: failed to match any schema with compatible: ['allwinner,sun60i-a733-pwm', 'allwinner,sun55i-a523-pwm', 'allwinner,sun50i-h616-pwm']
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: pwm@2528000 (allwinner,sun60i-a733-pwm): pwm-number: b'\x00\x00\x00\n' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: pwm@2528000 (allwinner,sun60i-a733-pwm): pwm-base: b'\x00\x00\x00\n' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: /soc/pwm@7023000: failed to match any schema with compatible: ['allwinner,sun60i-a733-pwm', 'allwinner,sun55i-a523-pwm', 'allwinner,sun50i-h616-pwm']
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: /soc/pwm@7023000: failed to match any schema with compatible: ['allwinner,sun60i-a733-pwm', 'allwinner,sun55i-a523-pwm', 'allwinner,sun50i-h616-pwm']
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: /soc/pwm@7023000: failed to match any schema with compatible: ['allwinner,sun60i-a733-pwm', 'allwinner,sun55i-a523-pwm', 'allwinner,sun50i-h616-pwm']
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: pwm@7023000 (allwinner,sun60i-a733-pwm): pwm-number: b'\x00\x00\x00\n' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: pwm@7023000 (allwinner,sun60i-a733-pwm): pwm-base: b'\x00\x00\x00\x14' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: /soc/crypto@4603000: failed to match any schema with compatible: ['allwinner,sun60i-a733-crypto', 'allwinner,sun55i-a523-crypto']
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: /soc/crypto@4603000: failed to match any schema with compatible: ['allwinner,sun60i-a733-crypto', 'allwinner,sun55i-a523-crypto']
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: i2c@2510000 (allwinner,sun60i-a733-i2c): compatible: 'oneOf' conditional failed, one must be fixed:
+	['allwinner,sun60i-a733-i2c', 'allwinner,sun55i-a523-i2c', 'allwinner,sun6i-a31-i2c'] is too long
+	'allwinner,sun4i-a10-i2c' was expected
+	'allwinner,sun7i-a20-i2c' was expected
+	'allwinner,sun6i-a31-i2c' was expected
+	'allwinner,sun60i-a733-i2c' is not one of ['allwinner,suniv-f1c100s-i2c', 'allwinner,sun8i-a23-i2c', 'allwinner,sun8i-a83t-i2c', 'allwinner,sun8i-v536-i2c', 'allwinner,sun50i-a64-i2c', 'allwinner,sun50i-h6-i2c']
+	'marvell,mv64xxx-i2c' was expected
+	'marvell,mv78230-i2c' was expected
+	'marvell,mv78230-a0-i2c' was expected
+	'allwinner,sun8i-v536-i2c' was expected
+	from schema $id: http://devicetree.org/schemas/i2c/marvell,mv64xxx-i2c.yaml
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: i2c@2511000 (allwinner,sun60i-a733-i2c): compatible: 'oneOf' conditional failed, one must be fixed:
+	['allwinner,sun60i-a733-i2c', 'allwinner,sun55i-a523-i2c', 'allwinner,sun6i-a31-i2c'] is too long
+	'allwinner,sun4i-a10-i2c' was expected
+	'allwinner,sun7i-a20-i2c' was expected
+	'allwinner,sun6i-a31-i2c' was expected
+	'allwinner,sun60i-a733-i2c' is not one of ['allwinner,suniv-f1c100s-i2c', 'allwinner,sun8i-a23-i2c', 'allwinner,sun8i-a83t-i2c', 'allwinner,sun8i-v536-i2c', 'allwinner,sun50i-a64-i2c', 'allwinner,sun50i-h6-i2c']
+	'marvell,mv64xxx-i2c' was expected
+	'marvell,mv78230-i2c' was expected
+	'marvell,mv78230-a0-i2c' was expected
+	'allwinner,sun8i-v536-i2c' was expected
+	from schema $id: http://devicetree.org/schemas/i2c/marvell,mv64xxx-i2c.yaml
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: i2c@2512000 (allwinner,sun60i-a733-i2c): compatible: 'oneOf' conditional failed, one must be fixed:
+	['allwinner,sun60i-a733-i2c', 'allwinner,sun55i-a523-i2c', 'allwinner,sun6i-a31-i2c'] is too long
+	'allwinner,sun4i-a10-i2c' was expected
+	'allwinner,sun7i-a20-i2c' was expected
+	'allwinner,sun6i-a31-i2c' was expected
+	'allwinner,sun60i-a733-i2c' is not one of ['allwinner,suniv-f1c100s-i2c', 'allwinner,sun8i-a23-i2c', 'allwinner,sun8i-a83t-i2c', 'allwinner,sun8i-v536-i2c', 'allwinner,sun50i-a64-i2c', 'allwinner,sun50i-h6-i2c']
+	'marvell,mv64xxx-i2c' was expected
+	'marvell,mv78230-i2c' was expected
+	'marvell,mv78230-a0-i2c' was expected
+	'allwinner,sun8i-v536-i2c' was expected
+	from schema $id: http://devicetree.org/schemas/i2c/marvell,mv64xxx-i2c.yaml
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: i2c@2513000 (allwinner,sun60i-a733-i2c): compatible: 'oneOf' conditional failed, one must be fixed:
+	['allwinner,sun60i-a733-i2c', 'allwinner,sun55i-a523-i2c', 'allwinner,sun6i-a31-i2c'] is too long
+	'allwinner,sun4i-a10-i2c' was expected
+	'allwinner,sun7i-a20-i2c' was expected
+	'allwinner,sun6i-a31-i2c' was expected
+	'allwinner,sun60i-a733-i2c' is not one of ['allwinner,suniv-f1c100s-i2c', 'allwinner,sun8i-a23-i2c', 'allwinner,sun8i-a83t-i2c', 'allwinner,sun8i-v536-i2c', 'allwinner,sun50i-a64-i2c', 'allwinner,sun50i-h6-i2c']
+	'marvell,mv64xxx-i2c' was expected
+	'marvell,mv78230-i2c' was expected
+	'marvell,mv78230-a0-i2c' was expected
+	'allwinner,sun8i-v536-i2c' was expected
+	from schema $id: http://devicetree.org/schemas/i2c/marvell,mv64xxx-i2c.yaml
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: i2c@2517000 (allwinner,sun60i-a733-i2c): compatible: 'oneOf' conditional failed, one must be fixed:
+	['allwinner,sun60i-a733-i2c', 'allwinner,sun55i-a523-i2c', 'allwinner,sun6i-a31-i2c'] is too long
+	'allwinner,sun4i-a10-i2c' was expected
+	'allwinner,sun7i-a20-i2c' was expected
+	'allwinner,sun6i-a31-i2c' was expected
+	'allwinner,sun60i-a733-i2c' is not one of ['allwinner,suniv-f1c100s-i2c', 'allwinner,sun8i-a23-i2c', 'allwinner,sun8i-a83t-i2c', 'allwinner,sun8i-v536-i2c', 'allwinner,sun50i-a64-i2c', 'allwinner,sun50i-h6-i2c']
+	'marvell,mv64xxx-i2c' was expected
+	'marvell,mv78230-i2c' was expected
+	'marvell,mv78230-a0-i2c' was expected
+	'allwinner,sun8i-v536-i2c' was expected
+	from schema $id: http://devicetree.org/schemas/i2c/marvell,mv64xxx-i2c.yaml
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: codec@10 (everest,es8388): 'clock-names' does not match any of the regexes: '^pinctrl-[0-9]+$'
+	from schema $id: http://devicetree.org/schemas/sound/everest,es8328.yaml
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: adc@2521000 (allwinner,sun60i-a733-gpadc): False schema does not allow ['bus', 'mod']
+	from schema $id: http://devicetree.org/schemas/iio/adc/allwinner,sun20i-d1-gpadc.yaml
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: adc@2521000 (allwinner,sun60i-a733-gpadc): clocks: [[5, 184], [5, 183]] is too long
+	from schema $id: http://devicetree.org/schemas/iio/adc/allwinner,sun20i-d1-gpadc.yaml
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: adc@2521000 (allwinner,sun60i-a733-gpadc): compatible: 'oneOf' conditional failed, one must be fixed:
+	['allwinner,sun60i-a733-gpadc', 'allwinner,sun55i-a523-gpadc', 'allwinner,sun20i-d1-gpadc'] is too long
+	'allwinner,sun60i-a733-gpadc' is not one of ['allwinner,sun20i-d1-gpadc', 'allwinner,sun55i-a523-gpadc']
+	'allwinner,sun60i-a733-gpadc' is not one of ['allwinner,sun50i-h616-gpadc']
+	'allwinner,sun20i-d1-gpadc' was expected
+	from schema $id: http://devicetree.org/schemas/iio/adc/allwinner,sun20i-d1-gpadc.yaml
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: /soc/adc@2521000: failed to match any schema with compatible: ['allwinner,sun60i-a733-gpadc', 'allwinner,sun55i-a523-gpadc', 'allwinner,sun20i-d1-gpadc']
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: lradc@2524000 (allwinner,sun60i-a733-lradc): compatible: 'oneOf' conditional failed, one must be fixed:
+	['allwinner,sun60i-a733-lradc', 'allwinner,sun55i-a523-lradc', 'allwinner,sun50i-h616-lradc'] is too long
+	'allwinner,sun4i-a10-lradc-keys' was expected
+	'allwinner,sun8i-a83t-r-lradc' was expected
+	'allwinner,sun60i-a733-lradc' is not one of ['allwinner,suniv-f1c100s-lradc', 'allwinner,sun50i-a64-lradc']
+	'allwinner,sun50i-r329-lradc' was expected
+	'allwinner,sun60i-a733-lradc' is not one of ['allwinner,sun50i-h616-lradc', 'allwinner,sun20i-d1-lradc']
+	from schema $id: http://devicetree.org/schemas/input/allwinner,sun4i-a10-lradc-keys.yaml
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: /soc/lradc@2524000: failed to match any schema with compatible: ['allwinner,sun60i-a733-lradc', 'allwinner,sun55i-a523-lradc', 'allwinner,sun50i-h616-lradc']
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: /soc/lradc@2524000: failed to match any schema with compatible: ['allwinner,sun60i-a733-lradc', 'allwinner,sun55i-a523-lradc', 'allwinner,sun50i-h616-lradc']
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: i2s@2536000 (allwinner,sun60i-a733-i2s): compatible: 'oneOf' conditional failed, one must be fixed:
+	['allwinner,sun60i-a733-i2s', 'allwinner,sun50i-h6-i2s'] is too long
+	'allwinner,sun4i-a10-i2s' was expected
+	'allwinner,sun6i-a31-i2s' was expected
+	'allwinner,sun8i-a83t-i2s' was expected
+	'allwinner,sun8i-h3-i2s' was expected
+	'allwinner,sun8i-r40-i2s' was expected
+	'allwinner,sun8i-v3-i2s' was expected
+	'allwinner,sun50i-a64-codec-i2s' was expected
+	'allwinner,sun50i-a64-i2s' was expected
+	'allwinner,sun50i-h6-i2s' was expected
+	'allwinner,sun50i-r329-i2s' was expected
+	'allwinner,sun60i-a733-i2s' is not one of ['allwinner,sun20i-d1-i2s', 'allwinner,sun55i-a523-i2s']
+	from schema $id: http://devicetree.org/schemas/sound/allwinner,sun4i-a10-i2s.yaml
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: /soc/i2s@2536000: failed to match any schema with compatible: ['allwinner,sun60i-a733-i2s', 'allwinner,sun50i-h6-i2s']
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: spi@2540000 (allwinner,sun60i-a733-spi): compatible: 'oneOf' conditional failed, one must be fixed:
+	['allwinner,sun60i-a733-spi', 'allwinner,sun50i-r329-spi'] is too long
+	['allwinner,sun60i-a733-spi', 'allwinner,sun50i-r329-spi'] is too short
+	'allwinner,sun50i-r329-spi' was expected
+	'allwinner,sun55i-a523-spi' was expected
+	'allwinner,sun6i-a31-spi' was expected
+	'allwinner,sun8i-h3-spi' was expected
+	'allwinner,sun60i-a733-spi' is not one of ['allwinner,sun8i-r40-spi', 'allwinner,sun50i-h6-spi', 'allwinner,sun50i-h616-spi', 'allwinner,suniv-f1c100s-spi']
+	'allwinner,sun60i-a733-spi' is not one of ['allwinner,sun20i-d1-spi', 'allwinner,sun50i-r329-spi-dbi']
+	'allwinner,sun20i-d1-spi-dbi' was expected
+	'allwinner,sun60i-a733-spi-dbi' was expected
+	'allwinner,sun50i-r329-spi-dbi' was expected
+	'allwinner,sun55i-a523-spi-dbi' was expected
+	from schema $id: http://devicetree.org/schemas/spi/allwinner,sun6i-a31-spi.yaml
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: spi@2541000 (allwinner,sun60i-a733-spi): compatible: 'oneOf' conditional failed, one must be fixed:
+	['allwinner,sun60i-a733-spi', 'allwinner,sun50i-r329-spi'] is too long
+	['allwinner,sun60i-a733-spi', 'allwinner,sun50i-r329-spi'] is too short
+	'allwinner,sun50i-r329-spi' was expected
+	'allwinner,sun55i-a523-spi' was expected
+	'allwinner,sun6i-a31-spi' was expected
+	'allwinner,sun8i-h3-spi' was expected
+	'allwinner,sun60i-a733-spi' is not one of ['allwinner,sun8i-r40-spi', 'allwinner,sun50i-h6-spi', 'allwinner,sun50i-h616-spi', 'allwinner,suniv-f1c100s-spi']
+	'allwinner,sun60i-a733-spi' is not one of ['allwinner,sun20i-d1-spi', 'allwinner,sun50i-r329-spi-dbi']
+	'allwinner,sun20i-d1-spi-dbi' was expected
+	'allwinner,sun60i-a733-spi-dbi' was expected
+	'allwinner,sun50i-r329-spi-dbi' was expected
+	'allwinner,sun55i-a523-spi-dbi' was expected
+	from schema $id: http://devicetree.org/schemas/spi/allwinner,sun6i-a31-spi.yaml
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: /pcie@6000000: failed to match any schema with compatible: ['allwinner,sun60i-a733-pcie', 'allwinner,sunxi-pcie-v300-rc']
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: /pcie@6000000: failed to match any schema with compatible: ['allwinner,sun60i-a733-pcie', 'allwinner,sunxi-pcie-v300-rc']
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: pcie@6000000 (allwinner,sun60i-a733-pcie): num-edma: b'\x00\x00\x00\x04' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: pcie@6000000 (allwinner,sun60i-a733-pcie): ranges: 'oneOf' conditional failed, one must be fixed:
+	[[2048, 0, 536870912, 0, 536870912, 0, 16777216], [2164260864, 0, 553648128, 0, 553648128, 0, 16777216], [2181038080, 0, 570425344, 0, 570425344, 0, 100663296]] is not of type 'boolean'
+	2048 is not one of [16777216, 33554432, 50331648, 1107296256, 1124073472, 2164260864, 2181038080, 2197815296, 3254779904, 3271557120]
+	from schema $id: http://devicetree.org/schemas/pci/pci-bus-common.yaml
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: framebuffer@ff800000 (allwinner,simple-framebuffer): 'allwinner,pipeline' is a required property
+	from schema $id: http://devicetree.org/schemas/display/simple-framebuffer.yaml
+arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dtb: regulator-usb1-vbus (regulator-fixed): Unevaluated properties are not allowed ('enable-active-low' was unexpected)
+	from schema $id: http://devicetree.org/schemas/regulator/fixed-regulator.yaml
+make[1]: Leaving directory '/home/paulo/IA/cubie-a7a/wt/build-t6'
