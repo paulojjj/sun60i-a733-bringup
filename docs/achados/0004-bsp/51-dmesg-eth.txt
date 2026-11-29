@@ -1,0 +1,41 @@
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x412fd050]
+[    0.000000] psci: probing for conduit method from DT.
+[    0.434310] sunxi-cadence-combophy 6c00000.serdes: Sub System Version v2.0.0
+[    0.434618] sunxi:phy_sunxi_plat-6b00000.phy:[INFO]: resistance calibration supported - enabled, mode - V2
+[    0.434693] sunxi:phy_sunxi_plat-6b00000.phy:[INFO]: phy provider register success
+[    0.435541] sunxi-cadence-combophy 6c00000.serdes: combophy0 set power ON
+[    0.615433] sunxi:sunxi_mmc_host-4020000.sdmmc:[INFO]: change sample method
+[    5.173930] npu[120][120] vipcore, insmod param cpu_physical=0x0
+[    5.173934] npu[120][120] vipcore, insmod param cpu_physical=0x0
+[    5.173937] npu[120][120] vipcore, insmod param cpu_physical=0x0
+[    5.173941] npu[120][120] vipcore, insmod param cpu_physical=0x0
+[    5.203454] npu[120][120] vipcore, heap_cnt=0, reserved video memory cpu_phy=0x109400000, vip_phy=0x109400000, size=0x400000
+[    5.524137] dwmac-sunxi 4500000.ethernet: IRQ eth_wake_irq not found
+[    5.524498] sunxi:stmmac-4500000.ethernet:[INFO]: Phy use soc fanout
+[    5.584241] sunxi:stmmac-4500000.ethernet:[INFO]: Not found delay-maps in dts
+[    5.584990] sunxi:stmmac-4500000.ethernet:[INFO]: RGMII use internal transmit clock
+[    5.585223] dwmac-sunxi 4500000.ethernet: User ID: 0x20, Synopsys ID: 0x53
+[    5.585239] dwmac-sunxi 4500000.ethernet: 	DWMAC4/5
+[    5.585245] dwmac-sunxi 4500000.ethernet: DMA HW capability register supported
+[    5.585250] dwmac-sunxi 4500000.ethernet: RX Checksum Offload Engine supported
+[    5.585253] dwmac-sunxi 4500000.ethernet: TX Checksum insertion supported
+[    5.585256] dwmac-sunxi 4500000.ethernet: Wake-Up On Lan supported
+[    5.588290] dwmac-sunxi 4500000.ethernet: Enable RX Mitigation via HW Watchdog Timer
+[    5.588308] dwmac-sunxi 4500000.ethernet: Enabled RFS Flow TC (entries=8)
+[    5.588315] dwmac-sunxi 4500000.ethernet: Using 32 bits DMA width
+[    6.306440] maxio_mae0621aQ3C probe PHY_ID: 0x7b744412
+[    6.307401] sunxi:stmmac-4500000.ethernet:[INFO]: probe success (Version 0.3.2)
+[    6.882135] MAXIO_PHY_VER: v1.8.1.13 
+[    6.895099] dwmac-sunxi 4500000.ethernet eth0: PHY [stmmac-0:01] driver [MAE0621A/B-Q3C(I) Gigabit Ethernet] (irq=POLL)
+[    6.896264] dwmac-sunxi 4500000.ethernet eth0: Register MEM_TYPE_PAGE_POOL RxQ-0
+[    6.906432] dwmac-sunxi 4500000.ethernet eth0: No Safety Features support found
+[    6.916457] dwmac-sunxi 4500000.ethernet eth0: IEEE 1588-2008 Advanced Timestamp supported
+[    6.916760] dwmac-sunxi 4500000.ethernet eth0: configuring for phy/rgmii link mode
+[    9.986576] dwmac-sunxi 4500000.ethernet eth0: Link is Up - 1Gbps/Full - flow control rx/tx
+[    9.986612] IPv6: ADDRCONF(NETDEV_CHANGE): eth0: link becomes ready
+[   21.019374] [drm] sunxi-hdmi: dw phy i2m read has error!!!
+[   21.019421] [drm] sunxi-hdmi: dw phy i2m read has error!!!
+[   21.019457] [drm] sunxi-hdmi: dw phy i2m read has error!!!
+[   21.019492] [drm] sunxi-hdmi: dw phy i2m read has error!!!
+[   21.019527] [drm] sunxi-hdmi: dw phy i2m read has error!!!
+[   21.019562] [drm] sunxi-hdmi: dw phy i2m read has error!!!

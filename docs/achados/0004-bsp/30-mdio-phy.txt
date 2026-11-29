@@ -1,0 +1,5 @@
+== /sys/bus/mdio_bus/devices/stmmac-0:01
+phy_id: 0x7b744412
+phy_interface: rgmii
+phy_has_fixups: 1
+/sys/bus/mdio_bus/drivers/MAE0621A!B-Q3C(I) Gigabit Ethernet

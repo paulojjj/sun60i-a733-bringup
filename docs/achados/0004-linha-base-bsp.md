@@ -1,0 +1,72 @@
+# 0004 — M1: linha de base da Ethernet no kernel BSP
+
+Data: 29/11/2026, 21:16 UTC. Papel **lab**. Issue #5. Branch `t/5-linha-base-bsp`.
+
+- Placa: Radxa Cubie A7A, cartão com a imagem oficial **rsdk-t8** (achado 0003), entrada `seguro`.
+- Kernel: `Linux radxa-cubie-a7a 5.15.147-10-a733 #10 SMP PREEMPT Sat Sep 27 11:03:03 UTC 2025`
+  (`AW BSP version: cffd11fb11, 2025-09-27`), com `module_blacklist=aic8800_fdrv,aic_load_fw,aic_btusb`.
+- Comando: `lab/coleta-bsp.sh`, rodado como root por SSH (só leitura; monta o debugfs se preciso).
+- Dados brutos: [`0004-bsp/`](0004-bsp/). Arquivo `NN-*.txt`, citado abaixo como `[NN]`.
+
+## Estado do link
+
+- `ethtool eth0` `[02]`: **1000Mb/s Full**, autonegociação ligada, `PHYAD: 1`, `Transceiver: external`,
+  pausa `Symmetric Receive-only`. EEE: **desligado** (o PHY e o parceiro anunciam 100/1000) `[06]`.
+- Driver `st_gmac`, versão `Jan_2016` `[04]`; módulos `CONFIG_AW_GMAC=m`, `CONFIG_DWMAC_SUNXI=m`,
+  `CONFIG_STMMAC_ETH=m` e `CONFIG_MAXIO_PHY=m` `[50]`.
+- Contadores `[03]`: nenhum erro, drop, underflow ou overflow diferente de zero no momento da coleta.
+  Foram 109 quadros TX e 84 RX, ou seja, só tráfego de SSH: a coleta foi ~2 min depois do boot.
+- Registradores do MAC: `ethtool -d eth0` `[05]`.
+
+## Controlador e PHY
+
+- GMAC0 em `0x04500000` (+ `0x04508000`, tamanho `0x1000`), `compatible = "allwinner,sunxi-gmac-210", "snps,dwmac-5.20"` `[20]`.
+  dmesg `[51]`: `User ID: 0x20, Synopsys ID: 0x53`, `DWMAC4/5`, `Using 32 bits DMA width`,
+  `Phy use soc fanout`, `RGMII use internal transmit clock`, `Not found delay-maps in dts`.
+- GMAC1 em `0x04510000`: `status = "disabled"` (sem segunda porta na A7A).
+- PHY: **Maxio MAE0621A** (`phy_id: 0x7b744412`, driver `MAE0621A/B-Q3C(I) Gigabit Ethernet`,
+  `phy_has_fixups: 1`) em `stmmac-0:01` `[30]`. O DT o declara como `ethernet-phy-id7b74.4412`, endereço 1.
+
+## Propriedades do nó `ethernet@4500000` (DT do BSP, `[20]`/`[21]`)
+
+| Propriedade | Valor | Leitura |
+|---|---|---|
+| `phy-mode` | `"rgmii"` | delays **não** ficam no PHY |
+| `tx-delay` | `0x0c` (12) | delay de TX no MAC, unidade do driver BSP |
+| `rx-delay` | `0x0a` (10) | delay de RX no MAC |
+| `aw,soc-phy-clk-en` | (vazio) | a SoC fornece o clock de referência do PHY |
+| `clock-names` | `stmmaceth pclk phy ptp_ref` | |
+| `assigned-clocks` / `-rates` | clock `phy` → **25 000 000 Hz** | |
+| `resets` | `stmmaceth`, `ahb` | |
+| `interrupt-names` | `macirq eth_lpi tx0_irq rx0_irq` (SPI 172, 178, 173, 174) | |
+| `phy3v3-supply` | `axp8191-dc1sw1` (3,3 V; filha de `dcdc1`) | `[45]` |
+| `dwmac3v3-supply` | `axp8191-dc1sw2` (3,3 V, `always-on`) | `[45]` |
+| PHY `reset-gpios` | **PH16**, ativo em nível baixo | `<&pio 7 16 1>` |
+| PHY `reset-assert-us` / `-deassert-us` | **10 000 µs** / **150 000 µs** | |
+| PHY `max-speed` | 1000 | |
+| `snps,fixed-burst`, `snps,en-tx-lpi-clockgating`, `snps,axi-config`, `snps,mtl-{rx,tx}-config` | presentes | detalhes no `.dts` `[21]` |
+
+- Pinos `[44]`: **PH0–PH15**, função `rgmii0`, todos de `4500000.ethernet`.
+- Clocks `[10]` (árvore do `clk_summary`):
+  - `gmac0-phy` em **25 MHz**, habilitado, abaixo de `pll-peri0-150m`
+    (`dcxo26M > dcxo > pll-ref > pll-peri0 > pll-peri0-2x > pll-peri0-600m > pll-peri0-300m > pll-peri0-150m`);
+  - `gmac0` e `gmac0-mclk` em 26 MHz, filhos de `dcxo`, habilitados;
+  - `gmac-ptp` em 24 MHz, filho de `sys24M`;
+  - `pll-peri0-25m` existe (25 MHz), mas com `enable_count 0`.
+
+## Relação com as pistas do achado 0001
+
+- **Delays de RGMII:** confirmado que o BSP usa `phy-mode = "rgmii"` com o delay no MAC (`tx-delay = 12`,
+  `rx-delay = 10`). O relato do fórum sobre o "valor de fábrica 12" no TX bate com o que está neste DT.
+  Mesmo assim, neste BSP o link sobe a 1 Gbps sem erros nos contadores. Falta medir a vazão: o `iperf3`
+  da placa para a VM está bloqueado na rede (achado 0003, Passo 3).
+- **Clock do PHY:** a SoC gera os 25 MHz do PHY (`aw,soc-phy-clk-en`, "Phy use soc fanout"). Se o
+  DT mainline não fizer isso, o PHY fica sem clock.
+- **Reset do PHY:** PH16, com os tempos de 10 ms / 150 ms do BSP. É a fonte para a hipótese 3 do 0001.
+- **Alimentação:** `dc1sw1` e `dc1sw2` do AXP8191 a 3,3 V. Mexer nisso no DT é gate humano.
+
+## Pendências
+
+- Vazão (`iperf3`) no BSP: bloqueada pela rede entre 10.1.91.x e 10.1.50.x. Opção: servidor `iperf3`
+  na mesma sub-rede da placa, ou liberar o tráfego da placa para a VM.
+- Leitura dos registradores do PHY por MDIO (`phytool`/`mii-tool`): não instalados; fica para o M3, se necessário.

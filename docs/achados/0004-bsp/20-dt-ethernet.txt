@@ -1,0 +1,78 @@
+== /proc/device-tree/soc@3000000/ethernet@4500000
+assigned-clock-rates: 01 7d 78 40 
+assigned-clocks: 00 00 00 12 00 00 00 e7 
+aw,soc-phy-clk-en: 
+clock-names: stmmaceth pclk phy ptp_ref 
+clocks: 00 00 00 12 00 00 00 e8 00 00 00 12 00 00 00 5a 00 00 00 12 00 00 00 e7 00 00 00 12 00 00 00 e6 
+compatible: allwinner,sunxi-gmac-210 snps,dwmac-5.20 
+dwmac3v3-supply:    I
+interrupt-names: macirq eth_lpi tx0_irq rx0_irq 
+interrupts: 00 00 00 00 00 00 00 ac 00 00 00 04 00 00 00 00 00 00 00 b2 00 00 00 04 00 00 00 00 00 00 00 ad 00 00 00 04 00 00 00 00 00 00 00 ae 00 00 00 04 
+mdio0@0/#address-cells: 00 00 00 01 
+mdio0@0/compatible: snps,dwmac-mdio 
+mdio0@0/ethernet-phy@1/compatible: ethernet-phy-id7b74.4412 
+mdio0@0/ethernet-phy@1/max-speed: 00 00 03 e8 
+mdio0@0/ethernet-phy@1/name: ethernet-phy 
+mdio0@0/ethernet-phy@1/phandle:    ²
+mdio0@0/ethernet-phy@1/reg: 00 00 00 01 
+mdio0@0/ethernet-phy@1/reset-assert-us: 00 00 27 10 
+mdio0@0/ethernet-phy@1/reset-deassert-us: 00 02 49 f0 
+mdio0@0/ethernet-phy@1/reset-gpios: 00 00 00 36 00 00 00 07 00 00 00 10 00 00 00 01 
+mdio0@0/name: mdio0 
+mdio0@0/phandle: 00 00 01 ed 
+mdio0@0/#size-cells:     
+name: ethernet 
+phandle: 00 00 01 ec 
+phy3v3-supply:    j
+phy-handle:    ²
+phy-mode: rgmii 
+pinctrl-0:    ¶
+pinctrl-1:    ·
+pinctrl-names: default sleep 
+reg: 00 00 00 00 04 50 00 00 00 00 00 00 00 00 80 00 00 00 00 00 04 50 80 00 00 00 00 00 00 00 10 00 
+reset-names: stmmaceth ahb 
+resets: 00 00 00 12 00 00 00 5c 00 00 00 12 00 00 00 5d 
+rx-delay:    
+
+snps,axi-config:    ³
+snps,en-tx-lpi-clockgating: 
+snps,fixed-burst: 
+snps,mtl-rx-config:    ´
+snps,mtl-tx-config:    µ
+status: okay 
+tx-delay: 00 00 00 0c 
+== /proc/device-tree/soc@3000000/ethernet@4510000
+assigned-clock-rates: 01 7d 78 40 
+assigned-clocks: 00 00 00 12 00 00 00 e9 
+aw,rgmii-clk-ext: 
+clock-names: stmmaceth pclk phy25m ptp_ref 
+clocks: 00 00 00 12 00 00 00 ea 00 00 00 12 00 00 00 59 00 00 00 12 00 00 00 e9 00 00 00 12 00 00 00 e6 
+compatible: allwinner,sunxi-gmac-210 snps,dwmac-5.20 
+interrupt-names: macirq eth_lpi tx0_irq rx0_irq 
+interrupts: 00 00 00 00 00 00 00 af 00 00 00 04 00 00 00 00 00 00 00 b3 00 00 00 04 00 00 00 00 00 00 00 b0 00 00 00 04 00 00 00 00 00 00 00 b1 00 00 00 04 
+mdio1@0/#address-cells: 00 00 00 01 
+mdio1@0/compatible: snps,dwmac-mdio 
+mdio1@0/ethernet-phy@1/compatible: ethernet-phy-ieee802.3-c22 
+mdio1@0/ethernet-phy@1/max-speed: 00 00 03 e8 
+mdio1@0/ethernet-phy@1/name: ethernet-phy 
+mdio1@0/ethernet-phy@1/phandle:    ¸
+mdio1@0/ethernet-phy@1/reg: 00 00 00 01 
+mdio1@0/ethernet-phy@1/reset-assert-us: 00 00 27 10 
+mdio1@0/ethernet-phy@1/reset-deassert-us: 00 02 49 f0 
+mdio1@0/ethernet-phy@1/reset-gpios: 00 00 00 36 00 00 00 00 00 00 00 0e 00 00 00 01 
+mdio1@0/name: mdio1 
+mdio1@0/phandle: 00 00 01 ef 
+mdio1@0/#size-cells:     
+name: ethernet 
+phandle: 00 00 01 ee 
+phy-handle:    ¸
+phy-mode: rgmii 
+reg: 00 00 00 00 04 51 00 00 00 00 00 00 00 00 80 00 00 00 00 00 04 51 80 00 00 00 00 00 00 00 10 00 
+reset-names: stmmaceth ahb 
+resets: 00 00 00 12 00 00 00 5e 00 00 00 12 00 00 00 5f 
+snps,axi-config:    ³
+snps,en-tx-lpi-clockgating: 
+snps,fixed-burst: 
+snps,mtl-rx-config:    ´
+snps,mtl-tx-config:    µ
+status: disabled 
