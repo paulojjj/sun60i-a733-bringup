@@ -190,3 +190,39 @@ Testes que **não** mudaram o erro "not a DesignWare USB3 DRD Core":
 uma escrita que o BSP (ou o firmware ou o U-Boot do BSP) faz em outro lugar, ou o Alastair tem uma
 peça não publicada (o "PCK-600 fix" ou a revisão de PCIe/Combo PHY). O caminho mais curto é
 perguntar a ele.
+
+## Causa raiz do "not a DesignWare" (30/11/2026, 02:55–03:35)
+
+Método: leitura só de registradores (`/dev/mem`, `lab/testes/usb-regs.sh`) no BSP com o USB
+funcionando, e prints de diagnóstico LAB no `dwc3_core_is_valid` do mainline (diff em
+`patches-lab/wifi-kasan/LAB-diag-usb3p1-20261130.diff`). Kernel testado: `7.4.0-rc1-a733bringup-kasan+`
+(worktree `../wt/wifi-k`, branch `wifi/kasan-usb` + o diff), sempre por `ENTRY=2 lab/run-seguro.sh usb-diag`.
+
+1. **No mainline o DWC3 lê tudo zero** (GSNPSID, GUID, GCTL), mesmo 210 ms depois, com o PD_USB2
+   ligado de fato no hardware (PWPR=PWSR=8) e o reset liberado. No BSP: GSNPSID = `0x33313130`
+   (DWC_usb31). Evidência: `0008-wifi-bsp/usb-regs-bsp.txt`, `usb-diag-passos-ccu.txt`.
+2. **O CCU não é a causa.** No probe, os registradores de USB do CCU estão iguais aos do BSP. Ligar,
+   um por vez, tudo o que o BSP tem a mais (`0x5c0` b31/b29, `0x5e0`, resets e gates de USB PHY0/1,
+   OTG, EHCI1/OHCI1) não muda nada (`usb-diag-passos-ccu.txt`). Ao contrário do que o mainline
+   supõe, `0x135c` bit0 (`bus-usb2`) não é gravável e fica 0 no BSP. Usar só os clocks do BSP no nó
+   também não resolveu (run 030155).
+3. **Causa: o gate do controlador USB 3.1 fica no bloco subsys do SerDes, fora do CCU.** O registrador
+   é `SUBSYS_USB3P1_BGR` = `0x6c00008`, com `USB3P1_HCLK_EN` BIT(16), `USB3P1_ACLK_EN` BIT(17) e
+   `USB3P1_USB2P0_PHY_RSTN` BIT(4). A fonte é o BSP `drivers/phy/sunxi-cadence-combophy.c`
+   (`combo_usb_clk_set()`, chamado no probe do SerDes). No BSP ele vale `0x00030010`; no mainline,
+   `0x00000000`. O Combo PHY mainline que temos só trata o `PCIE_BGR` (+0x4). Gravando `0x00030010`
+   antes da leitura do ID, **o GSNPSID passa a ler `0x33313130`**, igual ao BSP
+   (`usb-diag-usb3p1-bgr.txt`). Isso explica por que funcionava para o Alastair: o patch 7/11 dele
+   (modo USB3 do Combo PHY) deve ligar esse gate.
+4. **Próximo bloqueio: clocks do lado USB3.**
+   - O `DCTL.CSFTRST` do mainline não limpa ("DWC3 controller soft reset failed").
+   - O BSP 5.15 nem usa o CSFTRST em host-only: só pulsa o PHYSOFTRST dos PHYs. Imitando o BSP
+     (LAB), o núcleo sobe e registra o xHCI, mas o **xHCI dá timeout no setup** (`can't setup: -110`,
+     `usb-diag-xhci-timeout.txt`).
+   - Não resolveram: `USB3P1_ONLY_UTMI_CLK_SEL` (b21), b21+b20 e tirar `snps,dis_u3_susphy_quirk`.
+   - Hipótese: sem o Combo PHY em modo USB3, que gera o pipe clock, o xHCI não sai do reset. O
+     BSP liga também o regulador `serdes1v8-supply` (gate humano).
+
+**Contribuição upstream possível:** o DWC3 do A733 depende do `USB3P1_BGR` do SerDes, que nenhum
+driver publicado liga (a série de PCIe só trata o `PCIE_BGR`). Isso deve ir para o Alastair ou para a
+revisão da série. Enviar e-mail é gate.

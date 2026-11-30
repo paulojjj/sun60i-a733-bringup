@@ -4,6 +4,7 @@
 mount -t debugfs none /sys/kernel/debug 2>/dev/null
 echo "== uname"; uname -r
 echo "== dmesg usb/dwc3/phy/pck"; dmesg | grep -i -E "dwc3|u2phy|usb|xhci|ehci|ohci|pck|genpd|6a00000|6b00000" | head -40
+echo "== LAB (prints de diagnóstico do kernel)"; dmesg | grep -i -E "LAB:|dwc3|phy|usb|xhci|timed? ?out" | grep -v -E "LAB: CCU|usbcore: registered|ethernet|stmmac|mdio"
 echo "== genpd"; cat /sys/kernel/debug/pm_genpd/pm_genpd_summary 2>&1 | head -40
 echo "== clocks usb/otg/msi/serdes/pcie"; grep -i -E "usb|otg|msi|serdes|pcie|ppu|mbus" /sys/kernel/debug/clk/clk_summary 2>&1 | head -60
 echo "== devices"; ls /sys/bus/platform/devices | grep -i -E "usb|phy|6a00000|6b00000|7060000|ehci|ohci"
