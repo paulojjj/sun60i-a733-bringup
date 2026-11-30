@@ -58,7 +58,21 @@ if [ "${WIFI_MODO:-}" = ocioso ]; then  # driver carregado, rádio parado: isola
     echo "RESULT ocioso PASS ${SOAK}s"; ip -br link show "$W"; etapa 8 fim; exit 0
 fi
 ip link set "$W" up; sleep 3
+if [ "${WIFI_MODO:-}" = up ]; then  # interface ativa (rádio ligado), sem scan nem conexão
+    etapa 4 up ${SOAK}s com "$W" UP, sem scan
+    fim=$(( $(cut -d. -f1 /proc/uptime) + SOAK ))
+    while [ "$(cut -d. -f1 /proc/uptime)" -lt $fim ]; do sleep 30; novo up || exit 0; done
+    echo "RESULT up PASS ${SOAK}s"; ip -br link show "$W"; etapa 8 fim; exit 0
+fi
 
+if [ "${WIFI_MODO:-}" = scan ]; then  # só recepção: scans repetidos, sem associar
+    etapa 4 scans repetidos ${SOAK}s
+    fim=$(( $(cut -d. -f1 /proc/uptime) + SOAK )); n=0
+    while [ "$(cut -d. -f1 /proc/uptime)" -lt $fim ]; do
+        iw dev "$W" scan >/dev/null 2>&1 && n=$((n + 1)); sleep 10; novo scan || exit 0
+    done
+    echo "RESULT scan_repetido PASS ${SOAK}s scans_ok=$n"; etapa 8 fim; exit 0
+fi
 etapa 4 scan
 for i in 1 2 3; do iw dev "$W" scan > /tmp/scan.$$ 2>&1 && break; sleep 3; done
 echo "redes vistas: $(grep -c '^BSS' /tmp/scan.$$)"

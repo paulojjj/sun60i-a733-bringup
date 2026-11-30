@@ -100,3 +100,38 @@ o NetworkManager não resolve.
 - `wifi-bsp.sh`: `WIFI_SEM_NM=1` (para o NetworkManager), `WIFI_PARAMS` (parâmetros do fdrv),
   `WIFI_MODO=ocioso` (driver carregado, rádio parado). Remove o perfil salvo do NM no início e no
   fim, para não deixar a senha na placa.
+
+## Isolando o gatilho (30/11/2026, 00:22–00:52; driver 5.0, NetworkManager parado)
+
+| Modo (`WIFI_MODO`) | O que o rádio faz | Resultado (log) |
+|---|---|---|
+| `ocioso` | driver carregado, `wlan0` DOWN | **estável 600 s** (002214) |
+| `up` | `wlan0` UP, sem scan nem conexão | **estável 600 s** (003451) |
+| `scan` | `iw scan` a cada 10 s | **reset espontâneo** entre 113 e 133 s (004709) |
+| (completo, rodada 001743) | scan + início da conexão | oops por ponteiro corrompido aos 76 s |
+
+- Com o rádio parado ou só ligado, nada acontece em 10 min. **O problema começa quando o rádio
+  opera** (scan, conexão, tráfego). É uma rodada por modo, então serve de indício, não de estatística.
+- O reset da rodada `scan` foi **sem nenhuma mensagem do kernel**: o último batimento é de 113,7 s e
+  em seguida vem `HELLO! BOOT0 is starting!`. Não foi panic, que apareceria na serial com
+  `loglevel=4`. Foi um reset de hardware: watchdog do SoC ou PMIC. O motivo não fica registrado no
+  dmesg do BSP. O systemd não usa o watchdog (`RuntimeWatchdogSec` comentado), e não foi possível
+  ver se `/dev/watchdog0` estava armado.
+- No reset a quente, o BOOT0 não conseguiu iniciar o cartão ("Card did not respond to voltage
+  select", "Loading boot-pkg fail"). Isso é compatível com um cartão que continua em 1,8 V UHS
+  porque não foi desligado. O vigia religou pela tomada e tudo voltou ao normal.
+- Quadro geral: corrupção de memória (oops com 2 bits zerados), congelamentos sem mensagem e um reset
+  de hardware, todos **só com o rádio em operação**. As duas hipóteses continuam: (a) bug do driver
+  no caminho de RX/TX (escrita fora do buffer, DMA) e (b) problema elétrico quando o rádio opera. A
+  linha dcdc1 de 3,3 V alimenta "vcc-wifi-hub-pci-gpio-led" (tabela do achado 0006). O reset de
+  hardware pesa um pouco a favor de (b), mas nada aqui separa as duas.
+
+## Próximos passos possíveis
+
+1. **Software:** kernel mainline nosso com `KASAN_GENERIC`, mais a série USB do Alastair e o driver
+   5.0 (que compila no 7.4). O KASAN mostra quem escreve fora. Gate: portar ou compilar o driver
+   fora da árvore.
+2. **Elétrico:** medir a dcdc1 (3,3 V Wi-Fi/hub) com osciloscópio durante o scan, e ler os
+   registradores de motivo de desligamento/reset do AXP318W (pedem datasheet; nada de inventar
+   endereço). Mexer em tensão é gate.
+3. Relatar no radxa-pkg/aic8800 com o oops (público, então é gate e fica como rascunho).
