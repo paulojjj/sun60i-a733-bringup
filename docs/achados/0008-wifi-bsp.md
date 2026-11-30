@@ -339,7 +339,7 @@ O udev carrega o driver sozinho no boot. As entradas `teste-mem3g`, `teste-mem1g
 | (sem DHCP) | 1 GB | 64 bits | completo | associou (WPA, 5,7 GHz HE80); sem cliente DHCP fora do NM; 0 oops |
 | 20261130-071935 | 1 GB | 64 bits | completo + NM | ✅ conexão, download 24 Mbit/s, 300 s de carga, 0 oops |
 | 20261130-073154 | 2 GB | 64 bits | completo + NM | ✅ conexão, download 77 Mbit/s, 300 s de carga, 0 oops |
-| (rodada 8 GB DMA32) | 8 GB | **32 bits** (`lab,dma-32bit`) | completo + NM | ❌ KASAN aos 39 s |
+| 20261130-074415 | 8 GB | **32 bits** (`lab,dma-32bit`) | completo + NM | ❌ KASAN aos 39 s |
 
 - iperf deu 0 em todas: o servidor iperf3 da VM (10.1.50.102) não respondeu pela rede do Wi-Fi
   (10.1.91.0/24). Não investigado.
