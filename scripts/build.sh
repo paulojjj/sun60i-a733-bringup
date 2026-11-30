@@ -25,10 +25,20 @@ die() { echo "ERRO: $*" >&2; exit 1; }
 GIT_ID=(-c user.name="a733-bringup-build" -c user.email="build@localhost")
 
 echo "==> Base: $BASE_REPO @ $BASE_REF"
+# BASE_REF pode ser tag, branch ou SHA completo (40 hex). `git clone --branch` não aceita SHA,
+# então nesse caso a árvore nasce com `git init` e o commit vem por `fetch --depth 1 <sha>`.
+IS_SHA=0; [[ "$BASE_REF" =~ ^[0-9a-f]{40}$ ]] && IS_SHA=1
+if [ ! -d "$SRC/.git" ] && [ "$IS_SHA" = 1 ]; then
+    mkdir -p "$SRC"
+    git -C "$SRC" init -q
+    git -C "$SRC" remote add origin "$BASE_REPO"
+fi
 if [ ! -d "$SRC/.git" ]; then
     mkdir -p "$WORK"
     git clone --depth 1 --branch "$BASE_REF" "$BASE_REPO" "$SRC"
 else
+    # A base pode ter mudado de repositório (base.conf): o origin acompanha.
+    git -C "$SRC" remote set-url origin "$BASE_REPO"
     git -C "$SRC" fetch --depth 1 origin "refs/tags/$BASE_REF:refs/tags/$BASE_REF" 2>/dev/null \
         || git -C "$SRC" fetch --depth 1 origin "$BASE_REF"
     git -C "$SRC" am --abort 2>/dev/null || true
@@ -37,11 +47,17 @@ else
 fi
 BASE_SHA=$(git -C "$SRC" rev-parse HEAD)
 
+shopt -s nullglob
+for vd in ${VENDOR_DIRS:-}; do
+    echo "==> Fila de terceiros: $vd"
+    VP=("$ROOT/$vd"/*.patch)
+    [ ${#VP[@]} -gt 0 ] && git "${GIT_ID[@]}" -C "$SRC" am --3way "${VP[@]}"
+done
+
 echo "==> Séries externas (series.txt)"
 "$ROOT/scripts/apply-series.sh" "$SRC"
 
 echo "==> Patches locais"
-shopt -s nullglob
 PATCHES=("$ROOT"/patches/*.patch)
 if [ ${#PATCHES[@]} -gt 0 ]; then
     git "${GIT_ID[@]}" -C "$SRC" am --3way "${PATCHES[@]}"
@@ -49,7 +65,11 @@ fi
 
 echo "==> Configuração"
 mkdir -p "$BLD"
-make -C "$SRC" O="$BLD" defconfig >/dev/null
+if [ -n "${BASE_CONFIG:-}" ]; then
+    cp "$ROOT/$BASE_CONFIG" "$BLD/.config"
+else
+    make -C "$SRC" O="$BLD" defconfig >/dev/null
+fi
 "$SRC/scripts/kconfig/merge_config.sh" -m -O "$BLD" "$BLD/.config" "$ROOT"/config/*.config
 make -C "$SRC" O="$BLD" olddefconfig >/dev/null
 "$SRC/scripts/config" --file "$BLD/.config" --set-str LOCALVERSION "$LOCALVERSION" --disable LOCALVERSION_AUTO

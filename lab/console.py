@@ -75,11 +75,45 @@ class Console:
         self.log.flush()
 
 
+def power_cycle(con, power_cmd, conf):
+    """Religa a placa com o TX da serial em nível baixo (break) enquanto ela está sem energia.
+
+    Com o TX ocioso em 3,3 V, o adaptador alimenta parte da placa pelo pino RX e ela não
+    reinicia direito: 0 de 9 BOOT0 depois de rodar Linux sem break, 5 de 5 com break (issue #10).
+    Com POWER_OFF_CMD/POWER_ON_CMD no lab.conf, o ciclo é feito aqui; senão roda power_cmd.
+    """
+    off, on = conf.get("POWER_OFF_CMD"), conf.get("POWER_ON_CMD")
+    if not (off and on):
+        subprocess.run(power_cmd, shell=True, check=True)
+        return
+    env = dict(os.environ, LAB=LAB)
+    con.port.break_condition = True
+    try:
+        subprocess.run(off, shell=True, check=True, env=env, stdout=subprocess.DEVNULL)
+        time.sleep(float(conf.get("POWER_OFF_SECONDS", 5)))
+    finally:
+        con.port.break_condition = False
+    time.sleep(0.2)
+    subprocess.run(on, shell=True, check=True, env=env, stdout=subprocess.DEVNULL)
+
+
 def cmd_boot(args, conf):
     con = Console(conf["SERIAL_DEV"], conf.get("SERIAL_BAUD", 115200), args.log)
     con.note(f"boot entrada={args.entry}")
     if args.power:
-        subprocess.run(args.power, shell=True, check=True)
+        # Em ~1 de cada 4 partidas a placa não chega ao BOOT0 (serial muda); outro ciclo resolve.
+        # Ver docs/achados/0003-m0-lab.md.
+        tries = int(conf.get("BOOT0_RETRIES", 3))
+        for i in range(1, tries + 1):
+            con.buf = b""
+            power_cycle(con, args.power, conf)
+            if con.expect(r"HELLO! BOOT0", int(conf.get("BOOT0_TIMEOUT", 20))):
+                break
+            con.note(f"BOOT0 não apareceu (tentativa {i}/{tries}); religando")
+        else:
+            con.note("FALHA: BOOT0 não apareceu em nenhuma tentativa")
+            print("FALHA: placa não iniciou (sem BOOT0 na serial)")
+            return 2
     if not con.expect(r"Enter choice:", 90):
         con.note("FALHA: menu do extlinux não apareceu")
         print("FALHA: menu do extlinux não apareceu (ver serial.log)")

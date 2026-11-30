@@ -1,0 +1,342 @@
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x412fd050]
+[    0.000000] Linux version 7.4.0-rc1-a733bringup+ (paulo@ia) (aarch64-none-elf-gcc (Alpine Linux) 16.1.0, GNU ld (GNU Binutils) 2.45.1) #4 SMP PREEMPT Sun Nov 29 21:58:18 -03 2026
+[    0.000000] KASLR disabled due to lack of seed
+[    0.000000] random: crng init done
+[    0.000000] Machine model: Radxa Cubie A7A
+[    0.000000] earlycon: uart0 MMIO32:0x0000000002500000 (options '115200n8')
+[    0.000000] printk: legacy bootconsole [uart0] enabled
+[    0.000000] efi: UEFI not found.
+[    0.000000] OF: reserved mem: Reserved memory: No reserved-memory node in the DT
+[    0.000000] cma: Reserved 64 MiB at 0x00000000fc000000
+[    0.000000] psci: probing for conduit method from DT.
+[    0.000000] psci: PSCIv1.1 detected in firmware.
+[    0.000000] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] psci: MIGRATE_INFO_TYPE not supported.
+[    0.000000] psci: SMC Calling Convention v1.2
+[    0.000000] Zone ranges:
+[    0.000000]   DMA      [mem 0x0000000040000000-0x00000000ffffffff]
+[    0.000000]   DMA32    empty
+[    0.000000]   Normal   [mem 0x0000000100000000-0x000000023fffffff]
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000040000000-0x000000023fffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000040000000-0x000000023fffffff]
+[    0.000000] percpu: Embedded 35 pages/cpu s103704 r8192 d31464 u143360
+[    0.000000] pcpu-alloc: s103704 r8192 d31464 u143360 alloc=35*4096
+[    0.000000] pcpu-alloc: [0] 0 [0] 1 [0] 2 [0] 3 [0] 4 [0] 5 [0] 6 [0] 7 
+[    0.000000] CPU features: detected: GICv3 CPU interface
+[    0.000000] CPU features: detected: ARM errata 1165522, 1319367, or 1530923
+[    0.000000] alternatives: applying boot alternatives
+[    0.000000] Kernel command line: root=PARTUUID=63042c4c-89ab-4bb4-8d9d-15119601e586 rootwait rw console=ttyS0,115200 earlycon panic=10
+[    0.000000] printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+[    0.000000] Dentry cache hash table entries: 1048576 (order: 11, 8388608 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 524288 (order: 10, 4194304 bytes, linear)
+[    0.000000] software IO TLB: area num 8.
+[    0.000000] software IO TLB: mapped [mem 0x00000000f8000000-0x00000000fc000000] (64MB)
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 2097152
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=8, Nodes=1
+[    0.000000] ftrace: allocating 61560 entries in 242 pages
+[    0.000000] ftrace: allocated 242 pages with 5 groups
+[    0.000000] rcu: Preemptible hierarchical RCU implementation.
+[    0.000000] 	Trampoline variant of Tasks RCU enabled.
+[    0.000000] 	Rude variant of Tasks RCU enabled.
+[    0.000000] 	Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.000000] RCU Tasks: Setting shift to 3 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=8.
+[    0.000000] RCU Tasks Rude: Setting shift to 3 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=8.
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] GIC: enabling workaround for GICv3: non-coherent attribute
+[    0.000000] GICv3: 256 SPIs implemented
+[    0.000000] GICv3: 0 Extended SPIs implemented
+[    0.000000] Root IRQ handler: gic_handle_irq
+[    0.000000] GICv3: GICv3 features: 16 PPIs
+[    0.000000] GICv3: GICD_CTLR.DS=0, SCR_EL3.FIQ=0
+[    0.000000] GICv3: CPU0: found redistributor 0 region 0:0x0000000003460000
+[    0.000000] ITS: No ITS available, not enabling LPIs
+[    0.000000] GICv3: GIC: PPI partition interrupt-partition-0[0] { /cpus/cpu@0[0] /cpus/cpu@100[1] /cpus/cpu@200[2] /cpus/cpu@300[3] /cpus/cpu@400[4] /cpus/cpu@500[5] }
+[    0.000000] GICv3: GIC: PPI partition interrupt-partition-1[1] { /cpus/cpu@600[6] /cpus/cpu@700[7] }
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.000000] arch_timer: cp15 timer running at 24.00MHz (virt).
+[    0.000000] clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0x588fe9dc0, max_idle_ns: 440795202592 ns
+[    0.000000] sched_clock: 56 bits at 24MHz, resolution 41ns, wraps every 4398046511097ns
+[    0.007356] Console: colour dummy device 80x25
+[    0.010554] Calibrating delay loop (skipped), value calculated using timer frequency.. 48.00 BogoMIPS (lpj=96000)
+[    0.019557] pid_max: default: 32768 minimum: 301
+[    0.023081] Yama: becoming mindful.
+[    0.025318] SELinux:  Initializing.
+[    0.028019] TOMOYO Linux initialized
+[    0.030511] Mount-cache hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    0.036803] Mountpoint-cache hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    0.043803] VFS: Finished mounting rootfs on nullfs
+[    0.049483] rcu: Hierarchical SRCU implementation.
+[    0.053003] rcu: 	Max phase no-delay instances is 1000.
+[    0.057164] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[    0.064785] EFI services will not be available.
+[    0.068364] smp: Bringing up secondary CPUs ...
+[    0.072146] GICv3: CPU1: found redistributor 100 region 0:0x0000000003480000
+[    0.072193] CPU1: Booted secondary processor 0x0000000100 [0x412fd050]
+[    0.072818] GICv3: CPU2: found redistributor 200 region 0:0x00000000034a0000
+[    0.072852] CPU2: Booted secondary processor 0x0000000200 [0x412fd050]
+[    0.073516] GICv3: CPU3: found redistributor 300 region 0:0x00000000034c0000
+[    0.073548] CPU3: Booted secondary processor 0x0000000300 [0x412fd050]
+[    0.074115] GICv3: CPU4: found redistributor 400 region 0:0x00000000034e0000
+[    0.074147] CPU4: Booted secondary processor 0x0000000400 [0x412fd050]
+[    0.074728] GICv3: CPU5: found redistributor 500 region 0:0x0000000003500000
+[    0.074760] CPU5: Booted secondary processor 0x0000000500 [0x412fd050]
+[    0.075337] CPU features: detected: Spectre-v4
+[    0.075342] CPU features: detected: Spectre-BHB
+[    0.075347] CPU features: detected: Broken broadcast TLBI completion
+[    0.075349] CPU features: detected: SSBS not fully self-synchronizing
+[    0.075379] GICv3: CPU6: found redistributor 600 region 0:0x0000000003520000
+[    0.075395] CPU6: Booted secondary processor 0x0000000600 [0x414fd0b1]
+[    0.075941] GICv3: CPU7: found redistributor 700 region 0:0x0000000003540000
+[    0.075960] CPU7: Booted secondary processor 0x0000000700 [0x414fd0b1]
+[    0.076034] smp: Brought up 1 node, 8 CPUs
+[    0.172393] SMP: Total of 8 processors activated.
+[    0.175812] CPU: All CPU(s) started at EL1
+[    0.178637] CPU features: detected: 32-bit EL0 Support
+[    0.182511] CPU features: detected: Data cache clean to the PoU not required for I/D coherence
+[    0.189836] CPU features: detected: Common not Private translations
+[    0.194812] CPU features: detected: CRC32 instructions
+[    0.198654] CPU features: detected: RCpc load-acquire (LDAPR)
+[    0.203124] CPU features: detected: LSE atomic instructions
+[    0.207419] CPU features: detected: Privileged Access Never
+[    0.211695] CPU features: detected: PMUv3
+[    0.214424] CPU features: detected: XNX
+[    0.216977] CPU features: detected: Speculative Store Bypassing Safe (SSBS)
+[    0.222700] alternatives: applying system-wide alternatives
+[    0.232822] CPU features: detected: Hardware dirty bit management on CPU6-7
+[    0.239019] Memory: 8055716K/8388608K available (18944K kernel code, 3082K rwdata, 6248K rodata, 2624K init, 848K bss, 259912K reserved, 65536K cma-reserved)
+[    0.252604] devtmpfs: initialized
+[    0.258792] posixtimers hash table entries: 4096 (order: 4, 65536 bytes, linear)
+[    0.265068] futex hash table entries: 2048 (131072 bytes on 1 NUMA nodes, total 128 KiB, linear).
+[    0.273248] 24768 pages in range for non-PLT usage
+[    0.273256] 516288 pages in range for PLT usage
+[    0.277568] DMI: not present or invalid.
+[    0.285940] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.291413] DMA: preallocated 1024 KiB GFP_KERNEL pool for atomic allocations
+[    0.297472] DMA: preallocated 1024 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    0.304042] audit: initializing netlink subsys (disabled)
+[    0.308292] audit: type=2000 audit(0.208:1): state=initialized audit_enabled=0 res=1
+[    0.309041] thermal_sys: Registered thermal governor 'fair_share'
+[    0.314861] thermal_sys: Registered thermal governor 'bang_bang'
+[    0.319669] thermal_sys: Registered thermal governor 'step_wise'
+[    0.324388] thermal_sys: Registered thermal governor 'user_space'
+[    0.329131] cpuidle: using governor ladder
+[    0.336748] cpuidle: using governor menu
+[    0.339565] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+[    0.345214] ASID allocator initialised with 65536 entries
+[    0.351516] /soc@0/clock-controller@7010000: Fixed dependency cycle(s) with /soc@0/clock-controller@2002000
+[    0.359994] /soc@0/rtc@7090000: Fixed dependency cycle(s) with /soc@0/clock-controller@7010000
+[    0.367324] /soc@0/clock-controller@2002000: Fixed dependency cycle(s) with /soc@0/rtc@7090000
+[    0.374686] /soc@0/interrupt-controller@3400000: Fixed dependency cycle(s) with /soc@0/interrupt-controller@3400000
+[    0.383919] /soc@0/clock-controller@7010000: Fixed dependency cycle(s) with /soc@0/rtc@7090000
+[    0.393038] /soc@0/pinctrl@7025000: Fixed dependency cycle(s) with /soc@0/i2c@7083000/pmic@36/regulators/aldo1
+[    0.401770] /soc@0/i2c@7083000: Fixed dependency cycle(s) with /soc@0/pinctrl@7025000/r-i2c0-pl-pins
+[    0.412721] iommu: Default domain type: Translated
+[    0.416235] iommu: DMA domain TLB invalidation policy: strict mode
+[    0.429515] SCSI subsystem initialized
+[    0.432140] libata version 3.00 loaded.
+[    0.432334] usbcore: registered new interface driver usbfs
+[    0.436697] usbcore: registered new interface driver hub
+[    0.440885] usbcore: registered new device driver usb
+[    0.444834] mc: Linux media interface: v0.10
+[    0.447843] videodev: Linux video capture interface: v2.00
+[    0.452106] pps_core: LinuxPPS API ver. 1 registered
+[    0.455788] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.463628] PTP clock support registered
+[    0.466850] Advanced Linux Sound Architecture Driver Initialized.
+[    0.472503] NetLabel: Initializing
+[    0.474634] NetLabel:  domain hash size = 128
+[    0.477750] NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+[    0.482166] NetLabel:  unlabeled traffic allowed by default
+[    0.486523] mctp: management component transport protocol core
+[    0.491112] NET: Registered PF_MCTP protocol family
+[    0.494959] vgaarb: loaded
+[    0.496702] clocksource: Switched to clocksource arch_sys_counter
+[    0.508579] VFS: Disk quotas dquot_6.6.0
+[    0.511307] VFS: Dquot-cache hash table entries: 512 (4096 bytes)
+[    0.516457] netfs: FS-Cache loaded
+[    0.518743] CacheFiles: Loaded
+[    0.520959] NET: Registered PF_INET protocol family
+[    0.524794] IP idents hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.537073] tcp_listen_portaddr_hash hash table entries: 4096 (order: 4, 65536 bytes, linear)
+[    0.544415] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.550866] TCP established hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[    0.557941] TCP bind hash table entries: 65536 (order: 9, 2097152 bytes, linear)
+[    0.565744] TCP: Hash tables configured (established 65536 bind 65536)
+[    0.571119] UDP hash table entries: 4096 (order: 6, 262144 bytes, linear)
+[    0.577072] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.581541] NET: Registered PF_XDP protocol family
+[    0.585081] PCI: CLS 0 bytes, default 64
+[    0.587758] NET: Registered PF_INET6 protocol family
+[    0.592223] Segment Routing with IPv6
+[    0.594665] In-situ OAM (IOAM) with IPv6
+[    0.597758] kvm [1]: HYP mode not available
+[    0.601714] Initialise system trusted keyrings
+[    0.605097] workingset: timestamp_bits=46 (anon: 41) max_order=21 bucket_order=0 (anon: 0)
+[    0.612654] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    0.618190] SGI XFS with ACLs, security attributes, scrub, repair, no debug enabled
+[    0.626050] cryptd: max_cpu_qlen set to 1000
+[    0.629190] NET: Registered PF_ALG protocol family
+[    0.632726] Key type asymmetric registered
+[    0.635516] Asymmetric key parser 'x509' registered
+[    0.639096] Asymmetric key parser 'pkcs8' registered
+[    0.642811] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 239)
+[    0.649095] io scheduler mq-deadline registered
+[    0.652376] io scheduler bfq registered
+[    0.658583] ledtrig-cpu: registered to indicate activity on CPUs
+[    0.670093] Serial: 8250/16550 driver, 8 ports, IRQ sharing disabled
+[    0.686334] loop: module loaded
+[    0.689976] wireguard: WireGuard 1.0.0 loaded. See www.wireguard.com for information.
+[    0.696542] wireguard: Copyright (C) 2015-2019 Jason A. Donenfeld <Jason@zx2c4.com>. All Rights Reserved.
+[    0.705921] tun: Universal TUN/TAP device driver, 1.6
+[    0.710398] PPP generic driver version 2.4.2
+[    0.713528] PPP BSD Compression module registered
+[    0.717014] PPP Deflate Compression module registered
+[    0.720802] PPP MPPE Compression module registered
+[    0.724340] NET: Registered PF_PPPOX protocol family
+[    0.729193] usbcore: registered new interface driver usblp
+[    0.733450] usbcore: registered new interface driver usb-storage
+[    0.738373] mousedev: PS/2 mouse device common for all mice
+[    0.744638] sun6i-rtc 7090000.rtc: registered as rtc0
+[    0.748495] sun6i-rtc 7090000.rtc: setting system clock to 1970-01-02T00:00:10 UTC (86410)
+[    0.755816] i2c_dev: i2c /dev entries driver
+[    0.759492] usbcore: registered new interface driver uvcvideo
+[    0.764026] Driver for 1-wire Dallas network protocol.
+[    0.769217] SMCCC: SOC_ID: ARCH_SOC_ID not implemented, skipping ....
+[    0.774561] hid: raw HID events driver (C) Jiri Kosina
+[    0.778564] usbcore: registered new interface driver usbhid
+[    0.782891] usbhid: USB HID core driver
+[    0.786464] hw perfevents: enabled with armv8_cortex_a55 PMU driver, 7 (0,8000003f) counters available
+[    0.794986] hw perfevents: enabled with armv8_cortex_a76 PMU driver, 7 (0,8000003f) counters available
+[    0.803612] gnss: GNSS driver registered with major 234
+[    0.807767] usbcore: registered new interface driver snd-usb-audio
+[    0.814106] NET: Registered PF_PACKET protocol family
+[    0.817964] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[    0.830030] 9pnet: Installing 9P2000 support
+[    0.833077] Key type dns_resolver registered
+[    0.847273] registered taskstats version 1
+[    0.850409] Loading compiled-in X.509 certificates
+[    0.864833] zswap: loaded using pool lzo
+[    0.867589] Key type .fscrypt registered
+[    0.870334] Key type fscrypt-provisioning registered
+[    0.874117] Key type encrypted registered
+[    0.893004] gpio gpiochip0: Static allocation of GPIO base is deprecated, use dynamic allocation.
+[    0.903020] sun55i-a523-r-pinctrl 7025000.pinctrl: initialized sunXi PIO driver
+[    0.911334] sun55i-a523-r-pinctrl 7025000.pinctrl: supply vcc-pl not found, using dummy regulator
+[    0.919829] /soc@0/i2c@7083000/pmic@36: Fixed dependency cycle(s) with /soc@0/i2c@7083000/pmic@36/regulators/dcdc9
+[    0.929080] /soc@0/i2c@7083000/pmic@36: Fixed dependency cycle(s) with /soc@0/i2c@7083000/pmic@36/regulators/aldo1
+[    0.938703] axp20x-i2c 0-0036: AXP20x variant AXP318W found
+[    0.947815] axp20x-i2c 0-0036: AXP20X driver loaded
+[    0.955500] gpio gpiochip1: Static allocation of GPIO base is deprecated, use dynamic allocation.
+[    0.973589] sun60i-a733-pinctrl 2000000.pinctrl: initialized sunXi PIO driver
+[    0.981475] printk: console [ttyS0] disabled
+[    1.005038] 2500000.serial: ttyS0 MMIO32:0x0000000002500000 (irq = 441, base_baud = 1500000) is a 16550A
+[    1.013400] printk: console [ttyS0] enabled
+[    1.019278] printk: legacy bootconsole [uart0] disabled
+[    1.028532] dwmac-sun55i 4500000.ethernet: IRQ eth_wake_irq not found
+[    1.028543] dwmac-sun55i 4500000.ethernet: IRQ sfty not found
+[    1.029221] dwmac-sun55i 4500000.ethernet: User ID: 0x20, Synopsys ID: 0x53
+[    1.029234] dwmac-sun55i 4500000.ethernet: 	DWMAC4/5
+[    1.029242] dwmac-sun55i 4500000.ethernet: DMA HW capability register supported
+[    1.029247] dwmac-sun55i 4500000.ethernet: Active PHY interface: RGMII (1)
+[    1.029253] dwmac-sun55i 4500000.ethernet: RX Checksum Offload Engine supported
+[    1.029258] dwmac-sun55i 4500000.ethernet: TX Checksum insertion supported
+[    1.029262] dwmac-sun55i 4500000.ethernet: Wake-Up On Lan supported
+[    1.029315] dwmac-sun55i 4500000.ethernet: Enable RX Mitigation via HW Watchdog Timer
+[    1.029326] dwmac-sun55i 4500000.ethernet: device MAC address 8a:a5:63:03:28:40
+[    1.029333] dwmac-sun55i 4500000.ethernet: Enabled RFS Flow TC (entries=10)
+[    1.029341] dwmac-sun55i 4500000.ethernet: Using 32/40 bits DMA host/device width
+[    1.204836] at24 2-0050: 2048 byte bl24c16f EEPROM, writable, 16 bytes/write
+[    1.206732] clk: Disabling unused clocks
+[    1.206883] sunxi-mmc 4020000.mmc: Got CD GPIO
+[    1.207166] PM: genpd: Disabling unused power domains
+[    1.207177] ALSA device list:
+[    1.207182]   No soundcards found.
+[    1.232281] sunxi-mmc 4020000.mmc: initialized, max. request size: 2048 KB, uses new timings mode
+[    1.232432] Waiting for root device PARTUUID=63042c4c-89ab-4bb4-8d9d-15119601e586...
+[    1.467672] mmc0: new high speed SDXC card at address 544c
+[    1.468174] mmcblk0: mmc0:544c MSSD0 58.3 GiB
+[    1.473845]  mmcblk0: p1 p2 p3
+[    2.037025] EXT4-fs (mmcblk0p3): recovery complete
+[    2.038439] EXT4-fs (mmcblk0p3): mounted filesystem f13326f3-786f-467d-996c-e1084dde7eca r/w with ordered data mode. Quota mode: none.
+[    2.038520] VFS: Mounted root (ext4 filesystem) on device 179:3.
+[    2.046259] devtmpfs: mounted
+[    2.055012] VFS: Pivoted into new rootfs
+[    2.060772] Freeing unused kernel memory: 2624K
+[    2.203393] Checked W+X mappings: passed, no W+X pages found
+[    2.203420] Run /sbin/init as init process
+[    2.203426]   with arguments:
+[    2.203430]     /sbin/init
+[    2.203434]   with environment:
+[    2.203437]     HOME=/
+[    2.203441]     TERM=linux
+[    2.222110] Not activating Mandatory Access Control as /sbin/tomoyo-init does not exist.
+[    2.840846] systemd[1]: System time before build time, advancing clock.
+[    2.940576] systemd[1]: systemd 247.3-7+deb11u7 running in system mode. (+PAM +AUDIT +SELINUX +IMA +APPARMOR +SMACK +SYSVINIT +UTMP +LIBCRYPTSETUP +GCRYPT +GNUTLS +ACL +XZ +LZ4 +ZSTD +SECCOMP +BLKID +ELFUTILS +KMOD +IDN2 -IDN +PCRE2 default-hierarchy=unified)
+[    2.941344] systemd[1]: Detected architecture arm64.
+[    2.977645] systemd[1]: Set hostname to <radxa-cubie-a7a>.
+[    3.139997] block mmcblk0: the capability attribute has been deprecated.
+[    3.318915] systemd[1]: /lib/systemd/system/plymouth-start.service:16: Unit configured to use KillMode=none. This is unsafe, as it disables systemd's process lifecycle management for the service. Please update your service to use a safer KillMode=, such as 'mixed' or 'control-group'. Support for KillMode=none is deprecated and will eventually be removed.
+[    3.509223] systemd[1]: Queued start job for default target Multi-User System.
+[    3.520903] systemd[1]: Created slice system-getty.slice.
+[    3.538009] systemd[1]: Created slice system-modprobe.slice.
+[    3.557893] systemd[1]: Created slice system-serial\x2dgetty.slice.
+[    3.577724] systemd[1]: Created slice User and Session Slice.
+[    3.593079] systemd[1]: Started Forward Password Requests to Wall Directory Watch.
+[    3.613479] systemd[1]: Set up automount Arbitrary Executable File Formats File System Automount Point.
+[    3.633102] systemd[1]: Reached target Remote Encrypted Volumes.
+[    3.648816] systemd[1]: Reached target Remote File Systems.
+[    3.664804] systemd[1]: Reached target Slices.
+[    3.676838] systemd[1]: Reached target Swap.
+[    3.698882] systemd[1]: Listening on fsck to fsckd communication Socket.
+[    3.717047] systemd[1]: Listening on initctl Compatibility Named Pipe.
+[    3.737487] systemd[1]: Listening on Journal Audit Socket.
+[    3.753229] systemd[1]: Listening on Journal Socket (/dev/log).
+[    3.769265] systemd[1]: Listening on Journal Socket.
+[    3.785312] systemd[1]: Listening on udev Control Socket.
+[    3.801082] systemd[1]: Listening on udev Kernel Socket.
+[    3.817341] systemd[1]: Condition check resulted in Huge Pages File System being skipped.
+[    3.820657] systemd[1]: Mounting POSIX Message Queue File System...
+[    3.848775] systemd[1]: Mounting Kernel Debug File System...
+[    3.868770] systemd[1]: Mounting Kernel Trace File System...
+[    3.889056] systemd[1]: Starting Create list of static device nodes for the current kernel...
+[    3.912740] systemd[1]: Starting Load Kernel Module configfs...
+[    3.932618] systemd[1]: Starting Load Kernel Module drm...
+[    3.952594] systemd[1]: Starting Load Kernel Module fuse...
+[    3.975340] systemd[1]: Condition check resulted in Set Up Additional Binary Formats being skipped.
+[    3.975579] systemd[1]: Condition check resulted in File System Check on Root Device being skipped.
+[    3.977069] fuse: init (API version 7.47)
+[    3.997479] systemd[1]: Starting Journal Service...
+[    4.018200] systemd[1]: Starting Load Kernel Modules...
+[    4.036569] systemd[1]: Starting Remount Root and Kernel File Systems...
+[    4.056958] systemd[1]: Starting Coldplug All udev Devices...
+[    4.079871] systemd[1]: Mounted POSIX Message Queue File System.
+[    4.097620] systemd[1]: Mounted Kernel Debug File System.
+[    4.113617] systemd[1]: Mounted Kernel Trace File System.
+[    4.130741] systemd[1]: Finished Create list of static device nodes for the current kernel.
+[    4.154416] systemd[1]: modprobe@configfs.service: Succeeded.
+[    4.155677] systemd[1]: Finished Load Kernel Module configfs.
+[    4.178294] systemd[1]: modprobe@drm.service: Succeeded.
+[    4.179650] systemd[1]: Finished Load Kernel Module drm.
+[    4.205544] systemd[1]: Started Journal Service.
+[    4.296815] EXT4-fs (mmcblk0p3): re-mounted f13326f3-786f-467d-996c-e1084dde7eca.
+[    4.402560] systemd-journald[152]: Received client request to flush runtime journal.
+[    4.437560] systemd-journald[152]: File /var/log/journal/e086041f1a264eaa81d1221a2ceadc96/system.journal corrupted or uncleanly shut down, renaming and replacing.
+[    5.461857] rtc-hym8563 1-0051: no valid clock/calendar values available
+[    5.467006] rtc-hym8563 1-0051: registered as rtc1
+[    6.447942] zram: Added device: zram0
+[    6.452164] zram0: detected capacity change from 0 to 8131320
+[    6.612666] Adding 4065656k swap on /dev/zram0.  Priority:100 extents:1 across:4065656k SS
+[    7.453308] dwmac-sun55i 4500000.ethernet eth0: Register MEM_TYPE_PAGE_POOL RxQ-0
+[    7.456762] dwmac-sun55i 4500000.ethernet eth0: PHY [stmmac-0:01] driver [Generic PHY] (irq=POLL)
+[    7.458555] dwmac4: Master AXI performs fixed burst length
+[    7.458574] dwmac-sun55i 4500000.ethernet eth0: No Safety Features support found
+[    7.463541] dwmac-sun55i 4500000.ethernet eth0: IEEE 1588-2008 Advanced Timestamp supported
+[    7.463904] dwmac-sun55i 4500000.ethernet eth0: registered PTP clock
+[    7.463915] dwmac-sun55i 4500000.ethernet eth0: configuring for phy/rgmii-id link mode
+[   11.557968] dwmac-sun55i 4500000.ethernet eth0: Link is Up - 1Gbps/Full - flow control rx/tx
+[   12.107554] fbcon: Taking over console

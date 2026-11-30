@@ -1,0 +1,8 @@
+    pcie0-aux                         1        2        0    24000000          0     0  50000         Y
+                   pcie0-axi-slv       1        2        0   400000000          0     0  50000         Y
+                         dcxo-serdes1       1        1        0   200000000          0     0  50000         Y
+                         dcxo-serdes0       1        1        0   200000000          0     0  50000         Y
+                   serdes-phy-cfg       2        2        0   100000000          0     0  50000         Y
+       its-pcie0-aclk                 1        2        0    26000000          0     0  50000         Y
+       serdes-ahb-gate                0        0        0    26000000          0     0  50000         Y
+       serdes-mbus-gate               0        0        0    26000000          0     0  50000         Y

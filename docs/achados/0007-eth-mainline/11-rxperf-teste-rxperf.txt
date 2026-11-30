@@ -1,0 +1,39 @@
+== cpufreq
+== irq eth0
+ 442:          0          0          0          0          0          0          0          0  GICv3             204 Level     eth0:mac
+ 443:         31          0          0          0          0          0          0          0  GICv3             205 Level     eth0:tx-0
+ 444:         14          0          0          0          0          0          0          0  GICv3             206 Level     eth0:rx-0
+== coalescência
+rx-usecs: 205 rx-frames: 0 rx-usecs-irq: n/a rx-frames-irq: n/a tx-usecs: 5000 tx-frames: 25 tx-usecs-irq: n/a tx-frames-irq: n/a rx-usecs-low: n/a tx-usecs-low: n/a rx-usecs-high: n/a tx-usecs-high: n/a 
+== ring
+Ring parameters for eth0: Pre-set maximums: RX:		1024 RX Mini:	n/a RX Jumbo:	n/a TX:		1024 Current hardware settings: RX:		512 RX Mini:	n/a RX Jumbo:	n/a TX:		512 
+== offloads
+rx-checksumming: on scatter-gather: on generic-receive-offload: on 
+METRIC rx_base 938 Mbit/s irq/s=22561
+  cpu0 busy=96% sirq=51% irq=0%  cpu1 busy=0% sirq=0% irq=0%  cpu2 busy=0% sirq=0% irq=0%  cpu3 busy=0% sirq=0% irq=0%  cpu4 busy=0% sirq=0% irq=0%  cpu5 busy=0% sirq=0% irq=0%  cpu6 busy=0% sirq=0% irq=0%  cpu7 busy=0% sirq=0% irq=0%
+vdd-gpu: disabling
+vcc-ufs-io: disabling
+vcc-pe-pk-mcsi: disabling
+vcc-lvds-lcd: disabling
+vcc18-hdmi: disabling
+vcc-ufs: disabling
+METRIC rx_p2 938 Mbit/s irq/s=29016
+  cpu0 busy=20% sirq=0% irq=0%  cpu1 busy=0% sirq=0% irq=0%  cpu2 busy=0% sirq=0% irq=0%  cpu3 busy=0% sirq=0% irq=0%  cpu4 busy=0% sirq=0% irq=0%  cpu5 busy=0% sirq=0% irq=0%  cpu6 busy=12% sirq=0% irq=0%  cpu7 busy=11% sirq=6% irq=0%
+/root/a733-testes/rxperf.sh: 41: cannot create /sys/devices/system/cpu/cpufreq/policy*/scaling_governor: Directory nonexistent
+METRIC rx_perf 938 Mbit/s irq/s=27093
+  cpu0 busy=36% sirq=0% irq=0%  cpu1 busy=0% sirq=0% irq=0%  cpu2 busy=4% sirq=0% irq=0%  cpu3 busy=0% sirq=0% irq=0%  cpu4 busy=0% sirq=0% irq=0%  cpu5 busy=0% sirq=0% irq=0%  cpu6 busy=0% sirq=0% irq=0%  cpu7 busy=15% sirq=8% irq=0%
+METRIC rx_perf_p2 938 Mbit/s irq/s=28997
+  cpu0 busy=3% sirq=0% irq=0%  cpu1 busy=0% sirq=0% irq=0%  cpu2 busy=0% sirq=0% irq=0%  cpu3 busy=0% sirq=0% irq=0%  cpu4 busy=52% sirq=0% irq=0%  cpu5 busy=1% sirq=0% irq=0%  cpu6 busy=0% sirq=0% irq=0%  cpu7 busy=8% sirq=5% irq=0%
+METRIC rx_perf_rps 938 Mbit/s irq/s=27220
+  cpu0 busy=29% sirq=0% irq=0%  cpu1 busy=0% sirq=0% irq=0%  cpu2 busy=5% sirq=0% irq=0%  cpu3 busy=0% sirq=0% irq=0%  cpu4 busy=0% sirq=0% irq=0%  cpu5 busy=3% sirq=0% irq=0%  cpu6 busy=0% sirq=0% irq=0%  cpu7 busy=19% sirq=11% irq=0%
+METRIC rx_perf_irq_cpu4 938 Mbit/s irq/s=27028
+  cpu0 busy=48% sirq=0% irq=0%  cpu1 busy=0% sirq=0% irq=0%  cpu2 busy=0% sirq=0% irq=0%  cpu3 busy=5% sirq=0% irq=0%  cpu4 busy=0% sirq=0% irq=0%  cpu5 busy=0% sirq=0% irq=0%  cpu6 busy=0% sirq=0% irq=0%  cpu7 busy=5% sirq=3% irq=0%
+METRIC rx_perf_irq_cpu7 938 Mbit/s irq/s=27014
+  cpu0 busy=30% sirq=0% irq=0%  cpu1 busy=5% sirq=0% irq=0%  cpu2 busy=0% sirq=0% irq=0%  cpu3 busy=5% sirq=0% irq=0%  cpu4 busy=13% sirq=0% irq=0%  cpu5 busy=0% sirq=0% irq=0%  cpu6 busy=0% sirq=0% irq=0%  cpu7 busy=8% sirq=5% irq=0%
+METRIC rx_perf_app_cpu7 938 Mbit/s irq/s=27007
+  cpu0 busy=0% sirq=0% irq=0%  cpu1 busy=0% sirq=0% irq=0%  cpu2 busy=0% sirq=0% irq=0%  cpu3 busy=0% sirq=0% irq=0%  cpu4 busy=0% sirq=0% irq=0%  cpu5 busy=0% sirq=0% irq=0%  cpu6 busy=0% sirq=0% irq=0%  cpu7 busy=52% sirq=26% irq=0%
+ethtool -C rx-usecs 0 falhou
+METRIC rx_perf_rxusecs64 938 Mbit/s irq/s=77279
+  cpu0 busy=0% sirq=0% irq=0%  cpu1 busy=0% sirq=0% irq=0%  cpu2 busy=0% sirq=0% irq=0%  cpu3 busy=94% sirq=0% irq=0%  cpu4 busy=0% sirq=0% irq=0%  cpu5 busy=0% sirq=0% irq=0%  cpu6 busy=0% sirq=0% irq=0%  cpu7 busy=5% sirq=5% irq=0%
+METRIC rx_perf_rxusecs300 937 Mbit/s irq/s=18038
+  cpu0 busy=9% sirq=0% irq=0%  cpu1 busy=0% sirq=0% irq=0%  cpu2 busy=0% sirq=0% irq=0%  cpu3 busy=0% sirq=0% irq=0%  cpu4 busy=7% sirq=0% irq=0%  cpu5 busy=0% sirq=0% irq=0%  cpu6 busy=3% sirq=0% irq=0%  cpu7 busy=17% sirq=9% irq=0%

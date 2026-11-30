@@ -1,0 +1,134 @@
+{
+  "manifest": {
+    "repo_sha": "2539403f511bc6228b659646a100183ee0570443",
+    "base_repo": "https://git.kernel.org/pub/scm/linux/kernel/git/sunxi/linux.git",
+    "base_ref": "abcb290978fbfddb56fc77171918dd8b8ef3e81b",
+    "base_sha": "abcb290978fbfddb56fc77171918dd8b8ef3e81b",
+    "kernelrelease": "7.4.0-rc1-a733bringup+",
+    "kernel_head": "6e4ec452c (patches 0001-0006 sobre base B)",
+    "built_at": "2026-11-30T00:58:00Z"
+  },
+  "logdir": "20261129-220026-2539403f511b",
+  "boots": {
+    "requested": 1,
+    "ok": 1
+  },
+  "returned_to_safe": true,
+  "tests": {
+    "boot": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc1-a733bringup+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "0",
+          "unit": ""
+        }
+      ]
+    },
+    "diag": {
+      "pass": false,
+      "results": [],
+      "metrics": []
+    },
+    "eth": {
+      "pass": false,
+      "results": [
+        {
+          "check": "iface",
+          "status": "PASS",
+          "detail": "eth0"
+        },
+        {
+          "check": "carrier",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "link_1000_full",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "ipv4",
+          "status": "PASS",
+          "detail": "10.1.50.114/24"
+        },
+        {
+          "check": "ping",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "iperf_tx_900",
+          "status": "PASS",
+          "detail": "938"
+        },
+        {
+          "check": "iperf_rx_900",
+          "status": "FAIL",
+          "detail": "843"
+        },
+        {
+          "check": "if_errors",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "link_speed",
+          "value": "1000",
+          "unit": "Mb/s"
+        },
+        {
+          "name": "ping_loss",
+          "value": "0",
+          "unit": "%"
+        },
+        {
+          "name": "iperf_tx",
+          "value": "938",
+          "unit": "Mbit/s"
+        },
+        {
+          "name": "iperf_rx",
+          "value": "843",
+          "unit": "Mbit/s"
+        },
+        {
+          "name": "if_errors",
+          "value": "0",
+          "unit": ""
+        }
+      ]
+    }
+  },
+  "pass": false
+}

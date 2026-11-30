@@ -29,8 +29,8 @@ if [ -n "${IPERF_SERVER:-}" ]; then
     [ "${LOSS:-100}" = "0" ] && r ping PASS || r ping FAIL "perda ${LOSS:-100}%"
 
     if command -v iperf3 >/dev/null; then
-        TX=$(iperf3 -c "$IPERF_SERVER" -t "$SECS" -J 2>/dev/null | awk -F': ' '/"bits_per_second"/ {v=$2} END {gsub(/[ ,]/,"",v); printf "%d", v/1e6}')
-        RX=$(iperf3 -c "$IPERF_SERVER" -t "$SECS" -R -J 2>/dev/null | awk -F': ' '/"bits_per_second"/ {v=$2} END {gsub(/[ ,]/,"",v); printf "%d", v/1e6}')
+        TX=$(iperf3 -c "$IPERF_SERVER" -t "$SECS" -J 2>/dev/null | awk -F':[ \t]*' '/"bits_per_second"/ {v=$2} END {gsub(/[ ,]/,"",v); printf "%d", v/1e6}')
+        RX=$(iperf3 -c "$IPERF_SERVER" -t "$SECS" -R -J 2>/dev/null | awk -F':[ \t]*' '/"bits_per_second"/ {v=$2} END {gsub(/[ ,]/,"",v); printf "%d", v/1e6}')
         echo "METRIC iperf_tx ${TX:-0} Mbit/s"; echo "METRIC iperf_rx ${RX:-0} Mbit/s"
         [ "${TX:-0}" -ge 900 ] && r iperf_tx_900 PASS "$TX" || r iperf_tx_900 FAIL "${TX:-0}"
         [ "${RX:-0}" -ge 900 ] && r iperf_rx_900 PASS "$RX" || r iperf_rx_900 FAIL "${RX:-0}"

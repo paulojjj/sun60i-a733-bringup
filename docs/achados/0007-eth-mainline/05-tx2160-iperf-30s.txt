@@ -1,0 +1,10 @@
+[  5]   0.00-10.00  sec  1000 MBytes   839 Mbits/sec    4             sender
+[  5]   0.00-10.00  sec   998 MBytes   837 Mbits/sec                  receiver
+[  5]   0.00-30.00  sec  3.25 GBytes   931 Mbits/sec    0             sender
+[  5]   0.00-30.01  sec  3.25 GBytes   930 Mbits/sec                  receiver
+[  5]   0.00-30.01  sec  3.03 GBytes   867 Mbits/sec   11             sender
+[  5]   0.00-30.00  sec  3.02 GBytes   866 Mbits/sec                  receiver
+    RX: bytes  packets  errors  dropped missed  mcast   
+    4495560710 3036387  0       0       0       0       
+    TX: bytes  packets  errors  dropped carrier collsns 
+    4878676159 3694768  0       0       0       0       

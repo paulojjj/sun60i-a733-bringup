@@ -1,0 +1,1 @@
+00:00.0 PCI bridge [0604]: Device [1f6d:abcd] (rev 01)

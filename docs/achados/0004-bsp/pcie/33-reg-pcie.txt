@@ -1,0 +1,3 @@
+       6000000.pcie-pcie3v3       1                                 0mA  3300mV  3300mV
+       6000000.pcie-pcie1v8       1                                 0mA  1800mV  1800mV
+       6c00000.serdes-serdes1v8   1                                 0mA  1800mV  1800mV

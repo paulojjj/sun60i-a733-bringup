@@ -1,0 +1,7 @@
+NAME         SIZE MODEL TRAN
+mtdblock0      8M       
+mmcblk0     58.3G       
+├─mmcblk0p1   16M       
+├─mmcblk0p2  300M       
+└─mmcblk0p3   58G       
+zram0        3.9G       

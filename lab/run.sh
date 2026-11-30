@@ -41,10 +41,12 @@ if [ "$BOOT_OK" -gt 0 ]; then
     CON exec --log "$SER" --timeout 60 -- dmesg > "$OUT/dmesg.txt" || true
     for t in "${TESTS[@]}"; do
         echo "==> teste $t"
+        F="$OUT/teste-$t.txt"; n=2   # o mesmo teste repetido não sobrescreve o anterior
+        while [ -e "$F" ]; do F="$OUT/teste-$t-$n.txt"; n=$((n + 1)); done
         CON exec --log "$SER" --timeout 600 -- \
             "IPERF_SERVER=$IPERF_SERVER IPERF_SECONDS=$IPERF_SECONDS EXPECT_KREL=$KREL sh /root/a733-testes/$t.sh" \
-            > "$OUT/teste-$t.txt" 2>&1 || true
-        grep -E '^(RESULT|METRIC) ' "$OUT/teste-$t.txt" || echo "    (sem linhas RESULT)"
+            > "$F" 2>&1 || true
+        grep -E '^(RESULT|METRIC) ' "$F" || echo "    (sem linhas RESULT)"
     done
 fi
 
