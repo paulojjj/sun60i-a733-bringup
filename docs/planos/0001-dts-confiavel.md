@@ -51,12 +51,34 @@ e algumas memórias permitem ligar VDD2L ao VDD2H — o que explicaria os 1,075 
 
 Entrada de cada item: esquema + BSP de acordo, teste na placa, `dtbs_check` sem aviso novo.
 
-## Fase 4 — Validação
+## Fase 4 — Revisão do bring-up com o DTS novo
+
+Pedido do humano (30/11/2026): muitos ajustes do lab foram feitos quando o DTS ainda tinha
+lacunas. Com o DTS completo, cada um deve ser **retestado sem o ajuste**: fica o que ainda for
+necessário (com o motivo), e sai o resto.
+
+| ajuste | onde | por que existe | como saber se ainda é preciso |
+|---|---|---|---|
+| `USB3P1_BGR = 0x00030010` e soft reset host-only do DWC3 | hacks LAB em `core.c` (`../wt/wifi-k`) | sem eles o DWC3 não subia ("not a DesignWare") ou o xHCI travava no HCRST | rebasear sobre a série USB 3 do Alastair; tirar um hack de cada vez |
+| Driver do Combo PHY do Armbian (`..._LAB`) | `../wt/wifi-k` | pipe clock do USB 3 | trocar pelo driver da série do Alastair |
+| Wi-Fi dependente do DWC3 | DTS LAB | o hub (e o Wi-Fi atrás dele) fica no par USB2 do DWC3 | ver se EHCI/OHCI + VBUS (patch da Fase 3) bastam para o hub e o Wi-Fi, sem o DWC3 |
+| Kernel KASAN | `/boot/teste` | diagnóstico da corrupção (achado 0008) | voltar ao kernel normal; a causa era RF |
+| `0006-LAB-ONLY` eldo1 1,075 V | `patches/` | DTS do Andre usa 0,9 V | resposta da Radxa (rascunho 0001) |
+| Entradas `mem=`, `slub_debug`, `eldo09` no extlinux | placa | testes da corrupção | remover as que não servirem mais |
+| `lab,dma-32bit` | kernel #11 | hipótese descartada | remover |
+| Watchdog do systemd (`RuntimeWatchdogSec=15`) | `prep-placa.sh` | M0 | conferir com o nó do watchdog no DTS |
+
+Saída: achado com a tabela "antes × depois" e a lista dos ajustes que viram patch ou somem.
+
+## Fase 5 — Validação
 
 `dtbs_check` e `checkpatch --strict` limpos; regressão no lab (boot, serial, Ethernet, USB,
 Wi-Fi) a cada mudança; retrato mainline × BSP sem diferença inexplicada; revisão do gerente.
 
-## Fase 5 — Comunidade
+## Fase 6 — Comunidade
 
 Rascunhos (papel upstream) para Enzo/Andre: divergências (eldo1, Wi-Fi) e patches das adições.
 Envio só pelo humano.
+
+Ordem combinada (30/11/2026): a revisão humana dos patches (VBUS, watchdog, THS…) e o relato
+à Radxa ficam para o fim do DTS, nesta fase.
