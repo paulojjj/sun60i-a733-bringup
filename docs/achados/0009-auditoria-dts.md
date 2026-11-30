@@ -100,9 +100,13 @@ barramentos EHCI/OHCI (vazios no momento da coleta) que no mainline estão desli
   controles PM0/PM1 = saída em 1 e PL0 = função 2 conferem):
   `PL2 mux=1 dado=1`, `PM5 mux=1 dado=1` → **o BSP liga as duas chaves de VBUS**
   (`logs/20261130-173210-semserial-pio-regs`).
-- Consequência: no mainline, se o U-Boot não deixar PL2/PM5 em 1, **as portas USB-A ficam sem
-  5 V** e a porta de baixo também fica sem o par USB 2.0 (EHCI1 desligado). Leitura no mainline:
-  pendente (placa ocupada por outra sessão).
+- Leitura no mainline (mesmo teste, `ENTRY_LABEL=teste lab/run-sem-serial.sh pio-regs 120`,
+  `logs/20261130-175512-semserial-pio-regs`; controles PM0/PM1/PL0 iguais ao BSP):
+  `PL2 mux=1 dado=1` (o U-Boot deixa ligado; o kernel não reserva o pino) e
+  **`PM5 mux=15` (pino desligado, alta impedância)** → com o pull-down de 100 kΩ do EN do U5,
+  **a porta USB-A de cima e o J4 ficam sem 5 V no mainline**. A porta de baixo tem 5 V (por
+  herança do U-Boot), mas o par USB 2.0 dela não funciona porque EHCI1/OHCI1 estão desligados;
+  só dispositivos USB 3 enumerariam nela, pelo DWC3.
 
 ### PCIe (pág. 16, `dados-0009/esquema-p16-pcie.png`)
 
@@ -130,7 +134,7 @@ EHCI1/OHCI1 ligados. Precisa de autorização humana antes de testar (regra 2 do
 
 ## Próximos passos
 
-1. Ler PL2/PM5 no mainline (pendente).
+1. Gate humano: autorizar o teste do fragmento `patches-lab/usb-vbus/` (VBUS PL2/PM5 + EHCI1/OHCI1).
 2. Montar a tabela de rastreabilidade linha a linha (nó/propriedade × BSP × esquema × datasheet).
 3. Candidatos a patch (cada um com teste no lab): EHCI/OHCI + VBUS, watchdog, THS.
 
