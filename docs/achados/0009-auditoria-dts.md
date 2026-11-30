@@ -29,8 +29,8 @@ As 37 trilhas reguláveis do AXP318W (aldo1–6, bldo1–5, cldo1–5, dcdc1–9
 |---|---|---|---|
 | aldo5 `vcc-ac101-codec` | ligada | desligada | codec de áudio sem driver no mainline; sem efeito hoje |
 | bldo4 `vcc18-codec` | ligada | desligada | idem |
-| dc1sw1, dc1sw2 | ligadas | não existem | o driver/DT mainline não expõe as chaves dc1sw — **a verificar** no esquema o que alimentam |
-| `usb0-vbus` (PL2), `usb1-vbus` (PM5) | fixas, ligadas | não existem | VBUS das portas USB 2.0; ver item 4 |
+| dc1sw1, dc1sw2 | ligadas | `swout1`, `swout2` | **mesma coisa, outro nome**: são as saídas SWOUT1/SWOUT2 do AXP318W (esquema pág. 4); ligadas nos dois lados |
+| `usb0-vbus` (PL2), `usb1-vbus` (PM5) | fixas, ligadas | não existem | chaves de VBUS das portas USB-A; ver Fase 1 |
 | `eeprom_wp` (PC7) | fixa, ligada | — (vira `wp-gpios`) | ver item 3 |
 | `vdd_sys` 0,9 V | fixa | não existe | regulador fictício do BSP (sem GPIO) — a confirmar |
 
@@ -80,10 +80,57 @@ só aparece no mainline porque o BSP não a reserva pelo pinctrl.
 Os dois lados enumeram o hub `1a40:0101` e o Wi-Fi `a69c:8d80` no xHCI. O BSP tem ainda os
 barramentos EHCI/OHCI (vazios no momento da coleta) que no mainline estão desligados.
 
-## Próximos passos (Fase 1)
 
-1. Conferir no esquema, um por um, os itens "a verificar": dc1sw1/dc1sw2, VBUS PL2/PM5 e a quem
-   servem EHCI0/EHCI1, eMMC na V1.10, o que fica no R-TWI2.
+## Fase 1 — conferência no esquema V1.10 (30/11/2026)
+
+### USB: quem alimenta cada porta (pág. 14, `dados-0009/esquema-p14-usb.png`)
+
+| sinal | pino | chave | saída | alimenta |
+|---|---|---|---|---|
+| `USB0-DRVVBUS` | PL2 | U2 SGM2576 (EN com pull-down de 100 kΩ, R56) | `VCC5V0_USB30_OTG` | VBUS da porta USB-A de baixo (USB 3) |
+| `USB_HOST_EN` | PM5 | U5 SGM2576 (EN com pull-down de 100 kΩ, R65) | `VCC5V0_USB20` | VBUS da porta USB-A de cima e do conector J4 (duas USB 2.0) |
+
+- O hub FE1.1s (U6) é alimentado por `VCC_3V3_USB20HUB` ← DCDC1, sem chave: por isso o Wi-Fi
+  (porta 4 do hub) funciona mesmo sem VBUS nas portas.
+- Pares de dados: o upstream do hub vai para o par `USB2` do SoC (o que o xHCI/DWC3 usa no
+  mainline: hub em `xhci-hcd` bus 1). A porta USB-A de baixo tem o par USB 2.0 em `USB1-DM/DP`
+  (EHCI1/OHCI1 @ `4200000`, desligado no mainline) e as linhas SuperSpeed `USB_SS*` no combophy
+  (DWC3). `USB0` vai para o USB-C (pág. 15, OTG = EHCI0/OHCI0/UDC @ `4100000`).
+- Leitura do R-PIO no BSP (`lab/testes/pio-regs.sh`, só leitura, layout NCAT2 do driver mainline;
+  controles PM0/PM1 = saída em 1 e PL0 = função 2 conferem):
+  `PL2 mux=1 dado=1`, `PM5 mux=1 dado=1` → **o BSP liga as duas chaves de VBUS**
+  (`logs/20261130-173210-semserial-pio-regs`).
+- Consequência: no mainline, se o U-Boot não deixar PL2/PM5 em 1, **as portas USB-A ficam sem
+  5 V** e a porta de baixo também fica sem o par USB 2.0 (EHCI1 desligado). Leitura no mainline:
+  pendente (placa ocupada por outra sessão).
+
+### PCIe (pág. 16, `dados-0009/esquema-p16-pcie.png`)
+
+- Conector FPC J3 (2×8): 5 V direto de `VCC5V0_SYS` (sem chave), `POWER-EN` ← `PCIE_PWR_EN` (PE11),
+  `WAKE` ← PE12, `CLKREQ` ← `PCIE-CLKREQn`, `RESET` ← PE13. WAKE, CLKREQ e PERST passam por
+  conversores de nível com MOSFET (Q4–Q6, não inversores) entre VCC-PE e 3,3 V.
+- O BSP reserva PE12 (`wake`) e PE13 (`reset`), mas não PE11. O nó `pcie@6000000` do mainline não
+  tem `reset-gpios` nem regulador/`POWER-EN`. Fica para o M3.
+
+### Demais itens
+
+- **dc1sw1/dc1sw2** = SWOUT1 (`VCC33-LCD`, "3.3V with ON/OFF") e SWOUT2 (`VCC-CARD`, `VCC-3V3`,
+  `VCC-eMMC`) do AXP318W (pág. 4). Já existem no mainline como `swout1`/`swout2`. Resolvido.
+- **R-TWI2** (PL4/PL5, `S_TWI2_*`): vai para o codec de áudio AC101 (pág. 12). Fora do escopo.
+- **eMMC/SPI**: a pág. 9 tem um soquete de módulo eMMC/UFS (`EMMC_UFS_NOR`, `eMMC_PLUG`/`UFS_PLUG`)
+  e a flash SPI W25Q64 (SPI0). No retrato do BSP os pinos do SDC2 estão em `gpio_in` (estado de
+  repouso), coerente com soquete vazio — **confirmar com o humano** se há módulo eMMC/UFS. Mexer na flash
+  SPI é gate humano; não fazer.
+
+### Patch candidato (gate humano: regulador em DT)
+
+Dois `regulator-fixed` de 5 V (`vcc5v0-usb30-otg` em PL2, `vcc5v0-usb20` em PM5, ativos em nível
+alto, `vin-supply` = 5 V do sistema), usados como `vbus-supply`/`phy-supply` do `usbphy` e com
+EHCI1/OHCI1 ligados. Precisa de autorização humana antes de testar (regra 2 do CLAUDE.md).
+
+## Próximos passos
+
+1. Ler PL2/PM5 no mainline (pendente).
 2. Montar a tabela de rastreabilidade linha a linha (nó/propriedade × BSP × esquema × datasheet).
 3. Candidatos a patch (cada um com teste no lab): EHCI/OHCI + VBUS, watchdog, THS.
 
