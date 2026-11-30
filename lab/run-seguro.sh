@@ -29,7 +29,13 @@ CONF="$HOME/.config/a733-lab/$t.conf"
 [ "$E" = "$SAFE_ENTRY" ] || VIGIA_HOST=${TEST_BOARD_HOST:-$BOARD_HOST}
 echo "==> religando na entrada $E (estado limpo)"
 sync_placa
-CON boot --entry "$E" --power "$LAB/power.sh cycle" --log "$SER" > "$OUT/boot.txt" || { echo "FALHA no boot seguro"; cat "$OUT/boot.txt"; exit 3; }
+if ! CON boot --entry "$E" --power "$LAB/power.sh cycle" --log "$SER" > "$OUT/boot.txt"; then
+    echo "FALHA no boot da entrada $E"; cat "$OUT/boot.txt"
+    [ "$E" = "$SAFE_ENTRY" ] && exit 3
+    echo "==> devolvendo ao kernel seguro"
+    CON boot --entry "$SAFE_ENTRY" --power "$LAB/power.sh cycle" --log "$SER" > "$OUT/volta-seguro.txt" && echo "    seguro OK" || echo "ATENÇÃO: placa não voltou ao seguro — needs-human"
+    exit 3
+fi
 CON exec --log "$SER" --timeout 60 -- uname -a > "$OUT/uname.txt" 2>&1 || true
 echo "==> teste $t (até ${TO}s)"
 vigiado "$SER" python3 "$LAB/console.py" exec --log "$SER" --timeout "$TO" -- \

@@ -163,3 +163,30 @@ o NetworkManager não resolve.
 - Suspeita que sobra: o pré-requisito **"A733 PCK-600 power domain fix"** do Alastair, que não foi
   publicado (só aparece como prerequisite-patch-id). O genpd mostra USB2 "on" (estado de
   software), mas o domínio pode não estar ligado de fato no hardware.
+
+## Comparação com o BSP (30/11/2026, 03:00–03:30)
+
+Fontes: `radxa/allwinner-bsp` (`drivers/pm_domain/pck600_domains.c`, `drivers/usb/dwc3/dwc3-sunxi-plat.c`,
+`phy-sunxi-plat.c`, `drivers/clk/sunxi-ng/ccu-sun60iw2.c`, `include/dt-bindings/{clock,reset}/sun60iw2-ccu.h`)
+e NetBSD `sys/arch/arm/sunxi/sun60i_a733_ppu.c`.
+
+| Item | BSP | Mainline (nosso) | Igual? |
+|---|---|---|---|
+| PCK-600: ligar o domínio | escreve 0x8 em `id<<12 + 0x0`, espera em `+0x8` | idem; erro seria registrado e não houve | sim (NetBSD também) |
+| Clock do PCK-600 | `r-ppu` | `CLK_BUS_R_PPU` | sim |
+| Clocks do nó `snps,dwc3` | `USB2_MF` (bus), `USB2_U2_REF` (ref), `USB2_SUSPEND` | os 3 e mais: bus-usb2, ahb-usb-sys, u3-utmi, u2-pipe, usb2-sys, msi-lite1/2, usb01-ref (teste) | sim (superconjunto) |
+| Reset do DWC3 | `RST_USB_2` = `0x135c` bit 16 | `RST_BUS_USB2` = `0x135c` bit 16 | sim |
+| Glue (`dwc3-sunxi-plat`) antes do core | libera resets, liga clocks, cria o filho; nenhum registrador | generic-plat faz o mesmo | sim |
+| Probe do PHY USB2 | não escreve registradores (só no init) | idem | sim |
+
+Testes que **não** mudaram o erro "not a DesignWare USB3 DRD Core":
+- gates msi-lite1/2;
+- clocks e reset do SerDes;
+- `usb2-u2-ref` + `usb01-ref`;
+- resets do MSI-Lite 1/2. Este teste derrubou o cartão SD quando o DWC3 reafirmou os resets na
+  falha: esses resets já estavam liberados, e o MSI-Lite é compartilhado com o mmc.
+
+**Conclusão:** a diferença não está em clock, reset nem domínio de energia descritos no DT. Ou é
+uma escrita que o BSP (ou o firmware ou o U-Boot do BSP) faz em outro lugar, ou o Alastair tem uma
+peça não publicada (o "PCK-600 fix" ou a revisão de PCIe/Combo PHY). O caminho mais curto é
+perguntar a ele.
