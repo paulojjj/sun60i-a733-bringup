@@ -30,10 +30,12 @@ jobs:
           if [ ${#P[@]} -eq 0 ]; then echo "sem patches"; exit 0; fi
           git clone --depth 1 --filter=blob:none --sparse https://github.com/torvalds/linux.git /tmp/linux
           git -C /tmp/linux sparse-checkout set scripts Documentation/process
+          # Fora do repositório: dentro de um checkout git o checkpatch trata o .patch como arquivo do repo.
+          mkdir -p /tmp/p && cp "${P[@]}" /tmp/p/
           # Falha só em ERROR. BAD_SIGN_OFF/MISSING_SIGN_OFF: o checkpatch não conhece o Assisted-by e as
           # séries de terceiros vêm sem o nosso SoB (regra 3, decisão 0009). Avisos de séries externas ficam no log.
           /tmp/linux/scripts/checkpatch.pl --no-tree --strict --show-types \
-            --ignore FILE_PATH_CHANGES,BAD_SIGN_OFF,MISSING_SIGN_OFF "${P[@]}" | tee /tmp/cp.txt || true
+            --ignore FILE_PATH_CHANGES,BAD_SIGN_OFF,MISSING_SIGN_OFF /tmp/p/*.patch | tee /tmp/cp.txt || true
           ! grep -q '^ERROR:' /tmp/cp.txt
 
       - name: Assisted-by presente nos patches
