@@ -439,3 +439,32 @@ ou interferência do rádio. Isso explica o KASAN nunca achar o autor, o memtest
 rádio parado, a falha nos dois kernels e o reset de hardware visto no BSP.
 Próximo: memtester **com o rádio fazendo scans** (`lab/testes/wifi-memtester.sh`) × sem rádio, na
 mesma entrada.
+
+## Prova: a DRAM perde bits nas linhas DQ16/DQ18 com o rádio ativo (30/11/2026, 12:15–12:25)
+
+Mesma entrada (6, mainline `mem=2G`), mesmo kernel e o mesmo memtester (4 × 169 MB, 3 voltas,
+testes rápidos `0x180FF`). Nos dois casos o aic8800 fica fora do autoload.
+
+| Log | Rádio | Falhas do memtester | Bits trocados (XOR) |
+|---|---|---|---|
+| `20261130-121459-semtx-wifi-memtester` | scans contínuos (`lab/testes/wifi-memtester.sh`) | **48** (+0 oops) | 33 × bit 18, 12 × bit 16, 1 × 16+18; 2 × "bad address line" |
+| `20261130-121955-semtx-memtester` | desligado (driver não carregado) | **0** | — |
+
+- Nas palavras de 64 bits, as falhas caem **só nos bits 16 e 18**. As corrupções do kernel caíram
+  nos bits 18, 48 e 50. Em transferências de 32 bits, os bits 48/50 passam pelas mesmas linhas que
+  os 16/18. Então são **duas linhas de dados da DRAM, DQ16 e DQ18 (byte 2), que perdem bits quando
+  o rádio opera**.
+  - Isso é inferência a partir da posição dos bits: a largura do barramento e a ordem das linhas
+    no A733 não foram conferidas no manual nem no esquema.
+- Conclusão: **o problema é de hardware.** Não é o driver aic8800 nem o kernel mainline. Explica
+  todas as observações:
+  - o KASAN sem autor;
+  - os dois kernels falhando;
+  - o memtester limpo sem rádio;
+  - o reset de hardware visto no BSP.
+- Candidatos (a investigar, sem inventar valor):
+  1. margem da DRAM no byte 2 (treinamento/ODT/drive do boot0, ou a tensão VDD2L, que o boot0
+     põe em 1,075 V no eldo1, contra 0,9 V no esquema);
+  2. ruído na alimentação quando o rádio opera (dcdc1, fonte de 5 V);
+  3. acoplamento de RF do módulo Wi-Fi com as trilhas da DRAM.
+- Testes que mexem em tensão, boot0 ou hardware são gate humano. Relatar à Radxa é público (gate).
