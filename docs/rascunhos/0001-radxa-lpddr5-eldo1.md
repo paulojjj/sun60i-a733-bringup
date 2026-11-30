@@ -1,14 +1,14 @@
-# Rascunho 0001 — pergunta à Radxa sobre a LPDDR5 e o ELDO1
+# Draft 0001 — question to Radxa about the LPDDR5 and ELDO1
 
-Status: **rascunho, não enviado** (gate humano). Issue #22.
-Canal: fórum da Radxa, categoria da Cubie A7A (https://forum.radxa.com). O suporte da Radxa
-recomenda o fórum; e-mail tem relatos de não ter resposta.
-Antes de enviar: conferir os números com `docs/achados/0006-base-b.md` e
+Status: **draft, not sent** (human gate). Issue #22.
+Channel: Radxa forum, Cubie A7A category (https://forum.radxa.com). Radxa support
+recommends the forum; there are reports of e-mail going unanswered.
+Before sending: check the numbers against `docs/achados/0006-base-b.md` and
 `docs/achados/0004-bsp/45-regulator_summary.txt`.
 
 ---
 
-**Título:** Cubie A7A V1.10: which LPDDR5 part is used, and why is ELDO1 (VDD2L) at 1.075 V?
+**Title:** Cubie A7A V1.10: which LPDDR5 part is used, and why is ELDO1 (VDD2L) at 1.075 V?
 
 Hi,
 

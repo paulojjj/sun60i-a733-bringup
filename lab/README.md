@@ -1,14 +1,14 @@
-# Laboratório
+# Lab
 
-O lab é a VM Linux com o adaptador UART e a tomada inteligente. Só o papel **lab** usa estes
-scripts. Esta preparação é a issue do **M0** e precisa de mãos humanas uma única vez.
+The lab is the Linux VM with the UART adapter and the smart plug. Only the **lab** role uses these
+scripts. This setup is the **M0** issue and needs human hands just once.
 
-## 1. Preparar a placa (uma vez, manual)
+## 1. Prepare the board (once, manual)
 
-1. Grave no microSD uma imagem oficial da Radxa para A733. Esse sistema é o **kernel seguro**:
-   tem rede funcionando e é para onde a placa sempre volta.
-2. No `/boot/extlinux/extlinux.conf`, mantenha a entrada original como **primeira** e acrescente
-   uma entrada de teste, garantindo que o U-Boot mostre o menu (`menu title` + `timeout`):
+1. Write an official Radxa A733 image to the microSD. This system is the **safe kernel**:
+   it has working networking and is where the board always returns.
+2. In `/boot/extlinux/extlinux.conf`, keep the original entry as the **first** one and add
+   a test entry, making sure U-Boot shows the menu (`menu title` + `timeout`):
 
    ```
    menu title Cubie A7A
@@ -16,19 +16,19 @@ scripts. Esta preparação é a issue do **M0** e precisa de mãos humanas uma �
    default seguro
 
    label seguro
-       # (copie aqui as linhas kernel/fdt/initrd/append da entrada original)
+       # (copy here the kernel/fdt/initrd/append lines of the original entry)
 
    label teste
        kernel /boot/teste/Image
        fdt /boot/teste/sun60i-a733-cubie-a7a.dtb
-       append root=<MESMO root= DA ENTRADA ORIGINAL> rootwait console=ttyS0,115200 earlycon
+       append root=<SAME root= AS THE ORIGINAL ENTRY> rootwait console=ttyS0,115200 earlycon
    ```
-   Confira no `serial.log` do primeiro boot se aparece `Enter choice:` e quais números o U-Boot
-   dá a cada entrada. Ajuste `SAFE_ENTRY` e `TEST_ENTRY` em `lab.conf`.
-   O nome do DTB depende da base escolhida; ajuste `DTB_NAME`.
-3. Login automático de root na serial (o lab precisa de shell sem senha **só na serial**).
-   O kernel BSP da Radxa chama a serial de **`ttyAS0`**; o kernel mainline, de **`ttyS0`**.
-   Configure as duas:
+   Check in the first boot's `serial.log` whether `Enter choice:` appears and which numbers U-Boot
+   gives each entry. Adjust `SAFE_ENTRY` and `TEST_ENTRY` in `lab.conf`.
+   The DTB name depends on the chosen base; adjust `DTB_NAME`.
+3. Automatic root login on the serial (the lab needs a passwordless shell **only on the serial**).
+   Radxa's BSP kernel calls the serial **`ttyAS0`**; the mainline kernel calls it **`ttyS0`**.
+   Configure both:
 
    ```
    for t in ttyAS0 ttyS0; do
@@ -38,33 +38,33 @@ scripts. Esta preparação é a issue do **M0** e precisa de mãos humanas uma �
      systemctl enable serial-getty@$t.service
    done
    ```
-   Confira o `console=` da entrada original para ver o nome usado pelo kernel seguro.
-4. Instale na placa: `apt install iperf3 ethtool`.
-5. Coloque a chave SSH pública da VM em `/root/.ssh/authorized_keys` da placa.
+   Check the `console=` of the original entry to see the name used by the safe kernel.
+4. Install on the board: `apt install iperf3 ethtool`.
+5. Put the VM's public SSH key in the board's `/root/.ssh/authorized_keys`.
 
-## 2. Preparar a VM
+## 2. Prepare the VM
 
 ```
 sudo apt install tio python3-serial iperf3 git build-essential bc bison flex libssl-dev \
      libelf-dev gcc-aarch64-linux-gnu device-tree-compiler python3-pip rsync
-pipx install b4      # ou: pip install --user b4
-sudo usermod -aG dialout $USER     # acesso ao /dev/ttyUSB0
-cp lab/lab.conf.example lab/lab.conf   # e ajuste
+pipx install b4      # or: pip install --user b4
+sudo usermod -aG dialout $USER     # access to /dev/ttyUSB0
+cp lab/lab.conf.example lab/lab.conf   # and adjust
 ```
 
-- Passe o adaptador USB-UART para a VM (passthrough USB do hypervisor) e confira `/dev/ttyUSB0`.
-- Deixe `iperf3 -s` rodando como serviço (`systemctl enable --now iperf3` ou unidade própria).
-- Instale o **runner self-hosted** do GitHub (Settings → Actions → Runners → New self-hosted
-  runner) com os rótulos `build` e `lab`.
-- Garanta ~30 GB livres para a árvore do kernel e a compilação.
+- Pass the USB-UART adapter to the VM (USB passthrough in the hypervisor) and check `/dev/ttyUSB0`.
+- Keep `iperf3 -s` running as a service (`systemctl enable --now iperf3` or your own unit).
+- Install the GitHub **self-hosted runner** (Settings → Actions → Runners → New self-hosted
+  runner) with the labels `build` and `lab`.
+- Ensure ~30 GB free for the kernel tree and the build.
 
-## 3. Uso
+## 3. Usage
 
 ```
-lab/power.sh cycle                       # religa a placa
-lab/run.sh out boot                      # 1 boot de teste + checagens básicas
-lab/run.sh --boots 20 out boot           # campanha de 20 boots (gate do M2)
-lab/run.sh out boot eth                  # + teste de Ethernet (M3)
+lab/power.sh cycle                       # power-cycles the board
+lab/run.sh out boot                      # 1 test boot + basic checks
+lab/run.sh --boots 20 out boot           # campaign of 20 boots (M2 gate)
+lab/run.sh out boot eth                  # + Ethernet test (M3)
 ```
 
-Os logs ficam em `logs/<data>-<sha>/` (não versionados; o workflow os anexa como artefato).
+Logs end up in `logs/<date>-<sha>/` (not versioned; the workflow attaches them as an artifact).

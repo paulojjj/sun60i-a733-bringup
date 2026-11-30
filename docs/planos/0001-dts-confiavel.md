@@ -1,84 +1,90 @@
-# Plano 0001 — DTS confiável da Cubie A7A
+# Plan 0001 — A trustworthy DTS for the Cubie A7A
 
-Issue: #22 (relacionada: #6). Criado em 30/11/2026.
+Issue: #22 (related: #6). Created 2026-11-30.
 
-## Objetivo
+## Goal
 
-Um DTS em que **cada propriedade tem fonte citada e foi conferida por duas fontes independentes**,
-ou por uma medição na placa. Nada entra no DTS sem essa conferência.
+A DTS in which **every property has a cited source and has been checked against two independent
+sources**, or against a measurement on the board. Nothing goes into the DTS without that check.
 
-Fontes aceitas (ver `docs/fontes.md`): esquema da Radxa, DT do BSP, estado do BSP em execução
-("retrato"), datasheets dos componentes, manual do A733, séries revisadas na lista e teste/medição.
+Accepted sources (see `docs/fontes.md`): Radxa schematic, BSP DT, state of the running BSP
+("snapshot"), component datasheets, A733 manual, series reviewed on the mailing list, and
+test/measurement.
 
-## Fase 0 — Ferramentas
+## Phase 0 — Tools
 
-1. `lab/retrato.sh` (só leitura): árvore carregada (`dtc -I fs /proc/device-tree`), pinctrl,
-   `clk_summary`, `regulator_summary`, GPIOs, interrupções, `iomem`, `lsusb`. Roda igual no BSP e
-   no mainline.
-2. Comparador BSP × mainline: o que difere e o que só existe em um dos lados.
-3. Tabela de rastreabilidade (`docs/achados/0009-auditoria-dts.md`): uma linha por nó/propriedade,
-   colunas fonte 1, fonte 2, datasheet, situação (ok / diverge / falta / não verificável), evidência.
-4. Biblioteca de fontes (`docs/fontes.md`): documento, revisão, origem, hash, público ou não, e o
-   que ele embasa. Documentos sob NDA ou vazados **não** entram no repositório, só a referência e
-   o hash; patches upstream não podem depender deles.
-5. Identificar os chips montados. Falta a **memória LPDDR5**: pedir foto das gravações ao humano.
+1. `lab/retrato.sh` (read-only): loaded tree (`dtc -I fs /proc/device-tree`), pinctrl,
+   `clk_summary`, `regulator_summary`, GPIOs, interrupts, `iomem`, `lsusb`. Runs the same on the BSP
+   and on mainline.
+2. BSP × mainline comparator: what differs and what exists on only one side.
+3. Traceability table (`docs/achados/0009-auditoria-dts.md`): one row per node/property, with
+   columns source 1, source 2, datasheet, status (ok / differs / missing / not verifiable), evidence.
+4. Source library (`docs/fontes.md`): document, revision, origin, hash, public or not, and what it
+   supports. Documents under NDA or leaked **do not** go into the repository, only the reference and
+   the hash; upstream patches must not depend on them.
+5. Identify the assembled chips. The **LPDDR5 memory** is missing: ask the human for a photo of the
+   markings.
 
-## Fase 1 — Auditoria do DTS atual
+## Phase 1 — Audit of the current DTS
 
-- Antes: o pesquisador confere se a v7 do Enzo saiu e o que corrige.
-- Ordem: alimentação (reguladores, `vcc-*-supply`) → pinos e GPIOs → clocks → periféricos.
-- Regra: valor elétrico (tensão, tempo, atraso) só fica "ok" dentro da faixa do datasheet.
-  Datasheet discordando do BSP/esquema vira divergência a investigar, não vence sozinho.
+- First: the researcher checks whether Enzo's v7 has been posted and what it fixes.
+- Order: power (regulators, `vcc-*-supply`) → pins and GPIOs → clocks → peripherals.
+- Rule: an electrical value (voltage, timing, delay) is only "ok" within the datasheet range.
+  A datasheet that disagrees with the BSP/schematic becomes a discrepancy to investigate; it does
+  not win on its own.
 
-## Fase 2 — Correções conhecidas
+## Phase 2 — Known fixes
 
-| Item | Ação | Gate humano |
+| Item | Action | Human gate |
 |---|---|---|
-| vcc-pk-supply (ALDO1 3,3 V; esquema diz BLDO1 1,8 V) | Adotar a v7 do Enzo | Não, se só trocar a série |
-| eldo1 (DTS 0,9 V; boot0 1,075 V) | Datasheet da LPDDR5 primeiro; depois teste com `memtester` | **Sim** (tensão) |
-| Divergências da Fase 1 | Uma issue por divergência | Regulador/tensão: sim |
+| vcc-pk-supply (ALDO1 3.3 V; schematic says BLDO1 1.8 V) | Adopt Enzo's v7 | No, if it only swaps the series |
+| eldo1 (DTS 0.9 V; boot0 1.075 V) | LPDDR5 datasheet first; then test with `memtester` | **Yes** (voltage) |
+| Phase 1 discrepancies | One issue per discrepancy | Regulator/voltage: yes |
 
-Hipótese a confirmar no datasheet (não é fato): no padrão LPDDR5, VDD2H ≈ 1,05 V e VDD2L ≈ 0,9 V,
-e algumas memórias permitem ligar VDD2L ao VDD2H — o que explicaria os 1,075 V do boot0.
+Hypothesis to confirm in the datasheet (not a fact): in the LPDDR5 standard, VDD2H ≈ 1.05 V and
+VDD2L ≈ 0.9 V, and some memories allow tying VDD2L to VDD2H — which would explain the 1.075 V of
+boot0.
 
-## Fase 3 — Adições, por prioridade
+## Phase 3 — Additions, by priority
 
-1. Wi-Fi: PM0 (chave de alimentação) e PM1 (WL-REG-ON) no padrão do mainline (regulador fixo +
-   sequência de energia). Fontes: esquema V1.10, DT do BSP, achado 0008. **Gate humano.**
-2. PCIe/NVMe: série do Alastair D'Silva (M5).
-3. Extras que o esquema mostrar (LEDs, botões, sensores): levantar e o humano escolhe.
-4. Frequência da CPU (tabela de frequência/tensão). **Gate humano.**
+1. Wi-Fi: PM0 (power switch) and PM1 (WL-REG-ON) following the mainline pattern (fixed regulator +
+   power sequence). Sources: schematic V1.10, BSP DT, finding 0008. **Human gate.**
+2. PCIe/NVMe: Alastair D'Silva's series (M5).
+3. Extras that the schematic shows (LEDs, buttons, sensors): list them and the human chooses.
+4. CPU frequency (frequency/voltage table). **Human gate.**
 
-Entrada de cada item: esquema + BSP de acordo, teste na placa, `dtbs_check` sem aviso novo.
+Entry criteria for each item: schematic + BSP agree, test on the board, `dtbs_check` with no new
+warnings.
 
-## Fase 4 — Revisão do bring-up com o DTS novo
+## Phase 4 — Review of the bring-up with the new DTS
 
-Pedido do humano (30/11/2026): muitos ajustes do lab foram feitos quando o DTS ainda tinha
-lacunas. Com o DTS completo, cada um deve ser **retestado sem o ajuste**: fica o que ainda for
-necessário (com o motivo), e sai o resto.
+Request from the human (2026-11-30): many lab workarounds were made when the DTS still had gaps.
+With the complete DTS, each one must be **retested without the workaround**: what is still needed
+stays (with the reason), and the rest goes.
 
-| ajuste | onde | por que existe | como saber se ainda é preciso |
+| workaround | where | why it exists | how to tell if it is still needed |
 |---|---|---|---|
-| `USB3P1_BGR = 0x00030010` e soft reset host-only do DWC3 | hacks LAB em `core.c` (`../wt/wifi-k`) | sem eles o DWC3 não subia ("not a DesignWare") ou o xHCI travava no HCRST | rebasear sobre a série USB 3 do Alastair; tirar um hack de cada vez |
-| Driver do Combo PHY do Armbian (`..._LAB`) | `../wt/wifi-k` | pipe clock do USB 3 | trocar pelo driver da série do Alastair |
-| Wi-Fi dependente do DWC3 | DTS LAB | o hub (e o Wi-Fi atrás dele) fica no par USB2 do DWC3 | ver se EHCI/OHCI + VBUS (patch da Fase 3) bastam para o hub e o Wi-Fi, sem o DWC3 |
-| Kernel KASAN | `/boot/teste` | diagnóstico da corrupção (achado 0008) | voltar ao kernel normal; a causa era RF |
-| `0006-LAB-ONLY` eldo1 1,075 V | `patches/` | DTS do Andre usa 0,9 V | resposta da Radxa (rascunho 0001) |
-| Entradas `mem=`, `slub_debug`, `eldo09` no extlinux | placa | testes da corrupção | remover as que não servirem mais |
-| `lab,dma-32bit` | kernel #11 | hipótese descartada | remover |
-| Watchdog do systemd (`RuntimeWatchdogSec=15`) | `prep-placa.sh` | M0 | conferir com o nó do watchdog no DTS |
+| `USB3P1_BGR = 0x00030010` and host-only soft reset of the DWC3 | LAB hacks in `core.c` (`../wt/wifi-k`) | without them the DWC3 did not come up ("not a DesignWare") or the xHCI hung at HCRST | rebase onto Alastair's USB 3 series; remove one hack at a time |
+| Armbian's Combo PHY driver (`..._LAB`) | `../wt/wifi-k` | USB 3 pipe clock | replace with the driver from Alastair's series |
+| Wi-Fi depends on the DWC3 | LAB DTS | the hub (and the Wi-Fi behind it) sits on the DWC3's USB2 pair | check whether EHCI/OHCI + VBUS (the Phase 3 patch) are enough for the hub and Wi-Fi, without the DWC3 |
+| KASAN kernel | `/boot/teste` | diagnosing the corruption (finding 0008) | go back to the normal kernel; the cause was RF |
+| `0006-LAB-ONLY` eldo1 1.075 V | `patches/` | Andre's DTS uses 0.9 V | Radxa's reply (draft 0001) |
+| `mem=`, `slub_debug`, `eldo09` entries in extlinux | board | corruption tests | remove the ones that are no longer useful |
+| `lab,dma-32bit` | kernel #11 | hypothesis discarded | remove |
+| systemd watchdog (`RuntimeWatchdogSec=15`) | `prep-placa.sh` | M0 | check against the watchdog node in the DTS |
 
-Saída: achado com a tabela "antes × depois" e a lista dos ajustes que viram patch ou somem.
+Output: a finding with the "before × after" table and the list of workarounds that become patches
+or go away.
 
-## Fase 5 — Validação
+## Phase 5 — Validation
 
-`dtbs_check` e `checkpatch --strict` limpos; regressão no lab (boot, serial, Ethernet, USB,
-Wi-Fi) a cada mudança; retrato mainline × BSP sem diferença inexplicada; revisão do gerente.
+`dtbs_check` and `checkpatch --strict` clean; lab regression (boot, serial, Ethernet, USB, Wi-Fi)
+on every change; mainline × BSP snapshot with no unexplained difference; manager review.
 
-## Fase 6 — Comunidade
+## Phase 6 — Community
 
-Rascunhos (papel upstream) para Enzo/Andre: divergências (eldo1, Wi-Fi) e patches das adições.
-Envio só pelo humano.
+Drafts (upstream role) for Enzo/Andre: discrepancies (eldo1, Wi-Fi) and patches for the additions.
+Sent only by the human.
 
-Ordem combinada (30/11/2026): a revisão humana dos patches (VBUS, watchdog, THS…) e o relato
-à Radxa ficam para o fim do DTS, nesta fase.
+Agreed order (2026-11-30): the human review of the patches (VBUS, watchdog, THS…) and the report
+to Radxa are left for the end of the DTS work, in this phase.

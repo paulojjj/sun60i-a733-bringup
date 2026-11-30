@@ -1,603 +1,602 @@
-# 0008 — Wi-Fi AIC8800D80 (USB) no kernel BSP: o driver congela a placa
+# 0008 — Wi-Fi AIC8800D80 (USB) on the BSP kernel: the driver freezes the board
 
-Issue #21. Data: 29/11/2026, 23:15–23:42 (UTC-3). Kernel: BSP Radxa `5.15.147-10-a733`.
-Driver: DKMS da imagem Radxa (`/lib/modules/5.15.147-10-a733/updates/dkms/aic*_usb.ko.xz`).
-Comando: `ENTRY=3 lab/run-seguro.sh wifi-bsp 1500` (script `lab/testes/wifi-bsp.sh`).
-Log completo (fora do repo): `logs/20261129-231555-seguro-wifi-bsp/`. Trecho da serial:
+Issue #21. Date: 2026-11-29, 23:15–23:42 (UTC-3). Kernel: Radxa BSP `5.15.147-10-a733`.
+Driver: DKMS from the Radxa image (`/lib/modules/5.15.147-10-a733/updates/dkms/aic*_usb.ko.xz`).
+Command: `ENTRY=3 lab/run-seguro.sh wifi-bsp 1500` (script `lab/testes/wifi-bsp.sh`).
+Full log (outside the repo): `logs/20261129-231555-seguro-wifi-bsp/`. Serial excerpt:
 `0008-wifi-bsp/serial-teste.txt`.
 
-## Como foi testado
+## How it was tested
 
-- Entrada 3 "wifi" no extlinux (`lab/prep-wifi-entry.sh`). É a "seguro" sem
-  `module_blacklist=aic8800_fdrv,aic_load_fw,aic_btusb`. O `/etc/modprobe.d/lab-sem-aic8800.conf`
-  continua bloqueando a carga automática, então só carrega o que o script pede com `insmod`.
-- Um módulo de cada vez, com 15 s de espera e o dmesg capturado depois de cada um. O Bluetooth
-  (`aic_btusb_usb`) **não** foi carregado.
-- Backup da raiz antes do teste: `~/a733-backup/20261129-230038/raiz.tar.gz` (1,8 GB, `gzip -t` ok).
+- Entry 3 "wifi" in extlinux (`lab/prep-wifi-entry.sh`). It is "seguro" without
+  `module_blacklist=aic8800_fdrv,aic_load_fw,aic_btusb`. `/etc/modprobe.d/lab-sem-aic8800.conf`
+  still blocks automatic loading, so only what the script asks for with `insmod` gets loaded.
+- One module at a time, with a 15 s wait and the dmesg captured after each one. Bluetooth
+  (`aic_btusb_usb`) was **not** loaded.
+- Backup of the root before the test: `~/a733-backup/20261129-230038/raiz.tar.gz` (1.8 GB, `gzip -t` ok).
 
-## Resultado
+## Result
 
-| Etapa | Resultado |
+| Step | Result |
 |---|---|
-| Chip no USB antes do driver | `a69c:8d80 aicsemi AIC Wlan` (modo carregador) |
-| `aic_load_fw_usb` | ok: identifica **AIC8800D80**, envia o firmware de `/lib/firmware/aic8800_fw/USB/aic8800D80/` (`fmacfw_8800d80_u02.bin`, `rd_version_val=06090101`); o chip se reconecta como `a69c:8d81 AICSemi AIC 8800D80`. Os "probe ... failed with error -1" no 8d81 são do próprio carregador, que só atende o 8d80. |
-| `aic8800_fdrv_usb` | `insmod` rc=0, `ieee80211 phy0` registrado ("PERMISSIVE CUSTOM REGULATORY RULES") e, a seguir, **congelamento total** em menos de 15 s |
-| Scan / conexão / vazão | não chegaram a rodar |
+| Chip on USB before the driver | `a69c:8d80 aicsemi AIC Wlan` (charger mode) |
+| `aic_load_fw_usb` | ok: identifies **AIC8800D80**, sends the firmware from `/lib/firmware/aic8800_fw/USB/aic8800D80/` (`fmacfw_8800d80_u02.bin`, `rd_version_val=06090101`); the chip reconnects as `a69c:8d81 AICSemi AIC 8800D80`. The "probe ... failed with error -1" messages on 8d81 come from the loader itself, which only serves 8d80. |
+| `aic8800_fdrv_usb` | `insmod` rc=0, `ieee80211 phy0` registered ("PERMISSIVE CUSTOM REGULATORY RULES") and then **total freeze** in under 15 s |
+| Scan / connection / throughput | never got to run |
 
-Depois do registro do `phy0` (52,3 s) a serial não mostra **mais nada**: nem oops, nem panic, nem
-saída do script. A placa para de responder ao ping, e o `panic=10` não a reinicia, o que indica
-travamento sem panic. O journal do boot não chegou ao disco. A placa só voltou com o corte de
-energia (`run-seguro.sh`, 23:41). Depois disso, no seguro: nenhum erro de ext4 e o extlinux.conf íntegro.
+After `phy0` was registered (52.3 s) the serial shows **nothing more**: no oops, no panic, no
+script output. The board stops answering ping, and `panic=10` does not reboot it, which indicates
+a hang without a panic. The boot journal never reached the disk. The board only came back with a power
+cut (`run-seguro.sh`, 23:41). Afterwards, on the safe kernel: no ext4 errors and extlinux.conf intact.
 
-## Conclusão
+## Conclusion
 
-- O hardware responde: o chip enumera, recebe o firmware e reinicia no modo Wi-Fi.
-- O travamento é do **driver Wi-Fi da Radxa (`aic8800_fdrv`) no próprio kernel do fabricante**. Ele
-  se repete sem o Bluetooth e sem a interface gráfica, o que confirma a hipótese do achado 0003.
-  Portar esse driver para o mainline do jeito que está não resolve.
-- Não se sabe ainda **o que** dentro do fdrv trava: inicialização do rádio, IRQ/URB do USB, ou
-  algo que o userspace dispara ao ver o `wlan0` (NetworkManager/udev). Próximos testes possíveis:
-  carregar com o NetworkManager parado; parâmetros do módulo (`modinfo`); kernel com
-  `softlockup_panic`/`hung_task_panic` e `sysrq` pela serial para tirar um backtrace.
+- The hardware responds: the chip enumerates, receives the firmware and restarts in Wi-Fi mode.
+- The freeze is caused by the **Radxa Wi-Fi driver (`aic8800_fdrv`) on the vendor's own kernel**. It
+  repeats without Bluetooth and without the graphical interface, which confirms the hypothesis of finding 0003.
+  Porting this driver to mainline as it is does not solve it.
+- It is not yet known **what** inside fdrv hangs: radio initialization, USB IRQ/URB, or
+  something that userspace triggers on seeing `wlan0` (NetworkManager/udev). Possible next tests:
+  load with NetworkManager stopped; module parameters (`modinfo`); a kernel with
+  `softlockup_panic`/`hung_task_panic` and `sysrq` over the serial to get a backtrace.
 
-## Armadilha encontrada
+## Pitfall found
 
-O corte de energia logo depois de editar o `/boot/extlinux/extlinux.conf` fez o U-Boot ler a versão
-antiga: ele lê o ext4 sem reaplicar o journal. O `run-seguro.sh` agora faz `sync` na placa antes de
-cada corte, e o `prep-wifi-entry.sh` também faz `sync` no fim.
+Cutting power right after editing `/boot/extlinux/extlinux.conf` made U-Boot read the old
+version: it reads ext4 without replaying the journal. `run-seguro.sh` now runs `sync` on the board before
+every cut, and `prep-wifi-entry.sh` also runs `sync` at the end.
 
-## Pesquisa (29/11/2026, 23h50)
+## Research (2026-11-29, 23:50)
 
-- **Versão instalada na placa:** `aic8800-usb-dkms` e `aic8800-firmware` `4.0+git20250410.b99ca8b6-2`
-  (abril de 2025; módulo `version 6.4.3.0`). Isso vem da imagem Radxa.
-- **Versão mais nova da Radxa:** `5.0+git20260123.5f7be68d-11`, publicada em 09/11/2026
-  (https://github.com/radxa-pkg/aic8800/releases). Commits relevantes desde a instalada:
-  "fix: avoid usb reboot hang after suspend" (PR #95, jul/2026); "usb: fix set_monitor_channel
-  guard for 6.12.101+"; "fixing building on kernel 7.4" (e31c031, nov/2026). Nenhum fala de
-  congelamento ao carregar o fdrv. O PR #113 (rascunho) recupera firmware USB que para de
-  responder, mas só para as variantes DC/DW.
-- **Mainline:** não há driver AIC8800 USB no kernel. O único esforço conhecido é um RFC de driver
-  **SDIO** na linux-wireless (jul/2026), sem merge. Drivers da comunidade para o D80 USB:
-  shenmintao/aic8800d80 e forks (por exemplo Xanderful/aic8800d80, para kernel 6.15+).
-- O fórum do Armbian (tópico da Cubie A7A) bloqueia acesso automático (HTTP 403) e não foi lido.
-- **Próximo teste:** instalar a versão `5.0+git20260123-11` (script `lab/instala-aic8800.sh`) e
-  repetir o `wifi-bsp`. Como ela já compila no 7.4, também serve de ponto de partida para o mainline.
+- **Version installed on the board:** `aic8800-usb-dkms` and `aic8800-firmware` `4.0+git20250410.b99ca8b6-2`
+  (April 2025; module `version 6.4.3.0`). This comes from the Radxa image.
+- **Newest Radxa version:** `5.0+git20260123.5f7be68d-11`, published on 2026-11-09
+  (https://github.com/radxa-pkg/aic8800/releases). Relevant commits since the installed one:
+  "fix: avoid usb reboot hang after suspend" (PR #95, Jul 2026); "usb: fix set_monitor_channel
+  guard for 6.12.101+"; "fixing building on kernel 7.4" (e31c031, Nov 2026). None mentions a
+  freeze when loading fdrv. PR #113 (draft) recovers USB firmware that stops
+  responding, but only for the DC/DW variants.
+- **Mainline:** there is no AIC8800 USB driver in the kernel. The only known effort is an RFC for an
+  **SDIO** driver on linux-wireless (Jul 2026), not merged. Community drivers for the D80 USB:
+  shenmintao/aic8800d80 and forks (for example Xanderful/aic8800d80, for kernel 6.15+).
+- The Armbian forum (Cubie A7A topic) blocks automated access (HTTP 403) and was not read.
+- **Next test:** install version `5.0+git20260123-11` (script `lab/instala-aic8800.sh`) and
+  repeat `wifi-bsp`. Since it already builds on 7.4, it also serves as a starting point for mainline.
 
-## Driver 5.0+git20260123-11 (30/11/2026, 00:05–00:22)
+## Driver 5.0+git20260123-11 (2026-11-30, 00:05–00:22)
 
-Instalado com `lab/instala-aic8800.sh` (DKMS na placa; `srcversion` AAA9AA416FE052C8DC1FFA7, antes
-CB3B06D69242056CD68DC72). Quatro rodadas de `ENTRY=3 lab/run-seguro.sh wifi-bsp`:
+Installed with `lab/instala-aic8800.sh` (DKMS on the board; `srcversion` AAA9AA416FE052C8DC1FFA7, previously
+CB3B06D69242056CD68DC72). Four rounds of `ENTRY=3 lab/run-seguro.sh wifi-bsp`:
 
-| Rodada (log) | NetworkManager | Até onde foi | Fim |
+| Round (log) | NetworkManager | How far it got | End |
 |---|---|---|---|
-| 000547 | ligado | wlan0, scan (24 redes), conexão em 5,7 GHz HE 80 MHz (rx 360 / tx 144 Mbit/s, −57 dBm), **download 94 Mbit/s** | parada durante o iperf; o vigia acusou travamento, mas a rota para a VM pela wlan0 quebrava o ping (pode ter sido falso positivo) |
-| 001059 | ligado | wlan0, scan | conexão FAIL: corrida com o perfil salvo do NM (corrigido); **sem travar** |
-| 001403 | ligado | `phy0` registrado | **congelou ~1 s depois do insmod**, sem oops (batimento parado) |
-| 001743 | **parado** | wlan0, scan, início da conexão (wpa_supplicant) | **oops + panic aos 76 s** (`0008-wifi-bsp/oops-v5-sem-nm.txt`) |
+| 000547 | on | wlan0, scan (24 networks), connection on 5.7 GHz HE 80 MHz (rx 360 / tx 144 Mbit/s, −57 dBm), **download 94 Mbit/s** | stopped during iperf; the watchdog reported a hang, but the route to the VM via wlan0 broke the ping (may have been a false positive) |
+| 001059 | on | wlan0, scan | connection FAIL: race with the saved NM profile (fixed); **no hang** |
+| 001403 | on | `phy0` registered | **froze ~1 s after insmod**, no oops (heartbeat stopped) |
+| 001743 | **stopped** | wlan0, scan, start of connection (wpa_supplicant) | **oops + panic at 76 s** (`0008-wifi-bsp/oops-v5-sem-nm.txt`) |
 
-O driver novo **funciona** quando não trava, mas o travamento continua, de forma intermitente. Parar
-o NetworkManager não resolve.
+The new driver **works** when it does not hang, but the hang persists, intermittently. Stopping
+NetworkManager does not fix it.
 
-### O oops (rodada 001743)
+### The oops (round 001743)
 
-- CPU 3 em idle, IPI de broadcast do timer: `ipi_handler → tick_receive_broadcast →` chamada para
+- CPU 3 in idle, timer broadcast IPI: `ipi_handler → tick_receive_broadcast →` call to
   `pc = 0xfffa800008105f00`, "address between user and kernel address ranges", IABT.
-- O endereço válido seria `0xffff800008105f00` (uma função do kernel). Diferença: o byte 6 passou de
-  `ff` para `fa`, ou seja, **dois bits zerados** (bits 48 e 50) num ponteiro de função
-  (`clock_event_device->event_handler`). É corrupção de memória, longe do driver, como as panics do
-  M0 (achado 0003) no caminho do mmc.
-- Hipóteses ainda abertas: (a) o driver escreve fora do que é dele (por exemplo limpa bits de flag
-  num endereço já liberado); (b) instabilidade elétrica quando o rádio opera. O padrão "bits
-  zerados" é compatível com (a), mas isso não prova nada.
-- O kernel BSP tem `CONFIG_KASAN_HW_TAGS=y`, que precisa de MTE, e os Cortex-A76/A55 do A733 não
-  têm MTE. Não há KFENCE nem SLUB_DEBUG. Ele **não serve** para achar quem corrompe. Um kernel
-  mainline compilado por nós com `KASAN_GENERIC` serviria, depois do USB (série do Alastair) e do
-  driver 5.0, que já compila no 7.4.
+- The valid address would be `0xffff800008105f00` (a kernel function). Difference: byte 6 went from
+  `ff` to `fa`, i.e. **two bits cleared** (bits 48 and 50) in a function pointer
+  (`clock_event_device->event_handler`). It is memory corruption, far from the driver, like the M0
+  panics (finding 0003) in the mmc path.
+- Hypotheses still open: (a) the driver writes outside what is its own (for example clearing flag bits
+  at an already freed address); (b) electrical instability when the radio operates. The "cleared
+  bits" pattern is compatible with (a), but that proves nothing.
+- The BSP kernel has `CONFIG_KASAN_HW_TAGS=y`, which needs MTE, and the A733's Cortex-A76/A55 have no
+  MTE. There is no KFENCE nor SLUB_DEBUG. It is **no use** for finding who corrupts. A
+  mainline kernel built by us with `KASAN_GENERIC` would work, after USB (Alastair's series) and
+  the 5.0 driver, which already builds on 7.4.
 
-### Ferramentas novas
-- Batimento na serial a cada 20 s durante os testes (`run.sh`, `run-seguro.sh`). O vigia só acusa
-  travamento se nem o batimento aparecer.
-- `wifi-bsp.sh`: `WIFI_SEM_NM=1` (para o NetworkManager), `WIFI_PARAMS` (parâmetros do fdrv),
-  `WIFI_MODO=ocioso` (driver carregado, rádio parado). Remove o perfil salvo do NM no início e no
-  fim, para não deixar a senha na placa.
+### New tools
+- Serial heartbeat every 20 s during the tests (`run.sh`, `run-seguro.sh`). The watchdog only reports a
+  hang if not even the heartbeat shows up.
+- `wifi-bsp.sh`: `WIFI_SEM_NM=1` (stops NetworkManager), `WIFI_PARAMS` (fdrv parameters),
+  `WIFI_MODO=ocioso` (driver loaded, radio stopped). It removes the saved NM profile at the start and at the
+  end, so as not to leave the password on the board.
 
-## Isolando o gatilho (30/11/2026, 00:22–00:52; driver 5.0, NetworkManager parado)
+## Isolating the trigger (2026-11-30, 00:22–00:52; driver 5.0, NetworkManager stopped)
 
-| Modo (`WIFI_MODO`) | O que o rádio faz | Resultado (log) |
+| Mode (`WIFI_MODO`) | What the radio does | Result (log) |
 |---|---|---|
-| `ocioso` | driver carregado, `wlan0` DOWN | **estável 600 s** (002214) |
-| `up` | `wlan0` UP, sem scan nem conexão | **estável 600 s** (003451) |
-| `scan` | `iw scan` a cada 10 s | **reset espontâneo** entre 113 e 133 s (004709) |
-| (completo, rodada 001743) | scan + início da conexão | oops por ponteiro corrompido aos 76 s |
+| `ocioso` | driver loaded, `wlan0` DOWN | **stable for 600 s** (002214) |
+| `up` | `wlan0` UP, no scan or connection | **stable for 600 s** (003451) |
+| `scan` | `iw scan` every 10 s | **spontaneous reset** between 113 and 133 s (004709) |
+| (full, round 001743) | scan + start of connection | oops from a corrupted pointer at 76 s |
 
-- Com o rádio parado ou só ligado, nada acontece em 10 min. **O problema começa quando o rádio
-  opera** (scan, conexão, tráfego). É uma rodada por modo, então serve de indício, não de estatística.
-- O reset da rodada `scan` foi **sem nenhuma mensagem do kernel**: o último batimento é de 113,7 s e
-  em seguida vem `HELLO! BOOT0 is starting!`. Não foi panic, que apareceria na serial com
-  `loglevel=4`. Foi um reset de hardware: watchdog do SoC ou PMIC. O motivo não fica registrado no
-  dmesg do BSP. O systemd não usa o watchdog (`RuntimeWatchdogSec` comentado), e não foi possível
-  ver se `/dev/watchdog0` estava armado.
-- No reset a quente, o BOOT0 não conseguiu iniciar o cartão ("Card did not respond to voltage
-  select", "Loading boot-pkg fail"). Isso é compatível com um cartão que continua em 1,8 V UHS
-  porque não foi desligado. O vigia religou pela tomada e tudo voltou ao normal.
-- Quadro geral: corrupção de memória (oops com 2 bits zerados), congelamentos sem mensagem e um reset
-  de hardware, todos **só com o rádio em operação**. As duas hipóteses continuam: (a) bug do driver
-  no caminho de RX/TX (escrita fora do buffer, DMA) e (b) problema elétrico quando o rádio opera. A
-  linha dcdc1 de 3,3 V alimenta "vcc-wifi-hub-pci-gpio-led" (tabela do achado 0006). O reset de
-  hardware pesa um pouco a favor de (b), mas nada aqui separa as duas.
+- With the radio stopped or merely on, nothing happens in 10 min. **The problem starts when the radio
+  operates** (scan, connection, traffic). It is one round per mode, so it is an indication, not statistics.
+- The reset in the `scan` round came **with no kernel message at all**: the last heartbeat is at 113.7 s and
+  then comes `HELLO! BOOT0 is starting!`. It was not a panic, which would have appeared on the serial with
+  `loglevel=4`. It was a hardware reset: SoC watchdog or PMIC. The reason is not recorded in the
+  BSP dmesg. systemd does not use the watchdog (`RuntimeWatchdogSec` commented out), and it was not possible to
+  see whether `/dev/watchdog0` was armed.
+- On the warm reset, BOOT0 could not initialize the card ("Card did not respond to voltage
+  select", "Loading boot-pkg fail"). This is compatible with a card that stays at 1.8 V UHS
+  because it was not powered off. The watchdog power-cycled via the outlet and everything went back to normal.
+- Overall picture: memory corruption (oops with 2 bits cleared), silent freezes and a hardware
+  reset, all **only with the radio operating**. Both hypotheses remain: (a) a driver bug
+  in the RX/TX path (write outside the buffer, DMA) and (b) an electrical problem when the radio operates. The
+  3.3 V dcdc1 line feeds "vcc-wifi-hub-pci-gpio-led" (table in finding 0006). The hardware
+  reset weighs slightly in favor of (b), but nothing here separates the two.
 
-## Próximos passos possíveis
+## Possible next steps
 
-1. **Software:** kernel mainline nosso com `KASAN_GENERIC`, mais a série USB do Alastair e o driver
-   5.0 (que compila no 7.4). O KASAN mostra quem escreve fora. Gate: portar ou compilar o driver
-   fora da árvore.
-2. **Elétrico:** medir a dcdc1 (3,3 V Wi-Fi/hub) com osciloscópio durante o scan, e ler os
-   registradores de motivo de desligamento/reset do AXP318W (pedem datasheet; nada de inventar
-   endereço). Mexer em tensão é gate.
-3. Relatar no radxa-pkg/aic8800 com o oops (público, então é gate e fica como rascunho).
+1. **Software:** our own mainline kernel with `KASAN_GENERIC`, plus Alastair's USB series and the 5.0
+   driver (which builds on 7.4). KASAN shows who writes out of bounds. Gate: port or build the driver
+   out of tree.
+2. **Electrical:** measure dcdc1 (3.3 V Wi-Fi/hub) with an oscilloscope during the scan, and read the
+   AXP318W power-off/reset reason registers (they need the datasheet; no inventing
+   addresses). Touching voltage is a gate.
+3. Report to radxa-pkg/aic8800 with the oops (public, so it is a gate and stays as a draft).
 
-## Mainline com KASAN (decisão 0005; 30/11/2026, 01:10–02:25)
+## Mainline with KASAN (decision 0005; 2026-11-30, 01:10–02:25)
 
-- Kernel `7.4.0-rc1-a733bringup-kasan+` (worktree `../wt/wifi-k`, patches em
-  `patches-lab/wifi-kasan/`). O driver aic8800 5.0 **compila de primeira** contra ele, fora da
-  árvore. A Image tem 81 MB (KASAN) e o U-Boot a carrega sem problema.
-- **O USB não sobe:** `dwc3-generic-plat 6a00000.usb: this is not a DesignWare USB3 DRD Core` e
-  `-ENODEV`. O DWC3 lê errado o próprio registrador de ID.
-- O diagnóstico só de leitura (`lab/testes/usb-diag.sh`, log `*-seguro-usb-diag`) mostrou:
-  - genpd **USB2 on** e PCIE on;
-  - os gates `bus-msi-lite0/1/2` **desligados**. No BSP, msi-lite1/2 ficam ligados com consumidores.
-- Pôr `CLK_BUS_MSI_LITE1/2` nos clocks do DWC3 **não resolveu** (2ª rodada, mesmo erro).
-- O clock do PCK-600 confere: o BSP usa `r-ppu`, que é o `bus-r-ppu` do mainline.
-- Diferença que sobra em relação à placa onde o Alastair validou (OrangePi 4 Pro): lá o
-  **combophy0 fica habilitado em modo USB 3** (patch 7/11, que não aplica sobre a série de PCIe
-  que temos), com um regulador SerDes de 1,8 V. Hipótese: o DWC3 do A733 depende do SerDes ou do
-  Combo PHY para responder. Não confirmado.
-- Busca pela árvore do Alastair (30/11, 02:40): **não encontrada**. O patch 7/11 espera
-  `phy-sun60i-combophy.c` no blob `ed7a0d432ae2`, mas a série de PCIe publicada traz outro, ou
-  seja, ele usou uma revisão não publicada. O repositório jonas5/orangepi-4pro-armbian usa outra
-  implementação (derivada do BSP, 7.1.5) e não dá para combinar.
-- Teste da dependência do SerDes (30/11, 02:50): clocks `SERDES_PHY/AHB_SERDES/MBUS_SERDES/
-  HOSC_SERDES0` e reset `RST_BUS_SERDES` no nó do DWC3, ligados antes da verificação do ID
-  (`dwc3_core_probe`: deassert → clocks → `dwc3_core_is_valid`). **O mesmo erro.** Fica
-  descartado que o problema seja só falta de clock/reset do SerDes. A mudança foi desfeita.
-- Suspeita que sobra: o pré-requisito **"A733 PCK-600 power domain fix"** do Alastair, que não foi
-  publicado (só aparece como prerequisite-patch-id). O genpd mostra USB2 "on" (estado de
-  software), mas o domínio pode não estar ligado de fato no hardware.
+- Kernel `7.4.0-rc1-a733bringup-kasan+` (worktree `../wt/wifi-k`, patches in
+  `patches-lab/wifi-kasan/`). The aic8800 5.0 driver **builds first try** against it, out of
+  tree. The Image is 81 MB (KASAN) and U-Boot loads it without problems.
+- **USB does not come up:** `dwc3-generic-plat 6a00000.usb: this is not a DesignWare USB3 DRD Core` and
+  `-ENODEV`. DWC3 misreads its own ID register.
+- The read-only diagnostic (`lab/testes/usb-diag.sh`, log `*-seguro-usb-diag`) showed:
+  - genpd **USB2 on** and PCIE on;
+  - the `bus-msi-lite0/1/2` gates **off**. On the BSP, msi-lite1/2 are on with consumers.
+- Putting `CLK_BUS_MSI_LITE1/2` in the DWC3 clocks **did not fix it** (2nd round, same error).
+- The PCK-600 clock checks out: the BSP uses `r-ppu`, which is mainline's `bus-r-ppu`.
+- Remaining difference from the board where Alastair validated (OrangePi 4 Pro): there the
+  **combophy0 is enabled in USB 3 mode** (patch 7/11, which does not apply on top of the PCIe series
+  we have), with a 1.8 V SerDes regulator. Hypothesis: the A733's DWC3 depends on the SerDes or on the
+  Combo PHY to respond. Not confirmed.
+- Search for Alastair's tree (2026-11-30, 02:40): **not found**. Patch 7/11 expects
+  `phy-sun60i-combophy.c` in blob `ed7a0d432ae2`, but the published PCIe series ships a different one, i.e.
+  he used an unpublished revision. The jonas5/orangepi-4pro-armbian repository uses another
+  implementation (derived from the BSP, 7.1.5) and the two cannot be combined.
+- SerDes dependency test (2026-11-30, 02:50): clocks `SERDES_PHY/AHB_SERDES/MBUS_SERDES/
+  HOSC_SERDES0` and reset `RST_BUS_SERDES` in the DWC3 node, enabled before the ID check
+  (`dwc3_core_probe`: deassert → clocks → `dwc3_core_is_valid`). **The same error.** It is ruled
+  out that the problem is just a missing SerDes clock/reset. The change was reverted.
+- Remaining suspicion: Alastair's prerequisite **"A733 PCK-600 power domain fix"**, which was not
+  published (it only appears as a prerequisite-patch-id). genpd shows USB2 "on" (software
+  state), but the domain may not actually be powered on in hardware.
 
-## Comparação com o BSP (30/11/2026, 03:00–03:30)
+## Comparison with the BSP (2026-11-30, 03:00–03:30)
 
-Fontes: `radxa/allwinner-bsp` (`drivers/pm_domain/pck600_domains.c`, `drivers/usb/dwc3/dwc3-sunxi-plat.c`,
+Sources: `radxa/allwinner-bsp` (`drivers/pm_domain/pck600_domains.c`, `drivers/usb/dwc3/dwc3-sunxi-plat.c`,
 `phy-sunxi-plat.c`, `drivers/clk/sunxi-ng/ccu-sun60iw2.c`, `include/dt-bindings/{clock,reset}/sun60iw2-ccu.h`)
-e NetBSD `sys/arch/arm/sunxi/sun60i_a733_ppu.c`.
+and NetBSD `sys/arch/arm/sunxi/sun60i_a733_ppu.c`.
 
-| Item | BSP | Mainline (nosso) | Igual? |
+| Item | BSP | Mainline (ours) | Same? |
 |---|---|---|---|
-| PCK-600: ligar o domínio | escreve 0x8 em `id<<12 + 0x0`, espera em `+0x8` | idem; erro seria registrado e não houve | sim (NetBSD também) |
-| Clock do PCK-600 | `r-ppu` | `CLK_BUS_R_PPU` | sim |
-| Clocks do nó `snps,dwc3` | `USB2_MF` (bus), `USB2_U2_REF` (ref), `USB2_SUSPEND` | os 3 e mais: bus-usb2, ahb-usb-sys, u3-utmi, u2-pipe, usb2-sys, msi-lite1/2, usb01-ref (teste) | sim (superconjunto) |
-| Reset do DWC3 | `RST_USB_2` = `0x135c` bit 16 | `RST_BUS_USB2` = `0x135c` bit 16 | sim |
-| Glue (`dwc3-sunxi-plat`) antes do core | libera resets, liga clocks, cria o filho; nenhum registrador | generic-plat faz o mesmo | sim |
-| Probe do PHY USB2 | não escreve registradores (só no init) | idem | sim |
+| PCK-600: power on the domain | writes 0x8 to `id<<12 + 0x0`, waits on `+0x8` | same; an error would be logged and there was none | yes (NetBSD too) |
+| PCK-600 clock | `r-ppu` | `CLK_BUS_R_PPU` | yes |
+| Clocks of the `snps,dwc3` node | `USB2_MF` (bus), `USB2_U2_REF` (ref), `USB2_SUSPEND` | all 3 and more: bus-usb2, ahb-usb-sys, u3-utmi, u2-pipe, usb2-sys, msi-lite1/2, usb01-ref (test) | yes (superset) |
+| DWC3 reset | `RST_USB_2` = `0x135c` bit 16 | `RST_BUS_USB2` = `0x135c` bit 16 | yes |
+| Glue (`dwc3-sunxi-plat`) before the core | releases resets, enables clocks, creates the child; no registers | generic-plat does the same | yes |
+| USB2 PHY probe | does not write registers (only in init) | same | yes |
 
-Testes que **não** mudaram o erro "not a DesignWare USB3 DRD Core":
-- gates msi-lite1/2;
-- clocks e reset do SerDes;
+Tests that did **not** change the "not a DesignWare USB3 DRD Core" error:
+- msi-lite1/2 gates;
+- SerDes clocks and reset;
 - `usb2-u2-ref` + `usb01-ref`;
-- resets do MSI-Lite 1/2. Este teste derrubou o cartão SD quando o DWC3 reafirmou os resets na
-  falha: esses resets já estavam liberados, e o MSI-Lite é compartilhado com o mmc.
+- MSI-Lite 1/2 resets. This test took the SD card down when DWC3 reasserted the resets on
+  failure: those resets were already released, and MSI-Lite is shared with the mmc.
 
-**Conclusão:** a diferença não está em clock, reset nem domínio de energia descritos no DT. Ou é
-uma escrita que o BSP (ou o firmware ou o U-Boot do BSP) faz em outro lugar, ou o Alastair tem uma
-peça não publicada (o "PCK-600 fix" ou a revisão de PCIe/Combo PHY). O caminho mais curto é
-perguntar a ele.
+**Conclusion:** the difference is not in the clock, reset or power domain described in the DT. Either it is
+a write that the BSP (or the BSP's firmware or U-Boot) does somewhere else, or Alastair has an
+unpublished piece (the "PCK-600 fix" or the PCIe/Combo PHY revision). The shortest path is to
+ask him.
 
-## Causa raiz do "not a DesignWare" (30/11/2026, 02:55–03:35)
+## Root cause of "not a DesignWare" (2026-11-30, 02:55–03:35)
 
-Método: leitura só de registradores (`/dev/mem`, `lab/testes/usb-regs.sh`) no BSP com o USB
-funcionando, e prints de diagnóstico LAB no `dwc3_core_is_valid` do mainline (diff em
-`patches-lab/wifi-kasan/LAB-diag-usb3p1-20261130.diff`). Kernel testado: `7.4.0-rc1-a733bringup-kasan+`
-(worktree `../wt/wifi-k`, branch `wifi/kasan-usb` + o diff), sempre por `ENTRY=2 lab/run-seguro.sh usb-diag`.
+Method: register-only reads (`/dev/mem`, `lab/testes/usb-regs.sh`) on the BSP with USB
+working, and LAB diagnostic prints in mainline's `dwc3_core_is_valid` (diff in
+`patches-lab/wifi-kasan/LAB-diag-usb3p1-20261130.diff`). Kernel tested: `7.4.0-rc1-a733bringup-kasan+`
+(worktree `../wt/wifi-k`, branch `wifi/kasan-usb` + the diff), always via `ENTRY=2 lab/run-seguro.sh usb-diag`.
 
-1. **No mainline o DWC3 lê tudo zero** (GSNPSID, GUID, GCTL), mesmo 210 ms depois, com o PD_USB2
-   ligado de fato no hardware (PWPR=PWSR=8) e o reset liberado. No BSP: GSNPSID = `0x33313130`
-   (DWC_usb31). Evidência: `0008-wifi-bsp/usb-regs-bsp.txt`, `usb-diag-passos-ccu.txt`.
-2. **O CCU não é a causa.** No probe, os registradores de USB do CCU estão iguais aos do BSP. Ligar,
-   um por vez, tudo o que o BSP tem a mais (`0x5c0` b31/b29, `0x5e0`, resets e gates de USB PHY0/1,
-   OTG, EHCI1/OHCI1) não muda nada (`usb-diag-passos-ccu.txt`). Ao contrário do que o mainline
-   supõe, `0x135c` bit0 (`bus-usb2`) não é gravável e fica 0 no BSP. Usar só os clocks do BSP no nó
-   também não resolveu (run 030155).
-3. **Causa: o gate do controlador USB 3.1 fica no bloco subsys do SerDes, fora do CCU.** O registrador
-   é `SUBSYS_USB3P1_BGR` = `0x6c00008`, com `USB3P1_HCLK_EN` BIT(16), `USB3P1_ACLK_EN` BIT(17) e
-   `USB3P1_USB2P0_PHY_RSTN` BIT(4). A fonte é o BSP `drivers/phy/sunxi-cadence-combophy.c`
-   (`combo_usb_clk_set()`, chamado no probe do SerDes). No BSP ele vale `0x00030010`; no mainline,
-   `0x00000000`. O Combo PHY mainline que temos só trata o `PCIE_BGR` (+0x4). Gravando `0x00030010`
-   antes da leitura do ID, **o GSNPSID passa a ler `0x33313130`**, igual ao BSP
-   (`usb-diag-usb3p1-bgr.txt`). Isso explica por que funcionava para o Alastair: o patch 7/11 dele
-   (modo USB3 do Combo PHY) deve ligar esse gate.
-4. **Próximo bloqueio: clocks do lado USB3.**
-   - O `DCTL.CSFTRST` do mainline não limpa ("DWC3 controller soft reset failed").
-   - O BSP 5.15 nem usa o CSFTRST em host-only: só pulsa o PHYSOFTRST dos PHYs. Imitando o BSP
-     (LAB), o núcleo sobe e registra o xHCI, mas o **xHCI dá timeout no setup** (`can't setup: -110`,
+1. **On mainline DWC3 reads all zeros** (GSNPSID, GUID, GCTL), even 210 ms later, with PD_USB2
+   actually on in hardware (PWPR=PWSR=8) and the reset released. On the BSP: GSNPSID = `0x33313130`
+   (DWC_usb31). Evidence: `0008-wifi-bsp/usb-regs-bsp.txt`, `usb-diag-passos-ccu.txt`.
+2. **The CCU is not the cause.** At probe, the CCU's USB registers are the same as the BSP's. Turning on,
+   one at a time, everything the BSP has extra (`0x5c0` b31/b29, `0x5e0`, USB PHY0/1 resets and gates,
+   OTG, EHCI1/OHCI1) changes nothing (`usb-diag-passos-ccu.txt`). Contrary to what mainline
+   assumes, `0x135c` bit0 (`bus-usb2`) is not writable and stays 0 on the BSP. Using only the BSP's clocks
+   in the node did not fix it either (run 030155).
+3. **Cause: the USB 3.1 controller's gate lives in the SerDes subsys block, outside the CCU.** The register
+   is `SUBSYS_USB3P1_BGR` = `0x6c00008`, with `USB3P1_HCLK_EN` BIT(16), `USB3P1_ACLK_EN` BIT(17) and
+   `USB3P1_USB2P0_PHY_RSTN` BIT(4). The source is the BSP's `drivers/phy/sunxi-cadence-combophy.c`
+   (`combo_usb_clk_set()`, called in the SerDes probe). On the BSP it is `0x00030010`; on mainline,
+   `0x00000000`. The mainline Combo PHY we have only handles `PCIE_BGR` (+0x4). Writing `0x00030010`
+   before reading the ID, **GSNPSID reads `0x33313130`**, the same as the BSP
+   (`usb-diag-usb3p1-bgr.txt`). This explains why it worked for Alastair: his patch 7/11 (the Combo PHY's
+   USB3 mode) must enable this gate.
+4. **Next blocker: USB3-side clocks.**
+   - Mainline's `DCTL.CSFTRST` does not clear ("DWC3 controller soft reset failed").
+   - The BSP 5.15 does not even use CSFTRST in host-only: it only pulses PHYSOFTRST on the PHYs. Mimicking the BSP
+     (LAB), the core comes up and registers the xHCI, but the **xHCI times out on setup** (`can't setup: -110`,
      `usb-diag-xhci-timeout.txt`).
-   - Não resolveram: `USB3P1_ONLY_UTMI_CLK_SEL` (b21), b21+b20 e tirar `snps,dis_u3_susphy_quirk`.
-   - Hipótese: sem o Combo PHY em modo USB3, que gera o pipe clock, o xHCI não sai do reset. O
-     BSP liga também o regulador `serdes1v8-supply` (gate humano).
+   - Did not fix it: `USB3P1_ONLY_UTMI_CLK_SEL` (b21), b21+b20 and removing `snps,dis_u3_susphy_quirk`.
+   - Hypothesis: without the Combo PHY in USB3 mode, which generates the pipe clock, the xHCI does not come out of
+     reset. The BSP also enables the `serdes1v8-supply` regulator (human gate).
 
-**Contribuição upstream possível:** o DWC3 do A733 depende do `USB3P1_BGR` do SerDes, que nenhum
-driver publicado liga (a série de PCIe só trata o `PCIE_BGR`). Isso deve ir para o Alastair ou para a
-revisão da série. Enviar e-mail é gate.
+**Possible upstream contribution:** the A733's DWC3 depends on the SerDes `USB3P1_BGR`, which no
+published driver enables (the PCIe series only handles `PCIE_BGR`). This should go to Alastair or to the
+series review. Sending e-mail is a gate.
 
-## USB funcionando no mainline (30/11/2026, 05:30–05:42; opções "c" e "a" aprovadas pelo humano)
+## USB working on mainline (2026-11-30, 05:30–05:42; options "c" and "a" approved by the human)
 
-- **(c) Onde o xHCI travava:** no HCRST. O `USBCMD` fica em `0x2` e o reset nunca completa
-  (`usb-diag-xhci-hcrst.txt`). Faltava clock no bloco.
-- **(a) Combo PHY em modo USB3:**
-  - Driver: `sunxi-cadence-combophy.c` + `combo0_calib_array.h`, do patch 0050 do Armbian PR
-    10712 (Alastair D'Silva, derivado do BSP), compilado como `CONFIG_PHY_SUNXI_CADENCE_COMBOPHY_LAB=y`.
-  - DT: nó `serdes@6c00000` como no DTS do Armbian (0054), com os clocks dcxo-serdes do RTC
-    e `serdes1v8-supply = <&reg_cldo5>` (1800 mV fixo, igual ao BSP). O syscon mainline foi
-    desligado. DWC3 com `phys = <&u2phy>, <&combo0_usb>`.
-  - Diff LAB do kernel: `patches-lab/wifi-kasan/LAB-diag-usb3p1-20261130.diff`. Os dois arquivos
-    novos vêm do 0050 e não estão no diff.
-  - O PHY sobe (1192 registros "golden" aplicados, PMA pronto) e o cldo5 fica em 1800 mV, mas o
-    HCRST continua travando (`usb-diag-combophy-armbian.txt`). O driver do Armbian grava
+- **(c) Where the xHCI hung:** in HCRST. `USBCMD` stays at `0x2` and the reset never completes
+  (`usb-diag-xhci-hcrst.txt`). The block was missing a clock.
+- **(a) Combo PHY in USB3 mode:**
+  - Driver: `sunxi-cadence-combophy.c` + `combo0_calib_array.h`, from patch 0050 of Armbian PR
+    10712 (Alastair D'Silva, derived from the BSP), built as `CONFIG_PHY_SUNXI_CADENCE_COMBOPHY_LAB=y`.
+  - DT: node `serdes@6c00000` as in the Armbian DTS (0054), with the RTC's dcxo-serdes clocks
+    and `serdes1v8-supply = <&reg_cldo5>` (fixed 1800 mV, same as the BSP). The mainline syscon was
+    turned off. DWC3 with `phys = <&u2phy>, <&combo0_usb>`.
+  - Kernel LAB diff: `patches-lab/wifi-kasan/LAB-diag-usb3p1-20261130.diff`. The two new files
+    come from 0050 and are not in the diff.
+  - The PHY comes up (1192 "golden" registers applied, PMA ready) and cldo5 stays at 1800 mV, but
+    HCRST still hangs (`usb-diag-combophy-armbian.txt`). The Armbian driver writes
     `USB3P1_BGR = 0x00330033`.
-- **Com `USB3P1_BGR = 0x00030010`, o valor exato do BSP, gravado antes do soft reset, o USB
-  funciona:**
-  - o HCRST completa em ~200 ms;
-  - o xHCI registra os barramentos USB 2.0 e USB 3.x (hci 0x120, mesmos `hcc params` do BSP);
-  - o hub da placa é enumerado: `1-1 1a40:0101 USB 2.0 Hub speed=480` (`usb-diag-xhci-ok.txt`).
-  - Algum dos bits 0/1/5/20/21 que o driver do Armbian liga atrapalha. Sem o PHY USB3, os bits
-    20/21 sozinhos não bastavam.
-- Continuam LAB (só o soft reset do BSP em host-only e o valor do `USB3P1_BGR`) e precisam virar
-  patches de verdade.
-- **O chip Wi-Fi (a69c:8d80) ainda não aparece atrás do hub.** No BSP, ele é alimentado por dois
-  `regulator-fixed` sempre ligados, com GPIOs do R-PIO (`pinctrl@7025000`, banco 1):
-  - `wifi_power_en` em PM0;
-  - `wifi_chip_en` em PM1.
+- **With `USB3P1_BGR = 0x00030010`, the exact BSP value, written before the soft reset, USB
+  works:**
+  - HCRST completes in ~200 ms;
+  - the xHCI registers the USB 2.0 and USB 3.x buses (hci 0x120, same `hcc params` as the BSP);
+  - the board's hub is enumerated: `1-1 1a40:0101 USB 2.0 Hub speed=480` (`usb-diag-xhci-ok.txt`).
+  - One of bits 0/1/5/20/21 that the Armbian driver enables gets in the way. Without the USB3 PHY, bits
+    20/21 alone were not enough.
+- Still LAB (only the BSP's host-only soft reset and the `USB3P1_BGR` value) and they need to become
+  real patches.
+- **The Wi-Fi chip (a69c:8d80) still does not show up behind the hub.** On the BSP, it is powered by two
+  always-on `regulator-fixed`, with R-PIO GPIOs (`pinctrl@7025000`, bank 1):
+  - `wifi_power_en` on PM0;
+  - `wifi_chip_en` on PM1.
 
-  O DTS mainline da A7A não tem nenhum dos dois. Adicioná-los é regulador no DT: gate humano.
+  The A7A's mainline DTS has neither. Adding them is a regulator in the DT: human gate.
 
-### Confirmação dos pinos de energia do Wi-Fi (30/11/2026, 05:55, só leitura)
-`lab/testes/gpio-wifi.sh` (`/sys/kernel/debug/gpio`, pinmux e reguladores) nos dois kernels:
-- **BSP:** `gpio-384 (PM0) wifi_power_en out hi` e `gpio-385 (PM1) wifi_chip_en out hi`, ambos 3300 mV,
-  sem outro dono. Também estão em saída alta `PL2 usb0-vbus` e `PM5 usb1-vbus`.
-  Evidência: `0008-wifi-bsp/gpio-wifi-5.15.1.txt`.
-- **Mainline:** nenhum desses pinos é requisitado, então ficam no estado de reset. Nenhum nó do DT
-  usa PM0/PM1. Evidência: `0008-wifi-bsp/gpio-wifi-7.4.0.txt`.
+### Confirmation of the Wi-Fi power pins (2026-11-30, 05:55, read-only)
+`lab/testes/gpio-wifi.sh` (`/sys/kernel/debug/gpio`, pinmux and regulators) on both kernels:
+- **BSP:** `gpio-384 (PM0) wifi_power_en out hi` and `gpio-385 (PM1) wifi_chip_en out hi`, both 3300 mV,
+  with no other owner. `PL2 usb0-vbus` and `PM5 usb1-vbus` are also output high.
+  Evidence: `0008-wifi-bsp/gpio-wifi-5.15.1.txt`.
+- **Mainline:** none of these pins is requested, so they stay in the reset state. No DT node
+  uses PM0/PM1. Evidence: `0008-wifi-bsp/gpio-wifi-7.4.0.txt`.
 
-### Confirmação pelo esquema da Radxa (30/11/2026)
-Fonte: `radxa_cubie_a7a_v1.10_schematic.pdf`
-(https://dl.radxa.com/cubie/a7a/docs/hw/radxa_cubie_a7a_v1.10_schematic.pdf, rev. V1.10 de 28/04/2025;
-falta confirmar se a nossa placa é dessa revisão).
+### Confirmation from the Radxa schematic (2026-11-30)
+Source: `radxa_cubie_a7a_v1.10_schematic.pdf`
+(https://dl.radxa.com/cubie/a7a/docs/hw/radxa_cubie_a7a_v1.10_schematic.pdf, rev. V1.10 of 2025-04-28;
+it remains to be confirmed that our board is this revision).
 
-- **Pág. 7 (SoC):** `PM0` → net `USB_WIFI_PWR`; `PM1` → net `WL-REG-ON`.
-- **Pág. 13 (WIFI/BT):**
-  - Módulo **FCU760K** (U3, que contém o AIC8800D80). O USB dele vai em `USB4_DP/DM`, a porta 4 do
-    hub, o que confirma o `1-1.4` visto no BSP.
-  - `WL-REG-ON` → R20 0 Ω → `WL-REG-EN` = pino 17 **CHIP_EN** do módulo.
-  - `USB_WIFI_PWR` → R41 10 kΩ → base de Q9 (NPN MMBT3904). Q9 puxa o gate de Q8 (P-MOS WPM2015,
-    com R33 de 10 kΩ de pull-up para `VCC-WIFI`) e Q8 chaveia `VCC-WIFI` → `WIFI_3V3` (VBAT do módulo).
-    **Nível alto liga a alimentação.** Com o pino em entrada, como no mainline, Q9 fica cortado e o
-    módulo fica sem energia.
-- Isso confirma a polaridade do BSP (`enable-active-high`, saída alta) e explica por que o Wi-Fi não
-  aparece no mainline.
+- **Page 7 (SoC):** `PM0` → net `USB_WIFI_PWR`; `PM1` → net `WL-REG-ON`.
+- **Page 13 (WIFI/BT):**
+  - Module **FCU760K** (U3, which contains the AIC8800D80). Its USB goes on `USB4_DP/DM`, port 4 of the
+    hub, which confirms the `1-1.4` seen on the BSP.
+  - `WL-REG-ON` → R20 0 Ω → `WL-REG-EN` = pin 17 **CHIP_EN** of the module.
+  - `USB_WIFI_PWR` → R41 10 kΩ → base of Q9 (NPN MMBT3904). Q9 pulls down the gate of Q8 (P-MOS WPM2015,
+    with R33 10 kΩ pull-up to `VCC-WIFI`) and Q8 switches `VCC-WIFI` → `WIFI_3V3` (the module's VBAT).
+    **High level turns the power on.** With the pin as an input, as on mainline, Q9 is cut off and the
+    module has no power.
+- This confirms the BSP polarity (`enable-active-high`, output high) and explains why Wi-Fi does not
+  show up on mainline.
 
-### Wi-Fi energizado no mainline (30/11/2026, 06:07)
-- O humano confirmou pela foto a revisão da placa: a serigrafia diz **"Cubie A7A V1.10"**, a mesma do
-  esquema. Ele também autorizou o gate de regulador.
-- No DTS LAB entraram dois `regulator-fixed`, always-on e ativos em nível alto:
-  - `wifi-power-en` em PM0 (`<&r_pio 1 0>`);
-  - `wifi-chip-en` em PM1 (`<&r_pio 1 1>`);
-  - entrada pelo dcdc1 de 3,3 V, com 1 ms de partida, como no BSP.
-- Resultado: `usb 1-1.4: New USB device found, idVendor=a69c, idProduct=8d80`, "AIC Wlan", 480 Mbit/s
-  (`0008-wifi-bsp/usb-diag-wifi-energizado.txt`). O kernel de teste agora tem USB e Wi-Fi visíveis,
-  prontos para o driver aic8800 5.0 com KASAN (decisão 0005).
+### Wi-Fi powered on mainline (2026-11-30, 06:07)
+- The human confirmed the board revision from a photo: the silkscreen says **"Cubie A7A V1.10"**, the same as the
+  schematic. He also authorized the regulator gate.
+- Two `regulator-fixed` entries went into the LAB DTS, always-on and active high:
+  - `wifi-power-en` on PM0 (`<&r_pio 1 0>`);
+  - `wifi-chip-en` on PM1 (`<&r_pio 1 1>`);
+  - input from the 3.3 V dcdc1, with 1 ms startup, as on the BSP.
+- Result: `usb 1-1.4: New USB device found, idVendor=a69c, idProduct=8d80`, "AIC Wlan", 480 Mbit/s
+  (`0008-wifi-bsp/usb-diag-wifi-energizado.txt`). The test kernel now has USB and Wi-Fi visible,
+  ready for the aic8800 5.0 driver with KASAN (decision 0005).
 
-### Mapa do USB da placa pelo esquema (30/11/2026, só leitura)
-Pergunta do humano: o Wi-Fi fica limitado a 480 Mb/s mesmo estando numa controladora USB3?
-Fonte: o mesmo esquema V1.10. Págs. 3 (BLOCK), 6 (A733 Analog&High-speed) e 14 (USB20_USB30).
+### Board USB map from the schematic (2026-11-30, read-only)
+Human's question: is Wi-Fi limited to 480 Mb/s even though it is on a USB3 controller?
+Source: the same V1.10 schematic. Pages 3 (BLOCK), 6 (A733 Analog&High-speed) and 14 (USB20_USB30).
 
-- **Controladora USB 3.1 (DWC3, `phys = <&u2phy>, <&combo0_usb>`):**
-  - **Par SuperSpeed:** sai pelos pinos `COMB0-TX0/TX1` do SoC (pág. 6), nets `USB_SSTX0P/N` e
-    `USB_SSRX0P/N`. Vai **só** para a porta de **baixo** do conector empilhado `CON1`
-    (`USB3_TYPE_A_BOTTOM`, pinos RX/TX, pág. 14). Mais nada usa o caminho USB3.
-  - **Par High-Speed** (`USB2-DP/DM`): vai ao **hub FE1.1s** (U6, pág. 14; `1a40:0101` no log). Portas
-    do hub:
-    - porta 1: porta de **cima** do `CON1` (`USB1_DM/DP`);
-    - portas 2 e 3: conector duplo `J4` (`USB2_*`, `USB3_*`);
-    - porta 4: módulo Wi-Fi/BT FCU760K (`USB4_DP/DM`, pág. 13; o `1-1.4` do log).
-- **Porta de baixo do `CON1`:** os fios USB 2.0 dela (`USB1-DM/DP`, pág. 6) vêm da porta USB1 do SoC
-  (EHCI/OHCI), e não do DWC3. Então:
-  - um aparelho USB3 plugado ali usa o DWC3, pelo par SuperSpeed;
-  - um aparelho USB 2.0 plugado ali usa a EHCI e não passa pelo hub.
-  O diagrama de blocos (pág. 3) bate com isso: "USB1(HOST)/USB0(OTG)" junto do combo "PCIe3.0&USB3.1"
-  vai para a porta "USB3.0", e "USB2" vai para o "USB HUB", que alimenta as portas USB 2.0 e o
+- **USB 3.1 controller (DWC3, `phys = <&u2phy>, <&combo0_usb>`):**
+  - **SuperSpeed pair:** leaves via the SoC's `COMB0-TX0/TX1` pins (page 6), nets `USB_SSTX0P/N` and
+    `USB_SSRX0P/N`. It goes **only** to the **bottom** port of the stacked connector `CON1`
+    (`USB3_TYPE_A_BOTTOM`, RX/TX pins, page 14). Nothing else uses the USB3 path.
+  - **High-Speed pair** (`USB2-DP/DM`): goes to the **FE1.1s hub** (U6, page 14; `1a40:0101` in the log). Hub
+    ports:
+    - port 1: **top** port of `CON1` (`USB1_DM/DP`);
+    - ports 2 and 3: dual connector `J4` (`USB2_*`, `USB3_*`);
+    - port 4: FCU760K Wi-Fi/BT module (`USB4_DP/DM`, page 13; the log's `1-1.4`).
+- **Bottom port of `CON1`:** its USB 2.0 wires (`USB1-DM/DP`, page 6) come from the SoC's USB1 port
+  (EHCI/OHCI), not from DWC3. So:
+  - a USB3 device plugged in there uses DWC3, via the SuperSpeed pair;
+  - a USB 2.0 device plugged in there uses EHCI and does not go through the hub.
+  The block diagram (page 3) matches this: "USB1(HOST)/USB0(OTG)" next to the "PCIe3.0&USB3.1" combo
+  goes to the "USB3.0" port, and "USB2" goes to the "USB HUB", which feeds the USB 2.0 ports and the
   "WIFI&BT" (`USB_HUB4`).
-- **O outro combo** (`PCIE1-*/USB2-U3-*`, COMB1, pág. 6) vai para o PCIe (pág. 16, NVMe).
-- **Consequência para o Wi-Fi:** o teto de **480 Mb/s** vem do desenho da placa, e o software não muda
-  isso. A banda é **dividida** entre o Wi-Fi e as 3 portas USB 2.0 do hub. Isso explica o log
-  `usb-diag-wifi-energizado.txt`: `usb2` (10000 Mb/s) aparece vazio porque não havia nada na porta de
-  baixo, e o Wi-Fi aparece em `1-1.4` a 480.
-- Falta confirmar na placa: o campo `bcdUSB` do Wi-Fi (`lsusb -v -d a69c:8d80`) e um pendrive USB3 na
-  porta de baixo enumerando em SuperSpeed (papel Lab).
+- **The other combo** (`PCIE1-*/USB2-U3-*`, COMB1, page 6) goes to PCIe (page 16, NVMe).
+- **Consequence for Wi-Fi:** the **480 Mb/s** ceiling comes from the board design, and software does not change
+  that. The bandwidth is **shared** between Wi-Fi and the hub's 3 USB 2.0 ports. This explains the log
+  `usb-diag-wifi-energizado.txt`: `usb2` (10000 Mb/s) appears empty because there was nothing in the bottom
+  port, and Wi-Fi appears at `1-1.4` at 480.
+- Still to confirm on the board: the Wi-Fi's `bcdUSB` field (`lsusb -v -d a69c:8d80`) and a USB3 flash drive in the
+  bottom port enumerating at SuperSpeed (Lab role).
 
-## Corrupção de memória × quantidade de RAM (mainline KASAN, 30/11/2026, 06:14–08:10)
+## Memory corruption × amount of RAM (mainline KASAN, 2026-11-30, 06:14–08:10)
 
-Kernel `7.4.0-rc1-a733bringup-kasan+` (#10; #11 = #10 + hack de DMA 32 bits), driver aic8800 5.0
-compilado fora da árvore contra `../wt/build-wifi` (o `fdrv` precisa de
-`KBUILD_EXTRA_SYMBOLS=<aic_load_fw>/Module.symvers`) e instalado em `updates/` pelo `deploy.sh`.
-O udev carrega o driver sozinho no boot. As entradas `teste-mem3g`, `teste-mem1g` e `teste-mem2g`
-(4, 5 e 6) foram criadas com `lab/prep-mem-entry.sh`. A RAM começa em 0x4000_0000.
+Kernel `7.4.0-rc1-a733bringup-kasan+` (#10; #11 = #10 + 32-bit DMA hack), aic8800 5.0 driver
+built out of tree against `../wt/build-wifi` (`fdrv` needs
+`KBUILD_EXTRA_SYMBOLS=<aic_load_fw>/Module.symvers`) and installed in `updates/` by `deploy.sh`.
+udev loads the driver by itself at boot. The entries `teste-mem3g`, `teste-mem1g` and `teste-mem2g`
+(4, 5 and 6) were created with `lab/prep-mem-entry.sh`. RAM starts at 0x4000_0000.
 
-| Log (`logs/…-seguro-wifi-bsp`) | RAM | DMA do USB | Teste | Resultado |
+| Log (`logs/…-seguro-wifi-bsp`) | RAM | USB DMA | Test | Result |
 |---|---|---|---|---|
-| 20261130-061408 | 8 GB | 64 bits | scan | ❌ oops aos ~16 s (stack depot, `folio_batch_move_lru`), travou |
-| 20261130-062606 | 3 GB | 64 bits | scan | parou cedo (bug do script); 0 oops em ~45 s |
-| 20261130-063710 | 3 GB | 64 bits | scan 300 s | ✅ 26 scans, 0 oops |
-| 20261130-065401 | 3 GB | 64 bits | completo | ❌ oops no `udevadm` (kernfs/strcmp) **antes** do driver ("Not tainted"); boot não chegou ao login |
-| (sem DHCP) | 1 GB | 64 bits | completo | associou (WPA, 5,7 GHz HE80); sem cliente DHCP fora do NM; 0 oops |
-| 20261130-071935 | 1 GB | 64 bits | completo + NM | ✅ conexão, download 24 Mbit/s, 300 s de carga, 0 oops |
-| 20261130-073154 | 2 GB | 64 bits | completo + NM | ✅ conexão, download 77 Mbit/s, 300 s de carga, 0 oops |
-| 20261130-074415 | 8 GB | **32 bits** (`lab,dma-32bit`) | completo + NM | ❌ KASAN aos 39 s |
+| 20261130-061408 | 8 GB | 64-bit | scan | ❌ oops at ~16 s (stack depot, `folio_batch_move_lru`), hung |
+| 20261130-062606 | 3 GB | 64-bit | scan | stopped early (script bug); 0 oops in ~45 s |
+| 20261130-063710 | 3 GB | 64-bit | scan 300 s | ✅ 26 scans, 0 oops |
+| 20261130-065401 | 3 GB | 64-bit | full | ❌ oops in `udevadm` (kernfs/strcmp) **before** the driver ("Not tainted"); boot did not reach login |
+| (no DHCP) | 1 GB | 64-bit | full | associated (WPA, 5.7 GHz HE80); no DHCP client outside NM; 0 oops |
+| 20261130-071935 | 1 GB | 64-bit | full + NM | ✅ connection, download 24 Mbit/s, 300 s of load, 0 oops |
+| 20261130-073154 | 2 GB | 64-bit | full + NM | ✅ connection, download 77 Mbit/s, 300 s of load, 0 oops |
+| 20261130-074415 | 8 GB | **32-bit** (`lab,dma-32bit`) | full + NM | ❌ KASAN at 39 s |
 
-- iperf deu 0 em todas: o servidor iperf3 da VM (10.1.50.102) não respondeu pela rede do Wi-Fi
-  (10.1.91.0/24). Não investigado.
-- **Relatório do KASAN com 8 GB e DMA 32 bits:** `use-after-free in rb_find_bss` (cfg80211), lido
-  pela thread `aicwf_msg_busrx` em `rwnx_rx_scanu_result_ind` → `cfg80211_inform_bss_data`. O
-  relatório **não fecha**: a página é slab, mas a shadow de toda a vizinhança está em `ff` (página
-  livre) e a pilha de "Allocated by" veio vazia. O mais provável é corrupção da memória (ou da
-  shadow), não um uso-depois-de-liberar clássico. O objeto estava em phys 0x1_00E6_5268.
-- **O que isso descarta:** (1) bit 31 (a sugestão do humano): com 2 GB a RAM vai até 0xBFFF_FFFF e
-  passou; (2) só DMA do USB acima de 4 GB: limitar o DWC3/xHCI a 32 bits (dwc3 core +
-  `XHCI_NO_64BIT_SUPPORT`, diff em `patches-lab/wifi-kasan/LAB-dma32-20261130.diff`) não resolveu.
-- **O que sobra:** a falha depende de **quanta RAM** o kernel usa (≤2 GB passa, ≥3 GB falha) e
-  não da máscara de DMA do USB. Hipóteses: (a) DRAM instável na parte alta (outro rank/chip),
-  piorando com a carga elétrica do rádio (combina com o reset de hardware visto no BSP); (b) outro
-  mestre de DMA ou a própria região alta mal configurada pelo boot0/U-Boot. Uma rodada por
-  configuração: falta repetir.
-- Próximo teste sugerido: `memtest=` no boot (CONFIG_MEMTEST) com 8 GB, sem Wi-Fi, e o
-  `memtester` com o rádio ativo × parado; e repetir 2 GB e 3 GB para ter estatística.
+- iperf gave 0 in all of them: the VM's iperf3 server (10.1.50.102) did not answer over the Wi-Fi
+  network (10.1.91.0/24). Not investigated.
+- **KASAN report with 8 GB and 32-bit DMA:** `use-after-free in rb_find_bss` (cfg80211), read
+  by thread `aicwf_msg_busrx` in `rwnx_rx_scanu_result_ind` → `cfg80211_inform_bss_data`. The
+  report **does not add up**: the page is slab, but the shadow of the whole neighborhood is `ff` (free
+  page) and the "Allocated by" stack came out empty. Most likely it is corruption of the memory (or of the
+  shadow), not a classic use-after-free. The object was at phys 0x1_00E6_5268.
+- **What this rules out:** (1) bit 31 (the human's suggestion): with 2 GB the RAM goes up to 0xBFFF_FFFF and
+  it passed; (2) USB DMA above 4 GB only: limiting DWC3/xHCI to 32 bits (dwc3 core +
+  `XHCI_NO_64BIT_SUPPORT`, diff in `patches-lab/wifi-kasan/LAB-dma32-20261130.diff`) did not fix it.
+- **What remains:** the failure depends on **how much RAM** the kernel uses (≤2 GB passes, ≥3 GB fails) and
+  not on the USB DMA mask. Hypotheses: (a) unstable DRAM in the upper part (another rank/chip),
+  getting worse with the radio's electrical load (matches the hardware reset seen on the BSP); (b) another
+  DMA master or the upper region itself badly configured by boot0/U-Boot. One round per
+  configuration: repeating is still needed.
+- Suggested next test: `memtest=` at boot (CONFIG_MEMTEST) with 8 GB, without Wi-Fi, and
+  `memtester` with the radio active × stopped; and repeat 2 GB and 3 GB to get statistics.
 
-## DRAM, BSP com 2 GB e TX da serial (30/11/2026, 09:40–11:45)
+## DRAM, BSP with 2 GB and serial TX (2026-11-30, 09:40–11:45)
 
-- **memtester no BSP com 8 GB, sem Wi-Fi** (`lab/testes/memtester.sh`, 8 processos × 899 MB):
-  - `logs/20261130-110538-seguro-memtester`: testes rápidos (máscara `0x180FF`), 3 voltas,
-    **PASS**, 0 falhas;
-  - antes disso, 28 min só dos testes lentos 8–14 (máscara `0x7F00`, que por engano selecionou
-    esses), 0 falhas na serial. No memtester 4.5 o `MEMTESTER_TEST_MASK` lista os testes que
-    **rodam**.
-  - Conclusão: a DRAM está boa com o rádio parado.
-- **BSP com `mem=2G`** (entrada 7 `wifi-mem2g`): `logs/20261130-112544-seguro-wifi-bsp`, oops no
-  escalonador (`rt_mutex_setprio`, panic) aos 32 s, logo depois do `insmod aic8800_fdrv`. O
-  `mem=2G` foi confirmado (`logs/*-seguro-meminfo`: `40000000-bfffffff : System RAM`, 1966 MB).
-  **A regra "≤2 GB fica estável" não vale para o BSP**; os acertos do mainline com 1 e 2 GB (uma
-  rodada cada) podem ter sido acaso.
-- **Mainline com 8 GB e TX da serial em break (0 V)** durante todo o teste
-  (`lab/run-sem-tx.sh` + `console.py escuta`; o teste roda por SSH e o RX grava a serial):
+- **memtester on the BSP with 8 GB, without Wi-Fi** (`lab/testes/memtester.sh`, 8 processes × 899 MB):
+  - `logs/20261130-110538-seguro-memtester`: fast tests (mask `0x180FF`), 3 passes,
+    **PASS**, 0 failures;
+  - before that, 28 min of only the slow tests 8–14 (mask `0x7F00`, which by mistake selected
+    those), 0 failures on the serial. In memtester 4.5 `MEMTESTER_TEST_MASK` lists the tests that
+    **run**.
+  - Conclusion: the DRAM is fine with the radio stopped.
+- **BSP with `mem=2G`** (entry 7 `wifi-mem2g`): `logs/20261130-112544-seguro-wifi-bsp`, oops in the
+  scheduler (`rt_mutex_setprio`, panic) at 32 s, right after `insmod aic8800_fdrv`. `mem=2G`
+  was confirmed (`logs/*-seguro-meminfo`: `40000000-bfffffff : System RAM`, 1966 MB).
+  **The rule "≤2 GB stays stable" does not hold for the BSP**; the mainline passes with 1 and 2 GB (one
+  round each) may have been luck.
+- **Mainline with 8 GB and serial TX in break (0 V)** during the whole test
+  (`lab/run-sem-tx.sh` + `console.py escuta`; the test runs over SSH and RX records the serial):
   `logs/20261130-113808-semtx-wifi-bsp`, KASAN `slab-out-of-bounds in fpsimd_save_user_state` (NetworkManager)
-  aos 39 s, depois panic. **O TX em 3,3 V no trilho não é a causa.** O GND continua compartilhado.
-  Os `.ko` do aic no mainline ficam em `/root/a733-testes/ko-<versão>`, fora do autoload.
-- **Ponto comum de todas as falhas:** começam segundos depois de o `aic8800_fdrv` subir e o rádio
-  passar a receber (scan do NM), em qualquer kernel, com qualquer quantidade de RAM no BSP e com o
-  TX em 0 V. O KASAN nunca pega o autor da escrita, o que é típico de escrita por DMA (o KASAN não
-  vê DMA) ou de falha elétrica.
-- Conferido no fonte do driver 5.0 (`aicwf_usb.c`): as URBs de RX usam o mesmo tamanho do skb
-  alocado (2048 ou 20480 com agregação), então não há estouro óbvio na recepção. O DT do A733 não
-  marca nada como `dma-coherent`.
-- **Hipóteses que sobram:** (a) bug no firmware/driver que faz o chip mandar mais dados do que o
-  combinado, ou no controlador USB do A733 com o hub FE1.1s; (b) queda de tensão na alimentação
-  geral (fonte de 5 V ou dcdc1) quando o rádio transmite.
-- **Testes que dependem de acesso físico:** outra fonte de alimentação; medir 5 V e 3,3 V
-  (dcdc1) durante o scan; um adaptador Wi-Fi USB de outro fabricante na porta de cima (`CON1`,
-  mesmo hub) para ver se a corrupção acompanha o aic8800 ou o caminho USB.
+  at 39 s, then panic. **TX at 3.3 V on the rail is not the cause.** GND is still shared.
+  The aic `.ko` files on mainline stay in `/root/a733-testes/ko-<version>`, outside autoload.
+- **Common point of all the failures:** they start seconds after `aic8800_fdrv` comes up and the radio
+  starts receiving (NM scan), on any kernel, with any amount of RAM on the BSP and with
+  TX at 0 V. KASAN never catches the writer, which is typical of a DMA write (KASAN does not
+  see DMA) or of an electrical fault.
+- Checked in the 5.0 driver source (`aicwf_usb.c`): the RX URBs use the same size as the allocated
+  skb (2048 or 20480 with aggregation), so there is no obvious overflow on reception. The A733 DT does not
+  mark anything as `dma-coherent`.
+- **Hypotheses that remain:** (a) a firmware/driver bug that makes the chip send more data than
+  agreed, or a bug in the A733's USB controller with the FE1.1s hub; (b) a voltage drop in the overall
+  supply (5 V power supply or dcdc1) when the radio transmits.
+- **Tests that depend on physical access:** another power supply; measuring 5 V and 3.3 V
+  (dcdc1) during the scan; a USB Wi-Fi adapter from another vendor on the top port (`CON1`,
+  same hub) to see whether the corruption follows the aic8800 or the USB path.
 
-## usbmon durante a falha (30/11/2026, 11:44; `logs/20261130-114430-semtx-wifi-bsp`)
+## usbmon during the failure (2026-11-30, 11:44; `logs/20261130-114430-semtx-wifi-bsp`)
 
-`ENTRY=2 USBMON=1 lab/run-sem-tx.sh wifi-bsp` (mainline 8 GB; a captura do barramento 1 vai por
-SSH para `usbmon.txt` na VM, 2663 linhas, e sobreviveu ao panic). O KASAN acusou
-`slab-use-after-free in __mutex_lock` e houve vários "Unable to handle", logo depois do `fdrv`.
+`ENTRY=2 USBMON=1 lab/run-sem-tx.sh wifi-bsp` (mainline 8 GB; the capture of bus 1 goes over
+SSH to `usbmon.txt` on the VM, 2663 lines, and survived the panic). KASAN reported
+`slab-use-after-free in __mutex_lock` and there were several "Unable to handle", right after `fdrv`.
 
-- **Dispositivo 8d81 (o do driver):** 0 transferências com erro. Mensagens (EP2 IN, URB de
-  2048 bytes): todas com status 0, maior recebida = **556 bytes**. Dados (EP1 IN, 20 URBs de
-  20480): **nenhuma completou** até a falha, então não havia tráfego de dados.
-- Os únicos erros são 20 × `-71` (EPROTO) no EP2 IN do dispositivo 8d80, na desconexão para
-  reenumerar como 8d81. Isso é esperado.
-- **Conclusão:** o USB entregou só mensagens pequenas e corretas. Não há estouro de buffer por DMA
-  nem erro de transferência. A corrupção vem do **software** que processa essas mensagens (driver
-  `aic8800_fdrv`), num padrão que o KASAN não pega: escrita por ponteiro velho num objeto já
-  **liberado e realocado** para outro dono (o KASAN só vê enquanto o objeto está na quarentena).
-  As vítimas variam a cada rodada (stack depot, `task_struct`, folio, `cfg80211_bss`, mutex).
-- Bug lateral achado no `aic_load_fw` (`aicwf_txq_prealloc.c`): `aicwf_prealloc_txq_free()` não
-  zera `prealloced`, então um segundo carregamento do `fdrv` recebe `NULL`. Não é a causa aqui.
-- Próximo: auditar o caminho de mensagens do `fdrv` (`usb_msg_busrx_thread` →
-  `aicwf_process_msg_rxframes` → `rwnx_rx_handle_msg` → `cmd_mgr_msgind`), sobretudo quem libera
-  skb e `rwnx_cmd`, e testar com a quarentena do KASAN maior (`kasan.quarantine_size`? não existe
-  no GENERIC; alternativa: `slub_debug=FZP` com poison, que pega escrita em objeto livre na
-  realocação).
+- **Device 8d81 (the driver's):** 0 transfers with errors. Messages (EP2 IN, 2048-byte URBs): all with
+  status 0, largest received = **556 bytes**. Data (EP1 IN, 20 URBs of
+  20480): **none completed** until the failure, so there was no data traffic.
+- The only errors are 20 × `-71` (EPROTO) on EP2 IN of device 8d80, on disconnect to
+  re-enumerate as 8d81. This is expected.
+- **Conclusion:** USB delivered only small, correct messages. There is no DMA buffer overflow
+  nor transfer error. The corruption comes from the **software** that processes these messages (the
+  `aic8800_fdrv` driver), in a pattern that KASAN does not catch: a write through a stale pointer to an object already
+  **freed and reallocated** to another owner (KASAN only sees it while the object is in quarantine).
+  The victims vary on each round (stack depot, `task_struct`, folio, `cfg80211_bss`, mutex).
+- Side bug found in `aic_load_fw` (`aicwf_txq_prealloc.c`): `aicwf_prealloc_txq_free()` does not
+  zero `prealloced`, so a second load of `fdrv` receives `NULL`. It is not the cause here.
+- Next: audit `fdrv`'s message path (`usb_msg_busrx_thread` →
+  `aicwf_process_msg_rxframes` → `rwnx_rx_handle_msg` → `cmd_mgr_msgind`), especially who frees
+  skbs and `rwnx_cmd`, and test with a larger KASAN quarantine (`kasan.quarantine_size`? it does not exist
+  in GENERIC; alternative: `slub_debug=FZP` with poison, which catches writes to a free object on
+  reallocation).
 
-## Bits que caem de 1 para 0 (30/11/2026, 12:12; `logs/20261130-121155-semtx-wifi-bsp`)
+## Bits that fall from 1 to 0 (2026-11-30, 12:12; `logs/20261130-121155-semtx-wifi-bsp`)
 
-Mainline 8 GB com `slub_debug=FZPU` (entrada 8 `teste-slubdebug`, criada com
-`lab/prep-mem-entry.sh slub_debug=FZPU`). Desta vez o scan chegou a listar 33 redes, mas:
+Mainline 8 GB with `slub_debug=FZPU` (entry 8 `teste-slubdebug`, created with
+`lab/prep-mem-entry.sh slub_debug=FZPU`). This time the scan did manage to list 33 networks, but:
 
-- antes do panic, um WARNING de `list_del corruption` na lista de páginas livres, liberando um
-  skb no `aicwf_process_msg_rxframes`:
+- before the panic, a `list_del corruption` WARNING in the free page list, freeing a
+  skb in `aicwf_process_msg_rxframes`:
   `prev->next should be fffffdffc3354a08, but was fffffdffc3314a08`.
-  Os dois valores diferem em **um único bit** (bit 18, de 1 para 0);
-- depois, panic no stack depot (`find_stack`) com o endereço `fffb0000e2427cd0`, que é um ponteiro
-  do mapa linear (`ffff0000…`) com o **bit 50 de 1 para 0**.
+  The two values differ by **a single bit** (bit 18, from 1 to 0);
+- then, a panic in the stack depot (`find_stack`) with address `fffb0000e2427cd0`, which is a
+  linear-map pointer (`ffff0000…`) with **bit 50 from 1 to 0**.
 
-Revendo as rodadas anteriores com o mesmo olhar:
-- `fffe0000c940d260` e `fffe0000c0003048` (rodadas de 8 GB): `ffff0000…` com o **bit 48 de 1 para 0**;
-- no BSP, o oops com "ponteiro de função com 2 bits zerados" (seção do driver 5.0, acima).
+Reviewing the earlier rounds with the same eye:
+- `fffe0000c940d260` and `fffe0000c0003048` (8 GB rounds): `ffff0000…` with **bit 48 from 1 to 0**;
+- on the BSP, the oops with "function pointer with 2 bits cleared" (driver 5.0 section, above).
 
-Um bug de software (uso depois de liberar, estouro) escreve valores inteiros, não apaga bits
-isolados. **Bits que caem de 1 para 0 só com o rádio operando** apontam para erro de hardware na
-memória: DRAM perdendo carga, alimentação (VDD2L/eldo1 a 1,075 V pelo boot0, dcdc1, fonte de 5 V)
-ou interferência do rádio. Isso explica o KASAN nunca achar o autor, o memtester passar com o
-rádio parado, a falha nos dois kernels e o reset de hardware visto no BSP.
-Próximo: memtester **com o rádio fazendo scans** (`lab/testes/wifi-memtester.sh`) × sem rádio, na
-mesma entrada.
+A software bug (use after free, overflow) writes whole values, it does not erase isolated
+bits. **Bits that fall from 1 to 0 only while the radio operates** point to a hardware error in
+the memory: DRAM losing charge, power supply (VDD2L/eldo1 at 1.075 V set by boot0, dcdc1, 5 V supply)
+or radio interference. This explains why KASAN never finds the writer, why memtester passes with the
+radio stopped, the failure on both kernels and the hardware reset seen on the BSP.
+Next: memtester **with the radio doing scans** (`lab/testes/wifi-memtester.sh`) × without radio, on the
+same entry.
 
-## Prova: a DRAM perde bits nas linhas DQ16/DQ18 com o rádio ativo (30/11/2026, 12:15–12:25)
+## Proof: the DRAM loses bits on lines DQ16/DQ18 with the radio active (2026-11-30, 12:15–12:25)
 
-Mesma entrada (6, mainline `mem=2G`), mesmo kernel e o mesmo memtester (4 × 169 MB, 3 voltas,
-testes rápidos `0x180FF`). Nos dois casos o aic8800 fica fora do autoload.
+Same entry (6, mainline `mem=2G`), same kernel and the same memtester (4 × 169 MB, 3 passes,
+fast tests `0x180FF`). In both cases aic8800 stays outside autoload.
 
-| Log | Rádio | Falhas do memtester | Bits trocados (XOR) |
+| Log | Radio | memtester failures | Flipped bits (XOR) |
 |---|---|---|---|
-| `20261130-121459-semtx-wifi-memtester` | scans contínuos (`lab/testes/wifi-memtester.sh`) | **48** (+0 oops) | 33 × bit 18, 12 × bit 16, 1 × 16+18; 2 × "bad address line" |
-| `20261130-121955-semtx-memtester` | desligado (driver não carregado) | **0** | — |
+| `20261130-121459-semtx-wifi-memtester` | continuous scans (`lab/testes/wifi-memtester.sh`) | **48** (+0 oops) | 33 × bit 18, 12 × bit 16, 1 × 16+18; 2 × "bad address line" |
+| `20261130-121955-semtx-memtester` | off (driver not loaded) | **0** | — |
 
-- Nas palavras de 64 bits, as falhas caem **só nos bits 16 e 18**. As corrupções do kernel caíram
-  nos bits 18, 48 e 50. Em transferências de 32 bits, os bits 48/50 passam pelas mesmas linhas que
-  os 16/18. Então são **duas linhas de dados da DRAM, DQ16 e DQ18 (byte 2), que perdem bits quando
-  o rádio opera**.
-  - Isso é inferência a partir da posição dos bits: a largura do barramento e a ordem das linhas
-    no A733 não foram conferidas no manual nem no esquema.
-- Conclusão: **o problema é de hardware.** Não é o driver aic8800 nem o kernel mainline. Explica
-  todas as observações:
-  - o KASAN sem autor;
-  - os dois kernels falhando;
-  - o memtester limpo sem rádio;
-  - o reset de hardware visto no BSP.
-- Candidatos (a investigar, sem inventar valor):
-  1. margem da DRAM no byte 2 (treinamento/ODT/drive do boot0, ou a tensão VDD2L, que o boot0
-     põe em 1,075 V no eldo1, contra 0,9 V no esquema);
-  2. ruído na alimentação quando o rádio opera (dcdc1, fonte de 5 V);
-  3. acoplamento de RF do módulo Wi-Fi com as trilhas da DRAM.
-- Testes que mexem em tensão, boot0 ou hardware são gate humano. Relatar à Radxa é público (gate).
+- In the 64-bit words, the failures fall **only on bits 16 and 18**. The kernel corruptions fell
+  on bits 18, 48 and 50. In 32-bit transfers, bits 48/50 go through the same lines as
+  16/18. So they are **two DRAM data lines, DQ16 and DQ18 (byte 2), that lose bits when
+  the radio operates**.
+  - This is an inference from the bit positions: the bus width and the line order
+    on the A733 were not checked in the manual or in the schematic.
+- Conclusion: **the problem is hardware.** It is not the aic8800 driver nor the mainline kernel. It explains
+  all the observations:
+  - KASAN with no writer;
+  - both kernels failing;
+  - memtester clean without radio;
+  - the hardware reset seen on the BSP.
+- Candidates (to investigate, without inventing values):
+  1. DRAM margin on byte 2 (boot0 training/ODT/drive, or the VDD2L voltage, which boot0
+     sets at 1.075 V on eldo1, versus 0.9 V in the schematic);
+  2. supply noise when the radio operates (dcdc1, 5 V supply);
+  3. RF coupling from the Wi-Fi module into the DRAM traces.
+- Tests that touch voltage, boot0 or hardware are a human gate. Reporting to Radxa is public (gate).
+## The trigger is transmission; eldo1 at 0.9 V does not fix it (2026-11-30, 12:55–14:00)
 
-## O gatilho é a transmissão; eldo1 a 0,9 V não resolve (30/11/2026, 12:55–14:00)
+Mainline `mem=2G` (entry 6), memtester 4 × ~170 MB × 3 passes (`lab/testes/wifi-memtester.sh`)
+together with the radio in different modes, with NetworkManager stopped (`WIFI_SEM_NM=1`), except in the 1st
+battery.
 
-Mainline `mem=2G` (entrada 6), memtester 4 × ~170 MB × 3 voltas (`lab/testes/wifi-memtester.sh`)
-junto com o rádio em modos diferentes, com o NetworkManager parado (`WIFI_SEM_NM=1`), exceto na 1ª
-bateria.
-
-| Log (`logs/…-semtx-wifi-memtester`) | Rádio | TX? | Resultado |
+| Log (`logs/…-semtx-wifi-memtester`) | Radio | TX? | Result |
 |---|---|---|---|
-| 20261130-133201 (A2) | interface ativa, sem scan | não | ✅ 0 falhas, 0 oops |
-| 20261130-133651 (B2) | 41 scans **passivos** | não | ✅ 0 falhas, 0 oops |
-| 20261130-134139 (C2) | 13 scans ativos (pedido de 1 dBm **ignorado**: 18 dBm) | sim | ❌ 3 falhas (bit 18) |
-| 20261130-134627 (D2) | scans ativos, 18 dBm | sim | ❌ placa travou aos ~80 s |
-| 20261130-135004 | scans ativos, 18 dBm, **eldo1 = 900000 µV** (entrada 9 `teste-eldo09`, decisão 0006) | sim | ❌ 28 falhas (todas bit 18) |
+| 20261130-133201 (A2) | interface up, no scan | no | ✅ 0 failures, 0 oops |
+| 20261130-133651 (B2) | 41 **passive** scans | no | ✅ 0 failures, 0 oops |
+| 20261130-134139 (C2) | 13 active scans (1 dBm request **ignored**: 18 dBm) | yes | ❌ 3 failures (bit 18) |
+| 20261130-134627 (D2) | active scans, 18 dBm | yes | ❌ board hung at ~80 s |
+| 20261130-135004 | active scans, 18 dBm, **eldo1 = 900000 µV** (entry 9 `teste-eldo09`, decision 0006) | yes | ❌ 28 failures (all bit 18) |
 
-Rodadas com o NetworkManager ligado, que faz scans ativos sozinho: `20261130-125504` (modo "up")
-deu 1 falha no bit 18 e 2 oops; `20261130-125945` (passivo) teve corrupção no kernel. Já
-`20261130-132643` (ativo, NM ligado) deu 0 falhas. Uma rodada limpa de cada modo e a variação
-grande entre rodadas iguais pedem repetição antes de quantificar.
+Rounds with NetworkManager on, which does active scans by itself: `20261130-125504` ("up" mode)
+gave 1 failure on bit 18 and 2 oops; `20261130-125945` (passive) had corruption in the kernel. On the other hand
+`20261130-132643` (active, NM on) gave 0 failures. One clean round of each mode and the large variation
+between identical rounds call for repetition before quantifying.
 
-- **O gatilho é o rádio transmitir** (probe requests do scan ativo, tráfego da conexão).
-  Receber, trocar de canal e escutar não causam falhas.
-- O driver aceita `iw set txpower fixed` (rc=0), mas continua em 18 dBm: não dá para baixar a
-  potência por software com o `iw`.
-- **VDD2L em 0,9 V (valor do esquema) não resolve.** A tensão do eldo1 não é a causa. O DTB normal
-  continua com 1,075 V (decisão 0004); o de 0,9 V fica só em `/boot/teste/eldo09.dtb`.
-- Sobram:
-  1. queda ou ruído de alimentação no pico de TX (fonte de 5 V, dcdc1 3,3 V, ou o trilho da DRAM
-     que alimenta o byte 2);
-  2. acoplamento de RF do módulo/antena com as trilhas do byte 2 da DRAM;
-  3. margem do byte 2 no treinamento do boot0 (ODT/drive/vref).
-- Todos pedem acesso físico ou mexer no boot0 (gate). Testes úteis para o humano:
-  - outra fonte de 5 V (mais robusta);
-  - antena afastada ou desconectada;
-  - osciloscópio no 5 V e no dcdc1 durante o scan ativo;
-  - outra unidade da Cubie A7A, para saber se é a placa ou o projeto.
+- **The trigger is the radio transmitting** (probe requests of the active scan, connection traffic).
+  Receiving, changing channel and listening do not cause failures.
+- The driver accepts `iw set txpower fixed` (rc=0), but stays at 18 dBm: the power cannot be
+  lowered by software with `iw`.
+- **VDD2L at 0.9 V (the schematic's value) does not fix it.** The eldo1 voltage is not the cause. The normal DTB
+  still has 1.075 V (decision 0004); the 0.9 V one lives only in `/boot/teste/eldo09.dtb`.
+- What remains:
+  1. supply drop or noise at the TX peak (5 V supply, 3.3 V dcdc1, or the DRAM rail
+     that feeds byte 2);
+  2. RF coupling from the module/antenna into the DRAM byte 2 traces;
+  3. byte 2 margin in boot0's training (ODT/drive/vref).
+- All of them require physical access or touching boot0 (gate). Useful tests for the human:
+  - another 5 V supply (a sturdier one);
+  - antenna moved away or disconnected;
+  - oscilloscope on 5 V and dcdc1 during the active scan;
+  - another Cubie A7A unit, to know whether it is the board or the design.
 
-## Antena e adaptador serial (30/11/2026, 15:10–16:00)
+## Antenna and serial adapter (2026-11-30, 15:10–16:00)
 
-Mesmo teste nas rodadas abaixo: `wifi-memtester`, scans ativos, NM parado, mainline `mem=2G`,
-4 × ~170 MB × 3 voltas, 13 scans.
+Same test in the rounds below: `wifi-memtester`, active scans, NM stopped, mainline `mem=2G`,
+4 × ~170 MB × 3 passes, 13 scans.
 
-| Log (`logs/…`) | Antena | Adaptador TTL | Resultado |
+| Log (`logs/…`) | Antenna | TTL adapter | Result |
 |---|---|---|---|
-| (5 rodadas de 12:14–14:00, tabelas acima) | posição original | ligado | 4 de 5 falharam: 48, 3, 28 falhas e 1 travamento |
-| `20261130-151453-semtx-wifi-memtester` | **movida** pelo humano | ligado | ✅ 0 falhas, 0 oops |
-| `20261130-151950-semtx-wifi-memtester` | movida | ligado | ✅ 0 falhas, 0 oops |
-| `20261130-152441-semtx-wifi-memtester` | movida | ligado | ✅ 0 falhas, 0 oops |
-| `20261130-154950-semserial-wifi-memtester` | de volta, **perto** da original (não exata) | **desligado** (pinos e USB) | 1 falha ("possible bad address line"), 0 bits de dado, 0 oops |
-| `20261130-155445-semserial-wifi-memtester` | idem | desligado | ✅ 0 falhas, 0 oops |
+| (5 rounds from 12:14–14:00, tables above) | original position | connected | 4 of 5 failed: 48, 3, 28 failures and 1 hang |
+| `20261130-151453-semtx-wifi-memtester` | **moved** by the human | connected | ✅ 0 failures, 0 oops |
+| `20261130-151950-semtx-wifi-memtester` | moved | connected | ✅ 0 failures, 0 oops |
+| `20261130-152441-semtx-wifi-memtester` | moved | connected | ✅ 0 failures, 0 oops |
+| `20261130-154950-semserial-wifi-memtester` | back, **near** the original (not exact) | **disconnected** (pins and USB) | 1 failure ("possible bad address line"), 0 data bits, 0 oops |
+| `20261130-155445-semserial-wifi-memtester` | same | disconnected | ✅ 0 failures, 0 oops |
 
-- **A posição da antena muda o resultado**: com a antena movida, 3 de 3 rodadas limpas. Isso
-  reforça o **acoplamento de RF** da transmissão nas linhas DQ16/DQ18 da DRAM.
-- **Sem o adaptador TTL**, com a antena perto da posição original, as falhas quase sumiram (1 falha
-  de endereço, 0 bits de dado em 2 rodadas, contra 4 de 5 rodadas ruins com o adaptador). É
-  plausível que os fios do adaptador, presos no conector da placa, captassem o RF e o levassem para
-  dentro dela. Isso não está provado: a antena não voltou exatamente ao lugar original. O teste que
-  separa os dois efeitos: antena fixa no lugar de agora e adaptador religado; se as falhas voltarem
-  fortes, o adaptador é o caminho.
-- Nova ferramenta: `lab/run-sem-serial.sh` (`ENTRY_LABEL=<rótulo>`). Troca o `default` do extlinux,
-  religa pela tomada, roda o teste por SSH e volta o `default` para `seguro`. Funcionou nas duas
-  rodadas.
+- **The antenna position changes the result**: with the antenna moved, 3 of 3 rounds clean. This
+  reinforces the **RF coupling** of the transmission into the DRAM's DQ16/DQ18 lines.
+- **Without the TTL adapter**, with the antenna near the original position, the failures nearly vanished (1 address
+  failure, 0 data bits in 2 rounds, against 4 of 5 bad rounds with the adapter). It is
+  plausible that the adapter's wires, attached to the board's connector, picked up the RF and carried it into
+  the board. This is not proven: the antenna did not return exactly to the original place. The test that
+  separates the two effects: antenna fixed in its current place and the adapter reconnected; if the failures come back
+  strongly, the adapter is the path.
+- New tool: `lab/run-sem-serial.sh` (`ENTRY_LABEL=<label>`). It switches extlinux's `default`,
+  power-cycles via the outlet, runs the test over SSH and sets `default` back to `seguro`. It worked in both
+  rounds.
 
-## Wi-Fi completo com 8 GB, sem o adaptador e com a antena movida (30/11/2026, 16:03–16:20)
+## Full Wi-Fi with 8 GB, without the adapter and with the antenna moved (2026-11-30, 16:03–16:20)
 
-`ENTRY_LABEL=teste lab/run-sem-serial.sh wifi-bsp 1800` (mainline KASAN, 8 GB, NM ligado,
+`ENTRY_LABEL=teste lab/run-sem-serial.sh wifi-bsp 1800` (mainline KASAN, 8 GB, NM on,
 `WIFI_SOAK=600`). Log: `logs/20261130-160309-semserial-wifi-bsp`.
 
-- Firmware, `wlan0`, scan e conexão WPA a 5 GHz HE80 (`casa`): todos PASS, IP 10.1.91.115 por DHCP.
-- Download pela internet: 81 Mbit/s (com KASAN). Taxas do enlace no fim: RX 360,3 Mbit/s
-  (HE-MCS 7), TX 432,4 Mbit/s (HE-MCS 8).
-- **10 min de carga contínua: PASS, 0 oops.** Antes (antena na posição original, adaptador ligado),
-  essa configuração travava ou corrompia em segundos.
-- O iperf não rodou: o processo de espera dos runners usava `grep --line-buffered`, que o BusyBox
-  da VM não tem, e morria na hora. Isso afetou também as rodadas anteriores. Corrigido no commit
-  00b6e7d (`tail -F | while read`), junto com o novo `lab/checa.sh`.
-- Uma rodada só: falta repetir e medir o iperf.
+- Firmware, `wlan0`, scan and WPA connection at 5 GHz HE80 (`casa`): all PASS, IP 10.1.91.115 via DHCP.
+- Internet download: 81 Mbit/s (with KASAN). Link rates at the end: RX 360.3 Mbit/s
+  (HE-MCS 7), TX 432.4 Mbit/s (HE-MCS 8).
+- **10 min of continuous load: PASS, 0 oops.** Before (antenna in the original position, adapter connected),
+  this configuration hung or corrupted within seconds.
+- iperf did not run: the runners' wait process used `grep --line-buffered`, which the VM's BusyBox
+  does not have, and it died immediately. This also affected the earlier rounds. Fixed in commit
+  00b6e7d (`tail -F | while read`), together with the new `lab/checa.sh`.
+- Only one round: repeating and measuring iperf is still needed.
 
-## iperf e repetições da carga (30/11/2026, 16:18–17:00)
+## iperf and load repetitions (2026-11-30, 16:18–17:00)
 
-O iperf é servidor na placa e cliente na VM (o firewall só deixa 10.1.50.0/24 → 10.1.91.0/24).
-Ele precisa de **rota por origem** na placa: sem ela, a placa responde à VM direto pelo `eth0`
-(10.1.50.0/24), o firewall vê só metade da conexão e a derruba (`logs/20261130-161819-…`: o
-servidor escutou 80 s e nenhuma conexão chegou). Corrigido em `lab/testes/wifi-bsp.sh`
+iperf is the server on the board and the client on the VM (the firewall only allows 10.1.50.0/24 → 10.1.91.0/24).
+It needs **source routing** on the board: without it, the board answers the VM directly via `eth0`
+(10.1.50.0/24), the firewall sees only half of the connection and drops it (`logs/20261130-161819-…`: the
+server listened for 80 s and no connection arrived). Fixed in `lab/testes/wifi-bsp.sh`
 (`ip rule from $IP lookup 91`), commit bd35aa3.
 
-Mainline KASAN, 8 GB, sem o adaptador TTL, antena movida, NM ligado,
+Mainline KASAN, 8 GB, without the TTL adapter, antenna moved, NM on,
 `ENTRY_LABEL=teste lab/run-sem-serial.sh wifi-bsp`:
 
-| Log (`logs/…-semserial-wifi-bsp`) | Carga | Download internet | iperf RX / TX da placa (Mbit/s) | oops |
+| Log (`logs/…-semserial-wifi-bsp`) | Load | Internet download | iperf board RX / TX (Mbit/s) | oops |
 |---|---|---|---|---|
-| 20261130-160309 | 600 s ✅ | 81 | — (bug do runner) | 0 |
+| 20261130-160309 | 600 s ✅ | 81 | — (runner bug) | 0 |
 | 20261130-162428 | 30 s ✅ | 74 | 155 / 195 | 0 |
 | 20261130-162925 | 600 s ✅ | 56 | 151 / 184 | 0 |
 | 20261130-164324 | 600 s ✅ | 53 | 72 / 185 | 0 |
 
-- **4 de 4 rodadas estáveis com 8 GB** (30 min de carga somados), contra a falha em segundos de
-  antes (antena na posição original, adaptador ligado).
-- As vazões são com KASAN, que pesa muito: não servem como medida de desempenho. O teto físico é
-  o USB 2.0 do hub (480 Mbit/s, dividido). A queda do RX para 72 na última rodada não foi
-  investigada (rede doméstica, uma medida só).
-- Falta, para fechar o diagnóstico: separar a antena do adaptador (religar o TTL com a antena
-  fixa) e medir num kernel sem KASAN.
+- **4 of 4 rounds stable with 8 GB** (30 min of load in total), against the failure within seconds
+  before (antenna in the original position, adapter connected).
+- The throughputs are with KASAN, which weighs heavily: they are not valid as a performance measurement. The physical ceiling is
+  the hub's USB 2.0 (480 Mbit/s, shared). The RX drop to 72 in the last round was not
+  investigated (home network, a single measurement).
+- Still needed to close the diagnosis: separate the antenna from the adapter (reconnect the TTL with the antenna
+  fixed) and measure on a kernel without KASAN.
 
-## O adaptador TTL não é a causa; a posição exata da antena é (30/11/2026, 17:38–17:53)
+## The TTL adapter is not the cause; the exact antenna position is (2026-11-30, 17:38–17:53)
 
-O humano religou o adaptador TTL (pinos e USB) sem mexer na antena (que segue "perto da
-original", desde 15:49). Mesmo teste (`wifi-memtester`, scans ativos, `mem=2G`, entrada 6,
+The human reconnected the TTL adapter (pins and USB) without touching the antenna (which stays "near the
+original", since 15:49). Same test (`wifi-memtester`, active scans, `mem=2G`, entry 6,
 `lab/run-sem-tx.sh`):
 
-| Log (`logs/…-semtx-wifi-memtester`) | Resultado |
+| Log (`logs/…-semtx-wifi-memtester`) | Result |
 |---|---|
-| 20261130-173839 | ✅ 0 falhas, 0 oops |
-| 20261130-174327 | ✅ 0 falhas, 0 oops |
-| 20261130-174815 | ✅ 0 falhas, 0 oops |
+| 20261130-173839 | ✅ 0 failures, 0 oops |
+| 20261130-174327 | ✅ 0 failures, 0 oops |
+| 20261130-174815 | ✅ 0 failures, 0 oops |
 
-Resumo de todas as rodadas com scan ativo:
+Summary of all rounds with active scan:
 
-| Antena | TTL | Rodadas | Com falha |
+| Antenna | TTL | Rounds | With failure |
 |---|---|---|---|
-| posição original | ligado | 5 | 4 (48, 3 e 28 falhas; 1 travamento) |
-| movida | ligado | 3 | 0 |
-| perto da original | desligado | 2 | 1 (só 1 falha de endereço, 0 bits de dado) |
-| perto da original | ligado | 3 | 0 |
-| perto da original, Wi-Fi completo com 8 GB | desligado | 4 | 0 |
+| original position | connected | 5 | 4 (48, 3 and 28 failures; 1 hang) |
+| moved | connected | 3 | 0 |
+| near the original | disconnected | 2 | 1 (only 1 address failure, 0 data bits) |
+| near the original | connected | 3 | 0 |
+| near the original, full Wi-Fi with 8 GB | disconnected | 4 | 0 |
 
-- **O TTL não muda o resultado.** A hipótese de os fios captarem o RF não se confirma.
-- **A posição exata da antena decide**: na posição original, falha quase sempre; um pequeno
-  deslocamento basta para ficar limpo. Isso é coerente com acoplamento de RF de campo próximo
-  entre a antena e as trilhas ou os componentes do byte 2 da DRAM (DQ16/DQ18).
-- Para o relato: descrever (com foto) a posição original da antena e a atual. Isso é com o humano.
-- Recomendação prática: fixar a antena longe da região da DRAM e do SoC (ou usar uma antena
-  externa com cabo mais longo, fora do gabinete).
+- **The TTL does not change the result.** The hypothesis that the wires pick up the RF is not confirmed.
+- **The exact antenna position decides**: in the original position, it fails almost always; a small
+  displacement is enough to stay clean. This is consistent with near-field RF coupling
+  between the antenna and the traces or components of DRAM byte 2 (DQ16/DQ18).
+- For the report: describe (with a photo) the antenna's original position and the current one. That is up to the human.
+- Practical recommendation: fix the antenna away from the DRAM and SoC region (or use an
+  external antenna with a longer cable, outside the enclosure).

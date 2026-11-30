@@ -1,27 +1,27 @@
-# VBUS das portas USB-A da Cubie A7A (issue #22, achado 0009)
+# VBUS of the Cubie A7A USB-A ports (issue #22, finding 0009)
 
-- `cubie-a7a-usb-vbus.dts-frag`: o fragmento LAB que foi testado na placa (entrada `teste-usbvbus`,
-  30/11/2026, 4 portas USB-A ok).
-- `0001-arm64-dts-allwinner-sun60i-a733-cubie-a7a-enable-USB.patch`: a mesma mudança em formato
-  upstream (inglês). Revisado pelo `checkpatch --strict` e pelo `dtbs_check`.
-  - **Base:** base B (patches 0001–0006) + séries do Alastair D'Silva de PCIe
-    (`20261125062948.1234677-1-alastair@d-silva.org`), USB 3.0 (`20261127073231.1776847-1-…`, sem o
-    7/11) e USB 2.0 host (`20261127100808.2292229-1-alastair@d-silva.org`, que cria `usbphy`,
+- `cubie-a7a-usb-vbus.dts-frag`: the LAB fragment that was tested on the board (entry `teste-usbvbus`,
+  2026-11-30, 4 USB-A ports ok).
+- `0001-arm64-dts-allwinner-sun60i-a733-cubie-a7a-enable-USB.patch`: the same change in upstream
+  format (English). Reviewed with `checkpatch --strict` and `dtbs_check`.
+  - **Base:** base B (patches 0001–0006) + Alastair D'Silva's series for PCIe
+    (`20261125062948.1234677-1-alastair@d-silva.org`), USB 3.0 (`20261127073231.1776847-1-…`, without
+    7/11) and USB 2.0 host (`20261127100808.2292229-1-alastair@d-silva.org`, which creates `usbphy`,
     `ehci1`, `ohci1`). Worktree `../wt/vbus`, branch `t22/usb-vbus` (commit 7b4d1f048).
-  - Para compilar foi preciso um commit LAB que troca `&serdes_syscon` por `&serdes` no dtsi (as
-    séries de USB 3.0 e PCIe usam nomes diferentes). Ele não faz parte do patch.
-  - `checkpatch --strict`: só o aviso e o erro esperados do `Assisted-by`.
-  - `dtbs_check`: 2 avisos que já existiam antes (schemas do combophy0 e do serdes-syscon, das
-    séries do Alastair). Nenhum aviso novo.
-  - O DTB gerado difere do DTB testado só nas partes LAB (reguladores do Wi-Fi, DWC3/combophy);
-    a parte de VBUS é idêntica (diff normalizado).
-  - Sem o LAB do DWC3, as portas atrás do hub (USB-A de cima e J4) não enumeram na árvore limpa:
-    o DWC3 ainda depende dos hacks do achado 0008. O patch descreve o hardware certo mesmo assim.
-- `Signed-off-by`: o do humano, adicionado a pedido dele em 30/11/2026. **Revisar antes de enviar.**
-  Envio para as listas = gate humano (nenhum agente envia).
+  - To build, a LAB commit was needed that swaps `&serdes_syscon` for `&serdes` in the dtsi (the
+    USB 3.0 and PCIe series use different names). It is not part of the patch.
+  - `checkpatch --strict`: only the expected `Assisted-by` warning and error.
+  - `dtbs_check`: 2 warnings that already existed before (combophy0 and serdes-syscon schemas, from
+    Alastair's series). No new warnings.
+  - The generated DTB differs from the tested DTB only in the LAB parts (Wi-Fi regulators,
+    DWC3/combophy); the VBUS part is identical (normalized diff).
+  - Without the DWC3 LAB, the ports behind the hub (top USB-A and J4) do not enumerate on the clean tree:
+    DWC3 still depends on the hacks from finding 0008. The patch describes the right hardware regardless.
+- `Signed-off-by`: the human's, added at their request on 2026-11-30. **Review before sending.**
+  Sending to the lists = human gate (no agent sends).
 
-## Revisão do PR #24 (30/11/2026)
+## Review of PR #24 (2026-11-30)
 
-- Mensagem corrigida (`../wt/vbus` @ 3acef6f20): o teste foi num kernel LAB que também liga o DWC3;
-  a dependência da série USB 2.0 host do Alastair D'Silva está declarada abaixo do `---` do patch.
-- Saída do `dtbs_check` antes/depois em `dtbs_check.txt` (os 2 avisos já existiam).
+- Message fixed (`../wt/vbus` @ 3acef6f20): the test was on a LAB kernel that also enables DWC3;
+  the dependency on Alastair D'Silva's USB 2.0 host series is declared below the `---` of the patch.
+- `dtbs_check` output before/after in `dtbs_check.txt` (the 2 warnings already existed).

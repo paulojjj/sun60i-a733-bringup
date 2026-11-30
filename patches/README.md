@@ -1,8 +1,8 @@
 # patches/
 
-Nossos patches, aplicados com `git am` em ordem alfabética, depois das séries de `series.txt`.
+Our patches, applied with `git am` in alphabetical order, after the series in `series.txt`.
 
-- Nome: `NNNN-<slug>.patch` (ex.: `0001-arm64-dts-sun60i-a733-cubie-a7a-add-board.patch`).
-- Gerados com `git format-patch` a partir de `work/linux`.
-- Mensagem em inglês, estilo do kernel, com `Assisted-by:` e **sem** `Signed-off-by` de agente.
-- Experimentos que não vão para upstream: prefixo `9xxx-exp-` e explicação no PR.
+- Name: `NNNN-<slug>.patch` (e.g. `0001-arm64-dts-sun60i-a733-cubie-a7a-add-board.patch`).
+- Generated with `git format-patch` from `work/linux`.
+- Message in English, kernel style, with the human's `Signed-off-by` and `Assisted-by:`; agents never add a SoB in their own name.
+- Experiments that are not going upstream: prefix `9xxx-exp-` and an explanation in the PR.

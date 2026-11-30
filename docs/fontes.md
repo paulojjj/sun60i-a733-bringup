@@ -1,27 +1,27 @@
-# Biblioteca de fontes do DTS
+# DTS source library
 
-Toda fonte usada para justificar um valor do DTS. Plano: `docs/planos/0001-dts-confiavel.md`.
-Documentos sob NDA ou de origem duvidosa: só referência e hash, nunca o arquivo no repositório.
+Every source used to justify a DTS value. Plan: `docs/planos/0001-dts-confiavel.md`.
+Documents under NDA or of doubtful origin: only a reference and hash, never the file in the repository.
 
-## Chips montados na placa
+## Chips mounted on the board
 
-| Componente | Identificação | Como foi identificado | Datasheet |
+| Component | Identification | How it was identified | Datasheet |
 |---|---|---|---|
-| SoC | Allwinner A733, gravação `MX-HN3` / `R2269AA C5FF2` | Foto (`docs/fontes-fotos/frente.jpg`) | a buscar |
-| Memória | LPDDR5, 8 GiB, 1800 MHz. Gravação: logotipo "CA8" + `AG439301300A3` + código 2D (confirmado no zoom, `memoria-zoom.png`). **Fabricante não identificado** (busca na web sem resultado) | Foto (`frente-memoria-phy.jpg`); log do boot0 (`docs/achados/0003-m0-lab.md`) | **falta identificar** |
-| PMIC | X-Powers AXP318W, `QB022BA 9C51` | Foto; esquema V1.10 | a buscar |
-| PHY Ethernet | Maxio MAE0621A-Q3C, lote 2443, ID `0x7b744412`; cristal de 25 MHz ao lado | Foto; ID lido no MDIO (BSP); `patches/0005` | a buscar |
-| Wi-Fi/BT | Módulo **Quectel FCU760K** (`FCU760KAAMD`, FCC ID `XMR2023FCU760K`), com o AIC8800D80 dentro (USB `a69c:8d80` → `a69c:8d81`) | Foto; `lsusb` (`docs/achados/0008-wifi-bsp/`) | manual de hardware da Quectel, a buscar |
-| Hub USB 2.0 | **Terminus FE1.1s** (`1a40:0101`), cristal de 12 MHz; fica no verso | Foto (`verso-hub-codec.jpg`); `lsusb` | a buscar |
-| Flash SPI | **Winbond W25Q64JW** (`25Q64JWIQ`, 64 Mbit, 1,8 V), lote 2448 | Foto | a buscar. Gravar nela é gate humano |
-| Codec de áudio | X-Powers AC101, no verso | Foto; regulador `vcc-ac101-codec` (aldo5) | a buscar |
-| Conectores sem chip | módulo eMMC, módulo UFS, CSI, DSI, PCIe (FPC), ventoinha, RTC, PoE, botões POWER e UBOOT | Foto | — |
+| SoC | Allwinner A733, marking `MX-HN3` / `R2269AA C5FF2` | Photo (`docs/fontes-fotos/frente.jpg`) | to be found |
+| Memory | LPDDR5, 8 GiB, 1800 MHz. Marking: "CA8" logo + `AG439301300A3` + 2D code (confirmed on zoom, `memoria-zoom.png`). **Manufacturer not identified** (web search found nothing) | Photo (`frente-memoria-phy.jpg`); boot0 log (`docs/achados/0003-m0-lab.md`) | **still to be identified** |
+| PMIC | X-Powers AXP318W, `QB022BA 9C51` | Photo; schematic V1.10 | to be found |
+| Ethernet PHY | Maxio MAE0621A-Q3C, lot 2443, ID `0x7b744412`; 25 MHz crystal next to it | Photo; ID read over MDIO (BSP); `patches/0005` | to be found |
+| Wi-Fi/BT | **Quectel FCU760K** module (`FCU760KAAMD`, FCC ID `XMR2023FCU760K`), with the AIC8800D80 inside (USB `a69c:8d80` → `a69c:8d81`) | Photo; `lsusb` (`docs/achados/0008-wifi-bsp/`) | Quectel hardware manual, to be found |
+| USB 2.0 hub | **Terminus FE1.1s** (`1a40:0101`), 12 MHz crystal; on the back side | Photo (`verso-hub-codec.jpg`); `lsusb` | to be found |
+| SPI flash | **Winbond W25Q64JW** (`25Q64JWIQ`, 64 Mbit, 1.8 V), lot 2448 | Photo | to be found. Writing to it is a human gate |
+| Audio codec | X-Powers AC101, on the back side | Photo; regulator `vcc-ac101-codec` (aldo5) | to be found |
+| Connectors without a chip | eMMC module, UFS module, CSI, DSI, PCIe (FPC), fan, RTC, PoE, POWER and UBOOT buttons | Photo | — |
 
-## Documentos
+## Documents
 
-| Documento | Revisão | Origem | SHA-256 | Público | Embasa |
+| Document | Revision | Origin | SHA-256 | Public | Supports |
 |---|---|---|---|---|---|
-| Esquema Radxa Cubie A7A | V1.10 | https://dl.radxa.com/cubie/a7a/docs/hw/radxa_cubie_a7a_v1.10_schematic.pdf | a registrar | sim | ligações, GPIOs, reguladores |
-| DT do BSP (extraído da placa) | kernel BSP 5.15.147 | `docs/achados/0004-bsp/21-dt-completo.dts` | — | sim | registradores, IRQs, tempos de reset |
-| Fotos da placa V1.10 (frente/verso) | 30/11/2026 | `docs/fontes-fotos/` | no próprio arquivo | sim | identificação dos chips |
-| Retrato do BSP em execução | 29/11/2026 | `docs/achados/0004-bsp/` | — | sim | tensões, clocks e pinos reais |
+| Radxa Cubie A7A schematic | V1.10 | https://dl.radxa.com/cubie/a7a/docs/hw/radxa_cubie_a7a_v1.10_schematic.pdf | to be recorded | yes | wiring, GPIOs, regulators |
+| BSP DT (extracted from the board) | BSP kernel 5.15.147 | `docs/achados/0004-bsp/21-dt-completo.dts` | — | yes | registers, IRQs, reset timings |
+| V1.10 board photos (front/back) | 2026-11-30 | `docs/fontes-fotos/` | in the file itself | yes | chip identification |
+| Snapshot of the running BSP | 2026-11-29 | `docs/achados/0004-bsp/` | — | yes | real voltages, clocks and pins |
