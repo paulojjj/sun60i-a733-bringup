@@ -39,11 +39,11 @@ fi
 CON exec --log "$SER" --timeout 60 -- uname -a > "$OUT/uname.txt" 2>&1 || true
 echo "==> teste $t (até ${TO}s)"
 # iperf pelo Wi-Fi: a placa anuncia o servidor e a VM roda o cliente (o firewall só deixa a VM abrir)
-( tail -n0 -F "$SER" 2>/dev/null | grep -a -m1 --line-buffered '^IPERF_SERVIDOR ' | while read -r _ ip s; do
+( tail -n0 -F "$SER" 2>/dev/null | while read -r tag ip s; do [ "$tag" = IPERF_SERVIDOR ] || continue  # sem grep: o do BusyBox não libera a saída por linha
     s=${s%$'\r'}; for dir in "" "-R"; do
         r=$(iperf3 -c "$ip" -t "$s" $dir -J 2>/dev/null | awk -F':[ \t]*' '/"bits_per_second"/ {v=$2} END {gsub(/[ ,]/,"",v); printf "%d", v/1e6}')
         [ -n "$dir" ] && n=placa_tx || n=placa_rx; echo "METRIC wifi_iperf_$n ${r:-0} Mbit/s"
-    done > "$OUT/iperf-vm.txt"; done ) &
+    done > "$OUT/iperf-vm.txt"; break; done ) &
 IPF=$!
 vigiado "$SER" python3 "$LAB/console.py" exec --log "$SER" --timeout "$TO" -- \
     "(while sleep 20; do echo BATIMENTO \$(cut -d' ' -f1 /proc/uptime); done) & B=\$!; IPERF_SERVER=$IPERF_SERVER IPERF_SECONDS=$IPERF_SECONDS sh /root/a733-testes/$t.sh; kill \$B" > "$OUT/teste-$t.txt" 2>&1

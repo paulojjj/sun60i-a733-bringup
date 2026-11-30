@@ -49,7 +49,7 @@ volta() {
 espera_ssh "$TH" 240 || { echo "FALHA: kernel de teste sem SSH"; volta; exit 3; }
 SSHB "$TH" "uname -r" > "$OUT/uname.txt" 2>&1
 # iperf pelo Wi-Fi: a placa anuncia o servidor na saída e a VM roda o cliente
-( tail -n0 -F "$LOG" 2>/dev/null | while read -r tag ip s; do [ "$tag" = IPERF_SERVIDOR ] || continue  # sem grep: o do BusyBox não tem --line-buffered
+( tail -n0 -F "$LOG" 2>/dev/null | while read -r tag ip s; do [ "$tag" = IPERF_SERVIDOR ] || continue  # sem grep: o do BusyBox não libera a saída por linha
     for dir in "" "-R"; do
         r=$(iperf3 -c "$ip" -t "$s" $dir -J 2>/dev/null | awk -F':[ \t]*' '/"bits_per_second"/ {v=$2} END {gsub(/[ ,]/,"",v); printf "%d", v/1e6}')
         [ -n "$dir" ] && n=placa_tx || n=placa_rx; echo "METRIC wifi_iperf_$n ${r:-0} Mbit/s"

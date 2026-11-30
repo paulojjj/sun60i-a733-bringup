@@ -51,11 +51,11 @@ PARAR="$OUT/.parar"
 CON escuta --log "$SER" --timeout $((TO + 60)) --parar "$PARAR" & ESC=$!
 sleep 2
 # iperf pelo Wi-Fi: igual ao run-seguro.sh (a placa anuncia; a VM roda o cliente)
-( tail -n0 -F "$SER" 2>/dev/null | grep -a -m1 --line-buffered '^IPERF_SERVIDOR ' | while read -r _ ip s; do
+( tail -n0 -F "$SER" 2>/dev/null | while read -r tag ip s; do [ "$tag" = IPERF_SERVIDOR ] || continue  # sem grep: o do BusyBox não libera a saída por linha
     s=${s%$'\r'}; for dir in "" "-R"; do
         r=$(iperf3 -c "$ip" -t "$s" $dir -J 2>/dev/null | awk -F':[ \t]*' '/"bits_per_second"/ {v=$2} END {gsub(/[ ,]/,"",v); printf "%d", v/1e6}')
         [ -n "$dir" ] && n=placa_tx || n=placa_rx; echo "METRIC wifi_iperf_$n ${r:-0} Mbit/s"
-    done > "$OUT/iperf-vm.txt"; done ) &
+    done > "$OUT/iperf-vm.txt"; break; done ) &
 IPF=$!
 echo "==> teste $t por SSH, TX em break (até ${TO}s)"
 # a saída vai também para a serial da placa (RX do adaptador): batimento do vigia e IPERF_SERVIDOR
