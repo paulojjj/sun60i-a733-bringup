@@ -180,10 +180,27 @@ pendrive na **mesma porta do J4** onde o SSD falhou e SSD de volta na porta de b
   SuperSpeed): nenhuma mensagem, nem tentativa em USB 2.0 pelo EHCI1. Junto com a falha no J4 nos
   dois kernels, aponta para o **SSD/cabo** (alimentação ou encaixe), não para o DT.
 
+Rodada 4 (`logs/20261130-185206-semtx-usb-vbus`): pendrive na **outra porta do J4** e SSD
+reencaixado pelo humano na porta de baixo → `RESULT usb_vbus PASS`. Pendrive na porta 3 do hub
+(480M, **29,8 MB/s**), SSD em SuperSpeed (`uas`, 5000M, **159 MB/s**). Confirma que a ausência
+do SSD era mau contato.
+
+**Resumo das 4 portas USB-A com o fragmento VBUS (mainline):**
+
+| porta | barramento | resultado |
+|---|---|---|
+| USB-A de cima | hub porta 1 (DWC3, VBUS PM5) | ok, 28,7 MB/s (USB 2.0) |
+| USB-A de baixo, USB 2.0 | EHCI1 (VBUS PL2) | ok, 27,5 MB/s |
+| USB-A de baixo, USB 3 | DWC3 SuperSpeed (VBUS PL2) | ok, 159–163 MB/s |
+| J4 (duas portas) | hub portas 2 e 3 (VBUS PM5) | ok, 28,8 e 29,8 MB/s |
+
+Sem o fragmento, a USB-A de cima e o J4 não têm 5 V e a parte USB 2.0 da porta de baixo não
+funciona (EHCI1 desligado).
+
 ## Próximos passos
 
-1. Testar um dispositivo USB 2.0 na porta de baixo (EHCI1) e preparar o patch upstream do VBUS
-   (depende da série USB 2.0 do Alastair D'Silva, ainda não aplicada no mainline).
+1. Preparar o patch upstream do VBUS (depende da série USB 2.0 do Alastair D'Silva, ainda não
+   aplicada no mainline).
 2. Montar a tabela de rastreabilidade linha a linha (nó/propriedade × BSP × esquema × datasheet).
 3. Candidatos a patch (cada um com teste no lab): EHCI/OHCI + VBUS, watchdog, THS.
 
