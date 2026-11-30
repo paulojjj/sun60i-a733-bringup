@@ -132,9 +132,36 @@ Dois `regulator-fixed` de 5 V (`vcc5v0-usb30-otg` em PL2, `vcc5v0-usb20` em PM5,
 alto, `vin-supply` = 5 V do sistema), usados como `vbus-supply`/`phy-supply` do `usbphy` e com
 EHCI1/OHCI1 ligados. Precisa de autorização humana antes de testar (regra 2 do CLAUDE.md).
 
+### Teste do fragmento VBUS (gate aprovado pelo humano em 30/11/2026)
+
+DTB = DTB instalado em `/boot/teste` + `patches-lab/usb-vbus/cubie-a7a-usb-vbus.dts-frag` (diff
+normalizado: só os 2 reguladores, `usb1_vbus-supply` e `okay` em usbphy/EHCI1/OHCI1), entrada
+`teste-usbvbus` (`/boot/teste/usbvbus.dtb`, md5 e1f5e868…). Mesmo kernel #11. Pendrive USB 2.0
+(Lexar 16 GB) na USB-A de cima e SSD USB 3 (A-DATA SD600Q) na de baixo. Placa sem eMMC/UFS
+(confirmado pelo humano). Teste `lab/testes/usb-vbus.sh` (leitura de 128 MiB com `dd`, só leitura).
+
+| | controle (`ENTRY_LABEL=teste`) | fragmento (`ENTRY_LABEL=teste-usbvbus`) |
+|---|---|---|
+| PL2 / PM5 | 1 / desligado (mux 15) | 1 / 1 |
+| reguladores | — | `vcc5v0-usb30-otg` e `vcc5v0-usb20` enabled |
+| pendrive USB 2.0 (cima) | não aparece | hub porta 1, 480M, `usb-storage`, **28,7 MB/s** |
+| SSD USB 3 (baixo) | não aparece | DWC3 SuperSpeed 5000M, `uas`, **163 MB/s** |
+| EHCI1/OHCI1 | — | sobem (`ehci-platform`, `ohci-platform`), sem dispositivo |
+| resultado | `RESULT usb_vbus FAIL (0 discos)` | `RESULT usb_vbus PASS` |
+
+Logs: `logs/20261130-182139-semserial-usb-vbus` e `logs/20261130-182347-semserial-usb-vbus`
+(`dados-0009/usb-vbus-controle.txt.gz`, `usb-vbus-usbvbus.txt.gz`). Placa voltou ao seguro nos dois.
+
+Em aberto:
+- No controle o SSD da porta de baixo também não apareceu, embora PL2 já estivesse em 1. Causa não
+  investigada (talvez o VBUS herdado do U-Boot só suba depois da varredura do DWC3, ou haja algo no
+  usbphy); o fragmento resolve.
+- O par USB 2.0 da porta de baixo (EHCI1) não foi exercitado: falta um dispositivo USB 2.0 nela.
+
 ## Próximos passos
 
-1. Gate humano: autorizar o teste do fragmento `patches-lab/usb-vbus/` (VBUS PL2/PM5 + EHCI1/OHCI1).
+1. Testar um dispositivo USB 2.0 na porta de baixo (EHCI1) e preparar o patch upstream do VBUS
+   (depende da série USB 2.0 do Alastair D'Silva, ainda não aplicada no mainline).
 2. Montar a tabela de rastreabilidade linha a linha (nó/propriedade × BSP × esquema × datasheet).
 3. Candidatos a patch (cada um com teste no lab): EHCI/OHCI + VBUS, watchdog, THS.
 
