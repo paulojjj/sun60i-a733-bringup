@@ -29,9 +29,10 @@ Cada papel é um subagente em `.claude/agents/`. Atue **somente** no papel que r
    - enviar e-mail para listas do kernel ou postar em fóruns/qualquer lugar público;
    - trocar a base do kernel (`base.conf`) ou começar a portar um driver do BSP;
    - gastar dinheiro ou mudar metas da especificação.
-3. **Assinatura upstream.** Agentes **nunca** adicionam `Signed-off-by`. Todo patch destinado ao
-   kernel leva `Assisted-by: Claude:<modelo> [ferramentas]` (política oficial do kernel:
-   Documentation/process/coding-assistants.rst). Quem revisa, assina e envia é o humano.
+3. **Assinatura upstream.** Todo patch destinado ao kernel leva o `Signed-off-by` do humano (nome
+   completo, autor e committer iguais), seguido de `Assisted-by: Claude:<modelo> [ferramentas]`
+   (Documentation/process/coding-assistants.rst). O SoB é a certificação DCO do humano e só vale
+   depois que ele revisa o patch (decisão 0009). Agentes nunca põem SoB em nome próprio.
 4. **Nada de envio.** Nenhum agente executa `git send-email`, `b4 send` nem posta em fórum.
 5. **Teto de tentativas.** Depois de 3 rejeições do gerente na mesma issue, pare e rotule
    `needs-human` com um resumo do que foi tentado.

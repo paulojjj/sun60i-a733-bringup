@@ -1,0 +1,3 @@
+# 30/11/2026 19:54, árvore ../wt/wdt @ 03fad136a
+# make ARCH=arm64 CROSS_COMPILE=aarch64-none-elf- O=/tmp/dtc-wdt CHECK_DTBS=y allwinner/sun60i-a733-cubie-a7a.dtb -> 0 linhas (sem avisos)
+# make ARCH=arm64 O=/tmp/dtc-wdt dt_binding_check DT_SCHEMA_FILES=watchdog/allwinner,sun4i-a10-wdt.yaml -> 0 linhas (ok)

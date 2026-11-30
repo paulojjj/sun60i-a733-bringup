@@ -1,0 +1,49 @@
+/*
+ * LAB (issue #22, achado 0009) — NÃO TESTADO; precisa de autorização humana (regulador em DT).
+ * Acrescentar ao fim de arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts da árvore do
+ * Wi-Fi (../wt/wifi-k, que já tem usbphy/ehci1/ohci1 da série USB 2.0 do Alastair D'Silva).
+ *
+ * Esquema Radxa Cubie A7A V1.10, pág. 14:
+ *  - PL2 = USB0-DRVVBUS -> EN do U2 (SGM2576, pull-down 100k) -> VCC5V0_USB30_OTG = VBUS da porta
+ *    USB-A de baixo; o par USB 2.0 dela é USB1 do SoC (EHCI1/OHCI1).
+ *  - PM5 = USB_HOST_EN -> EN do U5 (SGM2576, pull-down 100k) -> VCC5V0_USB20 = VBUS da porta USB-A
+ *    de cima e do J4 (atrás do hub FE1.1s, no DWC3).
+ * BSP: usb0-vbus (PL2) e usb1-vbus (PM5), regulator-fixed 5 V, enable-active-high, ramp 1 ms;
+ * medido no BSP (pio-regs.sh): PL2 e PM5 = saída em 1.
+ */
+/ {
+	reg_usb_vbus_otg: regulator-usb-vbus-otg {
+		compatible = "regulator-fixed";
+		regulator-name = "vcc5v0-usb30-otg";
+		regulator-min-microvolt = <5000000>;
+		regulator-max-microvolt = <5000000>;
+		vin-supply = <&reg_vcc5v>;
+		gpio = <&r_pio 0 2 GPIO_ACTIVE_HIGH>; /* PL2 */
+		enable-active-high;
+	};
+
+	/* sem consumidor no driver do DWC3/u2phy: fica sempre ligado */
+	reg_usb_vbus_host: regulator-usb-vbus-host {
+		compatible = "regulator-fixed";
+		regulator-name = "vcc5v0-usb20";
+		regulator-min-microvolt = <5000000>;
+		regulator-max-microvolt = <5000000>;
+		vin-supply = <&reg_vcc5v>;
+		gpio = <&r_pio 1 5 GPIO_ACTIVE_HIGH>; /* PM5 */
+		enable-active-high;
+		regulator-always-on;
+	};
+};
+
+&usbphy {
+	usb1_vbus-supply = <&reg_usb_vbus_otg>;
+	status = "okay";
+};
+
+&ehci1 {
+	status = "okay";
+};
+
+&ohci1 {
+	status = "okay";
+};
