@@ -375,7 +375,7 @@ O udev carrega o driver sozinho no boot. As entradas `teste-mem3g`, `teste-mem1g
   rodada cada) podem ter sido acaso.
 - **Mainline com 8 GB e TX da serial em break (0 V)** durante todo o teste
   (`lab/run-sem-tx.sh` + `console.py escuta`; o teste roda por SSH e o RX grava a serial):
-  `logs/*-semtx-wifi-bsp`, KASAN `slab-out-of-bounds in fpsimd_save_user_state` (NetworkManager)
+  `logs/20261130-113808-semtx-wifi-bsp`, KASAN `slab-out-of-bounds in fpsimd_save_user_state` (NetworkManager)
   aos 39 s, depois panic. **O TX em 3,3 V no trilho não é a causa.** O GND continua compartilhado.
   Os `.ko` do aic no mainline ficam em `/root/a733-testes/ko-<versão>`, fora do autoload.
 - **Ponto comum de todas as falhas:** começam segundos depois de o `aic8800_fdrv` subir e o rádio
