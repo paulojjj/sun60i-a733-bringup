@@ -1,0 +1,12 @@
+#!/bin/sh
+# Roda NA PLACA (kernel de teste). Diagnóstico só de leitura do USB do A733 (issue #21):
+# domínios de energia, clocks e resets ligados ao DWC3/u2phy, mensagens de USB. Não lê registradores.
+mount -t debugfs none /sys/kernel/debug 2>/dev/null
+echo "== uname"; uname -r
+echo "== dmesg usb/dwc3/phy/pck"; dmesg | grep -i -E "dwc3|u2phy|usb|xhci|ehci|ohci|pck|genpd|6a00000|6b00000" | head -40
+echo "== genpd"; cat /sys/kernel/debug/pm_genpd/pm_genpd_summary 2>&1 | head -40
+echo "== clocks usb/otg/msi/serdes/pcie"; grep -i -E "usb|otg|msi|serdes|pcie|ppu|mbus" /sys/kernel/debug/clk/clk_summary 2>&1 | head -60
+echo "== devices"; ls /sys/bus/platform/devices | grep -i -E "usb|phy|6a00000|6b00000|7060000|ehci|ohci"
+echo "== drivers"; for d in dwc3-generic-plat sun60i-a733-u2phy sunxi-pck-600 ehci-platform ohci-platform; do printf '%s: ' $d; ls /sys/bus/platform/drivers/$d 2>/dev/null | grep -v -E "bind|uevent" | tr '\n' ' '; echo; done
+echo "== deferred"; cat /sys/kernel/debug/devices_deferred 2>&1 | head
+echo "RESULT usb_diag PASS"

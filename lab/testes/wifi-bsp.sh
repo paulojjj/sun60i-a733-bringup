@@ -20,7 +20,7 @@ etapa 0 estado inicial
 uname -r; tr " " "\n" < /proc/cmdline | grep -i blacklist || echo "(cmdline sem blacklist)"
 lsusb 2>/dev/null | grep -i -E 'aic|a69c|2604' || lsusb
 lsmod | grep -i -E 'aic|cfg80211|mac80211' || echo "(nenhum módulo aic/cfg80211 carregado)"
-KO=$(find /lib/modules/$(uname -r) -name 'aic*_usb.ko*' 2>/dev/null); echo "$KO"
+KO=$(find /lib/modules/$(uname -r) -name 'aic_load_fw*.ko*' -o -name 'aic8800_fdrv*.ko*' 2>/dev/null); echo "$KO"  # BSP: *_usb.ko.xz (DKMS); mainline: *.ko
 ls /lib/firmware | grep -i aic || echo "(sem firmware aic em /lib/firmware)"
 systemctl cat rsetup-aic8800-reset@.service 2>/dev/null | grep -v '^#' | head -20
 FW=$(echo "$KO" | grep aic_load_fw); FD=$(echo "$KO" | grep aic8800_fdrv)

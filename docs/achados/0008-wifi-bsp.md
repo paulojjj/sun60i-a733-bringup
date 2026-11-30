@@ -135,3 +135,20 @@ o NetworkManager não resolve.
    registradores de motivo de desligamento/reset do AXP318W (pedem datasheet; nada de inventar
    endereço). Mexer em tensão é gate.
 3. Relatar no radxa-pkg/aic8800 com o oops (público, então é gate e fica como rascunho).
+
+## Mainline com KASAN (decisão 0005; 30/11/2026, 01:10–02:25)
+
+- Kernel `7.4.0-rc1-a733bringup-kasan+` (worktree `../wt/wifi-k`, patches em
+  `patches-lab/wifi-kasan/`). O driver aic8800 5.0 **compila de primeira** contra ele, fora da
+  árvore. A Image tem 81 MB (KASAN) e o U-Boot a carrega sem problema.
+- **O USB não sobe:** `dwc3-generic-plat 6a00000.usb: this is not a DesignWare USB3 DRD Core` e
+  `-ENODEV`. O DWC3 lê errado o próprio registrador de ID.
+- O diagnóstico só de leitura (`lab/testes/usb-diag.sh`, log `*-seguro-usb-diag`) mostrou:
+  - genpd **USB2 on** e PCIE on;
+  - os gates `bus-msi-lite0/1/2` **desligados**. No BSP, msi-lite1/2 ficam ligados com consumidores.
+- Pôr `CLK_BUS_MSI_LITE1/2` nos clocks do DWC3 **não resolveu** (2ª rodada, mesmo erro).
+- O clock do PCK-600 confere: o BSP usa `r-ppu`, que é o `bus-r-ppu` do mainline.
+- Diferença que sobra em relação à placa onde o Alastair validou (OrangePi 4 Pro): lá o
+  **combophy0 fica habilitado em modo USB 3** (patch 7/11, que não aplica sobre a série de PCIe
+  que temos), com um regulador SerDes de 1,8 V. Hipótese: o DWC3 do A733 depende do SerDes ou do
+  Combo PHY para responder. Não confirmado.

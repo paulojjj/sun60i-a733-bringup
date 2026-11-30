@@ -13,7 +13,7 @@ vigiado() {
     while kill -0 "$pid" 2>/dev/null; do
         sleep 10
         agora=$(date +%s); idade=$(( agora - $(stat -c %Y "$ser" 2>/dev/null || echo "$agora") ))
-        if [ "$idade" -ge "$VIGIA_SILENCIO" ] && ! ping -c1 -W2 "$BOARD_HOST" >/dev/null 2>&1; then
+        if [ "$idade" -ge "$VIGIA_SILENCIO" ] && ! ping -c1 -W2 "${VIGIA_HOST:-$BOARD_HOST}" >/dev/null 2>&1; then
             falhas=$((falhas + 1))
         else
             falhas=0

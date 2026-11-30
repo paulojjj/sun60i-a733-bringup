@@ -18,16 +18,18 @@ T="$BOARD_USER@$BOARD_HOST"
 sync_placa() { ssh ${SSH_OPTS:-} -o ConnectTimeout=10 "$T" sync 2>/dev/null || true; }
 echo "==> logs em $OUT"
 E=${ENTRY:-$SAFE_ENTRY}
-echo "==> religando na entrada $E (estado limpo)"
-sync_placa
-CON boot --entry "$E" --power "$LAB/power.sh cycle" --log "$SER" > "$OUT/boot.txt" || { echo "FALHA no boot seguro"; cat "$OUT/boot.txt"; exit 3; }
-sleep 20   # rede subir
+# copia o teste (e as credenciais) ANTES de religar: a placa deve estar no seguro; no kernel de
+# teste ela tem outro IP (TEST_BOARD_HOST) e o SSH pode nem existir.
 # shellcheck disable=SC2086
 ssh ${SSH_OPTS:-} "$T" "mkdir -p /root/a733-testes" && scp ${SSH_OPTS:-} "$LAB/testes/$t.sh" "$T:/root/a733-testes/" \
-    || { echo "FALHA ao copiar o teste"; exit 1; }
+    || { echo "FALHA ao copiar o teste (placa no kernel seguro?)"; exit 1; }
 CONF="$HOME/.config/a733-lab/$t.conf"
 # shellcheck disable=SC2086
 [ -f "$CONF" ] && scp ${SSH_OPTS:-} "$CONF" "$T:/root/a733-testes/$t.conf"
+[ "$E" = "$SAFE_ENTRY" ] || VIGIA_HOST=${TEST_BOARD_HOST:-$BOARD_HOST}
+echo "==> religando na entrada $E (estado limpo)"
+sync_placa
+CON boot --entry "$E" --power "$LAB/power.sh cycle" --log "$SER" > "$OUT/boot.txt" || { echo "FALHA no boot seguro"; cat "$OUT/boot.txt"; exit 3; }
 CON exec --log "$SER" --timeout 60 -- uname -a > "$OUT/uname.txt" 2>&1 || true
 echo "==> teste $t (até ${TO}s)"
 vigiado "$SER" python3 "$LAB/console.py" exec --log "$SER" --timeout "$TO" -- \
