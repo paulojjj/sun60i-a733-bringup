@@ -208,6 +208,28 @@ rodada 2) e um segundo dispositivo USB 3 (pendrive PNY `154b:00ed`) na porta de 
   não funcionando em USB 2.0. Separar isso exige medir a corrente ou testar o SSD em outra porta
   USB 2.0 (fora do escopo do DT).
 
+### Watchdog (30/11/2026)
+
+- Mainline: o driver `sunxi_wdt` já tem `allwinner,sun55i-a523-wdt`. O BSP do A733
+  (radxa/allwinner-bsp @ cubie-aiot-v1.4.6, `sun60iw2p1.dtsi`) usa `allwinner,wdt-v103` em
+  `0x2050000`, IRQ **SPI 106**. No `sunxi_wdt.c` do BSP, `wdt_v103_reg` (ctrl 0x0c, cfg 0x10, mode
+  0x14, shift 4, máscara 0x03, valor 0x01, chave 0x16AA0000) é idêntico ao `sun55i_wdt_reg` do
+  mainline, e o BSP do A523 usa o mesmo `wdt-v103`. Logo o A733 usa o driver do A523 sem mudança.
+- Teste (`lab/testes/watchdog.sh`, entrada `teste-wdt` = DTB do VBUS + nó do watchdog,
+  `ENTRY=11 lab/run-sem-tx.sh watchdog 120`):
+  - probe: `sunxi-wdt 2050000.watchdog: Watchdog enabled (timeout=16 sec)`; o **systemd assume o
+    watchdog sozinho** (config do lab `RuntimeWatchdogSec=15`, M0) e a placa fica de pé → a
+    alimentação funciona;
+  - para medir o reset, o teste põe `RuntimeWatchdogSec=0` em `/run/systemd/system.conf.d/`
+    (tmpfs; o systemd 247 não aceita `off`), arma com 10 s, alimenta 20 s (sem reset) e para:
+    a última marca na serial antes do BOOT0 foi **9,0 s** nas duas rodadas
+    (`logs/20261130-191844-semtx-watchdog`, `logs/20261130-192645-semtx-watchdog`, a 2ª com a
+    interrupção corrigida para 4 células) → reset entre ~9 e ~10,5 s após o último keepalive,
+    compatível com 10 s. A resolução (~1 s) não separa um erro de ~8% (oscilador de 26 MHz).
+- Patches upstream prontos em `patches-lab/watchdog/` (binding + nó no dtsi).
+- **THS (sensor de temperatura):** o `sun8i_thermal` do mainline não tem A523 nem A733: seria
+  portar driver do BSP → gate humano.
+
 ## Próximos passos
 
 1. Preparar o patch upstream do VBUS (depende da série USB 2.0 do Alastair D'Silva, ainda não

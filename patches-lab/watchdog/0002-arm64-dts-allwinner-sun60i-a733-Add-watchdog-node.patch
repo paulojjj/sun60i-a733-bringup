@@ -1,0 +1,42 @@
+From e7a88c862133914e9cc7a6baf9a16c049e4f0428 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Paulo=20Jos=C3=A9=20Rolim=20Braga=20Filho?=
+ <paulojjj@gmail.com>
+Date: Mon, 30 Nov 2026 19:22:14 -0300
+Subject: [PATCH 2/2] arm64: dts: allwinner: sun60i-a733: Add watchdog node
+
+Add the watchdog found at 0x2050000. The address and interrupt (SPI 106)
+come from the vendor BSP device tree; the block is compatible with the
+A523 watchdog.
+
+Tested on a Radxa Cubie A7A: systemd drives /dev/watchdog with its
+runtime watchdog, and when it is no longer pinged with a 10 s timeout
+the board resets after about 9-10 seconds.
+
+Assisted-by: Claude:claude-opus-5-5 [Claude Code]
+---
+ arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
+index 01373602e..a507a743f 100644
+--- a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
++++ b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
+@@ -226,6 +226,15 @@ ccu: clock-controller@2002000 {
+ 			#reset-cells = <1>;
+ 		};
+ 
++		wdt: watchdog@2050000 {
++			compatible = "allwinner,sun60i-a733-wdt",
++				     "allwinner,sun55i-a523-wdt";
++			reg = <0x2050000 0x20>;
++			interrupts = <GIC_SPI 106 IRQ_TYPE_LEVEL_HIGH 0>;
++			clocks = <&hosc>, <&rtc CLK_OSC32K>;
++			clock-names = "hosc", "losc";
++		};
++
+ 		uart0: serial@2500000 {
+ 			compatible = "allwinner,sun60i-a733-uart",
+ 				     "snps,dw-apb-uart";
+-- 
+2.54.1
+
