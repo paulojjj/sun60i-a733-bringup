@@ -8,7 +8,7 @@ Documentos sob NDA ou de origem duvidosa: só referência e hash, nunca o arquiv
 | Componente | Identificação | Como foi identificado | Datasheet |
 |---|---|---|---|
 | SoC | Allwinner A733, gravação `MX-HN3` / `R2269AA C5FF2` | Foto (`docs/fontes-fotos/frente.jpg`) | a buscar |
-| Memória | LPDDR5, 8 GiB, 1800 MHz. Gravação: logotipo "CA8" + `AG43930130 0A3` + código 2D. **Fabricante não identificado** (busca na web sem resultado) | Foto (`frente-memoria-phy.jpg`); log do boot0 (`docs/achados/0003-m0-lab.md`) | **falta identificar** |
+| Memória | LPDDR5, 8 GiB, 1800 MHz. Gravação: logotipo "CA8" + `AG439301300A3` + código 2D (confirmado no zoom, `memoria-zoom.png`). **Fabricante não identificado** (busca na web sem resultado) | Foto (`frente-memoria-phy.jpg`); log do boot0 (`docs/achados/0003-m0-lab.md`) | **falta identificar** |
 | PMIC | X-Powers AXP318W, `QB022BA 9C51` | Foto; esquema V1.10 | a buscar |
 | PHY Ethernet | Maxio MAE0621A-Q3C, lote 2443, ID `0x7b744412`; cristal de 25 MHz ao lado | Foto; ID lido no MDIO (BSP); `patches/0005` | a buscar |
 | Wi-Fi/BT | Módulo **Quectel FCU760K** (`FCU760KAAMD`, FCC ID `XMR2023FCU760K`), com o AIC8800D80 dentro (USB `a69c:8d80` → `a69c:8d81`) | Foto; `lsusb` (`docs/achados/0008-wifi-bsp/`) | manual de hardware da Quectel, a buscar |
