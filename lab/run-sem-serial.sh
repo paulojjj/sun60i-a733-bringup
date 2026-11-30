@@ -5,7 +5,7 @@
 # Sem serial não há log de oops: só a saída do SSH e o dmesg que o teste imprime.
 # Requisito: a entrada de teste não pode carregar o aic8800 sozinha (no mainline os .ko ficam em
 # /root/a733-testes/ko-<versão>), senão um travamento no boot repetiria a cada religamento.
-# Uso: ENTRY_LABEL=<rótulo do extlinux> run-sem-serial.sh <teste> [timeout_s]
+# Uso: [ENTRY_HOST=<ip>] ENTRY_LABEL=<rótulo do extlinux> run-sem-serial.sh <teste> [timeout_s]
 #      → logs/<data>-semserial-<teste>/
 set -uo pipefail
 LAB=$(cd "$(dirname "$0")" && pwd)
@@ -15,7 +15,8 @@ t=${1:?uso: ENTRY_LABEL=<rótulo> run-sem-serial.sh <teste> [timeout_s]}; TO=${2
 E=${ENTRY_LABEL:?defina ENTRY_LABEL (ex.: teste-mem2g)}
 [ -f "$LAB/testes/$t.sh" ] || { echo "ERRO: falta lab/testes/$t.sh"; exit 1; }
 OUT="$LAB/../logs/$(date +%Y%m%d-%H%M%S)-semserial-$t"; mkdir -p "$OUT"; LOG="$OUT/teste-$t.txt"; : > "$LOG"
-S="$BOARD_USER@$BOARD_HOST"; TH="$BOARD_USER@${TEST_BOARD_HOST:-$BOARD_HOST}"
+HT=${ENTRY_HOST:-${TEST_BOARD_HOST:-$BOARD_HOST}}   # ENTRY_HOST: IP da entrada (BSP = BOARD_HOST)
+S="$BOARD_USER@$BOARD_HOST"; TH="$BOARD_USER@$HT"
 # shellcheck disable=SC2086
 SSHB() { ssh ${SSH_OPTS:-} -o ServerAliveInterval=10 -o ServerAliveCountMax=3 "$@"; }
 espera_ssh() {  # espera_ssh <destino> <segundos>
@@ -48,14 +49,14 @@ volta() {
 espera_ssh "$TH" 240 || { echo "FALHA: kernel de teste sem SSH"; volta; exit 3; }
 SSHB "$TH" "uname -r" > "$OUT/uname.txt" 2>&1
 # iperf pelo Wi-Fi: a placa anuncia o servidor na saída e a VM roda o cliente
-( tail -n0 -F "$LOG" 2>/dev/null | grep -a -m1 --line-buffered '^IPERF_SERVIDOR ' | while read -r _ ip s; do
+( tail -n0 -F "$LOG" 2>/dev/null | while read -r tag ip s; do [ "$tag" = IPERF_SERVIDOR ] || continue  # sem grep: o do BusyBox não tem --line-buffered
     for dir in "" "-R"; do
         r=$(iperf3 -c "$ip" -t "$s" $dir -J 2>/dev/null | awk -F':[ \t]*' '/"bits_per_second"/ {v=$2} END {gsub(/[ ,]/,"",v); printf "%d", v/1e6}')
         [ -n "$dir" ] && n=placa_tx || n=placa_rx; echo "METRIC wifi_iperf_$n ${r:-0} Mbit/s"
-    done > "$OUT/iperf-vm.txt"; done ) &
+    done > "$OUT/iperf-vm.txt"; break; done ) &
 IPF=$!
 echo "==> teste $t por SSH, sem serial (até ${TO}s)"
-VIGIA_HOST=${TEST_BOARD_HOST:-$BOARD_HOST}
+VIGIA_HOST=$HT
 vigiado "$LOG" timeout "$TO" ssh ${SSH_OPTS:-} -o ServerAliveInterval=10 -o ServerAliveCountMax=3 "$TH" \
     "(while sleep 20; do echo BATIMENTO \$(cut -d' ' -f1 /proc/uptime); done) & B=\$!; IPERF_SERVER=$IPERF_SERVER IPERF_SECONDS=$IPERF_SECONDS sh /root/a733-testes/$t.sh 2>&1; kill \$B" \
     >> "$LOG" 2>&1
