@@ -530,3 +530,18 @@ Mesmo teste nas rodadas abaixo: `wifi-memtester`, scans ativos, NM parado, mainl
 - Nova ferramenta: `lab/run-sem-serial.sh` (`ENTRY_LABEL=<rótulo>`). Troca o `default` do extlinux,
   religa pela tomada, roda o teste por SSH e volta o `default` para `seguro`. Funcionou nas duas
   rodadas.
+
+## Wi-Fi completo com 8 GB, sem o adaptador e com a antena movida (30/11/2026, 16:03–16:20)
+
+`ENTRY_LABEL=teste lab/run-sem-serial.sh wifi-bsp 1800` (mainline KASAN, 8 GB, NM ligado,
+`WIFI_SOAK=600`). Log: `logs/20261130-160309-semserial-wifi-bsp`.
+
+- Firmware, `wlan0`, scan e conexão WPA a 5 GHz HE80 (`casa`): todos PASS, IP 10.1.91.115 por DHCP.
+- Download pela internet: 81 Mbit/s (com KASAN). Taxas do enlace no fim: RX 360,3 Mbit/s
+  (HE-MCS 7), TX 432,4 Mbit/s (HE-MCS 8).
+- **10 min de carga contínua: PASS, 0 oops.** Antes (antena na posição original, adaptador ligado),
+  essa configuração travava ou corrompia em segundos.
+- O iperf não rodou: o processo de espera dos runners usava `grep --line-buffered`, que o BusyBox
+  da VM não tem, e morria na hora. Isso afetou também as rodadas anteriores. Corrigido no commit
+  00b6e7d (`tail -F | while read`), junto com o novo `lab/checa.sh`.
+- Uma rodada só: falta repetir e medir o iperf.
