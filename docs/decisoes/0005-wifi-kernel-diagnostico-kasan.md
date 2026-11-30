@@ -38,3 +38,9 @@ Montar um kernel **de diagnóstico** (não substitui a base B nem vai para upstr
   continuar, isso pesa a favor de DMA ou de problema elétrico.
 - O kernel de teste em `/boot/teste` é substituído por este. Para voltar à base B validada,
   basta reinstalar `out/` (`lab/deploy.sh out`).
+
+## Nota (30/11/2026, revisão do PR #23)
+
+O DTS LAB liga o nó `serdes@6c00000` com `serdes1v8-supply = <&reg_cldo5>`. Isso só declara o
+consumidor de uma trilha que já existe; a tensão do cldo5 não muda (achado 0009: 37 trilhas com a
+mesma tensão do BSP).
