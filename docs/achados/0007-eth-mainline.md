@@ -59,3 +59,14 @@ não se repetiram em três medições. Causa provável, **não confirmada**: car
 
 Pendência separada, sem efeito na rede: falta suporte a cpufreq (DVFS) para o A733 no mainline. Fica para a
 pesquisa (série upstream?), não para o PR #17.
+
+## Correções pós-revisão do gerente (PR #17, 29/11/2026)
+
+- `kernel_head` dos manifests e resultados desta pasta: o valor `6e4ec452c` tinha sido escrito à mão.
+  O kernel testado é **`50c7f6258`** (patches 0001–0006 sobre a base B), guardado no branch
+  `keep/tested-50c7f6258` de `../wt/work-b/linux`.
+- A mensagem do patch 0005 foi reescrita (RX 938, fonte do strap: esquema v1.10 p18, R175/R176,
+  e por que `rgmii-id` e não o `rgmii` do BSP). Só a mensagem mudou: a árvore do novo HEAD
+  (`6330b60ee`) é idêntica à de `50c7f6258` (`git diff 50c7f6258 6330b60ee` vazio), então as medições
+  continuam válidas. O strap continua lido só no esquema, não conferido na placa.
+- `lab/testes/rxperf.sh` agora restaura o `rx-usecs` original no fim (antes ficava em 300).

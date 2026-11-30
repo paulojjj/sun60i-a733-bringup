@@ -54,7 +54,12 @@ if [ -n "$IRQ" ]; then
 fi
 rx perf_app_cpu7 -A 7
 
+# guarda o rx-usecs atual e o restaura no fim (inclusive se o script for interrompido)
+U0=$(ethtool -c "$IF" 2>/dev/null | awk '$1 == "rx-usecs:" {print $2}')
+restaura() { [ -n "$U0" ] && ethtool -C "$IF" rx-usecs "$U0" >/dev/null 2>&1; }
+trap 'restaura; exit 1' INT TERM
 for u in 0 64 300; do
     ethtool -C "$IF" rx-usecs $u >/dev/null 2>&1 && rx "perf_rxusecs$u" || echo "ethtool -C rx-usecs $u falhou"
 done
+restaura && echo "rx-usecs restaurado para $U0" || echo "AVISO: rx-usecs não restaurado (original: ${U0:-?})"
 exit 0

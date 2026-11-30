@@ -1,20 +1,26 @@
-From 24fda80916aba364fdc4430426a7ee25d6373a4e Mon Sep 17 00:00:00 2001
+From 3afd879a82cd3e4feda1af5bb87ba28fbdd9eb52 Mon Sep 17 00:00:00 2001
 From: paulojjj <paulojjj@users.noreply.github.com>
 Date: Sun, 29 Nov 2026 19:12:39 -0300
-Subject: [PATCH] arm64: dts: allwinner: cubie-a7a: enable GMAC0 Ethernet
+Subject: [PATCH 5/6] arm64: dts: allwinner: cubie-a7a: enable GMAC0 Ethernet
 
 The Radxa Cubie A7A has a Maxio MAE0621A gigabit PHY at MDIO address 1,
 connected over RGMII to GMAC0 on port H. Its reset line is PH16, and
 its 3.3 V I/O supply comes from the PMIC's SWOUT1 switch (schematic
 v1.10, page 18).
 
-The PHY is strapped for an RX clock delay and no TX delay, but the link
+According to the schematic (page 18, R175 fitted and R176 to ground),
+the PHY is strapped for an RX clock delay and no TX delay, but the link
 only works with additional MAC delays. Use the vendor kernel values,
 2160 ps (TX) and 1800 ps (RX): on this board 1620 ps TX, as suggested
 earlier, gives about 100 Mbit/s with many TCP retransmissions, while
-2160 ps reaches 938 Mbit/s TX and 843 Mbit/s RX with iperf3. EEE is
+2160 ps reaches 938 Mbit/s in both directions with iperf3. EEE is
 marked broken because the link drops after long LPI periods; the vendor
 driver disables EEE as well.
+
+The vendor DT uses phy-mode "rgmii". The delays are not provided by the
+PCB but by the PHY strap and the MAC, so describe the board with
+"rgmii-id", as ethernet-controller.yaml asks. The generic PHY driver
+does not program any delay, so the PHY keeps its strap configuration.
 
 There is no mainline driver for this PHY yet, so it binds to the generic
 PHY driver. The reset line is only released once the PHY device is

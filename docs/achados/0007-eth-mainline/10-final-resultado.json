@@ -5,7 +5,7 @@
     "base_ref": "abcb290978fbfddb56fc77171918dd8b8ef3e81b",
     "base_sha": "abcb290978fbfddb56fc77171918dd8b8ef3e81b",
     "kernelrelease": "7.4.0-rc1-a733bringup+",
-    "kernel_head": "6e4ec452c (patches 0001-0006 sobre base B)",
+    "kernel_head": "50c7f6258 (patches 0001-0006 sobre base B; corrigido, antes 6e4ec452c escrito à mão)",
     "built_at": "2026-11-30T00:58:00Z"
   },
   "logdir": "20261129-220026-2539403f511b",
