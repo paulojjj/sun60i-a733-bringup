@@ -358,3 +358,36 @@ O udev carrega o driver sozinho no boot. As entradas `teste-mem3g`, `teste-mem1g
   configuração: falta repetir.
 - Próximo teste sugerido: `memtest=` no boot (CONFIG_MEMTEST) com 8 GB, sem Wi-Fi, e o
   `memtester` com o rádio ativo × parado; e repetir 2 GB e 3 GB para ter estatística.
+
+## DRAM, BSP com 2 GB e TX da serial (30/11/2026, 09:40–11:45)
+
+- **memtester no BSP com 8 GB, sem Wi-Fi** (`lab/testes/memtester.sh`, 8 processos × 899 MB):
+  - `logs/20261130-110538-seguro-memtester`: testes rápidos (máscara `0x180FF`), 3 voltas,
+    **PASS**, 0 falhas;
+  - antes disso, 28 min só dos testes lentos 8–14 (máscara `0x7F00`, que por engano selecionou
+    esses), 0 falhas na serial. No memtester 4.5 o `MEMTESTER_TEST_MASK` lista os testes que
+    **rodam**.
+  - Conclusão: a DRAM está boa com o rádio parado.
+- **BSP com `mem=2G`** (entrada 7 `wifi-mem2g`): `logs/20261130-112544-seguro-wifi-bsp`, oops no
+  escalonador (`rt_mutex_setprio`, panic) aos 32 s, logo depois do `insmod aic8800_fdrv`. O
+  `mem=2G` foi confirmado (`logs/*-seguro-meminfo`: `40000000-bfffffff : System RAM`, 1966 MB).
+  **A regra "≤2 GB fica estável" não vale para o BSP**; os acertos do mainline com 1 e 2 GB (uma
+  rodada cada) podem ter sido acaso.
+- **Mainline com 8 GB e TX da serial em break (0 V)** durante todo o teste
+  (`lab/run-sem-tx.sh` + `console.py escuta`; o teste roda por SSH e o RX grava a serial):
+  `logs/*-semtx-wifi-bsp`, KASAN `slab-out-of-bounds in fpsimd_save_user_state` (NetworkManager)
+  aos 39 s, depois panic. **O TX em 3,3 V no trilho não é a causa.** O GND continua compartilhado.
+  Os `.ko` do aic no mainline ficam em `/root/a733-testes/ko-<versão>`, fora do autoload.
+- **Ponto comum de todas as falhas:** começam segundos depois de o `aic8800_fdrv` subir e o rádio
+  passar a receber (scan do NM), em qualquer kernel, com qualquer quantidade de RAM no BSP e com o
+  TX em 0 V. O KASAN nunca pega o autor da escrita, o que é típico de escrita por DMA (o KASAN não
+  vê DMA) ou de falha elétrica.
+- Conferido no fonte do driver 5.0 (`aicwf_usb.c`): as URBs de RX usam o mesmo tamanho do skb
+  alocado (2048 ou 20480 com agregação), então não há estouro óbvio na recepção. O DT do A733 não
+  marca nada como `dma-coherent`.
+- **Hipóteses que sobram:** (a) bug no firmware/driver que faz o chip mandar mais dados do que o
+  combinado, ou no controlador USB do A733 com o hub FE1.1s; (b) queda de tensão na alimentação
+  geral (fonte de 5 V ou dcdc1) quando o rádio transmite.
+- **Testes que dependem de acesso físico:** outra fonte de alimentação; medir 5 V e 3,3 V
+  (dcdc1) durante o scan; um adaptador Wi-Fi USB de outro fabricante na porta de cima (`CON1`,
+  mesmo hub) para ver se a corrupção acompanha o aic8800 ou o caminho USB.

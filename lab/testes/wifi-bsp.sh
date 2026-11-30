@@ -20,7 +20,7 @@ etapa 0 estado inicial
 uname -r; tr " " "\n" < /proc/cmdline | grep -i blacklist || echo "(cmdline sem blacklist)"
 lsusb 2>/dev/null | grep -i -E 'aic|a69c|2604' || lsusb
 lsmod | grep -i -E 'aic|cfg80211|mac80211' || echo "(nenhum módulo aic/cfg80211 carregado)"
-KO=$(find /lib/modules/$(uname -r) -name 'aic_load_fw*.ko*' -o -name 'aic8800_fdrv*.ko*' 2>/dev/null); echo "$KO"  # BSP: *_usb.ko.xz (DKMS); mainline: *.ko
+KO=$(find /lib/modules/$(uname -r) $D/ko-$(uname -r) -name 'aic_load_fw*.ko*' -o -name 'aic8800_fdrv*.ko*' 2>/dev/null); echo "$KO"  # BSP: *_usb.ko.xz (DKMS); mainline: *.ko; em $D/ko-<versão> o udev não os carrega sozinho
 ls /lib/firmware | grep -i aic || echo "(sem firmware aic em /lib/firmware)"
 systemctl cat rsetup-aic8800-reset@.service 2>/dev/null | grep -v '^#' | head -20
 FW=$(echo "$KO" | grep aic_load_fw); FD=$(echo "$KO" | grep aic8800_fdrv)
@@ -102,13 +102,12 @@ etapa 6 vazão
 ping -c 5 -I "$W" "${GW:-1.1.1.1}" | tail -2
 v=$(curl -s --interface "$W" --max-time 30 -o /dev/null -w '%{speed_download}' http://deb.debian.org/debian/ls-lR.gz)
 echo "METRIC wifi_download_internet $(awk -v v="${v:-0}" 'BEGIN{printf "%d", v*8/1e6}') Mbit/s"
-if [ -n "$S" ] && [ -n "$GW" ]; then
-    ip route add "$S/32" via "$GW" dev "$W" 2>/dev/null   # força o iperf pelo Wi-Fi, não pelo eth0
-    for dir in "" "-R"; do
-        r=$(iperf3 -c "$S" -t "$T" $dir -J 2>/dev/null | awk -F':[ \t]*' '/"bits_per_second"/ {v=$2} END {gsub(/[ ,]/,"",v); printf "%d", v/1e6}')
-        echo "METRIC wifi_iperf${dir:-_tx} ${r:-0} Mbit/s"
-    done
-    ip route del "$S/32" via "$GW" dev "$W" 2>/dev/null
+if command -v iperf3 >/dev/null; then
+    # firewall: só a VM (10.1.50.0/24) abre conexão para a rede do Wi-Fi. A placa é o servidor e o
+    # run-seguro.sh, ao ver a linha IPERF_SERVIDOR, roda o cliente na VM (normal e -R).
+    iperf3 -s -B "$IP" -D --logfile /tmp/iperf3.$$.log
+    sleep 1; echo "IPERF_SERVIDOR $IP $T"
+    sleep $((2 * T + 20)); pkill -x iperf3; tail -3 /tmp/iperf3.$$.log | cut -c1-100
 fi
 novo vazao || { limpa_perfil; exit 0; }
 

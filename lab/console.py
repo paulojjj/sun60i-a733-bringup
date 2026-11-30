@@ -151,6 +151,23 @@ def cmd_exec(args, conf):
     return int(m.group(1))
 
 
+def cmd_escuta(args, conf):
+    """Só grava o RX da serial, com o TX preso em break (nível baixo), até o tempo limite ou até
+    existir o arquivo --parar. Serve para testar a placa sem o TX do adaptador em 3,3 V no pino
+    (issue #21: suspeita de injeção de corrente no trilho de 3,3 V do Wi-Fi). Solta o break ao sair."""
+    con = Console(conf["SERIAL_DEV"], conf.get("SERIAL_BAUD", 115200), args.log)
+    con.note(f"escuta: TX em break por até {args.timeout}s")
+    con.port.break_condition = True
+    end = time.time() + args.timeout
+    try:
+        while time.time() < end and not (args.parar and os.path.exists(args.parar)):
+            con._pump()
+    finally:
+        con.port.break_condition = False
+        con.note("escuta: break solto")
+    return 0
+
+
 def main():
     p = argparse.ArgumentParser()
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -162,11 +179,15 @@ def main():
     e.add_argument("--log", required=True)
     e.add_argument("--timeout", type=int, default=120)
     e.add_argument("command", nargs=argparse.REMAINDER)
+    w = sub.add_parser("escuta")
+    w.add_argument("--log", required=True)
+    w.add_argument("--timeout", type=int, default=1200)
+    w.add_argument("--parar")
     args = p.parse_args()
     if args.cmd == "exec" and args.command and args.command[0] == "--":
         args.command = args.command[1:]
     conf = load_conf()
-    return {"boot": cmd_boot, "exec": cmd_exec}[args.cmd](args, conf)
+    return {"boot": cmd_boot, "exec": cmd_exec, "escuta": cmd_escuta}[args.cmd](args, conf)
 
 
 if __name__ == "__main__":
