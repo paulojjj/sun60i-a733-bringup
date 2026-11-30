@@ -1,0 +1,90 @@
+#!/bin/sh
+# Roda NA PLACA, no kernel SEGURO (BSP 5.15), via lab/run-seguro.sh wifi-bsp.
+# Carrega o driver AIC8800 USB (fora da árvore) à mão, um módulo por vez, e registra o dmesg de
+# cada etapa: o achado 0003 viu corrupção de memória com ele. Sem Bluetooth (aic_btusb fica de fora).
+# Credenciais: /root/a733-testes/wifi-bsp.conf (WIFI_SSID, WIFI_PSK), copiado e apagado pelo
+# run-seguro.sh. A senha nunca é impressa.
+D=/root/a733-testes; S=${IPERF_SERVER:-}; T=${IPERF_SECONDS:-30}; SOAK=${WIFI_SOAK:-300}
+[ -f $D/wifi-bsp.conf ] && . $D/wifi-bsp.conf
+N=$(dmesg | wc -l)
+novo() {  # dmesg desde a última chamada; marca oops
+    dmesg | tail -n +$((N + 1)) > /tmp/dm.$$; N=$(dmesg | wc -l)
+    cat /tmp/dm.$$
+    if grep -qE 'Oops|BUG:|Unable to handle|Call trace|KASAN|list_add corruption|kernel BUG' /tmp/dm.$$; then
+        echo "RESULT oops_$1 FAIL"; return 1
+    fi
+}
+etapa() { echo "ETAPA $* ($(cut -d' ' -f1 /proc/uptime) s)"; }
+
+etapa 0 estado inicial
+uname -r; tr " " "\n" < /proc/cmdline | grep -i blacklist || echo "(cmdline sem blacklist)"
+lsusb 2>/dev/null | grep -i -E 'aic|a69c|2604' || lsusb
+lsmod | grep -i -E 'aic|cfg80211|mac80211' || echo "(nenhum módulo aic/cfg80211 carregado)"
+KO=$(find /lib/modules/$(uname -r) -name 'aic*_usb.ko*' 2>/dev/null); echo "$KO"
+ls /lib/firmware | grep -i aic || echo "(sem firmware aic em /lib/firmware)"
+systemctl cat rsetup-aic8800-reset@.service 2>/dev/null | grep -v '^#' | head -20
+FW=$(echo "$KO" | grep aic_load_fw); FD=$(echo "$KO" | grep aic8800_fdrv)
+[ -n "$FW" ] && [ -n "$FD" ] || { echo "RESULT modulos_presentes FAIL"; exit 0; }
+novo inicial
+
+etapa 1 cfg80211
+modprobe cfg80211; sleep 2; novo cfg80211 || exit 0
+
+etapa 2 aic_load_fw_usb
+insmod "$FW"; rc=$?; echo "insmod rc=$rc"; [ $rc -eq 0 ] || { novo load_fw; echo "RESULT load_fw FAIL insmod"; exit 0; }
+sleep 15; novo load_fw || exit 0
+lsusb | grep -i -E 'aic|a69c' ; echo "RESULT load_fw PASS"
+
+etapa 3 aic8800_fdrv_usb
+insmod "$FD"; rc=$?; echo "insmod rc=$rc"; [ $rc -eq 0 ] || { novo fdrv; echo "RESULT fdrv FAIL insmod"; exit 0; }
+sleep 15; novo fdrv || exit 0
+W=$(ls /sys/class/net | grep -E '^wl' | head -1)
+[ -n "$W" ] || { echo "RESULT wlan_iface FAIL"; ip -br link; exit 0; }
+echo "RESULT wlan_iface PASS $W"; ip link set "$W" up; sleep 3
+
+etapa 4 scan
+for i in 1 2 3; do iw dev "$W" scan > /tmp/scan.$$ 2>&1 && break; sleep 3; done
+echo "redes vistas: $(grep -c '^BSS' /tmp/scan.$$)"
+grep -E '^BSS|SSID:|signal:|freq:' /tmp/scan.$$ | head -60
+grep -q "SSID: ${WIFI_SSID:-@@}$" /tmp/scan.$$ && echo "RESULT scan PASS" || echo "RESULT scan FAIL (rede ${WIFI_SSID:-?} não vista)"
+novo scan || exit 0
+
+[ -n "${WIFI_SSID:-}" ] || { echo "sem credenciais: parando no scan"; exit 0; }
+etapa 5 conexão
+if command -v nmcli >/dev/null && systemctl -q is-active NetworkManager; then
+    nmcli -w 40 dev wifi connect "$WIFI_SSID" password "$WIFI_PSK" ifname "$W" 2>&1 | sed 's/password.*//'
+else
+    wpa_passphrase "$WIFI_SSID" "$WIFI_PSK" | grep -v '#psk' > /tmp/w.$$.conf
+    wpa_supplicant -B -i "$W" -c /tmp/w.$$.conf; sleep 10; rm -f /tmp/w.$$.conf
+    dhclient "$W" 2>/dev/null || udhcpc -i "$W" -n -q
+fi
+sleep 5; iw dev "$W" link; ip -br addr show "$W"
+IP=$(ip -4 -o addr show "$W" | awk '{print $4}' | cut -d/ -f1)
+GW=$(ip route show dev "$W" | awk '/default/ {print $3; exit}')
+[ -n "$IP" ] && echo "RESULT conexao PASS ip=$IP gw=$GW" || { echo "RESULT conexao FAIL"; novo conexao; exit 0; }
+novo conexao || exit 0
+
+etapa 6 vazão
+ping -c 5 -I "$W" "${GW:-1.1.1.1}" | tail -2
+v=$(curl -s --interface "$W" --max-time 30 -o /dev/null -w '%{speed_download}' http://deb.debian.org/debian/ls-lR.gz)
+echo "METRIC wifi_download_internet $(awk -v v="${v:-0}" 'BEGIN{printf "%d", v*8/1e6}') Mbit/s"
+if [ -n "$S" ] && [ -n "$GW" ]; then
+    ip route add "$S/32" via "$GW" dev "$W" 2>/dev/null   # força o iperf pelo Wi-Fi, não pelo eth0
+    for dir in "" "-R"; do
+        r=$(iperf3 -c "$S" -t "$T" $dir -J 2>/dev/null | awk -F':[ \t]*' '/"bits_per_second"/ {v=$2} END {gsub(/[ ,]/,"",v); printf "%d", v/1e6}')
+        echo "METRIC wifi_iperf${dir:-_tx} ${r:-0} Mbit/s"
+    done
+    ip route del "$S/32" via "$GW" dev "$W" 2>/dev/null
+fi
+novo vazao || exit 0
+
+etapa 7 estabilidade ${SOAK}s
+fim=$(( $(cut -d. -f1 /proc/uptime) + SOAK ))
+while [ "$(cut -d. -f1 /proc/uptime)" -lt $fim ]; do
+    curl -s --interface "$W" --max-time 60 -o /dev/null http://deb.debian.org/debian/ls-lR.gz
+    sleep 1
+done
+novo estabilidade && echo "RESULT estabilidade PASS ${SOAK}s"
+iw dev "$W" link | grep -E 'signal|bitrate'
+etapa 8 fim
+exit 0
