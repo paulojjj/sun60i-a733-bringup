@@ -226,3 +226,34 @@ funcionando, e prints de diagnóstico LAB no `dwc3_core_is_valid` do mainline (d
 **Contribuição upstream possível:** o DWC3 do A733 depende do `USB3P1_BGR` do SerDes, que nenhum
 driver publicado liga (a série de PCIe só trata o `PCIE_BGR`). Isso deve ir para o Alastair ou para a
 revisão da série. Enviar e-mail é gate.
+
+## USB funcionando no mainline (30/11/2026, 05:30–05:42; opções "c" e "a" aprovadas pelo humano)
+
+- **(c) Onde o xHCI travava:** no HCRST. O `USBCMD` fica em `0x2` e o reset nunca completa
+  (`usb-diag-xhci-hcrst.txt`). Faltava clock no bloco.
+- **(a) Combo PHY em modo USB3:**
+  - Driver: `sunxi-cadence-combophy.c` + `combo0_calib_array.h`, do patch 0050 do Armbian PR
+    10712 (Alastair D'Silva, derivado do BSP), compilado como `CONFIG_PHY_SUNXI_CADENCE_COMBOPHY_LAB=y`.
+  - DT: nó `serdes@6c00000` como no DTS do Armbian (0054), com os clocks dcxo-serdes do RTC
+    e `serdes1v8-supply = <&reg_cldo5>` (1800 mV fixo, igual ao BSP). O syscon mainline foi
+    desligado. DWC3 com `phys = <&u2phy>, <&combo0_usb>`.
+  - Diff LAB do kernel: `patches-lab/wifi-kasan/LAB-diag-usb3p1-20261130.diff`. Os dois arquivos
+    novos vêm do 0050 e não estão no diff.
+  - O PHY sobe (1192 registros "golden" aplicados, PMA pronto) e o cldo5 fica em 1800 mV, mas o
+    HCRST continua travando (`usb-diag-combophy-armbian.txt`). O driver do Armbian grava
+    `USB3P1_BGR = 0x00330033`.
+- **Com `USB3P1_BGR = 0x00030010`, o valor exato do BSP, gravado antes do soft reset, o USB
+  funciona:**
+  - o HCRST completa em ~200 ms;
+  - o xHCI registra os barramentos USB 2.0 e USB 3.x (hci 0x120, mesmos `hcc params` do BSP);
+  - o hub da placa é enumerado: `1-1 1a40:0101 USB 2.0 Hub speed=480` (`usb-diag-xhci-ok.txt`).
+  - Algum dos bits 0/1/5/20/21 que o driver do Armbian liga atrapalha. Sem o PHY USB3, os bits
+    20/21 sozinhos não bastavam.
+- Continuam LAB (só o soft reset do BSP em host-only e o valor do `USB3P1_BGR`) e precisam virar
+  patches de verdade.
+- **O chip Wi-Fi (a69c:8d80) ainda não aparece atrás do hub.** No BSP, ele é alimentado por dois
+  `regulator-fixed` sempre ligados, com GPIOs do R-PIO (`pinctrl@7025000`, banco 1):
+  - `wifi_power_en` em PM0;
+  - `wifi_chip_en` em PM1.
+
+  O DTS mainline da A7A não tem nenhum dos dois. Adicioná-los é regulador no DT: gate humano.

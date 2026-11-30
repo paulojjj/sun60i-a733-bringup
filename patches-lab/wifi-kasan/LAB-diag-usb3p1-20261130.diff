@@ -1,8 +1,8 @@
 diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
-index 7debe1a0e..c3481b5c6 100644
+index 7debe1a0e..d1af01d50 100644
 --- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
 +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
-@@ -438,23 +438,22 @@ &u2phy {
+@@ -438,24 +438,64 @@ &u2phy {
  
  &dwc3 {
  	/*
@@ -24,19 +24,90 @@ index 7debe1a0e..c3481b5c6 100644
 -		 <&ccu CLK_USB2_U2_PIPE>,
 -		 <&ccu CLK_USB2_SYS>,
  		 <&ccu CLK_BUS_MSI_LITE1>,
- 		 <&ccu CLK_BUS_MSI_LITE2>;
+-		 <&ccu CLK_BUS_MSI_LITE2>;
 -	clock-names = "bus_early", "ref", "suspend", "ahb", "utmi", "pipe", "sys",
 -		      "msi-lite1", "msi-lite2";
-+	clock-names = "bus_early", "ref", "suspend", "ahb", "msi-lite1", "msi-lite2";
- 	phys = <&u2phy>;
- 	phy-names = "usb2-phy";
-+	/* Teste 30/11: sem PHY USB3, deixar o núcleo suspender a porta USB3 (usa o suspend clock). */
-+	/delete-property/ snps,dis_u3_susphy_quirk;
- 	maximum-speed = "high-speed";
+-	phys = <&u2phy>;
+-	phy-names = "usb2-phy";
+-	maximum-speed = "high-speed";
++		 <&ccu CLK_BUS_MSI_LITE2>,
++		 <&ccu CLK_AHB_SERDES>,
++		 <&ccu CLK_MBUS_SERDES>;
++	clock-names = "bus_early", "ref", "suspend", "ahb", "msi-lite1", "msi-lite2",
++		      "ahb-serdes", "mbus-serdes";
++	/* PHY USB3 = Combo PHY 0 pelo driver LAB do Armbian PR 10712 (patch 0050). */
++	phys = <&u2phy>, <&combo0_usb>;
++	phy-names = "usb2-phy", "usb3-phy";
  	dr_mode = "host";
  	status = "okay";
+ };
++
++/*
++ * LAB-ONLY (issue #21, opção "a" aprovada pelo humano em 30/11/2026): Combo PHY Cadence pelo
++ * driver do Armbian PR 10712 (patch 0050, Alastair D'Silva, derivado do BSP), no lugar do
++ * syscon/combophy mainline (desligados). Nó copiado do DTS do Armbian (0054), com os clocks
++ * dcxo-serdes do RTC como no BSP e serdes1v8 = cldo5 (1,8 V fixo, mesmo valor do BSP).
++ */
++&serdes {
++	status = "disabled";
++};
++
++&{/soc@0} {
++	serdes_cdns: serdes@6c00000 {
++		compatible = "allwinner,cadence-combophy";
++		reg = <0x06c00000 0x2000>,
++		      <0x06c06000 0x2000>,
++		      <0x0709016c 0x4>;
++		clocks = <&ccu CLK_SERDES_PHY>, <&rtc CLK_HOSC_SERDES0>, <&rtc CLK_HOSC_SERDES1>;
++		clock-names = "serdes-clk", "dcxo-serdes0-clk", "dcxo-serdes1-clk";
++		resets = <&ccu RST_BUS_SERDES>;
++		reset-names = "serdes-reset";
++		power-domains = <&pck600 PD_PCIE>;
++		serdes1v8-supply = <&reg_cldo5>;
++		#address-cells = <1>;
++		#size-cells = <1>;
++		ranges;
++
++		combo-phy0@6c01000 {
++			reg = <0x06c01000 0xa00>,
++			      <0x06c80000 0x20000>;
++			lane_remap = <0x00 0x01 0x02 0x03>;
++			lane_invert = <0x00 0x00 0x00 0x00>;
++
++			combo0_usb: combo0-usb-phy {
++				#phy-cells = <0>;
++				status = "okay";
++			};
++		};
++	};
++};
+diff --git a/drivers/phy/allwinner/Kconfig b/drivers/phy/allwinner/Kconfig
+index b522e0ded..b2e199305 100644
+--- a/drivers/phy/allwinner/Kconfig
++++ b/drivers/phy/allwinner/Kconfig
+@@ -71,6 +71,11 @@ config PHY_SUN60I_COMBOPHY
+ 	  configures clocks, resets, and analog tuning parameters
+ 	  for PCIe Gen3 operation.
+ 
++config PHY_SUNXI_CADENCE_COMBOPHY_LAB
++	bool "LAB-ONLY: Allwinner A733 Cadence combo PHY (Armbian PR 10712, patch 0050)"
++	depends on ARCH_SUNXI
++	select GENERIC_PHY
++
+ config PHY_SUN60I_U2PHY
+ 	tristate "Allwinner A733 USB 2.0 PHY driver"
+ 	depends on ARCH_SUNXI || COMPILE_TEST
+diff --git a/drivers/phy/allwinner/Makefile b/drivers/phy/allwinner/Makefile
+index 22793d59c..593e7e728 100644
+--- a/drivers/phy/allwinner/Makefile
++++ b/drivers/phy/allwinner/Makefile
+@@ -5,3 +5,4 @@ obj-$(CONFIG_PHY_SUN9I_USB)		+= phy-sun9i-usb.o
+ obj-$(CONFIG_PHY_SUN50I_USB3)		+= phy-sun50i-usb3.o
+ obj-$(CONFIG_PHY_SUN60I_COMBOPHY)	+= phy-sun60i-combophy.o
+ obj-$(CONFIG_PHY_SUN60I_U2PHY)		+= phy-sun60i-u2phy.o
++obj-$(CONFIG_PHY_SUNXI_CADENCE_COMBOPHY_LAB)	+= sunxi-cadence-combophy.o
 diff --git a/drivers/usb/dwc3/core.c b/drivers/usb/dwc3/core.c
-index 84f8beb08..7b8a7ec16 100644
+index 84f8beb08..ffa2380ec 100644
 --- a/drivers/usb/dwc3/core.c
 +++ b/drivers/usb/dwc3/core.c
 @@ -332,6 +332,25 @@ int dwc3_core_soft_reset(struct dwc3 *dwc)
@@ -105,7 +176,7 @@ index 84f8beb08..7b8a7ec16 100644
 +			if (sub) {
 +				u32 antes = readl(sub + 0x8);
 +
-+				writel(antes | BIT(21) | BIT(20) | BIT(17) | BIT(16) | BIT(4), sub + 0x8); /* b21/b20 = ONLY_UTMI/PIPE_CLK_SEL (teste) */
++				writel(0x00030010, sub + 0x8); /* valor exato do BSP */
 +				udelay(50);
 +				reg = dwc3_readl(dwc, DWC3_GSNPSID);
 +				dev_info(dwc->dev, "LAB: subsys USB3P1_BGR %08x -> %08x GSNPSID=%08x\n",
@@ -126,3 +197,23 @@ index 84f8beb08..7b8a7ec16 100644
  	dwc->ip = DWC3_GSNPS_ID(reg);
  	if (dwc->ip == DWC4_IP)
  		dwc->ip = DWC32_IP;
+diff --git a/drivers/usb/host/xhci.c b/drivers/usb/host/xhci.c
+index 30ac1bc45..2498493c8 100644
+--- a/drivers/usb/host/xhci.c
++++ b/drivers/usb/host/xhci.c
+@@ -214,6 +214,7 @@ int xhci_reset(struct xhci_hcd *xhci, u64 timeout_us)
+ 		udelay(1000);
+ 
+ 	ret = xhci_handshake(&xhci->op_regs->command, CMD_RESET, 0, timeout_us);
++	dev_info(xhci_to_hcd(xhci)->self.controller, "LAB: xhci_reset %s ret=%d USBCMD=%08x USBSTS=%08x\n", "CMD_RESET", ret, readl(&xhci->op_regs->command), readl(&xhci->op_regs->status));
+ 	if (ret)
+ 		return ret;
+ 
+@@ -227,6 +228,7 @@ int xhci_reset(struct xhci_hcd *xhci, u64 timeout_us)
+ 	 * than status until the "Controller Not Ready" flag is cleared.
+ 	 */
+ 	ret = xhci_handshake(&xhci->op_regs->status, STS_CNR, 0, timeout_us);
++	dev_info(xhci_to_hcd(xhci)->self.controller, "LAB: xhci_reset %s ret=%d USBCMD=%08x USBSTS=%08x\n", "STS_CNR", ret, readl(&xhci->op_regs->command), readl(&xhci->op_regs->status));
+ 
+ 	xhci->usb2_rhub.bus_state.port_c_suspend = 0;
+ 	xhci->usb2_rhub.bus_state.suspended_ports = 0;

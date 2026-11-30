@@ -1,0 +1,55 @@
+== LAB (prints de diagnóstico do kernel)
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x412fd050]
+[    0.877696] [SERDES-COMBOPHY] sunxi_cadence_phy_driver_init registering platform driver
+[    1.135246] usbhid: USB HID core driver
+[    1.528354] [SERDES-COMBOPHY] sunxi_cadence_phy_probe entering for 6c00000.serdes (of_node=serdes@6c00000)
+[    1.537963] [SERDES-COMBOPHY] parse_dt failed ret=-517
+[    1.873682] [SERDES-COMBOPHY] sunxi_cadence_phy_probe entering for 6c00000.serdes (of_node=serdes@6c00000)
+[    1.876340] sunxi-cadence-combophy 6c00000.serdes: Unbalanced pm_runtime_enable!
+[    1.876538] [COMBOPHY-DCXO] serdes_init: 0x0709016c=0x00000530
+[    1.876566] sunxi-cadence-combophy 6c00000.serdes: Sub System Version v2.0.0
+[    1.879460] dwc3-generic-plat 6a00000.usb: LAB: GSNPSID=33313130 GUID=12345678 GCTL=30c12004
+[    1.880109] dwc3-generic-plat 6a00000.usb: LAB: subsys USB3P1_BGR 00330033 -> 00030010 GSNPSID=33313130
+[    1.881001] sunxi-cadence-combophy 6c00000.serdes: combophy0 set power ON
+[    1.881055] [COMBOPHY-CLK] 0x020033c0=0x81000005 0x020033c4=0x00010000
+[    1.881115] [COMBOPHY-DCXO] 0x0709016c=0x00000530
+[    1.881161] [COMBOPHY-TOP] 0x6c06004=0x00000ff1 0x6c06100=0x00000000 0x6c06104=0x00000000 0x6c06c24=0x0000ffff 0x6c06c44=0x00000001
+[    1.883228] [COMBOPHY0] Applying 1192 golden registers...
+[    1.883432] [COMBOPHY0] Golden registers applied.
+[    1.883439] [COMBOPHY0] PMA CMN READY already asserted! (STUS0=0x00000111 STUS2=0xd7c85084)
+[    1.940717] dwc3-generic-plat 6a00000.usb: LAB: soft reset host-only como no BSP
+[    1.942412] xhci-hcd xhci-hcd.1.auto: xHCI Host Controller
+[    1.942490] xhci-hcd xhci-hcd.1.auto: new USB bus registered, assigned bus number 1
+[    2.153350] xhci-hcd xhci-hcd.1.auto: LAB: xhci_reset CMD_RESET ret=0 USBCMD=00000000 USBSTS=00000001
+[    2.153381] xhci-hcd xhci-hcd.1.auto: LAB: xhci_reset STS_CNR ret=0 USBCMD=00000000 USBSTS=00000001
+[    2.154042] xhci-hcd xhci-hcd.1.auto: hcc params 0x0118ffc5 hci version 0x120 quirks 0x0008808000000010
+[    2.154235] xhci-hcd xhci-hcd.1.auto: irq 447, io mem 0x06a00000
+[    2.155437] xhci-hcd xhci-hcd.1.auto: xHCI Host Controller
+[    2.155498] xhci-hcd xhci-hcd.1.auto: new USB bus registered, assigned bus number 2
+[    2.155552] xhci-hcd xhci-hcd.1.auto: Host supports USB 3.1 Enhanced SuperSpeed
+[    2.155755] usb usb1: New USB device found: idVendor=1d6b, idProduct=0002, bcdDevice=7.04
+[    2.156534] usb usb1: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    2.156555] usb usb1: Product: xHCI Host Controller
+[    2.156569] usb usb1: Manufacturer: Linux 7.4.0-rc1-a733bringup-kasan+ xhci-hcd
+[    2.156583] usb usb1: SerialNumber: xhci-hcd.1.auto
+[    2.158751] hub 1-0:1.0: USB hub found
+[    2.160880] usb usb2: We don't know the algorithms for LPM for this host, disabling LPM.
+[    2.160900] usb usb2: New USB device found: idVendor=1d6b, idProduct=0003, bcdDevice=7.04
+[    2.161682] usb usb2: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    2.161703] usb usb2: Product: xHCI Host Controller
+[    2.161718] usb usb2: Manufacturer: Linux 7.4.0-rc1-a733bringup-kasan+ xhci-hcd
+[    2.161732] usb usb2: SerialNumber: xhci-hcd.1.auto
+[    2.163821] hub 2-0:1.0: USB hub found
+[    2.404772] usb 1-1: new high-speed USB device number 2 using xhci-hcd
+[    2.541027] usb 1-1: New USB device found: idVendor=1a40, idProduct=0101, bcdDevice=1.11
+[    2.541523] usb 1-1: New USB device strings: Mfr=0, Product=1, SerialNumber=0
+[    2.541546] usb 1-1: Product: USB 2.0 Hub
+[    2.548268] hub 1-1:1.0: USB hub found
+== genpd
+== regulador vcc-pc-combo (cldo5)
+       vcc-pc-combo               2    2      0 unknown  1800mV     0mA  1800mV  1800mV 
+== dispositivos USB
+1-1 1a40:0101 USB 2.0 Hub speed=480
+usb1 1d6b:0002 xHCI Host Controller speed=480
+usb2 1d6b:0003 xHCI Host Controller speed=10000
+RESULT usb_diag PASS

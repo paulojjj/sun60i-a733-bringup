@@ -10,4 +10,6 @@ echo "== clocks usb/otg/msi/serdes/pcie"; grep -i -E "usb|otg|msi|serdes|pcie|pp
 echo "== devices"; ls /sys/bus/platform/devices | grep -i -E "usb|phy|6a00000|6b00000|7060000|ehci|ohci"
 echo "== drivers"; for d in dwc3-generic-plat sun60i-a733-u2phy sunxi-pck-600 ehci-platform ohci-platform; do printf '%s: ' $d; ls /sys/bus/platform/drivers/$d 2>/dev/null | grep -v -E "bind|uevent" | tr '\n' ' '; echo; done
 echo "== deferred"; cat /sys/kernel/debug/devices_deferred 2>&1 | head
+echo "== regulador vcc-pc-combo (cldo5)"; grep -i -E "vcc-pc-combo|cldo5" /sys/kernel/debug/regulator/regulator_summary 2>&1 | head -3
+echo "== dispositivos USB"; for d in /sys/bus/usb/devices/*; do [ -f $d/idVendor ] && echo "$(basename $d) $(cat $d/idVendor):$(cat $d/idProduct) $(cat $d/product 2>/dev/null) speed=$(cat $d/speed)"; done
 echo "RESULT usb_diag PASS"
