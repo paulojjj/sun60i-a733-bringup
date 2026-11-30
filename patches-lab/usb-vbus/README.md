@@ -19,3 +19,9 @@
     o DWC3 ainda depende dos hacks do achado 0008. O patch descreve o hardware certo mesmo assim.
 - `Signed-off-by`: o do humano, adicionado a pedido dele em 30/11/2026. **Revisar antes de enviar.**
   Envio para as listas = gate humano (nenhum agente envia).
+
+## Revisão do PR #24 (30/11/2026)
+
+- Mensagem corrigida (`../wt/vbus` @ 3acef6f20): o teste foi num kernel LAB que também liga o DWC3;
+  a dependência da série USB 2.0 host do Alastair D'Silva está declarada abaixo do `---` do patch.
+- Saída do `dtbs_check` antes/depois em `dtbs_check.txt` (os 2 avisos já existiam).

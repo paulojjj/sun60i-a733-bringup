@@ -15,3 +15,9 @@
 ## O que não foi aprovado
 
 O envio às listas (gate separado; o humano revisa e envia).
+
+## Nota (revisão do PR #24)
+
+O regulador do PM5 (`vcc5v0-usb20`) fica `regulator-always-on`, sem consumidor: as portas que ele
+alimenta ficam atrás do hub FE1.1s, que não tem nó no DT. O do PL2 é o `usb1_vbus-supply` do
+`usbphy`.

@@ -1,4 +1,4 @@
-From 7b4d1f048e03c38e840c583405b6de486797af6d Mon Sep 17 00:00:00 2001
+From 3acef6f204ad3590b4e0bec9b9847e05b35ac444 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Paulo=20Jos=C3=A9=20Rolim=20Braga=20Filho?=
  <paulojjj@gmail.com>
 Date: Mon, 30 Nov 2026 18:58:37 -0300
@@ -26,12 +26,22 @@ have no consumer to attach it to, and enable EHCI1/OHCI1.
 The GPIOs and polarities come from the board schematic (V1.10, page 14)
 and match the vendor BSP device tree (usb0-vbus/usb1-vbus).
 
-Tested on a Cubie A7A V1.10 with a USB 2.0 flash drive and a USB 3.0
-SSD: all four USB-A ports enumerate and read correctly.
+Tested on a Cubie A7A V1.10 on top of the pending USB 2.0 host series,
+with a lab kernel that also brings up the DWC3 USB 3 controller (needed
+for the hub behind the upper port and J4). With this patch: a USB 2.0
+flash drive enumerates on the upper port and on both J4 ports (hub, 480M)
+and on the lower port through EHCI1, and USB 3.0 devices enumerate on the
+lower port at 5000M. Without it, no disk enumerates on the upper port or
+J4, and the lower port has no USB 2.0 host.
 
 Signed-off-by: Paulo José Rolim Braga Filho <paulojjj@gmail.com>
 Assisted-by: Claude:claude-opus-5-5 [Claude Code]
 ---
+Depends on the Allwinner A733 USB 2.0 host series by Alastair D'Silva
+(not yet merged), which adds the EHCI/OHCI and USB PHY nodes used here.
+The USB 3 (DWC3) controller behind the hub still needs his USB 3.0
+series; it was enabled with lab-only changes for testing.
+
  .../dts/allwinner/sun60i-a733-cubie-a7a.dts   | 37 +++++++++++++++++++
  1 file changed, 37 insertions(+)
 
