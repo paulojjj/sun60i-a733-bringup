@@ -1,22 +1,22 @@
-# 0006 — Teste do eldo1 (VDD2L da LPDDR5) a 0,9 V
+# 0006 — eldo1 (LPDDR5 VDD2L) test at 0.9 V
 
-- **Data:** 30/11/2026, ~12h30
-- **Quem decidiu:** humano (gate de regulador, regra 2 do CLAUDE.md), respondendo "Sim" à pergunta
-  "Aprova o teste do eldo1 em 0,9 V, que mexe na tensão da DRAM?"
-- **Contexto:** achado 0008, seção "Prova: a DRAM perde bits nas linhas DQ16/DQ18 com o rádio
-  ativo". O boot0 deixa o eldo1 em 1,075 V; o esquema (pág. 4) e o DTS do Andre dizem 0,9 V
-  (achado 0006, decisão 0004).
+- **Date:** 2026-11-30, ~12:30
+- **Decided by:** human (regulator gate, CLAUDE.md rule 2), answering "Yes" to the question
+  "Do you approve the eldo1 test at 0.9 V, which changes the DRAM voltage?"
+- **Context:** finding 0008, section "Proof: the DRAM loses bits on the DQ16/DQ18 lines with the radio
+  active". boot0 leaves eldo1 at 1.075 V; the schematic (p. 4) and Andre's DTS say 0.9 V
+  (finding 0006, decision 0004).
 
-## O que foi aprovado
+## What was approved
 
-- Só no lab e só no kernel de teste: DTB separado (`/boot/teste/eldo09.dtb`, eldo1
-  `min = max = 900000`) numa entrada própria do extlinux (`teste-eldo09`). A entrada padrão, o
-  kernel seguro e o DTB normal (1,075 V, decisão 0004) não mudam.
-- Medição: o mesmo par memtester com rádio × sem rádio, na mesma entrada, comparado com as rodadas
-  a 1,075 V (`mem=2G`).
-- O mainline muda a tensão no probe do AXP318W com a DRAM em uso. Se a placa travar, a tomada
-  religa e o kernel seguro continua no menu.
+- Lab only and test kernel only: a separate DTB (`/boot/teste/eldo09.dtb`, eldo1
+  `min = max = 900000`) in its own extlinux entry (`teste-eldo09`). The default entry, the safe
+  kernel and the normal DTB (1.075 V, decision 0004) do not change.
+- Measurement: the same memtester pair with radio × without radio, on the same entry, compared with the runs
+  at 1.075 V (`mem=2G`).
+- Mainline changes the voltage in the AXP318W probe while the DRAM is in use. If the board hangs, the power
+  outlet is cycled and the safe kernel remains in the menu.
 
-## O que não foi aprovado
+## What was not approved
 
-Mudar a tensão de forma permanente, mexer no boot0 ou em outros trilhos, e relatar publicamente.
+Changing the voltage permanently, touching boot0 or other rails, and reporting publicly.

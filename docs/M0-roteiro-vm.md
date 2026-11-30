@@ -1,63 +1,63 @@
-# M0 — Roteiro para o agente da VM
+# M0 — Runbook for the VM agent
 
-Este roteiro é executado pelo agente Claude Code **na VM Linux** que tem o adaptador serial.
-Atue no papel **lab** (`.claude/agents/lab.md`) e siga `CLAUDE.md`.
+This runbook is executed by the Claude Code agent **on the Linux VM** that has the serial adapter.
+Act in the **lab** role (`.claude/agents/lab.md`) and follow `CLAUDE.md`.
 
-> Prompt sugerido para iniciar na VM:
-> "Clone paulojjj/sun60i-a733-bringup, leia CLAUDE.md e execute docs/M0-roteiro-vm.md passo a
-> passo. Pare e me pergunte em cada passo marcado **[HUMANO]**. Registre o que fez e as
-> evidências em docs/achados/0003-m0-lab.md num branch t/m0-lab."
+> Suggested prompt to start on the VM:
+> "Clone paulojjj/sun60i-a733-bringup, read CLAUDE.md and execute docs/M0-roteiro-vm.md step by
+> step. Stop and ask me at every step marked **[HUMAN]**. Record what you did and the evidence in
+> docs/achados/0003-m0-lab.md on a branch t/m0-lab."
 
-## Passo 1 — Serial
+## Step 1 — Serial
 
-1. `ls -l /dev/ttyUSB*`, `dmesg | grep -i pl2303` → registre modelo e porta.
-2. `sudo usermod -aG dialout $USER` (relogar se preciso).
-3. Abra a captura: `tio -b 115200 --log --log-file logs/m0-boot1.log /dev/ttyUSB0`.
-4. **[HUMANO]** ligue (ou religue) a placa com o cartão da imagem oficial da Radxa.
-5. No log, confirme e anote:
-   - aparece o menu do extlinux com `Enter choice:`? Quais números para cada entrada?
-   - nome do console do kernel BSP (`console=ttyAS0`?) e o `root=` da entrada original;
-   - usuário/senha padrão (Radxa costuma usar `radxa`/`radxa`) e o IP que a placa recebeu.
+1. `ls -l /dev/ttyUSB*`, `dmesg | grep -i pl2303` → record the model and port.
+2. `sudo usermod -aG dialout $USER` (log in again if needed).
+3. Open the capture: `tio -b 115200 --log --log-file logs/m0-boot1.log /dev/ttyUSB0`.
+4. **[HUMAN]** power on (or power-cycle) the board with the card holding the official Radxa image.
+5. In the log, confirm and note:
+   - does the extlinux menu with `Enter choice:` appear? Which numbers for each entry?
+   - name of the BSP kernel console (`console=ttyAS0`?) and the `root=` of the original entry;
+   - default user/password (Radxa usually uses `radxa`/`radxa`) and the IP the board got.
 
-## Passo 2 — Preparar a placa (pela serial ou SSH, no kernel seguro)
+## Step 2 — Prepare the board (over serial or SSH, on the safe kernel)
 
-Antes de mexer: `cp /boot/extlinux/extlinux.conf /boot/extlinux/extlinux.conf.orig`.
+Before touching anything: `cp /boot/extlinux/extlinux.conf /boot/extlinux/extlinux.conf.orig`.
 
 1. `sudo apt update && sudo apt install -y iperf3 ethtool`
-2. Login automático de root em `ttyAS0` e `ttyS0` (ver `lab/README.md`, item 3).
-3. Chave SSH da VM em `/root/.ssh/authorized_keys` da placa; teste `ssh root@<ip> true`.
-4. Acrescente ao `extlinux.conf` o `menu title`, `timeout 50` e a entrada `teste` (modelo em
-   `lab/README.md`, item 2), **mantendo a entrada original como padrão**. Use `console=ttyS0,115200`
-   na entrada de teste e o mesmo `root=` da original. DTB: `sun60i-a733-cubie-a7a.dtb`.
-5. Reinicie e confirme no log que o menu aparece e que a entrada padrão continua iniciando.
+2. Automatic root login on `ttyAS0` and `ttyS0` (see `lab/README.md`, item 3).
+3. The VM's SSH key in the board's `/root/.ssh/authorized_keys`; test `ssh root@<ip> true`.
+4. Add to `extlinux.conf` the `menu title`, `timeout 50` and the `teste` entry (template in
+   `lab/README.md`, item 2), **keeping the original entry as default**. Use `console=ttyS0,115200`
+   in the test entry and the same `root=` as the original. DTB: `sun60i-a733-cubie-a7a.dtb`.
+5. Reboot and confirm in the log that the menu appears and that the default entry still boots.
 
-## Passo 3 — VM
+## Step 3 — VM
 
-1. Pacotes: ver `lab/README.md`, seção 2 (inclui `flex`, `bison`, `gcc-aarch64-linux-gnu`, `b4`, `tio`).
-2. `cp lab/lab.conf.example lab/lab.conf` e preencha IP, entradas do menu, porta serial.
-   Sem tomada inteligente ainda: deixe `POWER_*` vazios (o lab vai pedir ajuda para religar).
-3. `iperf3 -s` como serviço.
-4. `gh auth status` → se logado com permissão de admin no repo:
+1. Packages: see `lab/README.md`, section 2 (includes `flex`, `bison`, `gcc-aarch64-linux-gnu`, `b4`, `tio`).
+2. `cp lab/lab.conf.example lab/lab.conf` and fill in the IP, menu entries, serial port.
+   No smart plug yet: leave `POWER_*` empty (the lab will ask for help to power-cycle).
+3. `iperf3 -s` as a service.
+4. `gh auth status` → if logged in with admin permission on the repo:
    - `scripts/setup-labels.sh`
-   - **[HUMANO]** registrar o runner: em Settings → Actions → Runners → New self-hosted runner,
-     ou `gh api -X POST repos/paulojjj/sun60i-a733-bringup/actions/runners/registration-token`
-     e seguir o instalador com `--labels build,lab`. Instale como serviço.
-5. **[HUMANO]** segredo `CLAUDE_CODE_OAUTH_TOKEN`: `claude setup-token` e
+   - **[HUMAN]** register the runner: in Settings → Actions → Runners → New self-hosted runner,
+     or `gh api -X POST repos/paulojjj/sun60i-a733-bringup/actions/runners/registration-token`
+     and follow the installer with `--labels build,lab`. Install it as a service.
+5. **[HUMAN]** secret `CLAUDE_CODE_OAUTH_TOKEN`: `claude setup-token` and
    `gh secret set CLAUDE_CODE_OAUTH_TOKEN --repo paulojjj/sun60i-a733-bringup`.
 
-## Passo 4 — Primeiro build
+## Step 4 — First build
 
-1. `scripts/build.sh` (base v7.2.7 + fila Armbian). Tempo e avisos vão para o achado.
-2. Esperado: compila, mas **sem `sun60i-a733-cubie-a7a.dtb`** — o DTS da A7A ainda não existe
-   (é a primeira tarefa do kernel-dev, com gate humano por causa dos reguladores).
-3. Teste de fumaça possível desde já: nenhum. Não inicie a placa com o DTB da Orange Pi 4 Pro
-   (reguladores diferentes → risco elétrico).
+1. `scripts/build.sh` (base v7.2.7 + Armbian queue). Time and warnings go into the finding.
+2. Expected: it builds, but **without `sun60i-a733-cubie-a7a.dtb`** — the A7A DTS does not exist
+   yet (it is the kernel-dev's first task, with a human gate because of the regulators).
+3. Smoke test possible right now: none. Do not boot the board with the Orange Pi 4 Pro DTB
+   (different regulators → electrical risk).
 
-## Critério de saída do M0
+## M0 exit criteria
 
-- [ ] Log serial de um boot completo anexado; menu do extlinux funcionando com 2 entradas.
-- [ ] SSH sem senha da VM para a placa; `iperf3` e `ethtool` instalados.
-- [ ] `scripts/build.sh` compila na VM sem erro.
-- [ ] Runner self-hosted online com rótulos `build` e `lab`; rótulos do repo criados.
-- [ ] Segredo do Claude configurado; workflow "Agentes Claude" roda o coordenador manualmente.
-- [ ] (Desejável) tomada inteligente configurada e `lab/power.sh cycle` funcionando.
+- [ ] Serial log of a complete boot attached; extlinux menu working with 2 entries.
+- [ ] Passwordless SSH from the VM to the board; `iperf3` and `ethtool` installed.
+- [ ] `scripts/build.sh` builds on the VM without errors.
+- [ ] Self-hosted runner online with labels `build` and `lab`; repo labels created.
+- [ ] Claude secret configured; the "Agentes Claude" workflow runs the coordinator manually.
+- [ ] (Desirable) smart plug configured and `lab/power.sh cycle` working.

@@ -1,24 +1,24 @@
-name: Pedido de decisão (humano)
-description: Gate ou escolha que só o humano pode fazer
+name: Decision request (human)
+description: Gate or choice that only the human can make
 labels: ["needs-human", "tipo:decisao"]
 body:
   - type: textarea
     id: decisao
     attributes:
-      label: Decisão necessária
+      label: Decision needed
     validations: {required: true}
   - type: textarea
     id: opcoes
     attributes:
-      label: Opções (com prós, contras e riscos)
+      label: Options (with pros, cons and risks)
     validations: {required: true}
   - type: textarea
     id: recomendacao
     attributes:
-      label: Recomendação do agente
+      label: Agent's recommendation
     validations: {required: true}
   - type: textarea
     id: comando
     attributes:
-      label: O que o humano precisa executar, se for o caso
+      label: What the human needs to run, if applicable
       render: shell

@@ -1,36 +1,36 @@
 # sun60i-a733-bringup
 
-Bring-up do **kernel Linux mainline** na **Radxa Cubie A7A** (Allwinner A733, família `sun60i`),
-com Debian sem interface gráfica. Foco: Ethernet gigabit estável (M3) e, depois, PCIe/NVMe (M5).
-As correções são enviadas à comunidade (linux-sunxi / Armbian).
+Bring-up of the **mainline Linux kernel** on the **Radxa Cubie A7A** (Allwinner A733, `sun60i`
+family), with headless Debian. Focus: stable gigabit Ethernet (M3) and, afterwards, PCIe/NVMe (M5).
+Fixes are sent to the community (linux-sunxi / Armbian).
 
-O trabalho é feito por agentes Claude Code com papéis separados (coordenador, gerente, dev de
-kernel, lab, pesquisador, elo upstream). O humano decide nos gates e envia os patches.
+The work is done by Claude Code agents with separate roles (coordinator, manager, kernel dev,
+lab, researcher, upstream liaison). The human decides at the gates and sends the patches.
 
-- Especificação: [`docs/SPEC.md`](docs/SPEC.md)
-- Regras dos agentes: [`CLAUDE.md`](CLAUDE.md) e [`.claude/agents/`](.claude/agents/)
-- Referências e pistas: [`docs/referencias.md`](docs/referencias.md), [`docs/achados/`](docs/achados/)
+- Specification: [`docs/SPEC.md`](docs/SPEC.md)
+- Agent rules: [`CLAUDE.md`](CLAUDE.md) and [`.claude/agents/`](.claude/agents/)
+- References and leads: [`docs/referencias.md`](docs/referencias.md), [`docs/achados/`](docs/achados/)
 
-## Estrutura
+## Layout
 
-| Caminho | Conteúdo |
+| Path | Contents |
 |---|---|
-| `base.conf` | repositório e tag base do kernel |
-| `series.txt` | séries externas (lore) aplicadas com `b4 shazam` |
-| `patches/` | nossos patches, em ordem |
-| `config/` | fragmentos de configuração do kernel |
-| `scripts/` | build e utilidades |
-| `lab/` | scripts do laboratório (VM + placa) |
-| `docs/` | especificação, decisões, achados |
-| `upstream/` | rascunhos de séries e posts (o humano envia) |
+| `base.conf` | kernel base repository and tag |
+| `series.txt` | external series (lore) applied with `b4 shazam` |
+| `patches/` | our patches, in order |
+| `config/` | kernel config fragments |
+| `scripts/` | build and utilities |
+| `lab/` | lab scripts (VM + board) |
+| `docs/` | specification, decisions, findings |
+| `upstream/` | drafts of series and posts (the human sends them) |
 
-## Uso rápido
+## Quick start
 
 ```sh
-scripts/build.sh            # compila: out/Image, out/dtbs/, out/modules.tar.gz, out/manifest.json
-lab/run.sh out boot eth     # (só no lab) instala, inicia, testa e gera logs/
+scripts/build.sh            # builds: out/Image, out/dtbs/, out/modules.tar.gz, out/manifest.json
+lab/run.sh out boot eth     # (lab only) installs, boots, tests and produces logs/
 ```
 
 ## Status
 
-Marco atual: **M0 — Infraestrutura**. Veja a issue fixada "Status do projeto".
+Current milestone: **M0 — Infrastructure**. See the pinned issue "Status do projeto".

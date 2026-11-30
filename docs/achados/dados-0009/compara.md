@@ -5,11 +5,11 @@
 - BSP: `Linux radxa-cubie-a7a 5.15.147-10-a733 #10 SMP PREEMPT Sat Sep 27 11:03:03 UTC 2025 aarch64 GNU/Linux`
 - mainline: `Linux radxa-cubie-a7a 7.4.0-rc1-a733bringup-kasan+ #11 SMP PREEMPT Mon Nov 30 06:55:09 -03 2026 aarch64 GNU/Li`
 
-Nós no DT: BSP 821, mainline 137.
+Nodes in the DT: BSP 821, mainline 137.
 
-### Nós (por endereço, filhos de / e /soc) só no BSP: 96
+### Nodes (by address, children of / and /soc) only in the BSP: 96
 
-| endereço | nó | compatible | status |
+| address | node | compatible | status |
 |---|---|---|---|
 | 0 | `/soc@3000000/pd_vo_test@0` | "allwinner,sunxi-power-domain-test" | okay |
 | 10 | `/soc@3000000/usbc0@10` | "allwinner,sunxi-otg-manager" | okay |
@@ -108,9 +108,9 @@ Nós no DT: BSP 821, mainline 137.
 | 7092000 | `/soc@3000000/spi@7092000` | "allwinner,sunxi-spi-v1.3" | disabled |
 | 8870000 | `/soc@3000000/cpupll_ccu@8870000` | "allwinner,sun60iw2-cpupll" | okay |
 
-### Nós (por endereço, filhos de / e /soc) só no mainline: 7
+### Nodes (by address, children of / and /soc) only in mainline: 7
 
-| endereço | nó | compatible | status |
+| address | node | compatible | status |
 |---|---|---|---|
 | 3400000 | `/soc@0/interrupt-controller@3400000` | "arm,gic-v3" | okay |
 | 4100400 | `/soc@0/phy@4100400` | "allwinner,sun60i-a733-usb-phy" | disabled |
@@ -120,9 +120,9 @@ Nós no DT: BSP 821, mainline 137.
 | 7010320 | `/soc@0/interrupt-controller@7010320` | "allwinner,sun60i-a733-nmi", "allwinner,sun55i-a523-nmi" | okay |
 | 7060000 | `/soc@0/power-controller@7060000` | "allwinner,sun60i-a733-pck-600" | okay |
 
-### Nós nos dois lados com status ou compatible diferentes
+### Nodes on both sides with different status or compatible
 
-| endereço | BSP | mainline |
+| address | BSP | mainline |
 |---|---|---|
 | 2000000 | `pinctrl_test@2000000` okay "allwinner,sunxi-pinctrl-test" | `pinctrl@2000000` okay "allwinner,sun60i-a733-pinctrl" |
 | 2002000 | `ccu@2002000` okay "allwinner,sun60iw2-ccu" | `clock-controller@2002000` okay "allwinner,sun60i-a733-ccu" |
@@ -165,9 +165,9 @@ Nós no DT: BSP 821, mainline 137.
 | 7085000 | `twi@7085000` okay "allwinner,sunxi-twi-v101" | `i2c@7085000` disabled "allwinner,sun60i-a733-i2c", "allwinner,sun8i-v536 |
 | 7090000 | `rtc_ccu@7090000` okay "allwinner,sun60iw2-rtc-ccu" | `rtc@7090000` okay "allwinner,sun60i-a733-rtc", "allwinner,sun50i-r32 |
 
-## Reguladores (sysfs)
+## Regulators (sysfs)
 
-| nome | BSP µV / estado | mainline µV / estado |
+| name | BSP µV / estado | mainline µV / estado |
 |---|---|---|
 | aldo1 | 3300000 enabled `axp8191-aldo1` | 3300000 enabled `vcc-pl-usb` |
 | aldo2 | 2800000 disabled `axp8191-aldo2` | 2800000 disabled |
@@ -224,9 +224,9 @@ Nós no DT: BSP 821, mainline 137.
 | wifi_chip_en | 3300000 enabled | — |
 | wifi_power_en | 3300000 enabled | — |
 
-## Clocks com mesmo nome e taxa ou ativação diferentes
+## Clocks with the same name and different rate or enable state
 
-(só em BSP: 280, só em mainline: 215, em comum: 107)
+(BSP only: 280, mainline only: 215, in common: 107)
 
 | clock | BSP Hz (en) | mainline Hz (en) |
 |---|---|---|
@@ -253,9 +253,9 @@ Nós no DT: BSP 821, mainline 137.
 | timer1 | 24000000 (1) | 24000000 (0) |
 | ve-enc0 | 696000000 (0) | 546000000 (0) |
 
-## Pinos com uso diferente (vazio = livre)
+## Pins with different usage (empty = free)
 
-| pino | BSP | mainline |
+| pin | BSP | mainline |
 |---|---|---|
 | PB2 | GPIO 2000000.pinctrl:34 |  |
 | PB4 | device 2532000.i2s0_plat function io_disabled group PB4 |  |
@@ -317,11 +317,11 @@ Nós no DT: BSP 821, mainline 137.
 | PL13 | device 7084000.twi function s_twi1 group PL13 | device 7084000.i2c function r_i2c1 group PL13 |
 | PM5 | GPIO 7025000.pinctrl:389 |  |
 
-## BSP: dispositivos de plataforma sem driver
+## BSP: platform devices without a driver
 
 `0.pinctrl_test`, `2524000.lradc`, `2527014.pwm0`, `2528016.pwm1`, `2528018.pwm1`, `2528019.pwm1`, `3000000.sram_ctrl`, `3006000.sid`, `3009000.timer`, `4603000.ce`, `5440000.g2d`, `7023017.s_pwm0`, `7040000.irrx`, `7060000.pck-600`, `8860000.dsufreq`, `axp8191-temp-ctrl.0`, `cluster0-opp-table`, `cluster1-opp-table`, `dram`, `dsu-opp-table`, `firmware:android`, `firmware:optee`, `npu-opp-table`, `platform-framebuffer.0`, `soc@3000000:btlpm`, `soc@3000000:gpu-opp-table`, `soc@3000000:pd_gpu_core_test@0`, `soc@3000000:pd_gpu_top_test@0`, `timer_arch`, `ve-opp-table`
 
-Adiados (deferred): nenhum
+Deferred: none
 
 USB:
 ```
@@ -339,11 +339,11 @@ Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
         |__ Port 4: Dev 3, If 0, Class=Vendor Specific Class, Driver=, 480M
 ```
 
-## mainline: dispositivos de plataforma sem driver
+## mainline: platform devices without a driver
 
 `psci`, `psci-cpuidle`, `timer`
 
-Adiados (deferred): nenhum
+Deferred: none
 
 USB:
 ```

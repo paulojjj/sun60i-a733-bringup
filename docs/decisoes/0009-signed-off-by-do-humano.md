@@ -1,17 +1,17 @@
-# 0009 — Signed-off-by do humano nos patches upstream
+# 0009 — The human's Signed-off-by on upstream patches
 
-- **Data:** 30/11/2026, ~19h45
-- **Quem decidiu:** humano: "Pode sempre colocar o Signed-off-by."
-- **Contexto:** a regra 3 do CLAUDE.md diz que agentes não adicionam `Signed-off-by`.
+- **Date:** 2026-11-30, ~19:45
+- **Decided by:** human: "You can always add the Signed-off-by."
+- **Context:** CLAUDE.md rule 3 says agents do not add `Signed-off-by`.
 
-## O que foi decidido
+## What was decided
 
-- Exceção permanente à regra 3: todo patch destinado ao kernel leva o `Signed-off-by` do humano
-  (nome completo), logo antes do `Assisted-by: Claude:<modelo> [ferramentas]`, com autor e
-  committer iguais.
-- O SoB é a certificação DCO do humano: só vale depois que ele revisa o patch.
-- O envio continua sendo gate humano (regra 4 não muda).
+- Permanent exception to rule 3: every patch destined for the kernel carries the human's `Signed-off-by`
+  (full name), right before `Assisted-by: Claude:<model> [tools]`, with author and
+  committer the same.
+- The SoB is the human's DCO certification: it only counts after they review the patch.
+- Sending remains a human gate (rule 4 does not change).
 
-## Pendência
+## Pending
 
-Regra 3 do CLAUDE.md atualizada em 30/11/2026 com autorização do humano.
+CLAUDE.md rule 3 updated on 2026-11-30 with the human's authorization.
