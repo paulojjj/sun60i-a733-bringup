@@ -14,4 +14,4 @@
 
 ## Pendência
 
-Atualizar a regra 3 do CLAUDE.md para refletir esta exceção (decisão do humano).
+Regra 3 do CLAUDE.md atualizada em 30/11/2026 com autorização do humano.
