@@ -14,6 +14,10 @@ source "$LAB/vigia.sh"
 t=${1:?uso: ENTRY_LABEL=<rótulo> run-sem-serial.sh <teste> [timeout_s]}; TO=${2:-1200}
 E=${ENTRY_LABEL:?defina ENTRY_LABEL (ex.: teste-mem2g)}
 [ -f "$LAB/testes/$t.sh" ] || { echo "ERRO: falta lab/testes/$t.sh"; exit 1; }
+# Com o adaptador TTL ligado, religar sem TX em break pode deixar a placa sem partir (issue #10;
+# aconteceu em 30/11/2026 18h37). Nesse caso usar run-sem-tx.sh, que segura o TX durante o corte.
+[ -e "${SERIAL_DEV:-/dev/ttyUSB0}" ] && [ -z "${FORCA_SEM_SERIAL:-}" ] && {
+    echo "ERRO: adaptador serial presente (${SERIAL_DEV:-/dev/ttyUSB0}); use lab/run-sem-tx.sh (ou FORCA_SEM_SERIAL=1)"; exit 1; }
 OUT="$LAB/../logs/$(date +%Y%m%d-%H%M%S)-semserial-$t"; mkdir -p "$OUT"; LOG="$OUT/teste-$t.txt"; : > "$LOG"
 HT=${ENTRY_HOST:-${TEST_BOARD_HOST:-$BOARD_HOST}}   # ENTRY_HOST: IP da entrada (BSP = BOARD_HOST)
 S="$BOARD_USER@$BOARD_HOST"; TH="$BOARD_USER@$HT"
