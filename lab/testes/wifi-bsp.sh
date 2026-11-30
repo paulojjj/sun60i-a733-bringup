@@ -58,6 +58,10 @@ if [ "${WIFI_MODO:-}" = ocioso ]; then  # driver carregado, rádio parado: isola
     echo "RESULT ocioso PASS ${SOAK}s"; ip -br link show "$W"; etapa 8 fim; exit 0
 fi
 ip link set "$W" up; sleep 3
+if [ -n "${WIFI_TXPOWER:-}" ]; then  # mBm (100 = 1 dBm); para separar consumo/RF de TX
+    iw dev "$W" set txpower fixed "$WIFI_TXPOWER"; echo "txpower pedido ${WIFI_TXPOWER} mBm rc=$?"
+fi
+iw dev "$W" info | grep -i txpower
 if [ "${WIFI_MODO:-}" = up ]; then  # interface ativa (rádio ligado), sem scan nem conexão
     etapa 4 up ${SOAK}s com "$W" UP, sem scan
     fim=$(( $(cut -d. -f1 /proc/uptime) + SOAK ))
@@ -66,10 +70,10 @@ if [ "${WIFI_MODO:-}" = up ]; then  # interface ativa (rádio ligado), sem scan 
 fi
 
 if [ "${WIFI_MODO:-}" = scan ]; then  # só recepção: scans repetidos, sem associar
-    etapa 4 scans repetidos ${SOAK}s
+    etapa 4 scans repetidos ${SOAK}s ${WIFI_SCAN_ARGS:-ativo}
     fim=$(( $(cut -d. -f1 /proc/uptime) + SOAK )); n=0
     while [ "$(cut -d. -f1 /proc/uptime)" -lt $fim ]; do
-        iw dev "$W" scan >/dev/null 2>&1 && n=$((n + 1)); sleep 10; novo scan || exit 0
+        iw dev "$W" scan ${WIFI_SCAN_ARGS:-} >/dev/null 2>&1 && n=$((n + 1)); echo "SCANS_OK $n"; sleep ${WIFI_SCAN_PAUSA:-10}; novo scan || exit 0
     done
     echo "RESULT scan_repetido PASS ${SOAK}s scans_ok=$n"; etapa 8 fim; exit 0
 fi

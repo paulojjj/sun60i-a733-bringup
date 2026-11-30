@@ -468,3 +468,39 @@ testes rápidos `0x180FF`). Nos dois casos o aic8800 fica fora do autoload.
   2. ruído na alimentação quando o rádio opera (dcdc1, fonte de 5 V);
   3. acoplamento de RF do módulo Wi-Fi com as trilhas da DRAM.
 - Testes que mexem em tensão, boot0 ou hardware são gate humano. Relatar à Radxa é público (gate).
+
+## O gatilho é a transmissão; eldo1 a 0,9 V não resolve (30/11/2026, 12:55–14:00)
+
+Mainline `mem=2G` (entrada 6), memtester 4 × ~170 MB × 3 voltas (`lab/testes/wifi-memtester.sh`)
+junto com o rádio em modos diferentes, com o NetworkManager parado (`WIFI_SEM_NM=1`), exceto na 1ª
+bateria.
+
+| Log (`logs/…-semtx-wifi-memtester`) | Rádio | TX? | Resultado |
+|---|---|---|---|
+| 20261130-133201 (A2) | interface ativa, sem scan | não | ✅ 0 falhas, 0 oops |
+| 20261130-133651 (B2) | 41 scans **passivos** | não | ✅ 0 falhas, 0 oops |
+| 20261130-134139 (C2) | 13 scans ativos (pedido de 1 dBm **ignorado**: 18 dBm) | sim | ❌ 3 falhas (bit 18) |
+| 20261130-134627 (D2) | scans ativos, 18 dBm | sim | ❌ placa travou aos ~80 s |
+| 20261130-135004 | scans ativos, 18 dBm, **eldo1 = 900000 µV** (entrada 9 `teste-eldo09`, decisão 0006) | sim | ❌ 28 falhas (todas bit 18) |
+
+Rodadas com o NetworkManager ligado, que faz scans ativos sozinho: `20261130-125504` (modo "up")
+deu 1 falha no bit 18 e 2 oops; `20261130-125945` (passivo) teve corrupção no kernel. Já
+`20261130-132643` (ativo, NM ligado) deu 0 falhas. Uma rodada limpa de cada modo e a variação
+grande entre rodadas iguais pedem repetição antes de quantificar.
+
+- **O gatilho é o rádio transmitir** (probe requests do scan ativo, tráfego da conexão).
+  Receber, trocar de canal e escutar não causam falhas.
+- O driver aceita `iw set txpower fixed` (rc=0), mas continua em 18 dBm: não dá para baixar a
+  potência por software com o `iw`.
+- **VDD2L em 0,9 V (valor do esquema) não resolve.** A tensão do eldo1 não é a causa. O DTB normal
+  continua com 1,075 V (decisão 0004); o de 0,9 V fica só em `/boot/teste/eldo09.dtb`.
+- Sobram:
+  1. queda ou ruído de alimentação no pico de TX (fonte de 5 V, dcdc1 3,3 V, ou o trilho da DRAM
+     que alimenta o byte 2);
+  2. acoplamento de RF do módulo/antena com as trilhas do byte 2 da DRAM;
+  3. margem do byte 2 no treinamento do boot0 (ODT/drive/vref).
+- Todos pedem acesso físico ou mexer no boot0 (gate). Testes úteis para o humano:
+  - outra fonte de 5 V (mais robusta);
+  - antena afastada ou desconectada;
+  - osciloscópio no 5 V e no dcdc1 durante o scan ativo;
+  - outra unidade da Cubie A7A, para saber se é a placa ou o projeto.
