@@ -1,0 +1,76 @@
+{
+  "manifest": {
+    "repo_sha": "2539403f511bc6228b659646a100183ee0570443",
+    "base_repo": "https://git.kernel.org/pub/scm/linux/kernel/git/sunxi/linux.git",
+    "base_ref": "abcb290978fbfddb56fc77171918dd8b8ef3e81b",
+    "base_sha": "abcb290978fbfddb56fc77171918dd8b8ef3e81b",
+    "kernelrelease": "7.4.0-rc1-a733bringup+",
+    "kernel_head": "6e4ec452c (patches 0001-0006 sobre base B)",
+    "built_at": "2026-11-30T00:58:00Z"
+  },
+  "logdir": "20261129-221205-2539403f511b",
+  "boots": {
+    "requested": 1,
+    "ok": 1
+  },
+  "returned_to_safe": true,
+  "tests": {
+    "rxperf": {
+      "pass": false,
+      "results": [],
+      "metrics": [
+        {
+          "name": "rx_base",
+          "value": "938",
+          "unit": "Mbit/s irq/s=22561"
+        },
+        {
+          "name": "rx_p2",
+          "value": "938",
+          "unit": "Mbit/s irq/s=29016"
+        },
+        {
+          "name": "rx_perf",
+          "value": "938",
+          "unit": "Mbit/s irq/s=27093"
+        },
+        {
+          "name": "rx_perf_p2",
+          "value": "938",
+          "unit": "Mbit/s irq/s=28997"
+        },
+        {
+          "name": "rx_perf_rps",
+          "value": "938",
+          "unit": "Mbit/s irq/s=27220"
+        },
+        {
+          "name": "rx_perf_irq_cpu4",
+          "value": "938",
+          "unit": "Mbit/s irq/s=27028"
+        },
+        {
+          "name": "rx_perf_irq_cpu7",
+          "value": "938",
+          "unit": "Mbit/s irq/s=27014"
+        },
+        {
+          "name": "rx_perf_app_cpu7",
+          "value": "938",
+          "unit": "Mbit/s irq/s=27007"
+        },
+        {
+          "name": "rx_perf_rxusecs64",
+          "value": "938",
+          "unit": "Mbit/s irq/s=77279"
+        },
+        {
+          "name": "rx_perf_rxusecs300",
+          "value": "937",
+          "unit": "Mbit/s irq/s=18038"
+        }
+      ]
+    }
+  },
+  "pass": false
+}

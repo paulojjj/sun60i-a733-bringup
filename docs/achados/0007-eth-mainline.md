@@ -31,11 +31,31 @@ Conclusão: nesta placa o PHY não depende do clock da SoC. O patch foi descarta
 
 ## Pendências
 
-- **RX entre 843 e 872 Mbit/s**, abaixo da meta de 900 do `eth.sh` (no BSP: 939). O TX está ok.
-  - Hipóteses: o `rx-internal-delay-ps` (1800; o BSP usa 10 × 180 = 1800, então é o mesmo valor); uma possível falta de cpufreq no
-    mainline (a CPU parada na frequência do boot); a mitigação de IRQ. Nenhuma foi testada ainda.
-  - Primeiro passo barato: medir com `mpstat`/`top` durante o `iperf3 -R` para ver se a CPU satura.
+- ~~RX entre 843 e 872 Mbit/s~~ — **resolvido sem mudar nada no kernel** (ver a seção abaixo).
 - O `checkpatch` aponta `ethernet-phy-id7b74.4412` como não documentado. É um falso positivo conhecido: o padrão está em
   `ethernet-phy.yaml`. Confirmar com `make dtbs_check`.
 - Bug do lab corrigido no caminho: o `eth.sh` lia `bits_per_second` com `-F': '`, mas o iperf3 3.9 usa TAB, e por isso
   sempre dava 0. Os números de "iperf 0" em logs anteriores devem ser ignorados.
+
+## RX: nova medição (29/11/2026 ~22h15) — 938 Mbit/s
+
+Mesmo build da rodada final (`out/`, `repo_sha` 2539403, 7.4.0-rc1, patches 0001–0006). Nada mudou no DT nem no driver.
+
+- `lab/run.sh out rxperf` (novo `lab/testes/rxperf.sh`, iperf3 `-R` de 10 s, CPU por núcleo lida do `/proc/stat`)
+  `[11-rxperf-*]`:
+  - **linha de base: 938 Mbit/s**, cerca de 22,5 mil IRQ/s. A cpu0 fica 96 % ocupada (51 % em softirq) porque ela trata
+    o IRQ e também roda o iperf3; mesmo assim, chega a 938;
+  - `-P 2`, RPS em `ff`, IRQ fixo na cpu4 ou na cpu7, iperf3 em `-A 7`, `rx-usecs` 64 ou 300: **todos dão 937–938**;
+  - o padrão de coalescência é `rx-usecs 205`, com ring de 512/1024. `rx-usecs 0` não é aceito;
+  - **não há cpufreq no mainline**: `/sys/devices/system/cpu/cpufreq/` não existe, então a CPU fica na frequência
+    deixada pelo boot. Isso não limita a 1 Gbit/s.
+- `lab/run.sh out eth eth` (duas rodadas de 30 s no mesmo boot, a primeira logo após o boot) `[12-eth2x-*]`:
+  **TX 938 / RX 938** nas duas, com 0 erros. As métricas das duas rodadas estão em `12-eth2x-serial-metricas.txt`.
+  Na época, o `run.sh` sobrescrevia o `teste-eth.txt`; isso foi corrigido.
+
+**Conclusão:** o RX do mainline é igual ao do BSP (939) e passa a meta de 900. Os 843/872 da rodada anterior
+não se repetiram em três medições. Causa provável, **não confirmada**: carga na VM, que também é o servidor iperf3
+(builds do kernel rodavam ao mesmo tempo). Se o número cair de novo, rodar `rxperf` na hora e olhar a carga da VM.
+
+Pendência separada, sem efeito na rede: falta suporte a cpufreq (DVFS) para o A733 no mainline. Fica para a
+pesquisa (série upstream?), não para o PR #17.
