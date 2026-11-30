@@ -1,0 +1,117 @@
+diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
+index 7debe1a0e..0fb36d87d 100644
+--- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
++++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
+@@ -437,25 +437,98 @@ &u2phy {
+ };
+ 
+ &dwc3 {
++	lab,dma-32bit;	/* LAB #21: DMA do USB só abaixo de 4 GB (teste da corrupção) */
+ 	/*
+-	 * Os gates do barramento MSI-Lite (CCU 0x59c/0x5a4) ficam desligados no mainline e o DWC3 lê
+-	 * GSNPSID errado ("not a DesignWare USB3 DRD Core"). No BSP, msi-lite1/2 ficam ligados com
+-	 * consumidores (achado 0004, 10-clk_summary.txt). O glue liga todos os clocks do nó.
++	 * Teste 30/11: só os clocks que o BSP deixa ligados com o DWC3 funcionando (leitura de
++	 * /dev/mem, logs/20261130-025713-seguro-usb-regs): usb2-mf, usb2-u2-ref, usb2-suspend,
++	 * ahb-usb-sys (0x5c0 bit9) e msi-lite1/2. No BSP bus-usb2 (0x135c bit0), u3-utmi (0x1360),
++	 * u2-pipe (0x1364) e usb2-sys (0x1b30 bit0) ficam DESLIGADOS.
+ 	 */
+-	clocks = <&ccu CLK_BUS_USB2>,
+-		 <&ccu CLK_USB2_MF>,
++	clocks = <&ccu CLK_USB2_MF>,
++		 <&ccu CLK_USB2_U2_REF>,
+ 		 <&ccu CLK_USB2_SUSPEND>,
+ 		 <&ccu CLK_AHB_USB_SYS>,
+-		 <&ccu CLK_USB2_U3_UTMI>,
+-		 <&ccu CLK_USB2_U2_PIPE>,
+-		 <&ccu CLK_USB2_SYS>,
+ 		 <&ccu CLK_BUS_MSI_LITE1>,
+-		 <&ccu CLK_BUS_MSI_LITE2>;
+-	clock-names = "bus_early", "ref", "suspend", "ahb", "utmi", "pipe", "sys",
+-		      "msi-lite1", "msi-lite2";
+-	phys = <&u2phy>;
+-	phy-names = "usb2-phy";
+-	maximum-speed = "high-speed";
++		 <&ccu CLK_BUS_MSI_LITE2>,
++		 <&ccu CLK_AHB_SERDES>,
++		 <&ccu CLK_MBUS_SERDES>;
++	clock-names = "bus_early", "ref", "suspend", "ahb", "msi-lite1", "msi-lite2",
++		      "ahb-serdes", "mbus-serdes";
++	/* PHY USB3 = Combo PHY 0 pelo driver LAB do Armbian PR 10712 (patch 0050). */
++	phys = <&u2phy>, <&combo0_usb>;
++	phy-names = "usb2-phy", "usb3-phy";
+ 	dr_mode = "host";
+ 	status = "okay";
+ };
++
++/*
++ * LAB-ONLY (issue #21, opção "a" aprovada pelo humano em 30/11/2026): Combo PHY Cadence pelo
++ * driver do Armbian PR 10712 (patch 0050, Alastair D'Silva, derivado do BSP), no lugar do
++ * syscon/combophy mainline (desligados). Nó copiado do DTS do Armbian (0054), com os clocks
++ * dcxo-serdes do RTC como no BSP e serdes1v8 = cldo5 (1,8 V fixo, mesmo valor do BSP).
++ */
++&serdes {
++	status = "disabled";
++};
++
++&{/soc@0} {
++	serdes_cdns: serdes@6c00000 {
++		compatible = "allwinner,cadence-combophy";
++		reg = <0x06c00000 0x2000>,
++		      <0x06c06000 0x2000>,
++		      <0x0709016c 0x4>;
++		clocks = <&ccu CLK_SERDES_PHY>, <&rtc CLK_HOSC_SERDES0>, <&rtc CLK_HOSC_SERDES1>;
++		clock-names = "serdes-clk", "dcxo-serdes0-clk", "dcxo-serdes1-clk";
++		resets = <&ccu RST_BUS_SERDES>;
++		reset-names = "serdes-reset";
++		power-domains = <&pck600 PD_PCIE>;
++		serdes1v8-supply = <&reg_cldo5>;
++		#address-cells = <1>;
++		#size-cells = <1>;
++		ranges;
++
++		combo-phy0@6c01000 {
++			reg = <0x06c01000 0xa00>,
++			      <0x06c80000 0x20000>;
++			lane_remap = <0x00 0x01 0x02 0x03>;
++			lane_invert = <0x00 0x00 0x00 0x00>;
++
++			combo0_usb: combo0-usb-phy {
++				#phy-cells = <0>;
++				status = "okay";
++			};
++		};
++	};
++};
++
++/*
++ * LAB-ONLY (issue #21; regulador autorizado pelo humano em 30/11/2026): alimentação do módulo
++ * Wi-Fi FCU760K (AIC8800D80). Esquema Radxa Cubie A7A V1.10, pág. 7 e 13: PM0 = USB_WIFI_PWR
++ * (Q9 NPN -> Q8 P-MOS chaveia VCC-WIFI -> WIFI_3V3, ativo alto); PM1 = WL-REG-ON -> CHIP_EN.
++ * BSP: wifi_power_en / wifi_chip_en, regulator-fixed, enable-active-high, always-on, 1 ms.
++ */
++/ {
++	reg_wifi_pwr: regulator-wifi-power {
++		compatible = "regulator-fixed";
++		regulator-name = "wifi-power-en";
++		regulator-min-microvolt = <3300000>;
++		regulator-max-microvolt = <3300000>;
++		vin-supply = <&reg_dcdc1>;
++		gpio = <&r_pio 1 0 GPIO_ACTIVE_HIGH>; /* PM0 */
++		enable-active-high;
++		startup-delay-us = <1000>;
++		regulator-always-on;
++	};
++
++	reg_wifi_chip: regulator-wifi-chip {
++		compatible = "regulator-fixed";
++		regulator-name = "wifi-chip-en";
++		regulator-min-microvolt = <3300000>;
++		regulator-max-microvolt = <3300000>;
++		vin-supply = <&reg_wifi_pwr>;
++		gpio = <&r_pio 1 1 GPIO_ACTIVE_HIGH>; /* PM1 */
++		enable-active-high;
++		startup-delay-us = <1000>;
++		regulator-always-on;
++	};
++};

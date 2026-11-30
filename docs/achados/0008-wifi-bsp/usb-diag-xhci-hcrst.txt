@@ -1,0 +1,6 @@
+[    1.740719] xhci-hcd xhci-hcd.1.auto: xHCI Host Controller
+[    1.745267] xhci-hcd xhci-hcd.1.auto: new USB bus registered, assigned bus number 1
+[   14.979964] xhci-hcd xhci-hcd.1.auto: LAB: xhci_reset CMD_RESET ret=-110 USBCMD=00000002 USBSTS=00000000
+[   14.988783] xhci-hcd xhci-hcd.1.auto: can't setup: -110
+[   14.993025] xhci-hcd xhci-hcd.1.auto: USB bus 1 deregistered
+[   14.997784] xhci-hcd xhci-hcd.1.auto: probe with driver xhci-hcd failed with error -110

@@ -1,0 +1,14 @@
+[1] 341
+== uname
+7.4.0-rc1-a733bringup-kasan+
+== /sys/kernel/debug/gpio (R-PIO)
+gpiochip0: 64 GPIOs, parent: platform/7025000.pinctrl, 7025000.pinctrl:
+ gpio-3   (                    |interrupt           ) in  hi IRQ 
+== pinmux PM
+pin 352 (PL0): device 7083000.i2c function r_i2c0 group PL0
+pin 353 (PL1): device 7083000.i2c function r_i2c0 group PL1
+pin 364 (PL12): device 7084000.i2c function r_i2c1 group PL12
+pin 365 (PL13): device 7084000.i2c function r_i2c1 group PL13
+== reguladores wifi
+    vcc-wifi-hub-pci-gpio-led     3    2      0 unknown  3300mV     0mA  3300mV  3300mV 
+RESULT gpio_wifi PASS

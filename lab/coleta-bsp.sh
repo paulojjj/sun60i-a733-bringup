@@ -1,5 +1,6 @@
+#!/bin/sh
 set -u
-O=/root/m1-bsp; rm -rf $O; mkdir -p $O; cd $O
+O=/root/m1-bsp; rm -rf $O; mkdir -p $O; cd $O || exit 1
 mountpoint -q /sys/kernel/debug || mount -t debugfs none /sys/kernel/debug
 { date -u; uname -a; cat /proc/cmdline; cat /etc/os-release | head -3; } > 00-versao.txt
 dmesg > 01-dmesg.txt
@@ -21,6 +22,6 @@ lsmod > 42-lsmod.txt
 ip -d addr > 43-ip.txt; ip -s link show eth0 >> 43-ip.txt
 cat /sys/kernel/debug/pinctrl/*/pinmux-pins > 44-pinmux.txt 2>&1
 cat /sys/kernel/debug/regulator/regulator_summary > 45-regulator_summary.txt 2>&1
-(zcat /proc/config.gz 2>/dev/null || cat /boot/config-$(uname -r)) > 50-config.txt 2>&1
+(zcat /proc/config.gz 2>/dev/null || cat "/boot/config-$(uname -r)") > 50-config.txt 2>&1
 grep -iE 'stmmac|gmac|eth|mdio|phy|rgmii' 01-dmesg.txt > 51-dmesg-eth.txt
 ls -la; echo COLETA_OK

@@ -1,0 +1,12 @@
+== LAB (prints de diagnóstico do kernel)
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x412fd050]
+[    1.125094] usbhid: USB HID core driver
+[    1.444548] dwc3-generic-plat 6a00000.usb: LAB: GSNPSID=00000000 GUID=00000000 GCTL=00000000
+[    1.678616] dwc3-generic-plat 6a00000.usb: LAB: subsys USB3P1_BGR 00000000 -> 00030010 GSNPSID=33313130
+[    1.742045] dwc3-generic-plat 6a00000.usb: LAB: soft reset host-only como no BSP
+[    1.749814] xhci-hcd xhci-hcd.1.auto: xHCI Host Controller
+[    1.754395] xhci-hcd xhci-hcd.1.auto: new USB bus registered, assigned bus number 1
+[   15.007982] xhci-hcd xhci-hcd.1.auto: can't setup: -110
+[   15.012237] xhci-hcd xhci-hcd.1.auto: USB bus 1 deregistered
+[   15.016994] xhci-hcd xhci-hcd.1.auto: probe with driver xhci-hcd failed with error -110
+== genpd

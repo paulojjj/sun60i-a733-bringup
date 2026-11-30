@@ -1,0 +1,27 @@
+== LAB (prints de diagnóstico do kernel)
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x412fd050]
+[    0.873457] [SERDES-COMBOPHY] sunxi_cadence_phy_driver_init registering platform driver
+[    1.130136] usbhid: USB HID core driver
+[    1.366355] [SERDES-COMBOPHY] sunxi_cadence_phy_probe entering for 6c00000.serdes (of_node=serdes@6c00000)
+[    1.375824] [SERDES-COMBOPHY] parse_dt failed ret=-517
+[    1.648387] [SERDES-COMBOPHY] sunxi_cadence_phy_probe entering for 6c00000.serdes (of_node=serdes@6c00000)
+[    1.649686] sunxi-cadence-combophy 6c00000.serdes: Unbalanced pm_runtime_enable!
+[    1.649783] [COMBOPHY-DCXO] serdes_init: 0x0709016c=0x00000530
+[    1.649794] sunxi-cadence-combophy 6c00000.serdes: Sub System Version v2.0.0
+[    1.650956] dwc3-generic-plat 6a00000.usb: LAB: GSNPSID=33313130 GUID=12345678 GCTL=30c12004
+[    1.651252] dwc3-generic-plat 6a00000.usb: LAB: subsys USB3P1_BGR 00330033 -> 00330033 GSNPSID=33313130
+[    1.651742] sunxi-cadence-combophy 6c00000.serdes: combophy0 set power ON
+[    1.651767] [COMBOPHY-CLK] 0x020033c0=0x81000005 0x020033c4=0x00010000
+[    1.651798] [COMBOPHY-DCXO] 0x0709016c=0x00000530
+[    1.651818] [COMBOPHY-TOP] 0x6c06004=0x00000ff1 0x6c06100=0x00000000 0x6c06104=0x00000000 0x6c06c24=0x0000ffff 0x6c06c44=0x00000001
+[    1.653867] [COMBOPHY0] Applying 1192 golden registers...
+[    1.654053] [COMBOPHY0] Golden registers applied.
+[    1.654056] [COMBOPHY0] PMA CMN READY already asserted! (STUS0=0x00000111 STUS2=0xd7c85084)
+[    1.715613] dwc3-generic-plat 6a00000.usb: LAB: soft reset host-only como no BSP
+[    1.716802] xhci-hcd xhci-hcd.1.auto: xHCI Host Controller
+[    1.716838] xhci-hcd xhci-hcd.1.auto: new USB bus registered, assigned bus number 1
+[   14.944190] xhci-hcd xhci-hcd.1.auto: LAB: xhci_reset CMD_RESET ret=-110 USBCMD=00000002 USBSTS=00000000
+[   14.944209] xhci-hcd xhci-hcd.1.auto: can't setup: -110
+[   14.944229] xhci-hcd xhci-hcd.1.auto: USB bus 1 deregistered
+[   14.944281] xhci-hcd xhci-hcd.1.auto: probe with driver xhci-hcd failed with error -110
+== genpd

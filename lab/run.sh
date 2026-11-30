@@ -7,6 +7,7 @@ set -uo pipefail
 LAB=$(cd "$(dirname "$0")" && pwd)
 # shellcheck source=lab.conf.example
 source "$LAB/lab.conf"
+source "$LAB/vigia.sh"
 
 BOOTS=1
 if [ "${1:-}" = "--boots" ]; then BOOTS=$2; shift 2; fi
@@ -43,9 +44,10 @@ if [ "$BOOT_OK" -gt 0 ]; then
         echo "==> teste $t"
         F="$OUT/teste-$t.txt"; n=2   # o mesmo teste repetido não sobrescreve o anterior
         while [ -e "$F" ]; do F="$OUT/teste-$t-$n.txt"; n=$((n + 1)); done
-        CON exec --log "$SER" --timeout 600 -- \
-            "IPERF_SERVER=$IPERF_SERVER IPERF_SECONDS=$IPERF_SECONDS EXPECT_KREL=$KREL sh /root/a733-testes/$t.sh" \
-            > "$F" 2>&1 || true
+        vigiado "$SER" python3 "$LAB/console.py" exec --log "$SER" --timeout 600 -- \
+            "(while sleep 20; do echo BATIMENTO \$(cut -d' ' -f1 /proc/uptime); done) & B=\$!; IPERF_SERVER=$IPERF_SERVER IPERF_SECONDS=$IPERF_SECONDS EXPECT_KREL=$KREL sh /root/a733-testes/$t.sh; kill \$B" \
+            > "$F" 2>&1
+        [ $? -eq 99 ] && { echo "RESULT placa_travou FAIL (vigia)" | tee -a "$F"; break; }
         grep -E '^(RESULT|METRIC) ' "$F" || echo "    (sem linhas RESULT)"
     done
 fi

@@ -1,0 +1,118 @@
+ETAPA 0 estado inicial (33.43 s)
+5.15.147-10-a733
+(cmdline sem blacklist)
+Bus 001 Device 003: ID a69c:8d80 aicsemi AIC Wlan
+(nenhum módulo aic/cfg80211 carregado)
+/lib/modules/5.15.147-10-a733/updates/dkms/aic8800_fdrv_usb.ko.xz
+/lib/modules/5.15.147-10-a733/updates/dkms/aic_btusb_usb.ko.xz
+/lib/modules/5.15.147-10-a733/updates/dkms/aic_load_fw_usb.ko.xz
+aic8800_fw
+ETAPA 1 cfg80211 (33.65 s)
+[   33.701686] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[   33.732112] cfg80211: Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+[   33.732728] cfg80211: Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+[   33.759235] axp8191-bldo2: disabling
+[   33.759813] axp8191-bldo5: disabling
+ETAPA 2 aic_load_fw_usb (35.79 s)
+insmod rc=0
+[   35.816920] aic_bluetooth_mod_init 
+[   35.816937] RELEASE DATE:2025_0410_b99ca8b6 
+[   35.816939] AICWFDBG(LOGINFO)	aicwf_prealloc_init enter
+[   35.822918] AICWFDBG(LOGINFO)	pre alloc rxbuff list len: 1000
+[   35.823060] AICWFDBG(LOGINFO)	aicwf_usb_probe vid:0xA69C pid:0x8D80 icl:0x0 isc:0x0 ipr:0x0 
+[   35.823071] AICWFDBG(LOGINFO)	aicloadfw_chipmatch USE AIC8800D80
+[   35.823077] Aic high speed USB device detected
+[   35.823540] chip_id=7, chip_mcu_id = 0
+[   35.823552] aic_load_firmware :firmware path = /lib/firmware/aic8800_fw/USB/aic8800D80/fw_patch_table_8800d80_u02.bin  
+[   35.825904] file md5:5fa2366be9590937bfd9f41a810f07ab
+[   35.825916] ### Upload fw_patch_table_8800d80_u02.bin fw_patch_table, size=1280
+[   35.825989] AICWFDBG(LOGDEBUG)	aicbt_patch_info_unpack head_t->len:6 base_len:4 
+[   35.825993] AICWFDBG(LOGDEBUG)	aicbt_patch_info_unpack memcpy_len:5 
+[   35.825996] AICWFDBG(LOGDEBUG)	aicbt_patch_info_unpack adid_addrinf:1e7ce4 addr_adid:201940 
+[   35.826000] AICWFDBG(LOGDEBUG)	aicbt_patch_info_unpack id:0 addr:20b43c 
+[   35.826003] addr_adid 0x201940, addr_patch 0x1e0000
+[   35.826007] aic_load_firmware :firmware path = /lib/firmware/aic8800_fw/USB/aic8800D80/fw_adid_8800d80_u02.bin  
+[   35.826296] file md5:f546881a81b960d89a672578eb45a809
+[   35.826305] ### Upload fw_adid_8800d80_u02.bin firmware, @ = 201940  size=1708
+[   35.826775] fw download complete
+
+[   35.826782] aic_load_firmware :firmware path = /lib/firmware/aic8800_fw/USB/aic8800D80/fw_patch_8800d80_u02.bin  
+[   35.827773] file md5:8840e396847993d26bb3a3dabfc3db52
+[   35.827782] ### Upload fw_patch_8800d80_u02.bin firmware, @ = 1e0000  size=32192
+[   35.834202] fw download complete
+
+[   35.834213] AICWFDBG(LOGDEBUG)	aicbt_ext_patch_data_load ext_patch_file_name:fw_patch_8800d80_u02_ext0.bin ext_patch_id:0 ext_patch_addr:20b43c 
+[   35.834225] aic_load_firmware :firmware path = /lib/firmware/aic8800_fw/USB/aic8800D80/fw_patch_8800d80_u02_ext0.bin  
+[   35.835141] file md5:803fdfd728a20167a5904c2975f8bdea
+[   35.835161] ### Upload fw_patch_8800d80_u02_ext0.bin firmware, @ = 20b43c  size=13788
+[   35.838256] fw download complete
+
+[   35.846331] aicbt_patch_table_load bt btmode[4]:5 
+[   35.846340] aicbt_patch_table_load bt uart_baud[4]:1500000 
+[   35.846346] aicbt_patch_table_load bt uart_flowctrl[4]:1 
+[   35.846351] aicbt_patch_table_load bt lpm_enable[4]:0 
+[   35.846356] aicbt_patch_table_load bt tx_pwr[4]:28463 
+[   35.850379] patch version - May 14 2025 18:20:43 - git 4f0d373
+[   35.850474] aic_load_firmware :firmware path = /lib/firmware/aic8800_fw/USB/aic8800D80/fmacfw_8800d80_u02.bin  
+[   35.860508] file md5:41623ecab09521f3ca4dad0a0b8c1718
+[   35.860529] ### Upload fmacfw_8800d80_u02.bin firmware, @ = 120000  size=349096
+[   35.900846] fw download complete
+
+[   35.900855] AICWFDBG(LOGERROR)	Read FW mem: 00120198
+[   35.900942] AICWFDBG(LOGERROR)	120198=174e4c
+[   35.901029] AICWFDBG(LOGERROR)	1201a0=176000
+[   35.901115] AICWFDBG(LOGINFO)	rd_version_val=06090101
+[   35.901201] AICWFDBG(LOGINFO)	1201a4=17d57c
+[   35.902350] usbcore: registered new interface driver aic_load_fw
+[   35.914792] app_cmp
+[   35.914843] app_cmp
+[   35.914926] app_cmp
+[   35.915010] app_cmp
+[   35.915094] app_cmp
+[   35.915178] app_cmp
+[   35.915263] app_cmp
+[   35.915347] app_cmp
+[   35.915432] app_cmp
+[   35.915517] app_cmp
+[   35.915601] app_cmp
+[   35.915685] app_cmp
+[   35.915770] app_cmp
+[   35.915855] app_cmp
+[   35.915939] app_cmp
+[   35.916023] app_cmp
+[   35.916108] app_cmp
+[   35.916192] app_cmp
+[   35.916276] app_cmp
+[   35.916361] app_cmp
+[   36.144049] usb 1-1.4: USB disconnect, device number 3
+[   36.144447] aicwf_usb_disconnect enter 
+[   36.144458] aicwf_bus_deinit
+[   36.646250] q_sz/max:  0 /  8 - next tkn: 537
+[   36.646269] q_sz/max:  0 /  8 - next tkn: 537
+[   36.646289] usb bustx thread will to stop
+[   36.646298] usb bustx thread stop
+[   36.646355] exit aicwf_bus_deinit
+[   36.646528] usb busrx thread will to stop
+[   36.646533] usb busrx thread stop
+[   36.970656] usb 1-1.4: new high-speed USB device number 4 using xhci-hcd
+[   37.171388] usb 1-1.4: New USB device found, idVendor=a69c, idProduct=8d81, bcdDevice= 1.00
+[   37.171427] usb 1-1.4: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+[   37.171447] usb 1-1.4: Product: AIC 8800D80
+[   37.171461] usb 1-1.4: Manufacturer: AICSemi
+[   37.171476] usb 1-1.4: SerialNumber: 20220103
+[   37.181490] AICWFDBG(LOGINFO)	aicwf_usb_probe vid:0xA69C pid:0x8D81 icl:0x0 isc:0x0 ipr:0x0 
+[   37.181507] aic_load_fw: probe of 1-1.4:1.0 failed with error -1
+[   37.181924] AICWFDBG(LOGINFO)	aicwf_usb_probe vid:0xA69C pid:0x8D81 icl:0x0 isc:0x0 ipr:0x0 
+[   37.181934] aic_load_fw: probe of 1-1.4:1.1 failed with error -1
+[   37.182139] AICWFDBG(LOGINFO)	aicwf_usb_probe vid:0xA69C pid:0x8D81 icl:0x0 isc:0x0 ipr:0x0 
+[   37.182149] aic_load_fw: probe of 1-1.4:1.2 failed with error -1
+Bus 001 Device 004: ID a69c:8d81 AICSemi AIC 8800D80
+RESULT load_fw PASS
+ETAPA 3 aic8800_fdrv_usb (51.33 s)
+[   52.334652][  T748] ieee80211 phy0: 
+[   52.334652][  T748] *******************************************************
+[   52.334652][  T748] ** CAUTION: USING PERMISSIVE CUSTOM REGULATORY RULES **
+[   52.334652][  T748] *******************************************************
+insmod rc=0
+
+[lab 23:41:56] boot entrada=1
