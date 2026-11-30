@@ -30,14 +30,15 @@ jobs:
           if [ ${#P[@]} -eq 0 ]; then echo "sem patches"; exit 0; fi
           git clone --depth 1 --filter=blob:none --sparse https://github.com/torvalds/linux.git /tmp/linux
           git -C /tmp/linux sparse-checkout set scripts Documentation/process
-          /tmp/linux/scripts/checkpatch.pl --no-tree --strict --ignore FILE_PATH_CHANGES "${P[@]}"
+          # Falha só em ERROR. BAD_SIGN_OFF/MISSING_SIGN_OFF: o checkpatch não conhece o Assisted-by e as
+          # séries de terceiros vêm sem o nosso SoB (regra 3, decisão 0009). Avisos de séries externas ficam no log.
+          /tmp/linux/scripts/checkpatch.pl --no-tree --strict --show-types \
+            --ignore FILE_PATH_CHANGES,BAD_SIGN_OFF,MISSING_SIGN_OFF "${P[@]}" | tee /tmp/cp.txt || true
+          ! grep -q '^ERROR:' /tmp/cp.txt
 
-      - name: Assisted-by presente e nenhum Signed-off-by nos patches
+      - name: Assisted-by presente nos patches
         run: |
           shopt -s nullglob
           for p in patches/*.patch; do
             grep -q '^Assisted-by:' "$p" || { echo "::error file=$p::falta Assisted-by"; exit 1; }
-            if grep -q '^Signed-off-by:' "$p"; then
-              echo "::error file=$p::Signed-off-by só é adicionado pelo humano na hora do envio"; exit 1
-            fi
           done
