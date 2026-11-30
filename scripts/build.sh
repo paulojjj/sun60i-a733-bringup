@@ -25,10 +25,20 @@ die() { echo "ERRO: $*" >&2; exit 1; }
 GIT_ID=(-c user.name="a733-bringup-build" -c user.email="build@localhost")
 
 echo "==> Base: $BASE_REPO @ $BASE_REF"
+# BASE_REF pode ser tag, branch ou SHA completo (40 hex). `git clone --branch` não aceita SHA,
+# então nesse caso a árvore nasce com `git init` e o commit vem por `fetch --depth 1 <sha>`.
+IS_SHA=0; [[ "$BASE_REF" =~ ^[0-9a-f]{40}$ ]] && IS_SHA=1
+if [ ! -d "$SRC/.git" ] && [ "$IS_SHA" = 1 ]; then
+    mkdir -p "$SRC"
+    git -C "$SRC" init -q
+    git -C "$SRC" remote add origin "$BASE_REPO"
+fi
 if [ ! -d "$SRC/.git" ]; then
     mkdir -p "$WORK"
     git clone --depth 1 --branch "$BASE_REF" "$BASE_REPO" "$SRC"
 else
+    # A base pode ter mudado de repositório (base.conf): o origin acompanha.
+    git -C "$SRC" remote set-url origin "$BASE_REPO"
     git -C "$SRC" fetch --depth 1 origin "refs/tags/$BASE_REF:refs/tags/$BASE_REF" 2>/dev/null \
         || git -C "$SRC" fetch --depth 1 origin "$BASE_REF"
     git -C "$SRC" am --abort 2>/dev/null || true

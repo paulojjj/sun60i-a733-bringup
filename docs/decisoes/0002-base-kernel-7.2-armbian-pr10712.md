@@ -2,6 +2,9 @@
 
 Data: 29/11/2026 · Proposta por: Claude · **Aprovação humana: pendente (merge deste PR)**
 
+> **Substituída pela [0003](0003-base-sunxi-for-next.md)** (base B: sunxi/for-next + séries upstream),
+> se o PR da 0003 for aprovado. A fila `vendor/armbian-pr10712` fica como referência.
+
 ## Contexto
 
 Opções avaliadas para a base:

@@ -1,0 +1,102 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: paulojjj <paulojjj@users.noreply.github.com>
+Date: Sun, 29 Nov 2026 19:12:21 -0300
+Subject: [PATCH 4/5] arm64: dts: allwinner: a733: add GMAC0 Ethernet
+ controller
+
+The A733 has two GMAC210 Ethernet controllers, a DesignWare MAC 5.20
+with an Allwinner glue, supported by dwmac-sun55i. Add the first one,
+together with its MDIO bus and the RGMII pin group on port H.
+
+The node follows the binding added by the "net: stmmac: Add support for
+Allwinner A733 GMAC210" series: two register regions (MAC and glue),
+three clocks, the AXI and AHB resets, and one interrupt per DMA
+channel. Register ranges and interrupt numbers match the vendor DT
+(SPI 172, 178, 173 and 174). The AXI/MTL settings and the pin group
+(function 5, 20 mA, pull-up) are taken from Jerome Brunet's DT example
+for the Radxa Cubie A7A, where they were tested with this driver.
+
+Link: https://github.com/jbrun3t/linux/commit/aa6f3a5ce4cd6e09ff9be1828915bfe8e87c57df
+Link: https://patch.msgid.link/20260923-allwinner-a733-gmac-support-v3-0-15735155a789@baylibre.com
+Assisted-by: Claude:claude-opus-5-5 [Claude Code]
+---
+ .../arm64/boot/dts/allwinner/sun60i-a733.dtsi | 59 +++++++++++++++++++
+ 1 file changed, 59 insertions(+)
+
+diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
+index e062b0800..01373602e 100644
+--- a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
++++ b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
+@@ -165,6 +165,18 @@ pio: pinctrl@2000000 {
+ 			interrupt-controller;
+ 			#interrupt-cells = <3>;
+ 
++			/omit-if-no-ref/
++			rgmii0_pins: rgmii0-pins {
++				pins = "PH0", "PH1", "PH2", "PH3", "PH4",
++				       "PH5", "PH6", "PH7", "PH8", "PH9",
++				       "PH10", "PH11", "PH12", "PH13", "PH14",
++				       "PH15";
++				function = "gmac0";
++				allwinner,pinmux = <5>;
++				drive-strength = <20>;
++				bias-pull-up;
++			};
++
+ 			/omit-if-no-ref/
+ 			i2c0_pg_pins: i2c0-pg-pins {
+ 				pins = "PG8", "PG9";
+@@ -546,6 +558,53 @@ mmc2: mmc@4022000 {
+ 			status = "disabled";
+ 		};
+ 
++		gmac0: ethernet@4500000 {
++			compatible = "allwinner,sun60i-a733-gmac210",
++				     "snps,dwmac-5.20";
++			reg = <0x04500000 0x8000>,
++			      <0x04508000 0x1000>;
++			clocks = <&ccu CLK_BUS_GMAC0>, <&ccu CLK_MBUS_GMAC0>,
++				 <&ccu CLK_GMAC_PTP>;
++			clock-names = "stmmaceth", "mbus", "ptp_ref";
++			resets = <&ccu RST_BUS_GMAC0_AXI>, <&ccu RST_BUS_GMAC0>;
++			reset-names = "stmmaceth", "ahb";
++			interrupts = <GIC_SPI 172 IRQ_TYPE_LEVEL_HIGH 0>,
++				     <GIC_SPI 178 IRQ_TYPE_LEVEL_HIGH 0>,
++				     <GIC_SPI 173 IRQ_TYPE_LEVEL_HIGH 0>,
++				     <GIC_SPI 174 IRQ_TYPE_LEVEL_HIGH 0>;
++			interrupt-names = "macirq", "eth_lpi",
++					  "tx-queue-0", "rx-queue-0";
++			snps,fixed-burst;
++			snps,axi-config = <&gmac0_stmmac_axi_setup>;
++			snps,mtl-rx-config = <&gmac0_mtl_rx_setup>;
++			snps,mtl-tx-config = <&gmac0_mtl_tx_setup>;
++			status = "disabled";
++
++			mdio0: mdio {
++				compatible = "snps,dwmac-mdio";
++				#address-cells = <1>;
++				#size-cells = <0>;
++			};
++
++			gmac0_mtl_rx_setup: rx-queues-config {
++				snps,rx-queues-to-use = <1>;
++
++				queue0 {};
++			};
++
++			gmac0_stmmac_axi_setup: stmmac-axi-config {
++				snps,wr_osr_lmt = <0xf>;
++				snps,rd_osr_lmt = <0xf>;
++				snps,blen = <256 128 64 32 16 8 4>;
++			};
++
++			gmac0_mtl_tx_setup: tx-queues-config {
++				snps,tx-queues-to-use = <1>;
++
++				queue0 {};
++			};
++		};
++
+ 		r_ccu: clock-controller@7010000 {
+ 			compatible = "allwinner,sun60i-a733-r-ccu";
+ 			reg = <0x07010000 0x250>;

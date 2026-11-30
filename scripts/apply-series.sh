@@ -5,7 +5,8 @@ set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 SRC=${1:?uso: apply-series.sh <árvore-do-kernel>}
 
-mapfile -t SERIES < <(grep -vE '^[[:space:]]*(#|$)' "$ROOT/series.txt" || true)
+# Cada linha: <message-id> [opções do b4 shazam, ex.: -P 1-4]. '#' começa comentário.
+mapfile -t SERIES < <(sed -e 's/#.*$//' -e 's/[[:space:]]*$//' "$ROOT/series.txt" | grep -vE '^[[:space:]]*$' || true)
 if [ ${#SERIES[@]} -eq 0 ]; then
     echo "(nenhuma série em series.txt)"
     exit 0
@@ -13,11 +14,14 @@ fi
 
 command -v b4 >/dev/null || { echo "ERRO: b4 não instalado (pip install b4)" >&2; exit 1; }
 
-for s in "${SERIES[@]}"; do
-    echo "--> b4 shazam $s"
+for line in "${SERIES[@]}"; do
+    read -r -a parts <<< "$line"
+    s=${parts[0]}
+    opts=("${parts[@]:1}")
+    echo "--> b4 shazam ${opts[*]} $s"
     (
         cd "$SRC"
         GIT_COMMITTER_NAME="a733-bringup-build" GIT_COMMITTER_EMAIL="build@localhost" \
-            b4 shazam --add-link "$s"
+            b4 shazam --add-link ${opts[@]+"${opts[@]}"} "$s"
     )
 done

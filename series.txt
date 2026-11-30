@@ -1,17 +1,61 @@
-# Séries externas aplicadas com `b4 shazam`, na ordem, antes de patches/.
-# Uma por linha: message-id (sem <>) ou URL do lore.kernel.org. '#' = comentário.
-# O pesquisador mantém esta lista (via PR).
+# Séries externas aplicadas com `b4 shazam --add-link`, na ordem, sobre a base de base.conf
+# (sunxi/for-next @ abcb290978fb) e antes de patches/. Decisão: docs/decisoes/0003-base-sunxi-for-next.md
 #
-# Desde a decisão 0002, as séries abaixo JÁ vêm na fila vendor/armbian-pr10712.
-# Use este arquivo só para séries NOVAS que ainda não estejam lá.
+# Formato: <message-id> [opções do b4 shazam]   (ex.: "-P 1-4" escolhe só os patches 1 a 4)
+# '#' inicia comentário (linha inteira ou fim de linha). Cada série tem um comentário acima:
+# título, versão, data, por que entra. Resultado da aplicação: docs/achados/0006-base-b-integracao.md
 #
-# Referência (não aplicar):
-#
-# 1. clk: sun6i-rtc — A733 RTC (v6, jul/2026)                 -> pendente: message-id
-# 2. clk: sunxi-ng — A733 CCU e PRCM (Junhui Liu, v6)          -> pendente: message-id
-# 3. pinctrl: sunxi — A733 (Andre Przywara)                    -> pendente: versão mais recente
-# 4. dmaengine: sun6i-dma — A733 (Yuanshen Cao, v5)            -> pendente: message-id
-# 5. arm64: dts — A733 + Cubie A7S (Enzo Adriano, v1)          -> pendente: message-id
-#
-# Device tree da Cubie A7A: ainda não existe upstream; virá de patches/ (nosso) ou da
-# árvore da comunidade, conforme a decisão de base.
+# Três patches não aplicam como foram postados (só uma linha de contexto difere). Eles vão
+# rebaseados em patches/0001-0003 e a série correspondente entra aqui com -P sem eles.
+
+# 1. "pinctrl: sunxi: a733: do not switch the mux to read IRQ lines" (Vinicius Pedrosa, 10/11/2026).
+#    Sem ele, a interrupção do card-detect (PF6) para de funcionar depois da primeira leitura.
+#    Já está em pinctrl fixes (a256b8c8083e, segundo a capa da v6 do Enzo), mas ainda não no sunxi/for-next.
+20261110130157.112155-1-vinicius.eduardo.pedrosa@gmail.com
+
+# 2. "pinctrl: sunxi: use automatic voltage detection on A733" v4 (Enzo Adriano, 26/11/2026).
+#    O A733 tem campos de 2 bits em POW_MOD_SEL; sem a correção, o banco H (RGMII) pode ficar em
+#    modo 1,8 V alimentado a 3,3 V, o que quebra o TX gigabit (relato na Orange Pi 4 Pro).
+#    Feito sobre o item 1.
+20261125-a733-pinctrl-v4@gmail.com
+
+# 3. "clk: sunxi-ng: a733: Keep SCP firmware bus clocks enabled" v2 (Enzo Adriano, 12/11/2026).
+#    Com o firmware SCP do fabricante, desligar bus-r-riscv/bus-r-msgbox trava o reboot a quente.
+20261112-a733-fwclk-v2@gmail.com
+
+# 4. "clk: sunxi-ng: a733: Mark msi-lite0 clocks as critical" (Alastair D'Silva, 26/11/2026).
+#    Sem ele, o clk_disable_unused desliga o barramento MSI-Lite0 e quebra o link e o DMA do GMAC0.
+20261126071251.2671198-1-alastair@d-silva.org
+
+# 5. "regulator: Add X-Powers AXP318W PMIC support" v9 (Jerome Brunet, 27/11/2026), patches 1-4.
+#    O DTS da A7A usa x-powers,axp318w. O 5/5 (regulator) vem rebaseado em patches/0002.
+20261127-axp318-regulator-v9-0-986b68f3c4a0@baylibre.com -P 1-4
+
+# 6. "serial: 8250_dw: Allwinner A733 UART support" v2 (Vinicius Pedrosa, 19/10/2026).
+#    Console: sem ele, a UART para de gerar interrupções na primeira mudança de termios e pode
+#    corromper caracteres. Traz também o binding de allwinner,sun60i-a733-uart, que o dtsi usa.
+cover.1792439398.git.vinicius.eduardo.pedrosa@gmail.com
+
+# 7. "net: stmmac: Add support for Allwinner A733 GMAC210" net-next v3 (Jerome Brunet, 23/09/2026),
+#    patches 2-5 (driver dwmac-sun55i). Testado pelo autor na Cubie A7A. O 1/5 (binding) vem
+#    rebaseado em patches/0003. O autor vai reenviar; trocar pela versão nova quando sair.
+20260923-allwinner-a733-gmac-support-v3-0-15735155a789@baylibre.com -P 2-5
+
+# 8. "pinctrl: sunxi: number the IRQ banks from the first one that has IRQs" v3 RESEND
+#    (Pablo Mazzini, 24/11/2026), patches 2-3 (binding e DT do A523). Pré-requisito de schema da
+#    v6 do Enzo (o pio do A733 tem 10 interrupções, sem o banco PA). O 1/3 (driver) conflita com
+#    os itens 1 e 2 e vem rebaseado em patches/0001; sem ele, as IRQs de GPIO caem no banco errado
+#    e o PK escreve fora de irq_array.
+20261124215048.42074-1-pmazzini@gmail.com -P 2-3
+
+# 9. "arm64: dts: allwinner: add A733 and Radxa Cubie A7 support" v6 (Enzo Adriano, 26/11/2026).
+#    sun60i-a733.dtsi + DTS da Cubie A7A (Andre Przywara, 20261126172253.1097838-1-andre.przywara@arm.com,
+#    incorporado aqui como 5/5), A7S e A7Z. Base declarada: sunxi/for-next abcb290978fb.
+20261126-a733-cubie-a7s-dt-v6-0@gmail.com
+
+# Próximas (fora desta base; ver decisão 0003):
+# - PCIe/USB do Alastair D'Silva: 20261125062948.1234677-1-alastair@d-silva.org,
+#   20261127073231.1776847-1-alastair@d-silva.org, 20261127100808.2292229-1-alastair@d-silva.org
+#   (entram com o M5, quando houver adaptador NVMe).
+# - PHY Maxio MAE0621A v3 (Andre Przywara): 20260926225625.25969-1-andre.przywara@arm.com
+#   (o Generic PHY basta para o link; entra se o M3 precisar).
