@@ -293,3 +293,31 @@ falta confirmar se a nossa placa é dessa revisão).
 - Resultado: `usb 1-1.4: New USB device found, idVendor=a69c, idProduct=8d80`, "AIC Wlan", 480 Mbit/s
   (`0008-wifi-bsp/usb-diag-wifi-energizado.txt`). O kernel de teste agora tem USB e Wi-Fi visíveis,
   prontos para o driver aic8800 5.0 com KASAN (decisão 0005).
+
+### Mapa do USB da placa pelo esquema (30/11/2026, só leitura)
+Pergunta do humano: o Wi-Fi fica limitado a 480 Mb/s mesmo estando numa controladora USB3?
+Fonte: o mesmo esquema V1.10. Págs. 3 (BLOCK), 6 (A733 Analog&High-speed) e 14 (USB20_USB30).
+
+- **Controladora USB 3.1 (DWC3, `phys = <&u2phy>, <&combo0_usb>`):**
+  - **Par SuperSpeed:** sai pelos pinos `COMB0-TX0/TX1` do SoC (pág. 6), nets `USB_SSTX0P/N` e
+    `USB_SSRX0P/N`. Vai **só** para a porta de **baixo** do conector empilhado `CON1`
+    (`USB3_TYPE_A_BOTTOM`, pinos RX/TX, pág. 14). Mais nada usa o caminho USB3.
+  - **Par High-Speed** (`USB2-DP/DM`): vai ao **hub FE1.1s** (U6, pág. 14; `1a40:0101` no log). Portas
+    do hub:
+    - porta 1: porta de **cima** do `CON1` (`USB1_DM/DP`);
+    - portas 2 e 3: conector duplo `J4` (`USB2_*`, `USB3_*`);
+    - porta 4: módulo Wi-Fi/BT FCU760K (`USB4_DP/DM`, pág. 13; o `1-1.4` do log).
+- **Porta de baixo do `CON1`:** os fios USB 2.0 dela (`USB1-DM/DP`, pág. 6) vêm da porta USB1 do SoC
+  (EHCI/OHCI), e não do DWC3. Então:
+  - um aparelho USB3 plugado ali usa o DWC3, pelo par SuperSpeed;
+  - um aparelho USB 2.0 plugado ali usa a EHCI e não passa pelo hub.
+  O diagrama de blocos (pág. 3) bate com isso: "USB1(HOST)/USB0(OTG)" junto do combo "PCIe3.0&USB3.1"
+  vai para a porta "USB3.0", e "USB2" vai para o "USB HUB", que alimenta as portas USB 2.0 e o
+  "WIFI&BT" (`USB_HUB4`).
+- **O outro combo** (`PCIE1-*/USB2-U3-*`, COMB1, pág. 6) vai para o PCIe (pág. 16, NVMe).
+- **Consequência para o Wi-Fi:** o teto de **480 Mb/s** vem do desenho da placa, e o software não muda
+  isso. A banda é **dividida** entre o Wi-Fi e as 3 portas USB 2.0 do hub. Isso explica o log
+  `usb-diag-wifi-energizado.txt`: `usb2` (10000 Mb/s) aparece vazio porque não havia nada na porta de
+  baixo, e o Wi-Fi aparece em `1-1.4` a 480.
+- Falta confirmar na placa: o campo `bcdUSB` do Wi-Fi (`lsusb -v -d a69c:8d80`) e um pendrive USB3 na
+  porta de baixo enumerando em SuperSpeed (papel Lab).
