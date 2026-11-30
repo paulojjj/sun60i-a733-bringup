@@ -1,20 +1,21 @@
 #!/usr/bin/env python3
 """Compara dois retratos (lab/testes/retrato.sh) — plano 0001, Fase 0.
 
-Uso: retrato-compara.py <retrato_A.txt> <retrato_B.txt> <saida_dir> [--nomes BSP,mainline]
+Uso: retrato-compara.py <retrato_A.txt[.gz]> <retrato_B.txt[.gz]> <saida_dir> [--nomes BSP,mainline]
 
 Gera em <saida_dir>: A.dts e B.dts (decompilados, ordenados) e compara.md com:
 nós por endereço (só em um lado / status diferente / compatible diferente), reguladores,
 clocks com taxa diferente, função dos pinos e dispositivos sem driver.
 Precisa do dtc no PATH. Só lê os arquivos de entrada.
 """
-import base64, io, re, subprocess, sys, tarfile, os
+import base64, gzip, io, re, subprocess, sys, tarfile, os
 from collections import OrderedDict
 
 
 def secoes(caminho):
     s, atual = OrderedDict(), None
-    for linha in open(caminho, errors="replace"):
+    abre = gzip.open if caminho.endswith(".gz") else open
+    for linha in abre(caminho, "rt", errors="replace"):
         linha = linha.rstrip("\n")
         if linha.startswith("BATIMENTO "):
             continue
@@ -91,12 +92,16 @@ def resumo_nos(na, nb, nomes):
     return out
 
 
-def reguladores(s):
+def reguladores(s, n):
+    """Chave = trilha do PMIC (nome do nó sob "regulators", ex. dcdc1) quando der para saber."""
+    trilha = {v["regulator-name"].strip('"'): k.rsplit("/", 1)[-1]
+              for k, v in n.items() if "/regulators/" in k and "regulator-name" in v}
     r = {}
     for l in s.get("regulator_sysfs", []):
         c = l.split("|")
         if c and c[0]:
-            r[c[0]] = dict(x.split("=", 1) for x in c[1:] if "=" in x)
+            nome = re.sub(r"^axp\d+-", "", c[0])
+            r[trilha.get(c[0], nome)] = dict([x.split("=", 1) for x in c[1:] if "=" in x], nome=c[0])
     return r
 
 
@@ -138,12 +143,13 @@ def main():
     o.append(f"\nNós no DT: {nomes[0]} {len(na)}, {nomes[1]} {len(nb)}.")
     o += resumo_nos(na, nb, nomes)
 
-    ra, rb = reguladores(sa), reguladores(sb)
+    ra, rb = reguladores(sa, na), reguladores(sb, nb)
     o.append(f"\n## Reguladores (sysfs)\n\n| nome | {nomes[0]} µV / estado | {nomes[1]} µV / estado |\n|---|---|---|")
     for n in sorted(set(ra) | set(rb)):
         f = lambda r: f"{r[n].get('microvolts','')} {r[n].get('state','')}" if n in r else "—"
+        g = lambda r: f"{f(r)} `{r[n]['nome']}`" if n in r and r[n]['nome'] != n else f(r)
         marca = " **≠**" if n in ra and n in rb and f(ra) != f(rb) else ""
-        o.append(f"| {n}{marca} | {f(ra)} | {f(rb)} |")
+        o.append(f"| {n}{marca} | {g(ra)} | {g(rb)} |")
 
     ca, cb = clocks(sa), clocks(sb)
     o.append(f"\n## Clocks com mesmo nome e taxa ou ativação diferentes\n\n"
