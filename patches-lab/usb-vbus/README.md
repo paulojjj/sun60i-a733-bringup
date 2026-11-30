@@ -7,7 +7,7 @@
   - **Base:** base B (patches 0001–0006) + séries do Alastair D'Silva de PCIe
     (`20261125062948.1234677-1-alastair@d-silva.org`), USB 3.0 (`20261127073231.1776847-1-…`, sem o
     7/11) e USB 2.0 host (`20261127100808.2292229-1-alastair@d-silva.org`, que cria `usbphy`,
-    `ehci1`, `ohci1`). Worktree `../wt/vbus`, branch `t22/usb-vbus` (commit 907df6a83 → ver `git log`).
+    `ehci1`, `ohci1`). Worktree `../wt/vbus`, branch `t22/usb-vbus` (commit 7b4d1f048).
   - Para compilar foi preciso um commit LAB que troca `&serdes_syscon` por `&serdes` no dtsi (as
     séries de USB 3.0 e PCIe usam nomes diferentes). Ele não faz parte do patch.
   - `checkpatch --strict`: só o aviso e o erro esperados do `Assisted-by`.
