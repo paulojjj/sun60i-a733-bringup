@@ -1,0 +1,15 @@
+                      gmac0-phy      0       0        0        150000000   0          0     50000      N                        deviceless                      no_connection_id         
+/sys/bus/mdio_bus/devices/stmmac-0:01 phy_id=0x7b744412 driver=Generic
+RESULT iface PASS eth0
+RESULT carrier PASS 
+METRIC link_speed 1000 Mb/s
+RESULT link_1000_full PASS 
+RESULT ipv4 PASS 10.1.50.114/24
+METRIC ping_loss 0 %
+RESULT ping PASS 
+METRIC iperf_tx 932 Mbit/s
+METRIC iperf_rx 858 Mbit/s
+RESULT iperf_tx_900 PASS 932
+RESULT iperf_rx_900 FAIL 858
+METRIC if_errors 0
+RESULT if_errors PASS 

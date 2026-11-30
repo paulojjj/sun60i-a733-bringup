@@ -1,0 +1,17 @@
+== clk
+                   mbus-gmac1        0       0        0        600000000   0          0     50000      N                     deviceless                      no_connection_id         
+                   mbus-gmac0        1       1        0        600000000   0          0     50000      Y                     4500000.ethernet                mbus                     
+                   bus-gmac1         0       0        0        200000000   0          0     50000      N                     deviceless                      no_connection_id         
+                   bus-gmac0         1       1        0        200000000   0          0     50000      Y                     4500000.ethernet                stmmaceth                
+                      fanout-25M     0       0        0        25000000    0          0     50000      N                        deviceless                      no_connection_id         
+                      gmac1-phy      0       0        0        150000000   0          0     50000      N                        deviceless                      no_connection_id         
+                      gmac0-phy      0       0        0        150000000   0          0     50000      N                        deviceless                      no_connection_id         
+          gmac-ptp                   1       1        0        24000000    0          0     50000      Y            4500000.ethernet                ptp_ref                  
+== regulador eldo1
+       vcc09-lpddr5               1    0      0 unknown  1075mV     0mA  1075mV  1075mV 
+== gpio PH16
+== mdio
+stmmac-0:01
+/sys/bus/mdio_bus/devices/stmmac-0:01 phy_id=0x7b744412 driver=Generic
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> 
+eth0             UP             1e:5a:96:65:10:21 <BROADCAST,MULTICAST,UP,LOWER_UP> 

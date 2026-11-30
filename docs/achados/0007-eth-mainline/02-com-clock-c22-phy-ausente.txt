@@ -1,0 +1,3 @@
+[    1.028654] dwmac-sun55i 4500000.ethernet: Active PHY interface: RGMII (1)
+[    1.032956] mdio_bus stmmac-0: MDIO device at address 1 is missing.
+[    7.077558] dwmac-sun55i 4500000.ethernet eth0: cannot attach to PHY (error: -ENODEV)

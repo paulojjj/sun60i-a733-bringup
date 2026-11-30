@@ -1,0 +1,16 @@
+7.4.0-rc1-a733bringup+
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate         Retr
+[  5]   0.00-5.00   sec  63.0 MBytes   106 Mbits/sec  1066             sender
+[  5]   0.00-5.00   sec  62.5 MBytes   105 Mbits/sec                  receiver
+iperf Done.
+[  5]   0.00-5.00   sec   487 MBytes   816 Mbits/sec    2             sender
+[  5]   0.00-5.00   sec   483 MBytes   811 Mbits/sec                  receiver
+iperf Done.
+2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP mode DEFAULT group default qlen 1000
+    link/ether 1e:5a:96:65:10:21 brd ff:ff:ff:ff:ff:ff
+    RX: bytes  packets  errors  dropped missed  mcast   
+    532014909  361193   0       0       0       0       
+    TX: bytes  packets  errors  dropped carrier collsns 
+    74170368   106182   0       0       0       0       
+NIC statistics:

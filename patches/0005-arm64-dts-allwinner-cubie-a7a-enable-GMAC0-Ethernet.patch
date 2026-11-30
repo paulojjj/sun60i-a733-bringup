@@ -1,4 +1,4 @@
-From abdeadc17e3be843d2f84945a9fae43866fb82fe Mon Sep 17 00:00:00 2001
+From 24fda80916aba364fdc4430426a7ee25d6373a4e Mon Sep 17 00:00:00 2001
 From: paulojjj <paulojjj@users.noreply.github.com>
 Date: Sun, 29 Nov 2026 19:12:39 -0300
 Subject: [PATCH] arm64: dts: allwinner: cubie-a7a: enable GMAC0 Ethernet
@@ -12,7 +12,7 @@ The PHY is strapped for an RX clock delay and no TX delay, but the link
 only works with additional MAC delays. Use the vendor kernel values,
 2160 ps (TX) and 1800 ps (RX): on this board 1620 ps TX, as suggested
 earlier, gives about 100 Mbit/s with many TCP retransmissions, while
-2160 ps reaches 931 Mbit/s TX and 866 Mbit/s RX with iperf3. EEE is
+2160 ps reaches 938 Mbit/s TX and 843 Mbit/s RX with iperf3. EEE is
 marked broken because the link drops after long LPI periods; the vendor
 driver disables EEE as well.
 

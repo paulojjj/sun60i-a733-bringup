@@ -1,0 +1,75 @@
+== dmesg (rede)
+DMESG [    0.000000] Booting Linux on physical CPU 0x0000000000 [0x412fd050]
+DMESG [    1.028532] dwmac-sun55i 4500000.ethernet: IRQ eth_wake_irq not found
+DMESG [    1.028543] dwmac-sun55i 4500000.ethernet: IRQ sfty not found
+DMESG [    1.029221] dwmac-sun55i 4500000.ethernet: User ID: 0x20, Synopsys ID: 0x53
+DMESG [    1.029234] dwmac-sun55i 4500000.ethernet: 	DWMAC4/5
+DMESG [    1.029242] dwmac-sun55i 4500000.ethernet: DMA HW capability register supported
+DMESG [    1.029247] dwmac-sun55i 4500000.ethernet: Active PHY interface: RGMII (1)
+DMESG [    1.029253] dwmac-sun55i 4500000.ethernet: RX Checksum Offload Engine supported
+DMESG [    1.029258] dwmac-sun55i 4500000.ethernet: TX Checksum insertion supported
+DMESG [    1.029262] dwmac-sun55i 4500000.ethernet: Wake-Up On Lan supported
+DMESG [    1.029315] dwmac-sun55i 4500000.ethernet: Enable RX Mitigation via HW Watchdog Timer
+DMESG [    1.029326] dwmac-sun55i 4500000.ethernet: device MAC address 8a:a5:63:03:28:40
+DMESG [    1.029333] dwmac-sun55i 4500000.ethernet: Enabled RFS Flow TC (entries=10)
+DMESG [    1.029341] dwmac-sun55i 4500000.ethernet: Using 32/40 bits DMA host/device width
+DMESG [    7.453308] dwmac-sun55i 4500000.ethernet eth0: Register MEM_TYPE_PAGE_POOL RxQ-0
+DMESG [    7.456762] dwmac-sun55i 4500000.ethernet eth0: PHY [stmmac-0:01] driver [Generic PHY] (irq=POLL)
+DMESG [    7.458555] dwmac4: Master AXI performs fixed burst length
+DMESG [    7.458574] dwmac-sun55i 4500000.ethernet eth0: No Safety Features support found
+DMESG [    7.463541] dwmac-sun55i 4500000.ethernet eth0: IEEE 1588-2008 Advanced Timestamp supported
+DMESG [    7.463904] dwmac-sun55i 4500000.ethernet eth0: registered PTP clock
+DMESG [    7.463915] dwmac-sun55i 4500000.ethernet eth0: configuring for phy/rgmii-id link mode
+DMESG [   11.557968] dwmac-sun55i 4500000.ethernet eth0: Link is Up - 1Gbps/Full - flow control rx/tx
+RESULT iface PASS eth0
+RESULT carrier PASS 
+METRIC link_speed 1000 Mb/s
+RESULT link_1000_full PASS 
+ETHTOOL Settings for eth0:
+ETHTOOL 	Supported ports: [ TP	 MII ]
+ETHTOOL 	Supported link modes:   10baseT/Half 10baseT/Full
+ETHTOOL 	                        100baseT/Half 100baseT/Full
+ETHTOOL 	                        1000baseT/Full
+ETHTOOL 	Supported pause frame use: Symmetric Receive-only
+ETHTOOL 	Supports auto-negotiation: Yes
+ETHTOOL 	Supported FEC modes: Not reported
+ETHTOOL 	Advertised link modes:  10baseT/Half 10baseT/Full
+ETHTOOL 	                        100baseT/Half 100baseT/Full
+ETHTOOL 	                        1000baseT/Full
+ETHTOOL 	Advertised pause frame use: Symmetric Receive-only
+ETHTOOL 	Advertised auto-negotiation: Yes
+ETHTOOL 	Advertised FEC modes: Not reported
+ETHTOOL 	Link partner advertised link modes:  10baseT/Half 10baseT/Full
+ETHTOOL 	                                     100baseT/Half 100baseT/Full
+ETHTOOL 	                                     1000baseT/Full
+ETHTOOL 	Link partner advertised pause frame use: Symmetric Receive-only
+ETHTOOL 	Link partner advertised auto-negotiation: Yes
+ETHTOOL 	Link partner advertised FEC modes: Not reported
+ETHTOOL 	Speed: 1000Mb/s
+ETHTOOL 	Duplex: Full
+ETHTOOL 	Auto-negotiation: on
+ETHTOOL 	master-slave cfg: preferred slave
+ETHTOOL 	master-slave status: slave
+ETHTOOL 	Port: MII
+ETHTOOL 	PHYAD: 1
+ETHTOOL 	Transceiver: external
+ETHTOOL 	Supports Wake-on: ug
+ETHTOOL 	Wake-on: d
+ETHTOOL         Current message level: 0x0000003f (63)
+ETHTOOL                                drv probe link timer ifdown ifup
+ETHTOOL 	Link detected: yes
+RESULT ipv4 PASS 10.1.50.114/24
+METRIC ping_loss 0 %
+RESULT ping PASS 
+vdd-gpu: disabling
+vcc-ufs-io: disabling
+vcc-pe-pk-mcsi: disabling
+vcc-lvds-lcd: disabling
+vcc18-hdmi: disabling
+vcc-ufs: disabling
+METRIC iperf_tx 938 Mbit/s
+METRIC iperf_rx 843 Mbit/s
+RESULT iperf_tx_900 PASS 938
+RESULT iperf_rx_900 FAIL 843
+METRIC if_errors 0
+RESULT if_errors PASS 
