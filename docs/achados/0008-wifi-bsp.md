@@ -45,3 +45,20 @@ energia (`run-seguro.sh`, 23:41). Depois disso, no seguro: nenhum erro de ext4 e
 O corte de energia logo depois de editar o `/boot/extlinux/extlinux.conf` fez o U-Boot ler a versão
 antiga: ele lê o ext4 sem reaplicar o journal. O `run-seguro.sh` agora faz `sync` na placa antes de
 cada corte, e o `prep-wifi-entry.sh` também faz `sync` no fim.
+
+## Pesquisa (29/11/2026, 23h50)
+
+- **Versão instalada na placa:** `aic8800-usb-dkms` e `aic8800-firmware` `4.0+git20250410.b99ca8b6-2`
+  (abril de 2025; módulo `version 6.4.3.0`). Isso vem da imagem Radxa.
+- **Versão mais nova da Radxa:** `5.0+git20260123.5f7be68d-11`, publicada em 09/11/2026
+  (https://github.com/radxa-pkg/aic8800/releases). Commits relevantes desde a instalada:
+  "fix: avoid usb reboot hang after suspend" (PR #95, jul/2026); "usb: fix set_monitor_channel
+  guard for 6.12.101+"; "fixing building on kernel 7.4" (e31c031, nov/2026). Nenhum fala de
+  congelamento ao carregar o fdrv. O PR #113 (rascunho) recupera firmware USB que para de
+  responder, mas só para as variantes DC/DW.
+- **Mainline:** não há driver AIC8800 USB no kernel. O único esforço conhecido é um RFC de driver
+  **SDIO** na linux-wireless (jul/2026), sem merge. Drivers da comunidade para o D80 USB:
+  shenmintao/aic8800d80 e forks (por exemplo Xanderful/aic8800d80, para kernel 6.15+).
+- O fórum do Armbian (tópico da Cubie A7A) bloqueia acesso automático (HTTP 403) e não foi lido.
+- **Próximo teste:** instalar a versão `5.0+git20260123-11` (script `lab/instala-aic8800.sh`) e
+  repetir o `wifi-bsp`. Como ela já compila no 7.4, também serve de ponto de partida para o mainline.
