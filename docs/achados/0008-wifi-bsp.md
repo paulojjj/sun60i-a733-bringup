@@ -571,3 +571,33 @@ Mainline KASAN, 8 GB, sem o adaptador TTL, antena movida, NM ligado,
   investigada (rede doméstica, uma medida só).
 - Falta, para fechar o diagnóstico: separar a antena do adaptador (religar o TTL com a antena
   fixa) e medir num kernel sem KASAN.
+
+## O adaptador TTL não é a causa; a posição exata da antena é (30/11/2026, 17:38–17:53)
+
+O humano religou o adaptador TTL (pinos e USB) sem mexer na antena (que segue "perto da
+original", desde 15:49). Mesmo teste (`wifi-memtester`, scans ativos, `mem=2G`, entrada 6,
+`lab/run-sem-tx.sh`):
+
+| Log (`logs/…-semtx-wifi-memtester`) | Resultado |
+|---|---|
+| 20261130-173839 | ✅ 0 falhas, 0 oops |
+| 20261130-174327 | ✅ 0 falhas, 0 oops |
+| 20261130-174815 | ✅ 0 falhas, 0 oops |
+
+Resumo de todas as rodadas com scan ativo:
+
+| Antena | TTL | Rodadas | Com falha |
+|---|---|---|---|
+| posição original | ligado | 5 | 4 (48, 3 e 28 falhas; 1 travamento) |
+| movida | ligado | 3 | 0 |
+| perto da original | desligado | 2 | 1 (só 1 falha de endereço, 0 bits de dado) |
+| perto da original | ligado | 3 | 0 |
+| perto da original, Wi-Fi completo com 8 GB | desligado | 4 | 0 |
+
+- **O TTL não muda o resultado.** A hipótese de os fios captarem o RF não se confirma.
+- **A posição exata da antena decide**: na posição original, falha quase sempre; um pequeno
+  deslocamento basta para ficar limpo. Isso é coerente com acoplamento de RF de campo próximo
+  entre a antena e as trilhas ou os componentes do byte 2 da DRAM (DQ16/DQ18).
+- Para o relato: descrever (com foto) a posição original da antena e a atual. Isso é com o humano.
+- Recomendação prática: fixar a antena longe da região da DRAM e do SoC (ou usar uma antena
+  externa com cabo mais longo, fora do gabinete).
