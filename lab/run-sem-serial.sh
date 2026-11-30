@@ -60,6 +60,7 @@ SSHB "$TH" "uname -r" > "$OUT/uname.txt" 2>&1
     done > "$OUT/iperf-vm.txt"; break; done ) &
 IPF=$!
 echo "==> teste $t por SSH, sem serial (até ${TO}s)"
+# shellcheck disable=SC2034  # VIGIA_HOST é lido por vigia.sh (source)
 VIGIA_HOST=$HT
 vigiado "$LOG" timeout "$TO" ssh ${SSH_OPTS:-} -o ServerAliveInterval=10 -o ServerAliveCountMax=3 "$TH" \
     "(while sleep 20; do echo BATIMENTO \$(cut -d' ' -f1 /proc/uptime); done) & B=\$!; IPERF_SERVER=$IPERF_SERVER IPERF_SECONDS=$IPERF_SECONDS sh /root/a733-testes/$t.sh 2>&1; kill \$B" \

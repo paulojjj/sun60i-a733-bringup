@@ -4,7 +4,7 @@
 # cada etapa: o achado 0003 viu corrupção de memória com ele. Sem Bluetooth (aic_btusb fica de fora).
 # Credenciais: /root/a733-testes/wifi-bsp.conf (WIFI_SSID, WIFI_PSK), copiado e apagado pelo
 # run-seguro.sh. A senha nunca é impressa.
-D=/root/a733-testes; S=${IPERF_SERVER:-}; T=${IPERF_SECONDS:-30}; SOAK=${WIFI_SOAK:-300}
+D=/root/a733-testes; T=${IPERF_SECONDS:-30}; SOAK=${WIFI_SOAK:-300}
 [ -f $D/wifi-bsp.conf ] && . $D/wifi-bsp.conf; SOAK=${WIFI_SOAK:-$SOAK}
 N=$(dmesg | wc -l)
 novo() {  # dmesg desde a última chamada; marca oops
@@ -20,7 +20,8 @@ etapa 0 estado inicial
 uname -r; tr " " "\n" < /proc/cmdline | grep -i blacklist || echo "(cmdline sem blacklist)"
 lsusb 2>/dev/null | grep -i -E 'aic|a69c|2604' || lsusb
 lsmod | grep -i -E 'aic|cfg80211|mac80211' || echo "(nenhum módulo aic/cfg80211 carregado)"
-KO=$(find /lib/modules/$(uname -r) $D/ko-$(uname -r) -name 'aic_load_fw*.ko*' -o -name 'aic8800_fdrv*.ko*' 2>/dev/null); echo "$KO"  # BSP: *_usb.ko.xz (DKMS); mainline: *.ko; em $D/ko-<versão> o udev não os carrega sozinho
+KO=$(find "/lib/modules/$(uname -r)" "$D/ko-$(uname -r)" -name 'aic_load_fw*.ko*' -o -name 'aic8800_fdrv*.ko*' 2>/dev/null); echo "$KO"  # BSP: *_usb.ko.xz (DKMS); mainline: *.ko; em $D/ko-<versão> o udev não os carrega sozinho
+# shellcheck disable=SC2010  # BusyBox
 ls /lib/firmware | grep -i aic || echo "(sem firmware aic em /lib/firmware)"
 systemctl cat rsetup-aic8800-reset@.service 2>/dev/null | grep -v '^#' | head -20
 FW=$(echo "$KO" | grep aic_load_fw); FD=$(echo "$KO" | grep aic8800_fdrv)
@@ -48,6 +49,7 @@ lsusb | grep -i -E 'aic|a69c' ; echo "RESULT load_fw PASS"
 etapa 3 aic8800_fdrv_usb
 if lsmod | grep -q "^aic8800_fdrv "; then echo "aic8800_fdrv já carregado (udev)"; rc=0; else insmod "$FD" $WIFI_PARAMS; rc=$?; fi; echo "insmod rc=$rc"; [ $rc -eq 0 ] || { novo fdrv; echo "RESULT fdrv FAIL insmod"; exit 0; }
 sleep 15; novo fdrv || exit 0
+# shellcheck disable=SC2010
 W=$(ls /sys/class/net | grep -E '^wl' | head -1)
 [ -n "$W" ] || { echo "RESULT wlan_iface FAIL"; ip -br link; exit 0; }
 echo "RESULT wlan_iface PASS $W"
@@ -78,7 +80,7 @@ if [ "${WIFI_MODO:-}" = scan ]; then  # só recepção: scans repetidos, sem ass
     echo "RESULT scan_repetido PASS ${SOAK}s scans_ok=$n"; etapa 8 fim; exit 0
 fi
 etapa 4 scan
-for i in 1 2 3; do iw dev "$W" scan > /tmp/scan.$$ 2>&1 && break; sleep 3; done
+for _ in 1 2 3; do iw dev "$W" scan > /tmp/scan.$$ 2>&1 && break; sleep 3; done
 echo "redes vistas: $(grep -c '^BSS' /tmp/scan.$$)"
 grep -E '^BSS|SSID:|signal:|freq:' /tmp/scan.$$ | head -60
 grep -q "SSID: ${WIFI_SSID:-@@}$" /tmp/scan.$$ && echo "RESULT scan PASS" || echo "RESULT scan FAIL (rede ${WIFI_SSID:-?} não vista)"
@@ -94,7 +96,7 @@ else
     if command -v dhclient >/dev/null; then dhclient "$W"; elif command -v udhcpc >/dev/null; then udhcpc -i "$W" -n -q
     else echo "AVISO: sem cliente DHCP na imagem (só o NetworkManager); use WIFI_SEM_NM=0"; fi
 fi
-for i in $(seq 1 40); do  # até 40 s pelo IP
+for _ in $(seq 1 40); do  # até 40 s pelo IP
     IP=$(ip -4 -o addr show "$W" | awk '{print $4}' | cut -d/ -f1); [ -n "$IP" ] && break; sleep 1
 done
 iw dev "$W" link; ip -br addr show "$W"

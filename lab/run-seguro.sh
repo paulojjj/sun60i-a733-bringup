@@ -26,6 +26,7 @@ ssh ${SSH_OPTS:-} "$T" "mkdir -p /root/a733-testes" && scp ${SSH_OPTS:-} "$LAB/t
 CONF="$HOME/.config/a733-lab/$t.conf"
 # shellcheck disable=SC2086
 [ -f "$CONF" ] && scp ${SSH_OPTS:-} "$CONF" "$T:/root/a733-testes/$t.conf"
+# shellcheck disable=SC2034  # VIGIA_HOST é lido por vigia.sh (source)
 [ "$E" = "$SAFE_ENTRY" ] || VIGIA_HOST=${TEST_BOARD_HOST:-$BOARD_HOST}
 echo "==> religando na entrada $E (estado limpo)"
 sync_placa

@@ -1,4 +1,5 @@
 #!/bin/sh
+# shellcheck disable=SC2010  # BusyBox; nomes do sysfs sem espaço
 # Roda NA PLACA (kernel de teste). Diagnóstico só de leitura do USB do A733 (issue #21):
 # domínios de energia, clocks e resets ligados ao DWC3/u2phy, mensagens de USB. Não lê registradores.
 mount -t debugfs none /sys/kernel/debug 2>/dev/null

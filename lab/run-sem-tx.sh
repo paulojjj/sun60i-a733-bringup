@@ -17,7 +17,9 @@ OUT="$LAB/../logs/$(date +%Y%m%d-%H%M%S)-semtx-$t"; mkdir -p "$OUT"; SER="$OUT/s
 CON() { python3 "$LAB/console.py" "$@"; }
 T="$BOARD_USER@$BOARD_HOST"
 if [ "$E" = "$SAFE_ENTRY" ]; then H=$BOARD_HOST; else H=${TEST_BOARD_HOST:-$BOARD_HOST}; fi
-TH="$BOARD_USER@$H"; VIGIA_HOST=$H
+TH="$BOARD_USER@$H"
+# shellcheck disable=SC2034  # VIGIA_HOST é lido por vigia.sh (source)
+VIGIA_HOST=$H
 # shellcheck disable=SC2086
 SSHB() { ssh ${SSH_OPTS:-} -o ServerAliveInterval=10 -o ServerAliveCountMax=3 "$@"; }
 sync_placa() { SSHB -o ConnectTimeout=10 "$T" sync 2>/dev/null || true; }
@@ -38,7 +40,7 @@ echo "==> religando na entrada $E"
 sync_placa
 CON boot --entry "$E" --power "$LAB/power.sh cycle" --log "$SER" > "$OUT/boot.txt" \
     || { echo "FALHA no boot da entrada $E"; volta_seguro; exit 3; }
-for i in $(seq 1 30); do SSHB -o ConnectTimeout=5 "$TH" true 2>/dev/null && break; sleep 2; done
+for _ in $(seq 1 30); do SSHB -o ConnectTimeout=5 "$TH" true 2>/dev/null && break; sleep 2; done
 # break no console serial: sem SysRq (break + tecla dispararia um comando)
 SSHB "$TH" "echo 0 > /proc/sys/kernel/sysrq; uname -r" > "$OUT/uname.txt" 2>&1 \
     || { echo "FALHA: sem SSH em $H"; volta_seguro; exit 3; }

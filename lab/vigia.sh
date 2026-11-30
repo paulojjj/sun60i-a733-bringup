@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 # Incluído (source) por run.sh e run-seguro.sh. Vigia de travamento da placa.
 # vigiado <serial.log> <comando...>: roda o comando (normalmente `console.py exec`) e o aborta se
 # a placa travar. Travada = serial sem bytes novos há VIGIA_SILENCIO s E sem resposta a ping em
