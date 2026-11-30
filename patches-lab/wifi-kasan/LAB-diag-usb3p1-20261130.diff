@@ -1,8 +1,8 @@
 diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
-index 7debe1a0e..d1af01d50 100644
+index 7debe1a0e..e5045b186 100644
 --- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
 +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
-@@ -438,24 +438,64 @@ &u2phy {
+@@ -438,24 +438,96 @@ &u2phy {
  
  &dwc3 {
  	/*
@@ -79,6 +79,38 @@ index 7debe1a0e..d1af01d50 100644
 +				status = "okay";
 +			};
 +		};
++	};
++};
++
++/*
++ * LAB-ONLY (issue #21; regulador autorizado pelo humano em 30/11/2026): alimentação do módulo
++ * Wi-Fi FCU760K (AIC8800D80). Esquema Radxa Cubie A7A V1.10, pág. 7 e 13: PM0 = USB_WIFI_PWR
++ * (Q9 NPN -> Q8 P-MOS chaveia VCC-WIFI -> WIFI_3V3, ativo alto); PM1 = WL-REG-ON -> CHIP_EN.
++ * BSP: wifi_power_en / wifi_chip_en, regulator-fixed, enable-active-high, always-on, 1 ms.
++ */
++/ {
++	reg_wifi_pwr: regulator-wifi-power {
++		compatible = "regulator-fixed";
++		regulator-name = "wifi-power-en";
++		regulator-min-microvolt = <3300000>;
++		regulator-max-microvolt = <3300000>;
++		vin-supply = <&reg_dcdc1>;
++		gpio = <&r_pio 1 0 GPIO_ACTIVE_HIGH>; /* PM0 */
++		enable-active-high;
++		startup-delay-us = <1000>;
++		regulator-always-on;
++	};
++
++	reg_wifi_chip: regulator-wifi-chip {
++		compatible = "regulator-fixed";
++		regulator-name = "wifi-chip-en";
++		regulator-min-microvolt = <3300000>;
++		regulator-max-microvolt = <3300000>;
++		vin-supply = <&reg_wifi_pwr>;
++		gpio = <&r_pio 1 1 GPIO_ACTIVE_HIGH>; /* PM1 */
++		enable-active-high;
++		startup-delay-us = <1000>;
++		regulator-always-on;
 +	};
 +};
 diff --git a/drivers/phy/allwinner/Kconfig b/drivers/phy/allwinner/Kconfig

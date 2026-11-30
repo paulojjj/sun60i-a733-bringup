@@ -282,3 +282,14 @@ falta confirmar se a nossa placa é dessa revisão).
     módulo fica sem energia.
 - Isso confirma a polaridade do BSP (`enable-active-high`, saída alta) e explica por que o Wi-Fi não
   aparece no mainline.
+
+### Wi-Fi energizado no mainline (30/11/2026, 06:07)
+- O humano confirmou pela foto a revisão da placa: a serigrafia diz **"Cubie A7A V1.10"**, a mesma do
+  esquema. Ele também autorizou o gate de regulador.
+- No DTS LAB entraram dois `regulator-fixed`, always-on e ativos em nível alto:
+  - `wifi-power-en` em PM0 (`<&r_pio 1 0>`);
+  - `wifi-chip-en` em PM1 (`<&r_pio 1 1>`);
+  - entrada pelo dcdc1 de 3,3 V, com 1 ms de partida, como no BSP.
+- Resultado: `usb 1-1.4: New USB device found, idVendor=a69c, idProduct=8d80`, "AIC Wlan", 480 Mbit/s
+  (`0008-wifi-bsp/usb-diag-wifi-energizado.txt`). O kernel de teste agora tem USB e Wi-Fi visíveis,
+  prontos para o driver aic8800 5.0 com KASAN (decisão 0005).
