@@ -415,3 +415,27 @@ SSH para `usbmon.txt` na VM, 2663 linhas, e sobreviveu ao panic). O KASAN acusou
   skb e `rwnx_cmd`, e testar com a quarentena do KASAN maior (`kasan.quarantine_size`? não existe
   no GENERIC; alternativa: `slub_debug=FZP` com poison, que pega escrita em objeto livre na
   realocação).
+
+## Bits que caem de 1 para 0 (30/11/2026, 12:12; `logs/20261130-121155-semtx-wifi-bsp`)
+
+Mainline 8 GB com `slub_debug=FZPU` (entrada 8 `teste-slubdebug`, criada com
+`lab/prep-mem-entry.sh slub_debug=FZPU`). Desta vez o scan chegou a listar 33 redes, mas:
+
+- antes do panic, um WARNING de `list_del corruption` na lista de páginas livres, liberando um
+  skb no `aicwf_process_msg_rxframes`:
+  `prev->next should be fffffdffc3354a08, but was fffffdffc3314a08`.
+  Os dois valores diferem em **um único bit** (bit 18, de 1 para 0);
+- depois, panic no stack depot (`find_stack`) com o endereço `fffb0000e2427cd0`, que é um ponteiro
+  do mapa linear (`ffff0000…`) com o **bit 50 de 1 para 0**.
+
+Revendo as rodadas anteriores com o mesmo olhar:
+- `fffe0000c940d260` e `fffe0000c0003048` (rodadas de 8 GB): `ffff0000…` com o **bit 48 de 1 para 0**;
+- no BSP, o oops com "ponteiro de função com 2 bits zerados" (seção do driver 5.0, acima).
+
+Um bug de software (uso depois de liberar, estouro) escreve valores inteiros, não apaga bits
+isolados. **Bits que caem de 1 para 0 só com o rádio operando** apontam para erro de hardware na
+memória: DRAM perdendo carga, alimentação (VDD2L/eldo1 a 1,075 V pelo boot0, dcdc1, fonte de 5 V)
+ou interferência do rádio. Isso explica o KASAN nunca achar o autor, o memtester passar com o
+rádio parado, a falha nos dois kernels e o reset de hardware visto no BSP.
+Próximo: memtester **com o rádio fazendo scans** (`lab/testes/wifi-memtester.sh`) × sem rádio, na
+mesma entrada.
