@@ -1,0 +1,19 @@
+#!/bin/bash
+# Roda NA PLACA (root). Acrescenta ao extlinux.conf a entrada "teste-mem<N>": cópia da "teste" com
+# mem=<N> no append. A RAM começa em 0x40000000: mem=3G fica abaixo de 4 GB (bit 32) e mem=1G
+# abaixo de 0x80000000 (bit 31).
+# Serve para separar corrupção por DMA acima de 4 GB de bug no driver (achado 0008, issue #21).
+# As entradas existentes e o default não mudam. Idempotente.
+# Uso (da VM): scp lab/prep-mem-entry.sh root@PLACA: && ssh root@PLACA bash prep-mem-entry.sh [3G|1G]
+set -euo pipefail
+C=/boot/extlinux/extlinux.conf
+M=${1:-3G}; L=teste-mem${M,,}
+grep -q "^label $L\$" $C && { echo "entrada $L já existe"; exit 0; }
+cp -n $C $C.antes-$L
+awk '/^label teste$/{f=1; next} /^label /{f=0} f' $C > /tmp/teste.$$
+[ -s /tmp/teste.$$ ] || { echo "ERRO: entrada teste não encontrada"; exit 1; }
+{ echo; echo "label $L"
+  sed -e "s/menu label \([^:]*\):/menu label \1 mem=$M:/" \
+      -e "/^[[:space:]]*append/s/\$/ mem=$M/" -e '/^[[:space:]]*$/d' /tmp/teste.$$; } >> $C
+rm -f /tmp/teste.$$
+sync; grep -n "^label" $C; grep -A6 "^label $L\$" $C

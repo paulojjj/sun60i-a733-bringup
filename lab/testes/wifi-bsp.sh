@@ -41,12 +41,12 @@ etapa 1 cfg80211
 modprobe cfg80211; sleep 2; novo cfg80211 || exit 0
 
 etapa 2 aic_load_fw_usb
-insmod "$FW"; rc=$?; echo "insmod rc=$rc"; [ $rc -eq 0 ] || { novo load_fw; echo "RESULT load_fw FAIL insmod"; exit 0; }
+if lsmod | grep -q "^aic_load_fw "; then echo "aic_load_fw já carregado (udev)"; rc=0; else insmod "$FW"; rc=$?; fi; echo "insmod rc=$rc"; [ $rc -eq 0 ] || { novo load_fw; echo "RESULT load_fw FAIL insmod"; exit 0; }
 sleep 15; novo load_fw || exit 0
 lsusb | grep -i -E 'aic|a69c' ; echo "RESULT load_fw PASS"
 
 etapa 3 aic8800_fdrv_usb
-insmod "$FD" $WIFI_PARAMS; rc=$?; echo "insmod rc=$rc"; [ $rc -eq 0 ] || { novo fdrv; echo "RESULT fdrv FAIL insmod"; exit 0; }
+if lsmod | grep -q "^aic8800_fdrv "; then echo "aic8800_fdrv já carregado (udev)"; rc=0; else insmod "$FD" $WIFI_PARAMS; rc=$?; fi; echo "insmod rc=$rc"; [ $rc -eq 0 ] || { novo fdrv; echo "RESULT fdrv FAIL insmod"; exit 0; }
 sleep 15; novo fdrv || exit 0
 W=$(ls /sys/class/net | grep -E '^wl' | head -1)
 [ -n "$W" ] || { echo "RESULT wlan_iface FAIL"; ip -br link; exit 0; }
@@ -87,7 +87,8 @@ if command -v nmcli >/dev/null && systemctl -q is-active NetworkManager; then
 else
     wpa_passphrase "$WIFI_SSID" "$WIFI_PSK" | grep -v '#psk' > /tmp/w.$$.conf
     wpa_supplicant -B -i "$W" -c /tmp/w.$$.conf; sleep 10; rm -f /tmp/w.$$.conf
-    dhclient "$W" 2>/dev/null || udhcpc -i "$W" -n -q
+    if command -v dhclient >/dev/null; then dhclient "$W"; elif command -v udhcpc >/dev/null; then udhcpc -i "$W" -n -q
+    else echo "AVISO: sem cliente DHCP na imagem (só o NetworkManager); use WIFI_SEM_NM=0"; fi
 fi
 for i in $(seq 1 40); do  # até 40 s pelo IP
     IP=$(ip -4 -o addr show "$W" | awk '{print $4}' | cut -d/ -f1); [ -n "$IP" ] && break; sleep 1

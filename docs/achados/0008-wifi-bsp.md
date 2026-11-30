@@ -321,3 +321,40 @@ Fonte: o mesmo esquema V1.10. Págs. 3 (BLOCK), 6 (A733 Analog&High-speed) e 14 
   baixo, e o Wi-Fi aparece em `1-1.4` a 480.
 - Falta confirmar na placa: o campo `bcdUSB` do Wi-Fi (`lsusb -v -d a69c:8d80`) e um pendrive USB3 na
   porta de baixo enumerando em SuperSpeed (papel Lab).
+
+## Corrupção de memória × quantidade de RAM (mainline KASAN, 30/11/2026, 06:14–08:10)
+
+Kernel `7.4.0-rc1-a733bringup-kasan+` (#10; #11 = #10 + hack de DMA 32 bits), driver aic8800 5.0
+compilado fora da árvore contra `../wt/build-wifi` (o `fdrv` precisa de
+`KBUILD_EXTRA_SYMBOLS=<aic_load_fw>/Module.symvers`) e instalado em `updates/` pelo `deploy.sh`.
+O udev carrega o driver sozinho no boot. As entradas `teste-mem3g`, `teste-mem1g` e `teste-mem2g`
+(4, 5 e 6) foram criadas com `lab/prep-mem-entry.sh`. A RAM começa em 0x4000_0000.
+
+| Log (`logs/…-seguro-wifi-bsp`) | RAM | DMA do USB | Teste | Resultado |
+|---|---|---|---|---|
+| 20261130-061408 | 8 GB | 64 bits | scan | ❌ oops aos ~16 s (stack depot, `folio_batch_move_lru`), travou |
+| 20261130-062606 | 3 GB | 64 bits | scan | parou cedo (bug do script); 0 oops em ~45 s |
+| 20261130-063710 | 3 GB | 64 bits | scan 300 s | ✅ 26 scans, 0 oops |
+| 20261130-065401 | 3 GB | 64 bits | completo | ❌ oops no `udevadm` (kernfs/strcmp) **antes** do driver ("Not tainted"); boot não chegou ao login |
+| (sem DHCP) | 1 GB | 64 bits | completo | associou (WPA, 5,7 GHz HE80); sem cliente DHCP fora do NM; 0 oops |
+| 20261130-071935 | 1 GB | 64 bits | completo + NM | ✅ conexão, download 24 Mbit/s, 300 s de carga, 0 oops |
+| 20261130-073154 | 2 GB | 64 bits | completo + NM | ✅ conexão, download 77 Mbit/s, 300 s de carga, 0 oops |
+| (rodada 8 GB DMA32) | 8 GB | **32 bits** (`lab,dma-32bit`) | completo + NM | ❌ KASAN aos 39 s |
+
+- iperf deu 0 em todas: o servidor iperf3 da VM (10.1.50.102) não respondeu pela rede do Wi-Fi
+  (10.1.91.0/24). Não investigado.
+- **Relatório do KASAN com 8 GB e DMA 32 bits:** `use-after-free in rb_find_bss` (cfg80211), lido
+  pela thread `aicwf_msg_busrx` em `rwnx_rx_scanu_result_ind` → `cfg80211_inform_bss_data`. O
+  relatório **não fecha**: a página é slab, mas a shadow de toda a vizinhança está em `ff` (página
+  livre) e a pilha de "Allocated by" veio vazia. O mais provável é corrupção da memória (ou da
+  shadow), não um uso-depois-de-liberar clássico. O objeto estava em phys 0x1_00E6_5268.
+- **O que isso descarta:** (1) bit 31 (a sugestão do humano): com 2 GB a RAM vai até 0xBFFF_FFFF e
+  passou; (2) só DMA do USB acima de 4 GB: limitar o DWC3/xHCI a 32 bits (dwc3 core +
+  `XHCI_NO_64BIT_SUPPORT`, diff em `patches-lab/wifi-kasan/LAB-dma32-20261130.diff`) não resolveu.
+- **O que sobra:** a falha depende de **quanta RAM** o kernel usa (≤2 GB passa, ≥3 GB falha) e
+  não da máscara de DMA do USB. Hipóteses: (a) DRAM instável na parte alta (outro rank/chip),
+  piorando com a carga elétrica do rádio (combina com o reset de hardware visto no BSP); (b) outro
+  mestre de DMA ou a própria região alta mal configurada pelo boot0/U-Boot. Uma rodada por
+  configuração: falta repetir.
+- Próximo teste sugerido: `memtest=` no boot (CONFIG_MEMTEST) com 8 GB, sem Wi-Fi, e o
+  `memtester` com o rádio ativo × parado; e repetir 2 GB e 3 GB para ter estatística.
