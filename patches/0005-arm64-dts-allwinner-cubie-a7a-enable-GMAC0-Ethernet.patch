@@ -1,7 +1,7 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From abdeadc17e3be843d2f84945a9fae43866fb82fe Mon Sep 17 00:00:00 2001
 From: paulojjj <paulojjj@users.noreply.github.com>
 Date: Sun, 29 Nov 2026 19:12:39 -0300
-Subject: [PATCH 5/5] arm64: dts: allwinner: cubie-a7a: enable GMAC0 Ethernet
+Subject: [PATCH] arm64: dts: allwinner: cubie-a7a: enable GMAC0 Ethernet
 
 The Radxa Cubie A7A has a Maxio MAE0621A gigabit PHY at MDIO address 1,
 connected over RGMII to GMAC0 on port H. Its reset line is PH16, and
@@ -9,13 +9,17 @@ its 3.3 V I/O supply comes from the PMIC's SWOUT1 switch (schematic
 v1.10, page 18).
 
 The PHY is strapped for an RX clock delay and no TX delay, but the link
-only works with additional MAC delays of 1620 ps (TX) and 1800 ps (RX).
-The vendor kernel uses 2160 ps on TX, which was reported to fail under
-heavy load. EEE is marked broken because the link drops after long LPI
-periods; the vendor driver disables EEE as well.
+only works with additional MAC delays. Use the vendor kernel values,
+2160 ps (TX) and 1800 ps (RX): on this board 1620 ps TX, as suggested
+earlier, gives about 100 Mbit/s with many TCP retransmissions, while
+2160 ps reaches 931 Mbit/s TX and 866 Mbit/s RX with iperf3. EEE is
+marked broken because the link drops after long LPI periods; the vendor
+driver disables EEE as well.
 
-There is no mainline driver for this PHY yet, so describe it as a
-generic clause 22 PHY. The reset timings match the vendor DT.
+There is no mainline driver for this PHY yet, so it binds to the generic
+PHY driver. The reset line is only released once the PHY device is
+registered, so the ID read of the bus scan fails; give the PHY ID in the
+compatible, as the vendor DT does. The reset timings match the vendor DT.
 
 Also add the ethernet0 alias, so that the boot firmware can pass a
 stable MAC address.
@@ -25,11 +29,11 @@ Link: https://lore.kernel.org/all/20260923-allwinner-a733-gmac-support-v3-0-1573
 Link: https://dl.radxa.com/cubie/a7a/docs/hw/radxa_cubie_a7a_v1.10_schematic.pdf
 Assisted-by: Claude:claude-opus-5-5 [Claude Code]
 ---
- .../dts/allwinner/sun60i-a733-cubie-a7a.dts   | 33 +++++++++++++++++++
- 1 file changed, 33 insertions(+)
+ .../dts/allwinner/sun60i-a733-cubie-a7a.dts   | 41 +++++++++++++++++++
+ 1 file changed, 41 insertions(+)
 
 diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
-index 9017cadf6..ca70b5efc 100644
+index 9017cadf6..87ee3132d 100644
 --- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
 +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
 @@ -15,6 +15,7 @@ / {
@@ -40,7 +44,7 @@ index 9017cadf6..ca70b5efc 100644
  		serial0 = &uart0;
  	};
  
-@@ -128,10 +129,42 @@ &mmc0 {
+@@ -128,10 +129,50 @@ &mmc0 {
  	status = "okay";
  };
  
@@ -49,8 +53,9 @@ index 9017cadf6..ca70b5efc 100644
 + * port H pins that carry the GMAC0 function.
 + *
 + * The Maxio MAE0621A PHY is strapped for an RX clock delay only, yet the
-+ * link needs both MAC delays below. Values found by Jerome Brunet on this
-+ * board; 2160 ps TX (vendor default) breaks under load.
++ * link needs both MAC delays below. They match the vendor kernel
++ * (tx-delay 12, rx-delay 10, in 180 ps steps); with 1620 ps TX the board
++ * only reaches ~100 Mbit/s with many TCP retransmissions.
 + */
 +&gmac0 {
 +	phy-mode = "rgmii-id";
@@ -58,7 +63,7 @@ index 9017cadf6..ca70b5efc 100644
 +	phy-supply = <&reg_swout1>;
 +	pinctrl-names = "default";
 +	pinctrl-0 = <&rgmii0_pins>;
-+	tx-internal-delay-ps = <1620>;
++	tx-internal-delay-ps = <2160>;
 +	rx-internal-delay-ps = <1800>;
 +	status = "okay";
 +};
@@ -68,8 +73,15 @@ index 9017cadf6..ca70b5efc 100644
  };
  
 +&mdio0 {
++	/*
++	 * The reset line (PH16) is only released once the PHY device is
++	 * registered, so the ID read done by the bus scan fails ("MDIO device
++	 * at address 1 is missing"). Give the ID in the compatible, as the
++	 * vendor DT does.
++	 */
 +	ext_rgmii_phy: ethernet-phy@1 {
-+		compatible = "ethernet-phy-ieee802.3-c22";
++		compatible = "ethernet-phy-id7b74.4412",
++			     "ethernet-phy-ieee802.3-c22";
 +		reg = <1>;
 +		/* the link drops after long LPI periods */
 +		eee-broken-100tx;
@@ -83,3 +95,6 @@ index 9017cadf6..ca70b5efc 100644
  &pio {
  	vcc-pb-supply = <&reg_swout2>;	// via VCC-IO
  	vcc-pc-supply = <&reg_cldo5>;
+-- 
+2.54.1
+
