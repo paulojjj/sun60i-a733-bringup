@@ -504,3 +504,29 @@ grande entre rodadas iguais pedem repetição antes de quantificar.
   - antena afastada ou desconectada;
   - osciloscópio no 5 V e no dcdc1 durante o scan ativo;
   - outra unidade da Cubie A7A, para saber se é a placa ou o projeto.
+
+## Antena e adaptador serial (30/11/2026, 15:10–16:00)
+
+Mesmo teste nas rodadas abaixo: `wifi-memtester`, scans ativos, NM parado, mainline `mem=2G`,
+4 × ~170 MB × 3 voltas, 13 scans.
+
+| Log (`logs/…`) | Antena | Adaptador TTL | Resultado |
+|---|---|---|---|
+| (5 rodadas de 12:14–14:00, tabelas acima) | posição original | ligado | 4 de 5 falharam: 48, 3, 28 falhas e 1 travamento |
+| `20261130-151453-semtx-wifi-memtester` | **movida** pelo humano | ligado | ✅ 0 falhas, 0 oops |
+| `20261130-151950-semtx-wifi-memtester` | movida | ligado | ✅ 0 falhas, 0 oops |
+| `20261130-152441-semtx-wifi-memtester` | movida | ligado | ✅ 0 falhas, 0 oops |
+| `20261130-154950-semserial-wifi-memtester` | de volta, **perto** da original (não exata) | **desligado** (pinos e USB) | 1 falha ("possible bad address line"), 0 bits de dado, 0 oops |
+| `20261130-155445-semserial-wifi-memtester` | idem | desligado | ✅ 0 falhas, 0 oops |
+
+- **A posição da antena muda o resultado**: com a antena movida, 3 de 3 rodadas limpas. Isso
+  reforça o **acoplamento de RF** da transmissão nas linhas DQ16/DQ18 da DRAM.
+- **Sem o adaptador TTL**, com a antena perto da posição original, as falhas quase sumiram (1 falha
+  de endereço, 0 bits de dado em 2 rodadas, contra 4 de 5 rodadas ruins com o adaptador). É
+  plausível que os fios do adaptador, presos no conector da placa, captassem o RF e o levassem para
+  dentro dela. Isso não está provado: a antena não voltou exatamente ao lugar original. O teste que
+  separa os dois efeitos: antena fixa no lugar de agora e adaptador religado; se as falhas voltarem
+  fortes, o adaptador é o caminho.
+- Nova ferramenta: `lab/run-sem-serial.sh` (`ENTRY_LABEL=<rótulo>`). Troca o `default` do extlinux,
+  religa pela tomada, roda o teste por SSH e volta o `default` para `seguro`. Funcionou nas duas
+  rodadas.
