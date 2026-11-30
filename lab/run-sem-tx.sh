@@ -65,7 +65,7 @@ vigiado "$SER" timeout "$TO" ssh ${SSH_OPTS:-} -o ServerAliveInterval=10 -o Serv
 RC=$?
 touch "$PARAR"; wait $ESC 2>/dev/null
 [ -n "$MON" ] && { kill $MON 2>/dev/null; echo "    usbmon: $(wc -l < "$OUT/usbmon.txt") linhas"; }
-kill $IPF 2>/dev/null; pkill -P $IPF 2>/dev/null; [ -f "$OUT/iperf-vm.txt" ] && cat "$OUT/iperf-vm.txt" >> "$OUT/teste-$t.txt"
+pkill -P $IPF 2>/dev/null; kill $IPF 2>/dev/null; [ -f "$OUT/iperf-vm.txt" ] && cat "$OUT/iperf-vm.txt" >> "$OUT/teste-$t.txt"
 [ $RC -eq 99 ] && echo "RESULT placa_travou FAIL (vigia: sem serial e sem ping)" | tee -a "$OUT/teste-$t.txt"
 grep -E '^(RESULT|METRIC|ETAPA) ' "$OUT/teste-$t.txt" || echo "    (sem linhas RESULT; rc=$RC — ver serial.log)"
 grep -a -c -E 'Unable to handle|BUG: KASAN|Kernel panic' "$SER" | sed 's/^/    oops no serial.log: /'

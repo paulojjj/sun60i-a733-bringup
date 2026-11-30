@@ -48,7 +48,7 @@ IPF=$!
 vigiado "$SER" python3 "$LAB/console.py" exec --log "$SER" --timeout "$TO" -- \
     "(while sleep 20; do echo BATIMENTO \$(cut -d' ' -f1 /proc/uptime); done) & B=\$!; IPERF_SERVER=$IPERF_SERVER IPERF_SECONDS=$IPERF_SECONDS sh /root/a733-testes/$t.sh; kill \$B" > "$OUT/teste-$t.txt" 2>&1
 RC=$?
-kill $IPF 2>/dev/null; pkill -P $IPF 2>/dev/null; [ -f "$OUT/iperf-vm.txt" ] && cat "$OUT/iperf-vm.txt" >> "$OUT/teste-$t.txt"
+pkill -P $IPF 2>/dev/null; kill $IPF 2>/dev/null; [ -f "$OUT/iperf-vm.txt" ] && cat "$OUT/iperf-vm.txt" >> "$OUT/teste-$t.txt"
 [ $RC -eq 99 ] && echo "RESULT placa_travou FAIL (vigia: sem serial e sem ping)" | tee -a "$OUT/teste-$t.txt"
 grep -E '^(RESULT|METRIC|ETAPA) ' "$OUT/teste-$t.txt" || echo "    (sem linhas RESULT; rc=$RC — ver serial.log)"
 # apaga as credenciais da placa (se ela ainda responder)

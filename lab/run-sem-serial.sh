@@ -61,7 +61,7 @@ vigiado "$LOG" timeout "$TO" ssh ${SSH_OPTS:-} -o ServerAliveInterval=10 -o Serv
     "(while sleep 20; do echo BATIMENTO \$(cut -d' ' -f1 /proc/uptime); done) & B=\$!; IPERF_SERVER=$IPERF_SERVER IPERF_SECONDS=$IPERF_SECONDS sh /root/a733-testes/$t.sh 2>&1; kill \$B" \
     >> "$LOG" 2>&1
 RC=$?
-kill $IPF 2>/dev/null; pkill -P $IPF 2>/dev/null; [ -f "$OUT/iperf-vm.txt" ] && cat "$OUT/iperf-vm.txt" >> "$LOG"
+pkill -P $IPF 2>/dev/null; kill $IPF 2>/dev/null; [ -f "$OUT/iperf-vm.txt" ] && cat "$OUT/iperf-vm.txt" >> "$LOG"
 [ $RC -eq 99 ] && echo "RESULT placa_travou FAIL (vigia: sem saída e sem ping)" | tee -a "$LOG"
 grep -a -E '^(RESULT|METRIC|ETAPA) ' "$LOG" || echo "    (sem linhas RESULT; rc=$RC)"
 grep -a -c -E 'Unable to handle|BUG: KASAN|Kernel panic|list_.*corruption' "$LOG" | sed 's/^/    oops na saída: /'
