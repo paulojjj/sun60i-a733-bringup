@@ -1,15 +1,17 @@
-# 0010 — Portar o suporte ao sensor de temperatura (THS) do A733
+# 0010 — Port the A733 temperature sensor (THS) support
 
-- **Data:** 30/11/2026
-- **Quem decidiu:** humano (gate "começar a portar um driver do BSP", regra 2 do CLAUDE.md):
-  "vamos portar: é importante".
-- **Contexto:** achado 0009. O `sun8i_thermal` do mainline não tem A523 nem A733. Sem leitura de
-  temperatura não há zonas térmicas nem, depois, a ventoinha (PL9, `pwm-fan` no BSP).
+- **Date:** 2026-11-30
+- **Decided by:** the human (gate "start porting a driver from the BSP", rule 2 of CLAUDE.md):
+  "let's port it: it's important".
+- **Context:** finding 0009. Mainline `sun8i_thermal` supports neither the A523 nor the A733.
+  Without a temperature readout there are no thermal zones and, later, no fan control (PL9,
+  `pwm-fan` in the BSP).
 
-## O que foi decidido
+## Decision
 
-- Não portar o `sunxi_thermal.c` do BSP inteiro. Fazer o A733 como variante do `sun8i_thermal`
-  **sobre a série upstream do A523** (Mikhail Kalashnikov, v6,
-  https://patch.msgid.link/20260913145527.18148-1-iuncuim@gmail.com). Os valores (fórmula, offsets
-  do efuse, sensores) vêm do BSP, com a fonte citada. Issue #25.
-- O envio continua sendo gate humano. A revisão humana fica para o fim do DTS (plano 0001, Fase 6).
+- Do not port the BSP `sunxi_thermal.c` wholesale. Add the A733 as a `sun8i_thermal` variant **on
+  top of the upstream A523 series** (Mikhail Kalashnikov, v6,
+  https://patch.msgid.link/20260913145527.18148-1-iuncuim@gmail.com). Values (conversion formula,
+  eFuse offsets, sensors) come from the BSP, with the source cited. Issue #25.
+- Sending upstream remains a human gate. The human review happens at the end of the DTS work
+  (plan 0001, phase 6).
