@@ -1,0 +1,10 @@
+456:          0          0          0          0          0          0          0          0  wakeupgen 152 Level     pcie-sii
+457:          0          0          0          0          0          0          0          0  wakeupgen 153 Level     pcie-msi
+458:          0          0          0          0          0          0          0          0  wakeupgen 136 Level     pcie-dma-w0
+459:          0          0          0          0          0          0          0          0  wakeupgen 137 Level     pcie-dma-w1
+460:          0          0          0          0          0          0          0          0  wakeupgen 138 Level     pcie-dma-w2
+461:          0          0          0          0          0          0          0          0  wakeupgen 139 Level     pcie-dma-w3
+462:          0          0          0          0          0          0          0          0  wakeupgen 140 Level     pcie-dma-r0
+463:          0          0          0          0          0          0          0          0  wakeupgen 141 Level     pcie-dma-r1
+464:          0          0          0          0          0          0          0          0  wakeupgen 142 Level     pcie-dma-r2
+465:          0          0          0          0          0          0          0          0  wakeupgen 143 Level     pcie-dma-r3

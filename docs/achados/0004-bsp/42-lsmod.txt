@@ -1,0 +1,47 @@
+Module                  Size  Used by
+vfat                   20480  1
+fat                    77824  1 vfat
+zstd                   16384  8
+zstd_compress         167936  1 zstd
+zram                   24576  2
+zsmalloc               32768  1 zram
+maxio                  16384  1
+sunxi_stmmac           36864  0
+stmmac_platform        20480  1 sunxi_stmmac
+stmmac                212992  3 stmmac_platform,sunxi_stmmac
+snd_soc_ac101          61440  1
+snd_soc_sunxi_codec_hdmi    16384  1
+snd_soc_sunxi_machine    45056  0
+snd_soc_sunxi_i2s      61440  4
+pcs_xpcs               20480  1 stmmac
+snd_soc_sunxi_pcm      24576  1 snd_soc_sunxi_i2s
+phylink                36864  1 stmmac
+snd_soc_sunxi_common   102400  5 snd_soc_sunxi_codec_hdmi,snd_soc_ac101,snd_soc_sunxi_pcm,snd_soc_sunxi_i2s,snd_soc_sunxi_machine
+of_mdio                16384  2 stmmac_platform,stmmac
+snd_soc_aw87x_pa       94208  1 snd_soc_sunxi_common
+deinterlace            90112  0
+fixed_phy              16384  1 of_mdio
+fwnode_mdio            16384  1 of_mdio
+snd_soc_core          208896  7 snd_soc_sunxi_codec_hdmi,snd_soc_ac101,snd_soc_sunxi_pcm,snd_soc_sunxi_common,snd_soc_sunxi_i2s,snd_soc_sunxi_machine,snd_soc_aw87x_pa
+pvrsrvkm             1306624  0
+vipcore               249856  0
+libphy                143360  8 maxio,fwnode_mdio,of_mdio,stmmac,fixed_phy,sunxi_stmmac,phylink,pcs_xpcs
+at24                   20480  0
+snd_pcm_dmaengine      16384  2 snd_soc_sunxi_pcm,snd_soc_core
+snd_pcm               126976  3 snd_soc_sunxi_pcm,snd_soc_core,snd_pcm_dmaengine
+spi_sunxi_ng           69632  0
+snd_timer              36864  1 snd_pcm
+sunxi_ve               49152  0
+snd                    90112  5 snd_timer,snd_soc_core,snd_soc_sunxi_common,snd_pcm,snd_soc_sunxi_i2s
+soundcore              16384  1 snd
+sunxi_usbc             32768  0
+pwm_fan                16384  0
+ledtrig_netdev         16384  0
+ledtrig_pattern        16384  0
+ledtrig_heartbeat      16384  0
+ledtrig_default_on     16384  0
+fuse                  122880  1
+ip_tables              28672  0
+x_tables               40960  1 ip_tables
+autofs4                36864  4
+rtc_hym8563            16384  1

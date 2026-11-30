@@ -1,0 +1,38 @@
+[    0.174816] PCI: CLS 0 bytes, default 64
+[    0.222961] ehci-pci: EHCI PCI platform driver
+[    0.223077] ohci-pci: OHCI PCI platform driver
+[    0.434310] sunxi-cadence-combophy 6c00000.serdes: Sub System Version v2.0.0
+[    0.435541] sunxi-cadence-combophy 6c00000.serdes: combophy0 set power ON
+[    0.605337] cpu cpu0: _opp_add: OPP not supported by regulators (1296000000)
+[    0.605441] cpu cpu0: _opp_add: OPP not supported by regulators (1416000000)
+[    0.615254] cpu cpu0: _opp_add: OPP not supported by regulators (1586000000)
+[    0.625225] cpu cpu6: _opp_add: OPP not supported by regulators (1296000000)
+[    0.625520] cpu cpu6: _opp_add: OPP not supported by regulators (1896000000)
+[    0.635124] cpu cpu6: _opp_add: OPP not supported by regulators (1586000000)
+[    0.635432] cpu cpu6: _opp_add: OPP not supported by regulators (1976000000)
+[    0.748710] sunxi-pcie 6000000.pcie: host bridge /soc@3000000/pcie@6000000 ranges:
+[    0.748732] sunxi-pcie 6000000.pcie:      err 0x0020000000..0x0020ffffff -> 0x0020000000
+[    0.748738] sunxi-pcie 6000000.pcie:       IO 0x0021000000..0x0021ffffff -> 0x0021000000
+[    0.748745] sunxi-pcie 6000000.pcie:      MEM 0x0022000000..0x0027ffffff -> 0x0022000000
+[    2.879454] sunxi:pcie-rc-6000000.pcie:[ERR]: Speed change timeout
+[    2.887186] sunxi:pcie-rc-6000000.pcie:[INFO]: PCIe speed of Gen1
+[    2.887360] sunxi-pcie 6000000.pcie: PCI host bridge to bus 0000:00
+[    2.887372] pci_bus 0000:00: root bus resource [bus 00-ff]
+[    2.887383] pci_bus 0000:00: root bus resource [??? 0x20000000-0x20ffffff flags 0x0]
+[    2.887394] pci_bus 0000:00: root bus resource [io  0x0000-0xffffff] (bus address [0x21000000-0x21ffffff])
+[    2.887403] pci_bus 0000:00: root bus resource [mem 0x22000000-0x27ffffff]
+[    2.887441] pci 0000:00:00.0: [1f6d:abcd] type 01 class 0x060400
+[    2.887460] pci 0000:00:00.0: reg 0x10: [mem 0x00000000-0x000fffff]
+[    2.887475] pci 0000:00:00.0: reg 0x38: [mem 0x22100000-0x2210ffff pref]
+[    2.887549] pci 0000:00:00.0: supports D1
+[    2.887556] pci 0000:00:00.0: PME# supported from D0 D1 D3hot
+[    2.898702] pci 0000:00:00.0: BAR 0: assigned [mem 0x22000000-0x220fffff]
+[    2.898713] pci 0000:00:00.0: BAR 6: assigned [mem 0x22100000-0x2210ffff pref]
+[    2.898717] pci 0000:00:00.0: PCI bridge to [bus 01-ff]
+[    2.898746] sunxi:pcie-6000000.pcie:[INFO]: driver version: 1.2.1
+[    5.174717] npu[120][120] clock_rate: 26000000
+[    5.192514] pvrsrvkm 1800000.gpu: warning: default clk_rate is NOT set in DTS, set it to default:600000000
+[    5.192520] pvrsrvkm 1800000.gpu: sunxi_parse_dts clk_rate:600000000
+[    5.195827] pvrsrvkm 1800000.gpu: sunxi_set_device_clk_rate:600000000
+[   24.094803] sunxi:sunxi_pd_test-soc@3000000:pd_pcie_test@0:[WARN]: runtime_suspend disable clock
+[  981.391278] pci 0000:00:00.0: VPD access failed.  This is likely a firmware bug on this device.  Contact the card vendor for a firmware update
