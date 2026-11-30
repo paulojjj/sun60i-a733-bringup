@@ -7,6 +7,7 @@
 set -uo pipefail
 LAB=$(cd "$(dirname "$0")" && pwd)
 source "$LAB/lab.conf"
+source "$LAB/vigia.sh"
 t=${1:?uso: run-seguro.sh <teste> [timeout_s]}; TO=${2:-1200}
 [ -f "$LAB/testes/$t.sh" ] || { echo "ERRO: falta lab/testes/$t.sh"; exit 1; }
 OUT="$LAB/../logs/$(date +%Y%m%d-%H%M%S)-seguro-$t"; mkdir -p "$OUT"; SER="$OUT/serial.log"
@@ -29,9 +30,10 @@ CONF="$HOME/.config/a733-lab/$t.conf"
 [ -f "$CONF" ] && scp ${SSH_OPTS:-} "$CONF" "$T:/root/a733-testes/$t.conf"
 CON exec --log "$SER" --timeout 60 -- uname -a > "$OUT/uname.txt" 2>&1 || true
 echo "==> teste $t (até ${TO}s)"
-CON exec --log "$SER" --timeout "$TO" -- \
+vigiado "$SER" python3 "$LAB/console.py" exec --log "$SER" --timeout "$TO" -- \
     "IPERF_SERVER=$IPERF_SERVER IPERF_SECONDS=$IPERF_SECONDS sh /root/a733-testes/$t.sh" > "$OUT/teste-$t.txt" 2>&1
 RC=$?
+[ $RC -eq 99 ] && echo "RESULT placa_travou FAIL (vigia: sem serial e sem ping)" | tee -a "$OUT/teste-$t.txt"
 grep -E '^(RESULT|METRIC|ETAPA) ' "$OUT/teste-$t.txt" || echo "    (sem linhas RESULT; rc=$RC — ver serial.log)"
 # apaga as credenciais da placa (se ela ainda responder)
 # shellcheck disable=SC2086
