@@ -230,11 +230,46 @@ rodada 2) e um segundo dispositivo USB 3 (pendrive PNY `154b:00ed`) na porta de 
 - **THS (sensor de temperatura):** o `sun8i_thermal` do mainline não tem A523 nem A733: seria
   portar driver do BSP → gate humano.
 
+## Tabela de rastreabilidade (30/11/2026)
+
+Bloco por bloco: o que o BSP faz, o que o esquema V1.10 mostra e onde o mainline está. "Base B" =
+DTS do PR #17. Fontes: `dados-0009/BSP.dts`, `dados-0009/mainline.dts`, esquema
+(`~/a733-downloads/esquema/`, link em `docs/fontes.md`).
+
+| bloco | BSP | esquema (pág.) | mainline | estado | evidência / próximo passo |
+|---|---|---|---|---|---|
+| Trilhas do AXP318W (37) | tensões do BSP | pág. 4 | mesmas tensões; eldo1 1,075 V (decisão 0004) | ok | item 1 acima |
+| aldo5/bldo4 (codec) | ligadas | pág. 12 (AC101) | desligadas | fora do escopo | sem driver do AC101 |
+| SWOUT1/SWOUT2 | `dc1sw1/2` | pág. 4 | `swout1/2` | ok | só o nome muda |
+| UART0 PB9/PB10 | ok | pág. 7 e 16 (40 pinos) | ok | ok | console do lab |
+| SD (SMHC0, PF0–PF5) | ok | pág. 15 | ok | ok | raiz do teste |
+| eMMC/UFS (SMHC2) | okay | pág. 9, soquete | disabled | não se aplica | humano confirmou: sem módulo |
+| SPI0 + W25Q64JW | okay | pág. 9 | sem nó | adiado | gravar/ler flash = gate |
+| Ethernet gmac0 + PHY Maxio (reset PH16) | rgmii, tx 12/rx 10 | pág. 18 | `rgmii-id`, TX 2160 ps | ok (M2 aberto) | achado 0007; faltam 24 h e 20/20 boots |
+| EEPROM WP (PC7) | regulador fixo ligado | pág. 19, Q10 inverte | `wp-gpios` ativo baixo | ok (mainline certo) | item 3 acima |
+| LEDs PJ26/PJ27 | ok | pág. 19 | ok | ok | — |
+| Botões | — | pág. 19: POWKEY (PMIC), UBOOT/FEL, RESET | PEK do AXP318W | ok | não há botões no LRADC |
+| LRADC0 / GPADC3–6 | okay | pág. 6: divisores BOOT-SEL, BOARD-ID, DDR-PARA | sem nó | não se aplica | só o boot ROM lê; nada a fazer |
+| USB xHCI/DWC3 + combophy | ok | pág. 14 | só no LAB (`wifi-k`) | hacks LAB | achado 0008; virar patch depois da série do Alastair |
+| VBUS PL2 / PM5 | reguladores fixos | pág. 14, U2/U5 SGM2576 | sem nó | **patch pronto** (VBUS) | `patches-lab/usb-vbus/`; revisão humana |
+| EHCI/OHCI 0 e 1 | okay | pág. 14/15 | disabled | **patch pronto** (no VBUS) | 4 portas testadas |
+| Wi-Fi PM0/PM1 | always-on | pág. 13 | só no LAB | DTS LAB | gate aprovado; entra com o USB |
+| Watchdog `2050000` | okay | — | sem nó | **patch pronto** | `patches-lab/watchdog/`; reset ~9–10 s |
+| THS `2522000` | okay | — | sem driver | gate | portar driver = gate humano |
+| Ventoinha (pwm-fan) | `s_pwm0_7` em PL9 | pág. 19, Q1 AO3416A | sem driver de PWM do A523/A733 | bloqueado | depende de driver de PWM e do THS |
+| PCIe + PERST PE13 / WAKE PE12 / POWER-EN PE11 | PERST/WAKE | pág. 16, J3 | nó sem GPIO | M3 | sem adaptador NVMe |
+| R-TWI2 PL4/PL5 | okay | pág. 12 (AC101) | disabled | fora do escopo | áudio |
+| Áudio, GPU, VE, NPU, vídeo, IR | okay | — | sem nó | fora do escopo | SPEC: sem interface gráfica |
+
+Conclusão: para "Debian sem interface gráfica", o que falta e cabe sem driver novo já tem patch
+(VBUS+EHCI/OHCI, watchdog). O resto depende de driver novo (THS, PWM), da série USB 3 de outro
+autor ou do M3 (PCIe).
+
 ## Próximos passos
 
 1. Preparar o patch upstream do VBUS (depende da série USB 2.0 do Alastair D'Silva, ainda não
    aplicada no mainline).
-2. Montar a tabela de rastreabilidade linha a linha (nó/propriedade × BSP × esquema × datasheet).
+2. ~~Tabela de rastreabilidade~~ feita (acima).
 3. Candidatos a patch (cada um com teste no lab): EHCI/OHCI + VBUS, watchdog, THS.
 
 ## Limitações
