@@ -197,6 +197,17 @@ do SSD era mau contato.
 Sem o fragmento, a USB-A de cima e o J4 não têm 5 V e a parte USB 2.0 da porta de baixo não
 funciona (EHCI1 desligado).
 
+Rodada 5 (`logs/20261130-190644-semtx-usb-vbus`): SSD reencaixado na **porta 2 do J4** (a mesma da
+rodada 2) e um segundo dispositivo USB 3 (pendrive PNY `154b:00ed`) na porta de baixo.
+- Pendrive PNY: SuperSpeed 5000M, **88,3 MB/s** → o USB 3 da porta de baixo funciona com outro
+  dispositivo.
+- SSD na porta 2 do J4: **não aparece de novo**, sem nenhuma mensagem do hub. Essa porta funciona
+  com o pendrive USB 2.0 (rodada 3), e o SSD falhou nela também no BSP (rodada 2). Então o
+  problema é **o SSD numa porta USB 2.0 atrás do hub**, não o DT nem mau contato. Hipóteses não
+  testadas: corrente de partida do SSD acima do que essa chave/hub tolera, ou a ponte USB do SSD
+  não funcionando em USB 2.0. Separar isso exige medir a corrente ou testar o SSD em outra porta
+  USB 2.0 (fora do escopo do DT).
+
 ## Próximos passos
 
 1. Preparar o patch upstream do VBUS (depende da série USB 2.0 do Alastair D'Silva, ainda não
