@@ -1,0 +1,6 @@
+# 29/11/2026 22h21 — worktree ../wt/work-b/linux @ 50c7f6258 (patches 0001-0006), dtschema 2026.9 (venv ~/venv-dt)
+# rm build/.../sun60i-a733-cubie-a7a.dtb; PATH=~/venv-dt/bin:$PATH make O=../build ARCH=arm64 CROSS_COMPILE=aarch64-none-elf- CHECK_DTBS=y allwinner/sun60i-a733-cubie-a7a.dtb
+# rc=0; DTB idêntico (cmp) a out/dtbs/ testado na placa
+make[1]: Entering directory '/home/paulo/IA/cubie-a7a/wt/work-b/build'
+  DTC [C] arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dtb
+make[1]: Leaving directory '/home/paulo/IA/cubie-a7a/wt/work-b/build'

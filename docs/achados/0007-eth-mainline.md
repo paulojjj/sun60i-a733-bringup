@@ -33,7 +33,7 @@ Conclusão: nesta placa o PHY não depende do clock da SoC. O patch foi descarta
 
 - ~~RX entre 843 e 872 Mbit/s~~ — **resolvido sem mudar nada no kernel** (ver a seção abaixo).
 - O `checkpatch` aponta `ethernet-phy-id7b74.4412` como não documentado. É um falso positivo conhecido: o padrão está em
-  `ethernet-phy.yaml`. Confirmar com `make dtbs_check`.
+  `ethernet-phy.yaml`. **Confirmado:** `make CHECK_DTBS=y` do DTB da A7A não dá nenhum aviso `[13-dtbs-check]`.
 - Bug do lab corrigido no caminho: o `eth.sh` lia `bits_per_second` com `-F': '`, mas o iperf3 3.9 usa TAB, e por isso
   sempre dava 0. Os números de "iperf 0" em logs anteriores devem ser ignorados.
 
