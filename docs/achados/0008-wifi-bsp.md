@@ -257,3 +257,11 @@ revisão da série. Enviar e-mail é gate.
   - `wifi_chip_en` em PM1.
 
   O DTS mainline da A7A não tem nenhum dos dois. Adicioná-los é regulador no DT: gate humano.
+
+### Confirmação dos pinos de energia do Wi-Fi (30/11/2026, 05:55, só leitura)
+`lab/testes/gpio-wifi.sh` (`/sys/kernel/debug/gpio`, pinmux e reguladores) nos dois kernels:
+- **BSP:** `gpio-384 (PM0) wifi_power_en out hi` e `gpio-385 (PM1) wifi_chip_en out hi`, ambos 3300 mV,
+  sem outro dono. Também estão em saída alta `PL2 usb0-vbus` e `PM5 usb1-vbus`.
+  Evidência: `0008-wifi-bsp/gpio-wifi-5.15.1.txt`.
+- **Mainline:** nenhum desses pinos é requisitado, então ficam no estado de reset. Nenhum nó do DT
+  usa PM0/PM1. Evidência: `0008-wifi-bsp/gpio-wifi-7.4.0.txt`.

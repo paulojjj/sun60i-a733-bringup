@@ -49,6 +49,9 @@ echo "== SYS_CFG 0x3000000-0x3000100 e 0x3000300-0x3000320 (res_base do u2phy no
 faixa $((0x03000000)) $((0x03000100))
 faixa $((0x03000300)) $((0x03000320))
 
+echo "== R-PIO 0x7025080-0x7025180: banco PL (+0x80) e PM (+0x100); mux em +0x0 (4 bits/pino: 0=entrada 1=saída), dados em +0x10, pull em +0x30"
+faixa $((0x07025080)) $((0x07025180))
+
 case "$K" in
 *a733bringup*)
 	echo "== mainline: DWC3/u2phy não lidos (bloco sem clock após a falha)";;
