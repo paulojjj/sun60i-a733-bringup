@@ -391,3 +391,27 @@ O udev carrega o driver sozinho no boot. As entradas `teste-mem3g`, `teste-mem1g
 - **Testes que dependem de acesso físico:** outra fonte de alimentação; medir 5 V e 3,3 V
   (dcdc1) durante o scan; um adaptador Wi-Fi USB de outro fabricante na porta de cima (`CON1`,
   mesmo hub) para ver se a corrupção acompanha o aic8800 ou o caminho USB.
+
+## usbmon durante a falha (30/11/2026, 11:44; `logs/20261130-114430-semtx-wifi-bsp`)
+
+`ENTRY=2 USBMON=1 lab/run-sem-tx.sh wifi-bsp` (mainline 8 GB; a captura do barramento 1 vai por
+SSH para `usbmon.txt` na VM, 2663 linhas, e sobreviveu ao panic). O KASAN acusou
+`slab-use-after-free in __mutex_lock` e houve vários "Unable to handle", logo depois do `fdrv`.
+
+- **Dispositivo 8d81 (o do driver):** 0 transferências com erro. Mensagens (EP2 IN, URB de
+  2048 bytes): todas com status 0, maior recebida = **556 bytes**. Dados (EP1 IN, 20 URBs de
+  20480): **nenhuma completou** até a falha, então não havia tráfego de dados.
+- Os únicos erros são 20 × `-71` (EPROTO) no EP2 IN do dispositivo 8d80, na desconexão para
+  reenumerar como 8d81. Isso é esperado.
+- **Conclusão:** o USB entregou só mensagens pequenas e corretas. Não há estouro de buffer por DMA
+  nem erro de transferência. A corrupção vem do **software** que processa essas mensagens (driver
+  `aic8800_fdrv`), num padrão que o KASAN não pega: escrita por ponteiro velho num objeto já
+  **liberado e realocado** para outro dono (o KASAN só vê enquanto o objeto está na quarentena).
+  As vítimas variam a cada rodada (stack depot, `task_struct`, folio, `cfg80211_bss`, mutex).
+- Bug lateral achado no `aic_load_fw` (`aicwf_txq_prealloc.c`): `aicwf_prealloc_txq_free()` não
+  zera `prealloced`, então um segundo carregamento do `fdrv` recebe `NULL`. Não é a causa aqui.
+- Próximo: auditar o caminho de mensagens do `fdrv` (`usb_msg_busrx_thread` →
+  `aicwf_process_msg_rxframes` → `rwnx_rx_handle_msg` → `cmd_mgr_msgind`), sobretudo quem libera
+  skb e `rwnx_cmd`, e testar com a quarentena do KASAN maior (`kasan.quarantine_size`? não existe
+  no GENERIC; alternativa: `slub_debug=FZP` com poison, que pega escrita em objeto livre na
+  realocação).

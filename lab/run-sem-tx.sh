@@ -3,7 +3,9 @@
 # por SSH. O RX continua gravando o serial.log (oops). Serve para separar o efeito do TX do
 # adaptador em 3,3 V no trilho do Wi-Fi (issue #21) sem acesso físico. O GND continua ligado.
 # A entrada é escolhida pela serial no U-Boot (TX normal); o break só começa com o Linux no ar.
-# Uso: ENTRY=n run-sem-tx.sh <teste> [timeout_s]   → logs/<data>-semtx-<teste>/
+# Uso: ENTRY=n [USBMON=bus] run-sem-tx.sh <teste> [timeout_s]   → logs/<data>-semtx-<teste>/
+# USBMON=1: grava na VM (usbmon.txt) o tráfego do barramento USB 1 (hub e Wi-Fi) durante o teste,
+# por SSH, para sobreviver a um panic.
 set -uo pipefail
 LAB=$(cd "$(dirname "$0")" && pwd)
 source "$LAB/lab.conf"
@@ -40,6 +42,11 @@ for i in $(seq 1 30); do SSHB -o ConnectTimeout=5 "$TH" true 2>/dev/null && brea
 # break no console serial: sem SysRq (break + tecla dispararia um comando)
 SSHB "$TH" "echo 0 > /proc/sys/kernel/sysrq; uname -r" > "$OUT/uname.txt" 2>&1 \
     || { echo "FALHA: sem SSH em $H"; volta_seguro; exit 3; }
+MON=""
+if [ -n "${USBMON:-}" ]; then
+    SSHB "$TH" "modprobe usbmon; mountpoint -q /sys/kernel/debug || mount -t debugfs none /sys/kernel/debug" 2>&1 | tail -2
+    SSHB "$TH" "cat /sys/kernel/debug/usb/usbmon/${USBMON}u" > "$OUT/usbmon.txt" 2>&1 & MON=$!
+fi
 PARAR="$OUT/.parar"
 CON escuta --log "$SER" --timeout $((TO + 60)) --parar "$PARAR" & ESC=$!
 sleep 2
@@ -57,6 +64,7 @@ vigiado "$SER" timeout "$TO" ssh ${SSH_OPTS:-} -o ServerAliveInterval=10 -o Serv
     > "$OUT/teste-$t.txt" 2>&1
 RC=$?
 touch "$PARAR"; wait $ESC 2>/dev/null
+[ -n "$MON" ] && { kill $MON 2>/dev/null; echo "    usbmon: $(wc -l < "$OUT/usbmon.txt") linhas"; }
 kill $IPF 2>/dev/null; pkill -P $IPF 2>/dev/null; [ -f "$OUT/iperf-vm.txt" ] && cat "$OUT/iperf-vm.txt" >> "$OUT/teste-$t.txt"
 [ $RC -eq 99 ] && echo "RESULT placa_travou FAIL (vigia: sem serial e sem ping)" | tee -a "$OUT/teste-$t.txt"
 grep -E '^(RESULT|METRIC|ETAPA) ' "$OUT/teste-$t.txt" || echo "    (sem linhas RESULT; rc=$RC — ver serial.log)"
