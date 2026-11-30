@@ -172,6 +172,14 @@ numa das portas do **J4**.
   adaptador presente (commit f59afbb em `t/21-wifi-bsp`); usar `run-sem-tx.sh` (`teste-usbvbus` =
   entrada 10).
 
+Rodada 3 (`ENTRY=10 lab/run-sem-tx.sh usb-vbus 300`, `logs/20261130-184821-semtx-usb-vbus`):
+pendrive na **mesma porta do J4** onde o SSD falhou e SSD de volta na porta de baixo.
+- Pendrive no J4 → porta 2 do hub, 480M, **28,8 MB/s** → **essa porta do J4 funciona**; a falha da
+  rodada 2 era do SSD.
+- O SSD na porta de baixo **também não apareceu** (na rodada 1, com o mesmo DTB, apareceu em
+  SuperSpeed): nenhuma mensagem, nem tentativa em USB 2.0 pelo EHCI1. Junto com a falha no J4 nos
+  dois kernels, aponta para o **SSD/cabo** (alimentação ou encaixe), não para o DT.
+
 ## Próximos passos
 
 1. Testar um dispositivo USB 2.0 na porta de baixo (EHCI1) e preparar o patch upstream do VBUS
