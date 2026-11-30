@@ -2,6 +2,8 @@
 # vigiado <serial.log> <comando...>: roda o comando (normalmente `console.py exec`) e o aborta se
 # a placa travar. Travada = serial sem bytes novos há VIGIA_SILENCIO s E sem resposta a ping em
 # VIGIA_PINGS tentativas seguidas. Silêncio com ping ok (sleep, iperf) não conta.
+# Os runners põem um BATIMENTO na serial a cada 20 s durante o teste: um teste que mexe na rota
+# para a VM (ping falha) mas segue vivo não é dado como travado (falso positivo de 30/11, achado 0008).
 # Retorno: o do comando, ou 99 se abortou por travamento (escreve "TRAVOU" no serial.log).
 VIGIA_SILENCIO=${VIGIA_SILENCIO:-60}
 VIGIA_PINGS=${VIGIA_PINGS:-3}

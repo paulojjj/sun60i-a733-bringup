@@ -62,3 +62,41 @@ cada corte, e o `prep-wifi-entry.sh` também faz `sync` no fim.
 - O fórum do Armbian (tópico da Cubie A7A) bloqueia acesso automático (HTTP 403) e não foi lido.
 - **Próximo teste:** instalar a versão `5.0+git20260123-11` (script `lab/instala-aic8800.sh`) e
   repetir o `wifi-bsp`. Como ela já compila no 7.4, também serve de ponto de partida para o mainline.
+
+## Driver 5.0+git20260123-11 (30/11/2026, 00:05–00:22)
+
+Instalado com `lab/instala-aic8800.sh` (DKMS na placa; `srcversion` AAA9AA416FE052C8DC1FFA7, antes
+CB3B06D69242056CD68DC72). Quatro rodadas de `ENTRY=3 lab/run-seguro.sh wifi-bsp`:
+
+| Rodada (log) | NetworkManager | Até onde foi | Fim |
+|---|---|---|---|
+| 000547 | ligado | wlan0, scan (24 redes), conexão em 5,7 GHz HE 80 MHz (rx 360 / tx 144 Mbit/s, −57 dBm), **download 94 Mbit/s** | parada durante o iperf; o vigia acusou travamento, mas a rota para a VM pela wlan0 quebrava o ping (pode ter sido falso positivo) |
+| 001059 | ligado | wlan0, scan | conexão FAIL: corrida com o perfil salvo do NM (corrigido); **sem travar** |
+| 001403 | ligado | `phy0` registrado | **congelou ~1 s depois do insmod**, sem oops (batimento parado) |
+| 001743 | **parado** | wlan0, scan, início da conexão (wpa_supplicant) | **oops + panic aos 76 s** (`0008-wifi-bsp/oops-v5-sem-nm.txt`) |
+
+O driver novo **funciona** quando não trava, mas o travamento continua, de forma intermitente. Parar
+o NetworkManager não resolve.
+
+### O oops (rodada 001743)
+
+- CPU 3 em idle, IPI de broadcast do timer: `ipi_handler → tick_receive_broadcast →` chamada para
+  `pc = 0xfffa800008105f00`, "address between user and kernel address ranges", IABT.
+- O endereço válido seria `0xffff800008105f00` (uma função do kernel). Diferença: o byte 6 passou de
+  `ff` para `fa`, ou seja, **dois bits zerados** (bits 48 e 50) num ponteiro de função
+  (`clock_event_device->event_handler`). É corrupção de memória, longe do driver, como as panics do
+  M0 (achado 0003) no caminho do mmc.
+- Hipóteses ainda abertas: (a) o driver escreve fora do que é dele (por exemplo limpa bits de flag
+  num endereço já liberado); (b) instabilidade elétrica quando o rádio opera. O padrão "bits
+  zerados" é compatível com (a), mas isso não prova nada.
+- O kernel BSP tem `CONFIG_KASAN_HW_TAGS=y`, que precisa de MTE, e os Cortex-A76/A55 do A733 não
+  têm MTE. Não há KFENCE nem SLUB_DEBUG. Ele **não serve** para achar quem corrompe. Um kernel
+  mainline compilado por nós com `KASAN_GENERIC` serviria, depois do USB (série do Alastair) e do
+  driver 5.0, que já compila no 7.4.
+
+### Ferramentas novas
+- Batimento na serial a cada 20 s durante os testes (`run.sh`, `run-seguro.sh`). O vigia só acusa
+  travamento se nem o batimento aparecer.
+- `wifi-bsp.sh`: `WIFI_SEM_NM=1` (para o NetworkManager), `WIFI_PARAMS` (parâmetros do fdrv),
+  `WIFI_MODO=ocioso` (driver carregado, rádio parado). Remove o perfil salvo do NM no início e no
+  fim, para não deixar a senha na placa.

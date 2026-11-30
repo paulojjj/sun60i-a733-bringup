@@ -5,7 +5,7 @@
 # Credenciais: /root/a733-testes/wifi-bsp.conf (WIFI_SSID, WIFI_PSK), copiado e apagado pelo
 # run-seguro.sh. A senha nunca é impressa.
 D=/root/a733-testes; S=${IPERF_SERVER:-}; T=${IPERF_SECONDS:-30}; SOAK=${WIFI_SOAK:-300}
-[ -f $D/wifi-bsp.conf ] && . $D/wifi-bsp.conf
+[ -f $D/wifi-bsp.conf ] && . $D/wifi-bsp.conf; SOAK=${WIFI_SOAK:-$SOAK}
 N=$(dmesg | wc -l)
 novo() {  # dmesg desde a última chamada; marca oops
     dmesg | tail -n +$((N + 1)) > /tmp/dm.$$; N=$(dmesg | wc -l)
@@ -25,7 +25,17 @@ ls /lib/firmware | grep -i aic || echo "(sem firmware aic em /lib/firmware)"
 systemctl cat rsetup-aic8800-reset@.service 2>/dev/null | grep -v '^#' | head -20
 FW=$(echo "$KO" | grep aic_load_fw); FD=$(echo "$KO" | grep aic8800_fdrv)
 [ -n "$FW" ] && [ -n "$FD" ] || { echo "RESULT modulos_presentes FAIL"; exit 0; }
+# sem perfil salvo de rodadas anteriores: o NetworkManager se conectaria sozinho (corrida) e a senha
+# ficaria gravada na placa
+limpa_perfil() { command -v nmcli >/dev/null && nmcli -t -f NAME con show 2>/dev/null | grep -qx "${WIFI_SSID:-@@}" && nmcli con delete id "$WIFI_SSID" >/dev/null 2>&1; }
+limpa_perfil
 novo inicial
+
+for b in wpa_supplicant dhclient udhcpc iw nmcli; do printf '%s=%s ' $b "$(command -v $b || echo -)"; done; echo
+if [ "${WIFI_SEM_NM:-0}" = 1 ]; then  # isola o userspace: nada mexe na wlan0 além deste script
+    systemctl stop NetworkManager wpa_supplicant 2>&1; echo "NetworkManager parado: $(systemctl is-active NetworkManager)"
+fi
+WIFI_PARAMS=${WIFI_PARAMS:-}; echo "parâmetros do fdrv: ${WIFI_PARAMS:-(nenhum)}"
 
 etapa 1 cfg80211
 modprobe cfg80211; sleep 2; novo cfg80211 || exit 0
@@ -36,11 +46,18 @@ sleep 15; novo load_fw || exit 0
 lsusb | grep -i -E 'aic|a69c' ; echo "RESULT load_fw PASS"
 
 etapa 3 aic8800_fdrv_usb
-insmod "$FD"; rc=$?; echo "insmod rc=$rc"; [ $rc -eq 0 ] || { novo fdrv; echo "RESULT fdrv FAIL insmod"; exit 0; }
+insmod "$FD" $WIFI_PARAMS; rc=$?; echo "insmod rc=$rc"; [ $rc -eq 0 ] || { novo fdrv; echo "RESULT fdrv FAIL insmod"; exit 0; }
 sleep 15; novo fdrv || exit 0
 W=$(ls /sys/class/net | grep -E '^wl' | head -1)
 [ -n "$W" ] || { echo "RESULT wlan_iface FAIL"; ip -br link; exit 0; }
-echo "RESULT wlan_iface PASS $W"; ip link set "$W" up; sleep 3
+echo "RESULT wlan_iface PASS $W"
+if [ "${WIFI_MODO:-}" = ocioso ]; then  # driver carregado, rádio parado: isola software x operação do rádio
+    etapa 4 ocioso ${SOAK}s com "$W" DOWN
+    fim=$(( $(cut -d. -f1 /proc/uptime) + SOAK ))
+    while [ "$(cut -d. -f1 /proc/uptime)" -lt $fim ]; do sleep 30; novo ocioso || exit 0; done
+    echo "RESULT ocioso PASS ${SOAK}s"; ip -br link show "$W"; etapa 8 fim; exit 0
+fi
+ip link set "$W" up; sleep 3
 
 etapa 4 scan
 for i in 1 2 3; do iw dev "$W" scan > /tmp/scan.$$ 2>&1 && break; sleep 3; done
@@ -58,11 +75,13 @@ else
     wpa_supplicant -B -i "$W" -c /tmp/w.$$.conf; sleep 10; rm -f /tmp/w.$$.conf
     dhclient "$W" 2>/dev/null || udhcpc -i "$W" -n -q
 fi
-sleep 5; iw dev "$W" link; ip -br addr show "$W"
-IP=$(ip -4 -o addr show "$W" | awk '{print $4}' | cut -d/ -f1)
+for i in $(seq 1 40); do  # até 40 s pelo IP
+    IP=$(ip -4 -o addr show "$W" | awk '{print $4}' | cut -d/ -f1); [ -n "$IP" ] && break; sleep 1
+done
+iw dev "$W" link; ip -br addr show "$W"
 GW=$(ip route show dev "$W" | awk '/default/ {print $3; exit}')
 [ -n "$IP" ] && echo "RESULT conexao PASS ip=$IP gw=$GW" || { echo "RESULT conexao FAIL"; novo conexao; exit 0; }
-novo conexao || exit 0
+novo conexao || { limpa_perfil; exit 0; }
 
 etapa 6 vazão
 ping -c 5 -I "$W" "${GW:-1.1.1.1}" | tail -2
@@ -76,7 +95,7 @@ if [ -n "$S" ] && [ -n "$GW" ]; then
     done
     ip route del "$S/32" via "$GW" dev "$W" 2>/dev/null
 fi
-novo vazao || exit 0
+novo vazao || { limpa_perfil; exit 0; }
 
 etapa 7 estabilidade ${SOAK}s
 fim=$(( $(cut -d. -f1 /proc/uptime) + SOAK ))
@@ -87,4 +106,5 @@ done
 novo estabilidade && echo "RESULT estabilidade PASS ${SOAK}s"
 iw dev "$W" link | grep -E 'signal|bitrate'
 etapa 8 fim
+limpa_perfil
 exit 0

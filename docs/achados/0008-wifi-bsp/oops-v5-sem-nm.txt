@@ -1,0 +1,61 @@
+	freq: 5700
+	signal: -56.00 dBm
+	SSID: casa-adm
+BSS b4:b2:e9:47:82:9c(on wlan0)
+	freq: 5700
+	signal: -56.00 dBm
+	SSID: casa
+RESULT scan PASS
+ETAPA 5 conexão (72.45 s)
+Successfully initialized wpa_supplicant
+nl80211: kernel reports: Registration to specific type not supported
+BATIMENTO 73.40
+[   76.330418][    C3] Unable to handle kernel paging request at virtual address fffa800008105f00
+[   76.340134][    C3] Mem abort info:
+[   76.344053][    C3]   ESR = 0x0000000086000004
+[   76.349048][    C3]   EC = 0x21: IABT (current EL), IL = 32 bits
+[   76.355789][    C3]   SET = 0, FnV = 0
+[   76.359985][    C3]   EA = 0, S1PTW = 0
+[   76.364282][    C3]   FSC = 0x04: level 0 translation fault
+[   76.370525][    C3] [fffa800008105f00] address between user and kernel address ranges
+[   76.379304][    C3] Internal error: Oops: 0000000086000004 [#1] PREEMPT SMP
+[   76.387110][    C3] Modules linked in: aic8800_fdrv(O) aic_load_fw(O) sha256_generic cfg80211 vfat fat zstd zstd_compress zram zsmalloc maxio sunxi_stmmac snd_soc_ac101 stmmac_platform snd_soc_sunxi_machine snd_soc_sunxi_codec_hdmi stmmac snd_soc_sunxi_i2s deinterlace pcs_xpcs snd_soc_sunxi_pcm phylink snd_soc_sunxi_common of_mdio snd_soc_aw87x_pa snd_soc_core snd_pcm_dmaengine fixed_phy snd_pcm fwnode_mdio snd_timer pvrsrvkm(O) libphy snd spi_sunxi_ng sunxi_usbc vipcore soundcore at24 sunxi_ve pwm_fan ledtrig_netdev ledtrig_pattern ledtrig_heartbeat ledtrig_default_on fuse ip_tables x_tables autofs4 rtc_hym8563
+[   76.448028][    C3] CPU: 3 PID: 0 Comm: swapper/3 Tainted: G           O      5.15.147-10-a733 #10
+[   76.458078][    C3] Hardware name: sun60iw2 (DT)
+[   76.463246][    C3] pstate: 604000c5 (nZCv daIF +PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+[   76.471832][    C3] pc : 0xfffa800008105f00
+[   76.476527][    C3] lr : tick_receive_broadcast+0x2c/0x50
+[   76.482579][    C3] sp : ffff8000092b3f50
+[   76.487068][    C3] x29: ffff8000092b3f50 x28: ffff0000c01f0000 x27: 0000000000000002
+[   76.495850][    C3] x26: ffff0000c1a50880 x25: 00000011c5a588c9 x24: 00000011c43783f1
+[   76.504635][    C3] x23: 0000000000400005 x22: 0000000000000005 x21: ffff0000c0024e00
+[   76.513419][    C3] x20: ffff800009079570 x19: ffff0000c000da00 x18: 00000000fffffff8
+[   76.522200][    C3] x17: ffff8001f6008000 x16: ffff8000092b0000 x15: 0000000000000000
+[   76.530972][    C3] x14: ffff0000c01f0000 x13: ffff8001f6008000 x12: 0000000000000040
+[   76.539757][    C3] x11: ffff0000c04006f0 x10: ffff0000c04006f2 x9 : ffff0000c0004168
+[   76.548540][    C3] x8 : ffff0000c04004c8 x7 : 0000000000000000 x6 : ffff0000c04004e0
+[   76.557319][    C3] x5 : ffff8001f6008000 x4 : ffff8000092b3f70 x3 : ffff8001f6008000
+[   76.566100][    C3] x2 : 0000000000000004 x1 : fffa800008105f00 x0 : ffff0001fee8ef00
+[   76.574878][    C3] Call trace:
+[   76.578394][    C3]  0xfffa800008105f00
+[   76.582691][    C3]  ipi_handler+0x50/0xc0
+[   76.587281][    C3]  handle_percpu_devid_irq+0x84/0x140
+[   76.593140][    C3]  handle_domain_irq+0x60/0x90
+[   76.598313][    C3]  gic_handle_irq+0xec/0x160
+[   76.603294][    C3]  call_on_irq_stack+0x20/0x50
+[   76.608467][    C3]  do_interrupt_handler+0x54/0x60
+[   76.613935][    C3]  el1_interrupt+0x30/0x70
+[   76.618720][    C3]  el1h_64_irq_handler+0x18/0x2c
+[   76.624088][    C3]  el1h_64_irq+0x78/0x7c
+[   76.628677][    C3]  cpuidle_enter_state+0x12c/0x2f4
+[   76.634240][    C3]  cpuidle_enter+0x38/0x50
+[   76.639019][    C3]  do_idle+0x224/0x2b0
+[   76.643416][    C3]  cpu_startup_entry+0x24/0x60
+[   76.648591][    C3]  secondary_start_kernel+0x13c/0x150
+[   76.654446][    C3]  __secondary_switched+0x90/0x94
+[   76.659917][    C3] Code: bad PC value
+[   76.664114][    C3] ---[ end trace 333acbabe3d6bbcd ]---
+[   76.670065][    C3] Kernel panic - not syncing: Oops: Fatal exception in interrupt
+[   76.678551][    C3] SMP: stopping secondary CPUs
+[   76.683808][    C3] Kernel Offset: disabled
+[   76.688495][    C3] CPU features: 0x6,000001c1,23100e42
