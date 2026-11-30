@@ -109,9 +109,13 @@ echo "METRIC wifi_download_internet $(awk -v v="${v:-0}" 'BEGIN{printf "%d", v*8
 if command -v iperf3 >/dev/null; then
     # firewall: só a VM (10.1.50.0/24) abre conexão para a rede do Wi-Fi. A placa é o servidor e o
     # run-seguro.sh, ao ver a linha IPERF_SERVIDOR, roda o cliente na VM (normal e -R).
+    # a placa também está na 10.1.50.0/24 pelo eth0: sem isto ela responde à VM direto pelo cabo,
+    # o firewall vê só metade da conexão e a derruba. Resposta do IP do Wi-Fi sai pelo Wi-Fi.
+    ip rule add from "$IP" lookup 91 2>/dev/null; ip route replace default via "$GW" dev "$W" table 91
     iperf3 -s -B "$IP" -D --logfile /tmp/iperf3.$$.log
     sleep 1; echo "IPERF_SERVIDOR $IP $T"
     sleep $((2 * T + 20)); pkill -x iperf3; tail -3 /tmp/iperf3.$$.log | cut -c1-100
+    ip rule del from "$IP" lookup 91 2>/dev/null; ip route flush table 91 2>/dev/null
 fi
 novo vazao || { limpa_perfil; exit 0; }
 
