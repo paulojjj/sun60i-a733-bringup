@@ -545,3 +545,29 @@ Mesmo teste nas rodadas abaixo: `wifi-memtester`, scans ativos, NM parado, mainl
   da VM não tem, e morria na hora. Isso afetou também as rodadas anteriores. Corrigido no commit
   00b6e7d (`tail -F | while read`), junto com o novo `lab/checa.sh`.
 - Uma rodada só: falta repetir e medir o iperf.
+
+## iperf e repetições da carga (30/11/2026, 16:18–17:00)
+
+O iperf é servidor na placa e cliente na VM (o firewall só deixa 10.1.50.0/24 → 10.1.91.0/24).
+Ele precisa de **rota por origem** na placa: sem ela, a placa responde à VM direto pelo `eth0`
+(10.1.50.0/24), o firewall vê só metade da conexão e a derruba (`logs/20261130-161819-…`: o
+servidor escutou 80 s e nenhuma conexão chegou). Corrigido em `lab/testes/wifi-bsp.sh`
+(`ip rule from $IP lookup 91`), commit bd35aa3.
+
+Mainline KASAN, 8 GB, sem o adaptador TTL, antena movida, NM ligado,
+`ENTRY_LABEL=teste lab/run-sem-serial.sh wifi-bsp`:
+
+| Log (`logs/…-semserial-wifi-bsp`) | Carga | Download internet | iperf RX / TX da placa (Mbit/s) | oops |
+|---|---|---|---|---|
+| 20261130-160309 | 600 s ✅ | 81 | — (bug do runner) | 0 |
+| 20261130-162428 | 30 s ✅ | 74 | 155 / 195 | 0 |
+| 20261130-162925 | 600 s ✅ | 56 | 151 / 184 | 0 |
+| 20261130-164324 | 600 s ✅ | 53 | 72 / 185 | 0 |
+
+- **4 de 4 rodadas estáveis com 8 GB** (30 min de carga somados), contra a falha em segundos de
+  antes (antena na posição original, adaptador ligado).
+- As vazões são com KASAN, que pesa muito: não servem como medida de desempenho. O teto físico é
+  o USB 2.0 do hub (480 Mbit/s, dividido). A queda do RX para 72 na última rodada não foi
+  investigada (rede doméstica, uma medida só).
+- Falta, para fechar o diagnóstico: separar a antena do adaptador (religar o TTL com a antena
+  fixa) e medir num kernel sem KASAN.
