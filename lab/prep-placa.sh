@@ -3,6 +3,8 @@
 # M0 Passo 2 — preparar a Cubie A7A (imagem Radxa rsdk-t8) para o lab. Roda como root na placa.
 set -eu
 ROOTUUID=f13326f3-786f-467d-996c-e1084dde7eca
+# Sem initramfs o kernel não resolve root=UUID=; a entrada "teste" usa o PARTUUID (GPT).
+ROOTPARTUUID=63042c4c-89ab-4bb4-8d9d-15119601e586
 K=5.15.147-10-a733
 
 echo "== backups"
@@ -60,7 +62,7 @@ label teste
 	menu label teste: kernel em /boot/teste
 	linux /boot/teste/Image
 	fdt /boot/teste/sun60i-a733-cubie-a7a.dtb
-	append root=UUID=$ROOTUUID rootwait rw console=ttyS0,115200 earlycon panic=10
+	append root=PARTUUID=$ROOTPARTUUID rootwait rw console=ttyS0,115200 earlycon panic=10
 EOF
 mkdir -p /boot/teste
 
