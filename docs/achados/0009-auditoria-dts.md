@@ -156,7 +156,21 @@ Em aberto:
 - No controle o SSD da porta de baixo também não apareceu, embora PL2 já estivesse em 1. Causa não
   investigada (talvez o VBUS herdado do U-Boot só suba depois da varredura do DWC3, ou haja algo no
   usbphy); o fragmento resolve.
-- O par USB 2.0 da porta de baixo (EHCI1) não foi exercitado: falta um dispositivo USB 2.0 nela.
+- ~~O par USB 2.0 da porta de baixo (EHCI1) não foi exercitado~~ → **testado** (rodada 2, abaixo).
+
+Rodada 2 (o humano trocou os dispositivos de porta): pendrive USB 2.0 na porta de **baixo** e SSD
+numa das portas do **J4**.
+- mainline + fragmento (`logs/20261130-183207-semserial-usb-vbus`): pendrive no **EHCI1**
+  (`ehci-platform`, 480M), **27,5 MB/s** → EHCI1 + VBUS da porta de baixo funcionam. O SSD no J4
+  **não aparece**: nenhuma mensagem do hub nas portas 2/3, com `vcc5v0-usb20` ligado e PM5 = 1.
+- Controle no BSP, mesma disposição (`logs/20261130-183526-semserial-usb-vbus`): igual — pendrive
+  no `sunxi-ehci` (26,4 MB/s), SSD no J4 ausente. **Não é o DT do mainline.** Falta separar o
+  dispositivo da porta (trocar de porta ou de dispositivo).
+- Incidente: na volta ao seguro do teste no BSP a placa não partiu. O adaptador TTL tinha sido
+  religado (`/dev/ttyUSB0`, 17h52) e o `run-sem-serial.sh` religa sem TX em break (issue #10).
+  Recuperada com `console.py boot --entry 1`. O `run-sem-serial.sh` agora recusa rodar com o
+  adaptador presente (commit f59afbb em `t/21-wifi-bsp`); usar `run-sem-tx.sh` (`teste-usbvbus` =
+  entrada 10).
 
 ## Próximos passos
 
