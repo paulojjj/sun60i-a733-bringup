@@ -152,3 +152,14 @@ o NetworkManager não resolve.
   **combophy0 fica habilitado em modo USB 3** (patch 7/11, que não aplica sobre a série de PCIe
   que temos), com um regulador SerDes de 1,8 V. Hipótese: o DWC3 do A733 depende do SerDes ou do
   Combo PHY para responder. Não confirmado.
+- Busca pela árvore do Alastair (30/11, 02:40): **não encontrada**. O patch 7/11 espera
+  `phy-sun60i-combophy.c` no blob `ed7a0d432ae2`, mas a série de PCIe publicada traz outro, ou
+  seja, ele usou uma revisão não publicada. O repositório jonas5/orangepi-4pro-armbian usa outra
+  implementação (derivada do BSP, 7.1.5) e não dá para combinar.
+- Teste da dependência do SerDes (30/11, 02:50): clocks `SERDES_PHY/AHB_SERDES/MBUS_SERDES/
+  HOSC_SERDES0` e reset `RST_BUS_SERDES` no nó do DWC3, ligados antes da verificação do ID
+  (`dwc3_core_probe`: deassert → clocks → `dwc3_core_is_valid`). **O mesmo erro.** Fica
+  descartado que o problema seja só falta de clock/reset do SerDes. A mudança foi desfeita.
+- Suspeita que sobra: o pré-requisito **"A733 PCK-600 power domain fix"** do Alastair, que não foi
+  publicado (só aparece como prerequisite-patch-id). O genpd mostra USB2 "on" (estado de
+  software), mas o domínio pode não estar ligado de fato no hardware.
