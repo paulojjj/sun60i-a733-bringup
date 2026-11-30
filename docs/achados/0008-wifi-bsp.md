@@ -265,3 +265,20 @@ revisão da série. Enviar e-mail é gate.
   Evidência: `0008-wifi-bsp/gpio-wifi-5.15.1.txt`.
 - **Mainline:** nenhum desses pinos é requisitado, então ficam no estado de reset. Nenhum nó do DT
   usa PM0/PM1. Evidência: `0008-wifi-bsp/gpio-wifi-7.4.0.txt`.
+
+### Confirmação pelo esquema da Radxa (30/11/2026)
+Fonte: `radxa_cubie_a7a_v1.10_schematic.pdf`
+(https://dl.radxa.com/cubie/a7a/docs/hw/radxa_cubie_a7a_v1.10_schematic.pdf, rev. V1.10 de 28/04/2025;
+falta confirmar se a nossa placa é dessa revisão).
+
+- **Pág. 7 (SoC):** `PM0` → net `USB_WIFI_PWR`; `PM1` → net `WL-REG-ON`.
+- **Pág. 13 (WIFI/BT):**
+  - Módulo **FCU760K** (U3, que contém o AIC8800D80). O USB dele vai em `USB4_DP/DM`, a porta 4 do
+    hub, o que confirma o `1-1.4` visto no BSP.
+  - `WL-REG-ON` → R20 0 Ω → `WL-REG-EN` = pino 17 **CHIP_EN** do módulo.
+  - `USB_WIFI_PWR` → R41 10 kΩ → base de Q9 (NPN MMBT3904). Q9 puxa o gate de Q8 (P-MOS WPM2015,
+    com R33 de 10 kΩ de pull-up para `VCC-WIFI`) e Q8 chaveia `VCC-WIFI` → `WIFI_3V3` (VBAT do módulo).
+    **Nível alto liga a alimentação.** Com o pino em entrada, como no mainline, Q9 fica cortado e o
+    módulo fica sem energia.
+- Isso confirma a polaridade do BSP (`enable-active-high`, saída alta) e explica por que o Wi-Fi não
+  aparece no mainline.
