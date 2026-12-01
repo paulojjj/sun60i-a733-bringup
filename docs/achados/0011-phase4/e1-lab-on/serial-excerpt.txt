@@ -1,0 +1,97 @@
+sunxi-wdt 2050000.watchdog: Watchdog enabled (timeout=16 sec, nowayout=0)
+dwc3-generic-plat 6a00000.usb: LAB: USB3P1_BGR 00330033 -> 00030010
+dwc3-generic-plat 6a00000.usb: LAB: GSNPSID=33313130 (lab_bgr=1 lab_softrst=1)
+dwc3-generic-plat 6a00000.usb: LAB: host-only soft reset (BSP style)
+xhci-hcd xhci-hcd.1.auto: xHCI Host Controller
+xhci-hcd xhci-hcd.1.auto: new USB bus registered, assigned bus number 1
+xhci-hcd xhci-hcd.1.auto: hcc params 0x0118ffc5 hci version 0x120 quirks 0x0008808000000010
+xhci-hcd xhci-hcd.1.auto: irq 446, io mem 0x06a00000
+xhci-hcd xhci-hcd.1.auto: xHCI Host Controller
+xhci-hcd xhci-hcd.1.auto: new USB bus registered, assigned bus number 2
+xhci-hcd xhci-hcd.1.auto: Host supports USB 3.1 Enhanced SuperSpeed
+usb usb1: Manufacturer: Linux 7.4.0-rc1-a733bringup+ xhci-hcd
+usb usb1: SerialNumber: xhci-hcd.1.auto
+usb usb2: Manufacturer: Linux 7.4.0-rc1-a733bringup+ xhci-hcd
+usb usb2: SerialNumber: xhci-hcd.1.auto
+usb 1-1: new high-speed USB device number 2 using xhci-hcd
+usb 2-1: new SuperSpeed USB device number 2 using xhci-hcd
+usb 1-1.2: new full-speed USB device number 3 using xhci-hcd
+usb 1-1.2: new full-speed USB device number 4 using xhci-hcd
+systemd[1]: Using hardware watchdog 'sunxi-wdt', version 0, device /dev/watchdog
+systemd[1]: Set hardware watchdog to 16s.
+usb 1-1.2: new full-speed USB device number 5 using xhci-hcd
+usb 1-1.2: new full-speed USB device number 6 using xhci-hcd
+usb 1-1.3: new high-speed USB device number 7 using xhci-hcd
+[[0;32m  OK  [0m] Reached usb 1-1.4: new high-speed USB device number 8 using xhci-hcd
+usb 1-1.4: new high-speed USB device number 9 using xhci-hcd
+[32m[    0.822592] [0m[33msunxi-wdt 2050000.watchdog[0m: Watchdog enabled (timeout=16 sec, nowayout=0)
+[32m[    1.304488] [0m[33mdwc3-generic-plat 6a00000.usb[0m: LAB: USB3P1_BGR 00330033 -> 00030010
+[32m[    1.304506] [0m[33mdwc3-generic-plat 6a00000.usb[0m: LAB: GSNPSID=33313130 (lab_bgr=1 lab_softrst=1)
+[32m[    1.362620] [0m[33mdwc3-generic-plat 6a00000.usb[0m: LAB: host-only soft reset (BSP style)
+[32m[    1.363018] [0m[33mxhci-hcd xhci-hcd.1.auto[0m: xHCI Host Controller
+[32m[    1.363040] [0m[33mxhci-hcd xhci-hcd.1.auto[0m: new USB bus registered, assigned bus number 1
+[32m[    1.562272] [0m[33mxhci-hcd xhci-hcd.1.auto[0m: hcc params 0x0118ffc5 hci version 0x120 quirks 0x0008808000000010
+[32m[    1.562322] [0m[33mxhci-hcd xhci-hcd.1.auto[0m: irq 446, io mem 0x06a00000
+[32m[    1.562490] [0m[33mxhci-hcd xhci-hcd.1.auto[0m: xHCI Host Controller
+[32m[    1.562503] [0m[33mxhci-hcd xhci-hcd.1.auto[0m: new USB bus registered, assigned bus number 2
+[32m[    1.562514] [0m[33mxhci-hcd xhci-hcd.1.auto[0m: Host supports USB 3.1 Enhanced SuperSpeed
+[32m[    1.562737] [0m[33musb usb1[0m: Manufacturer: Linux 7.4.0-rc1-a733bringup+ xhci-hcd
+[32m[    1.562743] [0m[33musb usb1[0m: SerialNumber: xhci-hcd.1.auto
+[32m[    1.563656] [0m[33musb usb2[0m: Manufacturer: Linux 7.4.0-rc1-a733bringup+ xhci-hcd
+[32m[    1.563661] [0m[33musb usb2[0m: SerialNumber: xhci-hcd.1.auto
+[32m[    1.814622] [0m[33musb 1-1[0m: new high-speed USB device number 2 using xhci-hcd
+[32m[    2.134704] [0m[33musb 2-1[0m: new SuperSpeed USB device number 2 using xhci-hcd
+[32m[    2.370655] [0m[33musb 1-1.2[0m: new full-speed USB device number 3 using xhci-hcd
+[32m[    3.146643] [0m[33musb 1-1.2[0m: new full-speed USB device number 4 using xhci-hcd
+[32m[    3.455473] [0m[33msystemd[1][0m: Using hardware watchdog 'sunxi-wdt', version 0, device /dev/watchdog
+[32m[    3.455504] [0m[33msystemd[1][0m: Set hardware watchdog to 16s.
+[32m[    4.438650] [0m[33musb 1-1.2[0m: new full-speed USB device number 5 using xhci-hcd
+[32m[    5.042646] [0m[33musb 1-1.2[0m: new full-speed USB device number 6 using xhci-hcd
+[32m[    5.634970] [0m[33musb 1-1.3[0m: new high-speed USB device number 7 using xhci-hcd
+[32m[    6.070927] [0m[33musb 1-1.4[0m: new high-speed USB device number 8 using xhci-hcd
+[32m[    8.018648] [0m[33musb 1-1.4[0m: new high-speed USB device number 9 using xhci-hcd
+== dmesg usb/dwc3/phy/pck
+[    1.304488] dwc3-generic-plat 6a00000.usb: LAB: USB3P1_BGR 00330033 -> 00030010
+[    1.304506] dwc3-generic-plat 6a00000.usb: LAB: GSNPSID=33313130 (lab_bgr=1 lab_softrst=1)
+[    1.362620] dwc3-generic-plat 6a00000.usb: LAB: host-only soft reset (BSP style)
+[    1.363018] xhci-hcd xhci-hcd.1.auto: xHCI Host Controller
+[    1.363040] xhci-hcd xhci-hcd.1.auto: new USB bus registered, assigned bus number 1
+[    1.562272] xhci-hcd xhci-hcd.1.auto: hcc params 0x0118ffc5 hci version 0x120 quirks 0x0008808000000010
+[    1.562322] xhci-hcd xhci-hcd.1.auto: irq 446, io mem 0x06a00000
+[    1.562490] xhci-hcd xhci-hcd.1.auto: xHCI Host Controller
+[    1.562503] xhci-hcd xhci-hcd.1.auto: new USB bus registered, assigned bus number 2
+[    1.562514] xhci-hcd xhci-hcd.1.auto: Host supports USB 3.1 Enhanced SuperSpeed
+[    1.562737] usb usb1: Manufacturer: Linux 7.4.0-rc1-a733bringup+ xhci-hcd
+[    1.562743] usb usb1: SerialNumber: xhci-hcd.1.auto
+[    1.563656] usb usb2: Manufacturer: Linux 7.4.0-rc1-a733bringup+ xhci-hcd
+[    1.563661] usb usb2: SerialNumber: xhci-hcd.1.auto
+[    0.822592] sunxi-wdt 2050000.watchdog: Watchdog enabled (timeout=16 sec, nowayout=0)
+[    1.304488] dwc3-generic-plat 6a00000.usb: LAB: USB3P1_BGR 00330033 -> 00030010
+[    1.304506] dwc3-generic-plat 6a00000.usb: LAB: GSNPSID=33313130 (lab_bgr=1 lab_softrst=1)
+[    1.362620] dwc3-generic-plat 6a00000.usb: LAB: host-only soft reset (BSP style)
+[    1.363018] xhci-hcd xhci-hcd.1.auto: xHCI Host Controller
+[    1.363040] xhci-hcd xhci-hcd.1.auto: new USB bus registered, assigned bus number 1
+[    1.562272] xhci-hcd xhci-hcd.1.auto: hcc params 0x0118ffc5 hci version 0x120 quirks 0x0008808000000010
+[    1.562322] xhci-hcd xhci-hcd.1.auto: irq 446, io mem 0x06a00000
+[    1.562490] xhci-hcd xhci-hcd.1.auto: xHCI Host Controller
+[    1.562503] xhci-hcd xhci-hcd.1.auto: new USB bus registered, assigned bus number 2
+[    1.562514] xhci-hcd xhci-hcd.1.auto: Host supports USB 3.1 Enhanced SuperSpeed
+[    1.562737] usb usb1: Manufacturer: Linux 7.4.0-rc1-a733bringup+ xhci-hcd
+[    1.562743] usb usb1: SerialNumber: xhci-hcd.1.auto
+[    1.563656] usb usb2: Manufacturer: Linux 7.4.0-rc1-a733bringup+ xhci-hcd
+[    1.563661] usb usb2: SerialNumber: xhci-hcd.1.auto
+[    1.814622] usb 1-1: new high-speed USB device number 2 using xhci-hcd
+[    2.134704] usb 2-1: new SuperSpeed USB device number 2 using xhci-hcd
+[    2.370655] usb 1-1.2: new full-speed USB device number 3 using xhci-hcd
+[    3.146643] usb 1-1.2: new full-speed USB device number 4 using xhci-hcd
+[    4.438650] usb 1-1.2: new full-speed USB device number 5 using xhci-hcd
+[    5.042646] usb 1-1.2: new full-speed USB device number 6 using xhci-hcd
+[    5.634970] usb 1-1.3: new high-speed USB device number 7 using xhci-hcd
+[    6.070927] usb 1-1.4: new high-speed USB device number 8 using xhci-hcd
+[    8.018648] usb 1-1.4: new high-speed USB device number 9 using xhci-hcd
+dwc3-generic-plat: 6a00000.usb module 
+[    1.814622] usb 1-1: new high-speed USB device number 2 using xhci-hcd
+[    2.134704] usb 2-1: new SuperSpeed USB device number 2 using xhci-hcd
+/:  Bus 02.Port 1: Dev 1, Class=root_hub, Driver=xhci-hcd/1p, 10000M
+/:  Bus 01.Port 1: Dev 1, Class=root_hub, Driver=xhci-hcd/1p, 480M
+[    1.304506] dwc3-generic-plat 6a00000.usb: LAB: GSNPSID=33313130 (lab_bgr=1 lab_softrst=1)

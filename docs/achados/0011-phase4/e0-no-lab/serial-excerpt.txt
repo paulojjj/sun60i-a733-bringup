@@ -1,0 +1,9 @@
+sunxi-wdt 2050000.watchdog: Watchdog enabled (timeout=16 sec, nowayout=0)
+systemd[1]: Using hardware watchdog 'sunxi-wdt', version 0, device /dev/watchdog
+systemd[1]: Set hardware watchdog to 16s.
+[32m[    0.771788] [0m[33msunxi-wdt 2050000.watchdog[0m: Watchdog enabled (timeout=16 sec, nowayout=0)
+[32m[    3.060968] [0m[33msystemd[1][0m: Using hardware watchdog 'sunxi-wdt', version 0, device /dev/watchdog
+[32m[    3.060998] [0m[33msystemd[1][0m: Set hardware watchdog to 16s.
+== dmesg usb/dwc3/phy/pck
+[    0.771788] sunxi-wdt 2050000.watchdog: Watchdog enabled (timeout=16 sec, nowayout=0)
+dwc3-generic-plat: module 

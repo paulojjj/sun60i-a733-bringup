@@ -1,0 +1,81 @@
+[6] 1341
+ETAPA 0 estado inicial (378.19 s)
+7.4.0-rc1-a733bringup+
+(cmdline sem blacklist)
+Bus 001 Device 009: ID a69c:8d81 AICSemi AIC 8800D80
+aic8800_fdrv          561152  0
+cfg80211              946176  1 aic8800_fdrv
+rfkill                 24576  4 cfg80211
+aic_load_fw            69632  1 aic8800_fdrv
+/lib/modules/7.4.0-rc1-a733bringup+/updates/aic8800_fdrv.ko
+/lib/modules/7.4.0-rc1-a733bringup+/updates/aic_load_fw.ko
+aic8800_fw
+wpa_supplicant=/sbin/wpa_supplicant dhclient=- udhcpc=- iw=/sbin/iw nmcli=/usr/bin/nmcli 
+parâmetros do fdrv: (nenhum)
+ETAPA 1 cfg80211 (378.49 s)
+ETAPA 2 aic_load_fw_usb (380.55 s)
+aic_load_fw já carregado (udev)
+insmod rc=0
+Bus 001 Device 009: ID a69c:8d81 AICSemi AIC 8800D80
+RESULT load_fw PASS
+ETAPA 3 aic8800_fdrv_usb (395.63 s)
+aic8800_fdrv já carregado (udev)
+insmod rc=0
+BATIMENTO 398.17
+RESULT wlan_iface PASS wlan0
+	txpower 18.00 dBm
+ETAPA 4 scan (413.71 s)
+redes vistas: 12
+BSS 50:88:11:af:43:13(on wlan0)
+	freq: 2412
+	signal: -2.00 dBm
+	SSID: BE5000-teste
+BSS 34:fc:a1:dc:59:1f(on wlan0)
+	freq: 2417
+	signal: -68.00 dBm
+	SSID: Arivaldo_2.4G
+BSS e8:6e:44:da:62:86(on wlan0)
+	freq: 2427
+	signal: -54.00 dBm
+	SSID: Breno
+BSS 1c:61:b4:75:68:a1(on wlan0)
+	freq: 2457
+	signal: -63.00 dBm
+	SSID: brisa-2991425
+BSS b4:b2:e9:47:82:90(on wlan0)
+	freq: 2462
+	signal: -49.00 dBm
+	SSID: casa
+BSS b4:b2:e9:47:82:91(on wlan0)
+	freq: 2462
+	signal: -50.00 dBm
+	SSID: casa-iot
+BSS e8:6e:44:da:62:88(on wlan0)
+	freq: 5200
+	signal: -75.00 dBm
+	SSID: Breno_5G
+BSS 50:88:11:af:43:14(on wlan0)
+	freq: 5200
+	signal: -20.00 dBm
+	SSID: BE5000-teste
+BSS b4:b2:e9:47:82:9b(on wlan0)
+	freq: 5700
+	signal: -47.00 dBm
+	SSID: casa-adm
+BSS b4:b2:e9:47:82:9c(on wlan0)
+	freq: 5700
+	signal: -47.00 dBm
+	SSID: casa
+BSS 1c:61:b4:75:68:a3(on wlan0)
+	freq: 5805
+	signal: -85.00 dBm
+	SSID: brisa-2991425
+BSS 78:dd:33:3f:fd:38(on wlan0)
+	freq: 5745
+	signal: -80.00 dBm
+	SSID: NERI_VIRTUAL NET-5G
+RESULT scan FAIL (rede ? não vista)
+sem credenciais: parando no scan
+[5]   Terminated              ( while sleep 20; do
+    echo BATIMENTO $(cut -d' ' -f1 /proc/uptime);
+done )

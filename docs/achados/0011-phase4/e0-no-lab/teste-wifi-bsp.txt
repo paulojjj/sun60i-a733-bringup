@@ -1,0 +1,68 @@
+[6] 1270
+ETAPA 0 estado inicial (376.63 s)
+7.4.0-rc1-a733bringup+
+(cmdline sem blacklist)
+Bus 002 Device 001: ID 1d6b:0001 Linux Foundation 1.1 root hub
+Bus 001 Device 002: ID 154b:00ed PNY USB 3.0 FD
+Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+(nenhum módulo aic/cfg80211 carregado)
+/lib/modules/7.4.0-rc1-a733bringup+/updates/aic8800_fdrv.ko
+/lib/modules/7.4.0-rc1-a733bringup+/updates/aic_load_fw.ko
+aic8800_fw
+wpa_supplicant=/sbin/wpa_supplicant dhclient=- udhcpc=- iw=/sbin/iw nmcli=/usr/bin/nmcli 
+parâmetros do fdrv: (nenhum)
+ETAPA 1 cfg80211 (376.97 s)
+cfg80211: Loading compiled-in X.509 certificates for regulatory database
+Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+[  377.246003] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[  377.261636] Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+[  377.262418] Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+ETAPA 2 aic_load_fw_usb (379.13 s)
+insmod rc=0aic_load_fw: loading out-of-tree module taints kernel.
+
+usbcore: registered new interface driver aic_load_fw
+[  379.316457] aic_load_fw: loading out-of-tree module taints kernel.
+[  379.317375] aic_bluetooth_mod_init 
+[  379.317382] RELEASE DATE:2026_0123_5f7be68d 
+[  379.317456] usbcore: registered new interface driver aic_load_fw
+RESULT load_fw PASS
+ETAPA 3 aic8800_fdrv_usb (394.20 s)
+
+**********************************************************
+**   NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE   **
+**                                                      **
+** trace_printk() being used. Allocating extra memory.  **
+**                                                      **
+** This means that this is a DEBUG kernel and it is     **
+** unsafe for production use.                           **
+**                                                      **
+** If you see this message and you are not debugging    **
+** the kernel, report this immediately to your vendor!  **
+**                                                      **
+**   NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE   **
+**********************************************************
+usbcore: registered new interface driver aic8800_fdrv
+insmod rc=0
+BATIMENTO 396.61
+
+[  394.443190] **********************************************************
+[  394.443193] **   NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE   **
+[  394.443196] **                                                      **
+[  394.443199] ** trace_printk() being used. Allocating extra memory.  **
+[  394.443201] **                                                      **
+[  394.443204] ** This means that this is a DEBUG kernel and it is     **
+[  394.443206] ** unsafe for production use.                           **
+[  394.443208] **                                                      **
+[  394.443211] ** If you see this message and you are not debugging    **
+[  394.443213] ** the kernel, report this immediately to your vendor!  **
+[  394.443215] **                                                      **
+[  394.443217] **   NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE   **
+[  394.443219] **********************************************************
+[  394.510742] usbcore: registered new interface driver aic8800_fdrv
+RESULT wlan_iface FAIL
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> 
+eth0             UP             1e:5a:96:65:10:21 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+[5]   Terminated              ( while sleep 20; do
+    echo BATIMENTO $(cut -d' ' -f1 /proc/uptime);
+done )

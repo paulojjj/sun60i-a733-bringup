@@ -1,0 +1,170 @@
+[2] 385
+== uname
+7.4.0-rc1-a733bringup+
+== dmesg usb/dwc3/phy/pck
+[    0.427417] usbcore: registered new interface driver usbfs
+[    0.431706] usbcore: registered new interface driver hub
+[    0.435832] usbcore: registered new device driver usb
+[    0.731342] usbcore: registered new interface driver usblp
+[    0.735636] usbcore: registered new interface driver usb-storage
+[    0.762080] usbcore: registered new interface driver uvcvideo
+[    0.788517] usbcore: registered new interface driver usbhid
+[    0.792810] usbhid: USB HID core driver
+[    0.818293] usbcore: registered new interface driver snd-usb-audio
+[    1.228035] ehci-platform 4200000.usb: EHCI Host Controller
+[    1.228061] ehci-platform 4200000.usb: new USB bus registered, assigned bus number 1
+[    1.228191] ehci-platform 4200000.usb: irq 448, io mem 0x04200000
+[    1.228236] ohci-platform 4200400.usb: Generic Platform OHCI controller
+[    1.228256] ohci-platform 4200400.usb: new USB bus registered, assigned bus number 2
+[    1.228357] ohci-platform 4200400.usb: irq 449, io mem 0x04200400
+[    1.229162] PM: genpd: Disabling unused power domains
+[    1.239936] ehci-platform 4200000.usb: USB 2.0 started, EHCI 1.00
+[    1.240030] usb usb1: New USB device found: idVendor=1d6b, idProduct=0002, bcdDevice=7.04
+[    1.240141] usb usb1: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    1.240149] usb usb1: Product: EHCI Host Controller
+[    1.240155] usb usb1: Manufacturer: Linux 7.4.0-rc1-a733bringup+ ehci_hcd
+[    1.240161] usb usb1: SerialNumber: 4200000.usb
+[    1.240634] hub 1-0:1.0: USB hub found
+[    1.295978] usb usb2: New USB device found: idVendor=1d6b, idProduct=0001, bcdDevice=7.04
+[    1.296089] usb usb2: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    1.296098] usb usb2: Product: Generic Platform OHCI controller
+[    1.296103] usb usb2: Manufacturer: Linux 7.4.0-rc1-a733bringup+ ohci_hcd
+[    1.296109] usb usb2: SerialNumber: 4200400.usb
+[    1.296589] hub 2-0:1.0: USB hub found
+[    1.619950] usb 1-1: new high-speed USB device number 2 using ehci-platform
+[    1.764905] usb 1-1: New USB device found: idVendor=154b, idProduct=00ed, bcdDevice=1.10
+[    1.766381] usb 1-1: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+[    1.766392] usb 1-1: Product: USB 3.0 FD
+[    1.766398] usb 1-1: Manufacturer: PNY
+[    1.766403] usb 1-1: SerialNumber: 07009680F22B5233
+[    1.766987] usb-storage 1-1:1.0: USB Mass Storage device detected
+[    1.767336] scsi host0: usb-storage 1-1:1.0
+[    2.789057] scsi 0:0:0:0: Direct-Access     PNY      USB 3.0 FD       PMAP PQ: 0 ANSI: 6
+[    5.760594] usbcore: registered new interface driver uas
+== LAB (prints de diagnóstico do kernel)
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x412fd050]
+[    0.771788] sunxi-wdt 2050000.watchdog: Watchdog enabled (timeout=16 sec, nowayout=0)
+[    0.792810] usbhid: USB HID core driver
+[    1.228035] ehci-platform 4200000.usb: EHCI Host Controller
+[    1.228061] ehci-platform 4200000.usb: new USB bus registered, assigned bus number 1
+[    1.228191] ehci-platform 4200000.usb: irq 448, io mem 0x04200000
+[    1.228236] ohci-platform 4200400.usb: Generic Platform OHCI controller
+[    1.228256] ohci-platform 4200400.usb: new USB bus registered, assigned bus number 2
+[    1.228357] ohci-platform 4200400.usb: irq 449, io mem 0x04200400
+[    1.239936] ehci-platform 4200000.usb: USB 2.0 started, EHCI 1.00
+[    1.240030] usb usb1: New USB device found: idVendor=1d6b, idProduct=0002, bcdDevice=7.04
+[    1.240141] usb usb1: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    1.240149] usb usb1: Product: EHCI Host Controller
+[    1.240155] usb usb1: Manufacturer: Linux 7.4.0-rc1-a733bringup+ ehci_hcd
+[    1.240161] usb usb1: SerialNumber: 4200000.usb
+[    1.240634] hub 1-0:1.0: USB hub found
+[    1.295978] usb usb2: New USB device found: idVendor=1d6b, idProduct=0001, bcdDevice=7.04
+[    1.296089] usb usb2: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    1.296098] usb usb2: Product: Generic Platform OHCI controller
+[    1.296103] usb usb2: Manufacturer: Linux 7.4.0-rc1-a733bringup+ ohci_hcd
+[    1.296109] usb usb2: SerialNumber: 4200400.usb
+[    1.296589] hub 2-0:1.0: USB hub found
+[    1.619950] usb 1-1: new high-speed USB device number 2 using ehci-platform
+[    1.764905] usb 1-1: New USB device found: idVendor=154b, idProduct=00ed, bcdDevice=1.10
+[    1.766381] usb 1-1: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+[    1.766392] usb 1-1: Product: USB 3.0 FD
+[    1.766398] usb 1-1: Manufacturer: PNY
+[    1.766403] usb 1-1: SerialNumber: 07009680F22B5233
+[    1.766987] usb-storage 1-1:1.0: USB Mass Storage device detected
+[    1.767336] scsi host0: usb-storage 1-1:1.0
+[    2.789057] scsi 0:0:0:0: Direct-Access     PNY      USB 3.0 FD       PMAP PQ: 0 ANSI: 6
+== genpd
+domain                          status          children        performance
+    /device                         runtime status                  managed by
+------------------------------------------------------------------------------
+VO1                             off-0                           0
+VO                              off-0                           0
+USB2                            off-0                           0
+PCIE                            off-0                           0
+GPU_CORE                        on                              0
+GPU_TOP                         off-0                           0
+NPU                             off-0                           0
+VE_ENC                          off-0                           0
+VE_DEC                          off-0                           0
+DE_SYS                          off-0                           0
+VI                              off-0                           0
+== clocks usb/otg/msi/serdes/pcie
+          usb2-suspend               0       0        0        32768       300000000  0     50000      N            deviceless                      no_connection_id         
+    hosc-serdes1                     0       0        0        26000000    0          0     50000      N      deviceless                      no_connection_id         
+    hosc-serdes0                     0       0        0        26000000    0          0     50000      N      deviceless                      no_connection_id         
+    bus-msi-lite2                    0       0        0        26000000    0          0     50000      N      deviceless                      no_connection_id         
+    bus-msi-lite1                    0       0        0        26000000    0          0     50000      N      deviceless                      no_connection_id         
+    bus-msi-lite0                    0       0        0        26000000    0          0     50000      N      deviceless                      no_connection_id         
+    bus-its-pcie0-aclk               0       0        0        26000000    0          0     50000      N      deviceless                      no_connection_id         
+          usb-ohci1                  2       2        0        12000000    0          0     50000      Y            usb@4200400                     no_connection_id         
+                                                                                                                    usb@4200000                     no_connection_id         
+          usb-ohci0                  0       0        0        12000000    0          0     50000      N            deviceless                      no_connection_id         
+                pcie-axi-slv         0       0        0        400000000   0          0     50000      N                  deviceless                      no_connection_id         
+                      bus-r-ppu      1       1        0        100000000   0          0     50000      Y                        7060000.power-controller        no_connection_id         
+                mbus                 5       5        0        600000000   0          0     50000      Y                  deviceless                      no_connection_id         
+                   usb2-sys          0       0        0        600000000   0          0     50000      N                     deviceless                      no_connection_id         
+                   mbus-ve-dec0      0       0        0        600000000   0          0     50000      N                     deviceless                      no_connection_id         
+                   mbus-gmac1        0       0        0        600000000   0          0     50000      N                     deviceless                      no_connection_id         
+                   mbus-gmac0        1       1        0        600000000   0          0     50000      Y                     4500000.ethernet                mbus                     
+                   mbus-isp          0       0        0        600000000   0          0     50000      N                     deviceless                      no_connection_id         
+                   mbus-csi          0       0        0        600000000   0          0     50000      N                     deviceless                      no_connection_id         
+                   mbus-dma1         0       0        0        600000000   0          0     50000      N                     deviceless                      no_connection_id         
+                   mbus-ce           0       0        0        600000000   0          0     50000      N                     deviceless                      no_connection_id         
+                   mbus-ve-enc0      0       0        0        600000000   0          0     50000      N                     deviceless                      no_connection_id         
+                   mbus-dma0         0       0        0        600000000   0          0     50000      N                     deviceless                      no_connection_id         
+                   mbus-msi-lite2    1       1        0        600000000   0          0     50000      Y                     deviceless                      no_connection_id         
+                   mbus-store        1       1        0        600000000   0          0     50000      Y                     deviceless                      no_connection_id         
+                      mbus-nand0     0       0        0        600000000   0          0     50000      N                        deviceless                      no_connection_id         
+                   mbus-msi-lite0    1       1        0        600000000   0          0     50000      Y                     deviceless                      no_connection_id         
+                   mbus-serdes       0       0        0        600000000   0          0     50000      N                     deviceless                      no_connection_id         
+                   mbus-vid-in       0       0        0        600000000   0          0     50000      N                     deviceless                      no_connection_id         
+                   mbus-npu          0       0        0        600000000   0          0     50000      N                     deviceless                      no_connection_id         
+                   mbus-gpu0         0       0        0        600000000   0          0     50000      N                     deviceless                      no_connection_id         
+                   mbus-ve-dec0-gate 0       0        0        600000000   0          0     50000      N                     deviceless                      no_connection_id         
+                   mbus-ve-enc0-gate 0       0        0        600000000   0          0     50000      N                     deviceless                      no_connection_id         
+                   mbus-desys        0       0        0        600000000   0          0     50000      N                     deviceless                      no_connection_id         
+                   mbus-iommu1       0       0        0        600000000   0          0     50000      N                     deviceless                      no_connection_id         
+                   mbus-iommu0       0       0        0        600000000   0          0     50000      N                     deviceless                      no_connection_id         
+                   mbus-iommu1-sys   0       0        0        600000000   0          0     50000      N                     deviceless                      no_connection_id         
+                   mbus-iommu0-sys   0       0        0        600000000   0          0     50000      N                     deviceless                      no_connection_id         
+                   bus-usb2          0       0        0        200000000   0          0     50000      N                     deviceless                      no_connection_id         
+                   bus-ehci1         1       1        0        200000000   0          0     50000      Y                     usb@4200000                     no_connection_id         
+                   bus-ohci1         2       2        0        200000000   0          0     50000      Y                     usb@4200400                     no_connection_id         
+                                                                                                                             usb@4200000                     no_connection_id         
+                   bus-otg           1       1        0        200000000   0          0     50000      Y                     4100400.phy                     bus                      
+                   ahb-msi-lite0     1       1        0        200000000   0          0     50000      Y                     deviceless                      no_connection_id         
+                   ahb-usb-sys       2       2        0        200000000   0          0     50000      Y                     usb@4200400                     no_connection_id         
+                                                                                                                             usb@4200000                     no_connection_id         
+                   ahb-serdes        0       0        0        200000000   0          0     50000      N                     deviceless                      no_connection_id         
+          serde    no_connection_i d         
+          pcie-aux                   0       0        0        24000000    0          0     50000      N            deviceless                      no_connection_id         
+          usb2-u2-pipe               0       0        0        24000000    0          0     50000      N            deviceless                      no_connection_id         
+          usb2-u3-utmi               0       0        0        24000000    0          0     50000      N            deviceless                      no_connection_id         
+          usb2-mf                    0       0        0        24000000    0          0     50000      N            deviceless                      no_connection_id         
+          usb2-u2-ref                0       0        0        24000000    0          0     50000      N            deviceless                      no_connection_id         
+          usb01-ref                  2       2        0        24000000    0          0     50000      Y            4100400.phy                     usb1_phy                 
+                                                                                                                    4100400.phy                     usb0_phy                 
+== devices
+4100400.phy
+4200000.usb
+4200400.usb
+7060000.power-controller
+regulator-usb-vbus-host
+regulator-usb-vbus-otg
+== drivers
+dwc3-generic-plat: module 
+sun60i-a733-u2phy: 
+sunxi-pck-600: 7060000.power-controller module 
+ehci-platform: 4200000.usb module 
+ohci-platform: 4200400.usb module 
+== deferred
+== regulador vcc-pc-combo (cldo5)
+       vcc-pc-combo               1    1      0 unknown  1800mV     0mA  1800mV  1800mV 
+== dispositivos USB
+1-1 154b:00ed USB 3.0 FD speed=480
+usb1 1d6b:0002 EHCI Host Controller speed=480
+usb2 1d6b:0001 Generic Platform OHCI controller speed=12
+RESULT usb_diag PASS
+[1]   Terminated              ( while sleep 20; do
+    echo BATIMENTO $(cut -d' ' -f1 /proc/uptime);
+done )

@@ -1,0 +1,61 @@
+25e2bdc23 pinctrl: sunxi: a733: do not switch the mux to read IRQ lines
+7f6549e6b pinctrl: sunxi: use automatic voltage detection on A733
+6409facdb clk: sunxi-ng: a733: Keep SCP firmware bus clocks enabled
+0c6adf5a6 clk: sunxi-ng: a733: Mark msi-lite0 clocks as critical
+32876c16c mfd: axp20x: Constify axp313 and axp717 cells
+c5621997d mfd: axp20x-i2c: Fix i2c instantiation
+8525b4cd4 dt-bindings: mfd: x-powers,axp152: Document AXP318W
+117ca78a7 mfd: axp20x: Add support for AXP318W PMIC
+b6d1531cf serial: 8250_dw: Keep the BUSY-safe divisor hook when DLF is present
+e910f9a7a serial: 8250_dw: Only accept a contiguous DLF readback
+d216122f9 dt-bindings: serial: snps-dw-apb-uart: Add Allwinner A733
+4f6acd87d serial: 8250_dw: Add Allwinner A733 UART
+10fe21ba1 net: stmmac: sun55i: Add per-compatible match data
+8956f12fa net: stmmac: sun55i: Make the delay step configurable
+07dc1c127 net: stmmac: sun55i: Support TX delay extension bits
+d0ba058e8 net: stmmac: sun55i: Add support for Allwinner A733 GMAC210
+c83da9888 dt-bindings: pinctrl: sun55i-a523: one interrupt per implemented bank
+556b734a5 arm64: dts: allwinner: a523: drop the PA GPIO interrupt
+2bc2a10bd dt-bindings: arm: sunxi: document Radxa Cubie A7A, A7S and A7Z
+2c2e1ed90 arm64: dts: allwinner: add A733 SoC description
+889f21476 arm64: dts: allwinner: add Radxa Cubie A7S board
+79c3fe37f arm64: dts: allwinner: add Radxa Cubie A7Z board
+950c2ff3c arm64: dts: allwinner: add Radxa Cubie A7A board
+01a69400f pinctrl: sunxi: dt: number the IRQ banks from the first one that has IRQs
+4dad06b55 regulator: axp20x: add support for the AXP318W
+6653c49e1 dt-bindings: net: sun8i-emac: Add A733 GMAC210 compatible
+4bc298529 arm64: dts: allwinner: a733: add GMAC0 Ethernet controller
+3afd879a8 arm64: dts: allwinner: cubie-a7a: enable GMAC0 Ethernet
+6330b60ee LAB-ONLY: arm64: dts: allwinner: cubie-a7a: keep eldo1 at 1.075 V
+ed3404f99 dt-bindings: phy: allwinner,sun60i-a733-combophy: Add binding
+b4217f02a phy: allwinner: Add Allwinner A733 Cadence Combo PHY driver
+3c8f464a0 dt-bindings: PCI: allwinner,sun60i-a733-pcie: Add binding
+e081f0bdf PCI: sunxi: Add Allwinner A733 DesignWare PCIe host controller driver
+829a31bb7 arm64: dts: allwinner: sun60i-a733: Add PCIe and Combo PHY nodes
+e9c152b9f dt-bindings: phy: allwinner,sun60i-a733-u2phy: Add Allwinner A733 USB 2.0 PHY
+b9721a499 dt-bindings: clock: sun60i-a733: Add USB2 bus and sys clock IDs
+ebe08425a clk: sunxi-ng: sun60i-a733: Add USB2 bus and sys clocks
+a749ca90b dt-bindings: usb: allwinner,sun60i-a733-dwc3: Add Allwinner A733 DWC3
+a6e799d19 phy: allwinner: Add Allwinner A733 USB 2.0 PHY driver
+c64d9dbd3 usb: dwc3: Add Allwinner A733 DWC3 support
+1770db8a8 usb: host: xhci: Add W1C port change quirk for Allwinner A733
+ba37ca7d5 arm64: dts: allwinner: sun60i-a733: Add USB 3.0 controller and PHYs
+2eff79b69 dt-bindings: phy: allwinner,sun50i-a64-usb-phy: Add Allwinner A733
+29c17e35e dt-bindings: usb: generic-{ehci,ohci}: Add Allwinner A733
+5b2f3ea3e clk: sunxi-ng: a733: Mark mbus-msi-lite2 clock as critical
+b525928f4 phy: allwinner: sun4i-usb: Add Allwinner A733 support
+058d6ac04 arm64: dts: allwinner: sun60i-a733: Add USB 2.0 host nodes
+2f4b16130 LAB-ONLY: arm64: dts: allwinner: sun60i-a733: fix serdes label between the USB 3.0 and PCIe series
+3acef6f20 arm64: dts: allwinner: sun60i-a733-cubie-a7a: enable USB-A VBUS and EHCI1
+0367e836f dt-bindings: watchdog: sunxi: Add Allwinner A733 compatible
+7daca11f3 arm64: dts: allwinner: sun60i-a733: Add watchdog node
+99c54f080 dt-bindings: thermal: sun8i: Add A523 THS0/1 controllers
+6b8d6843e thermal/drivers/sun8i: replace devm_reset_control_get to devm_reset_control_get_shared_deasserted
+018839498 thermal/drivers/sun8i: get calibration data from two nvmem cells
+06764df13 thermal/drivers/sun8i: Add support for A523 THS0/1 controllers
+04ee6f307 arm64: dts: allwinner: sun55i: add thermal sensors
+5f0f4b376 dt-bindings: nvmem: sunxi-sid: Add Allwinner A733 compatible
+7f47522b4 dt-bindings: thermal: sun8i: Add Allwinner A733 THS
+67ebdeeee thermal/drivers/sun8i: Add support for the A733 THS
+08a1fa23d arm64: dts: allwinner: sun60i-a733: Add SID and thermal sensor
+75a2ef347 LAB-ONLY: cubie-a7a: DWC3 host + Wi-Fi enables + Armbian combo PHY, switchable dwc3 hacks

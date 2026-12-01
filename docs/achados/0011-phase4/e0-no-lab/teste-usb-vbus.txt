@@ -1,0 +1,61 @@
+[3] 436
+== uname
+7.4.0-rc1-a733bringup+
+== reguladores
+vcc-5v  users=14
+vcc-pl-usb enabled users=3
+vcc5v0-usb20 enabled users=1
+vcc5v0-usb30-otg enabled users=1
+vdd-cpus-usb enabled users=1
+vcc-io-sd-emmc-ph-usb enabled users=5
+== pinos
+PINO PL2 mux=1 dado=1
+PINO PM5 mux=1 dado=1
+== dmesg usb/phy
+[    0.424618] SCSI subsystem initialized
+[    0.641469] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 239)
+[    1.228035] ehci-platform 4200000.usb: EHCI Host Controller
+[    1.228061] ehci-platform 4200000.usb: new USB bus registered, assigned bus number 1
+[    1.228191] ehci-platform 4200000.usb: irq 448, io mem 0x04200000
+[    1.228236] ohci-platform 4200400.usb: Generic Platform OHCI controller
+[    1.228256] ohci-platform 4200400.usb: new USB bus registered, assigned bus number 2
+[    1.228357] ohci-platform 4200400.usb: irq 449, io mem 0x04200400
+[    1.239936] ehci-platform 4200000.usb: USB 2.0 started, EHCI 1.00
+[    1.240149] usb usb1: Product: EHCI Host Controller
+[    1.240155] usb usb1: Manufacturer: Linux 7.4.0-rc1-a733bringup+ ehci_hcd
+[    1.240161] usb usb1: SerialNumber: 4200000.usb
+[    1.296098] usb usb2: Product: Generic Platform OHCI controller
+[    1.296103] usb usb2: Manufacturer: Linux 7.4.0-rc1-a733bringup+ ohci_hcd
+[    1.619950] usb 1-1: new high-speed USB device number 2 using ehci-platform
+[    1.764905] usb 1-1: New USB device found: idVendor=154b, idProduct=00ed, bcdDevice=1.10
+[    1.766381] usb 1-1: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+[    1.766392] usb 1-1: Product: USB 3.0 FD
+[    1.766398] usb 1-1: Manufacturer: PNY
+[    1.767336] scsi host0: usb-storage 1-1:1.0
+[    2.789057] scsi 0:0:0:0: Direct-Access     PNY      USB 3.0 FD       PMAP PQ: 0 ANSI: 6
+[    2.854663] sd 0:0:0:0: [sda] 121110528 512-byte logical blocks: (62.0 GB/57.8 GiB)
+[    2.855509] sd 0:0:0:0: [sda] Write Protect is off
+[    2.855518] sd 0:0:0:0: [sda] Mode Sense: 45 00 00 00
+[    2.856275] sd 0:0:0:0: [sda] Write cache: disabled, read cache: enabled, doesn't support DPO or FUA
+[    2.902167] sd 0:0:0:0: [sda] Attached SCSI removable disk
+[    5.818360] sd 0:0:0:0: Attached scsi generic sg0 type 0
+== lsusb
+Bus 002 Device 001: ID 1d6b:0001 Linux Foundation 1.1 root hub
+Bus 001 Device 002: ID 154b:00ed PNY USB 3.0 FD
+Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+/:  Bus 02.Port 1: Dev 1, Class=root_hub, Driver=ohci-platform/1p, 12M
+/:  Bus 01.Port 1: Dev 1, Class=root_hub, Driver=ehci-platform/1p, 480M
+    |__ Port 1: Dev 2, If 0, Class=Mass Storage, Driver=usb-storage, 480M
+== discos
+NAME    TRAN  SIZE MODEL
+sda     usb  57.8G USB_3.0_FD
+mmcblk0      58.3G 
+zram0         3.9G 
+-- /dev/sda (usb/)
+134217728 bytes (134 MB, 128 MiB) copied, 3.61544 s, 37.1 MB/s
+METRIC leitura_sda 37.1 MB/s
+METRIC discos_usb 1
+RESULT usb_vbus FAIL (1 discos)
+[2]   Terminated              ( while sleep 20; do
+    echo BATIMENTO $(cut -d' ' -f1 /proc/uptime);
+done )
