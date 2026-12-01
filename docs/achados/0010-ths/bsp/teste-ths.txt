@@ -1,0 +1,118 @@
+== uname
+5.15.147-10-a733
+== zones
+thermal_zone0 type=cpul_thermal_zone temp=58962
+thermal_zone1 type=cpub_thermal_zone temp=58466
+thermal_zone2 type=cpul_idle_zone temp=58466
+thermal_zone3 type=cpub_idle_zone temp=58962
+thermal_zone4 type=gpu_thermal_zone temp=58342
+thermal_zone5 type=npu_thermal_zone temp=58528
+thermal_zone6 type=ddr_thermal_zone temp=59458
+thermal_zone7 type=skin_zone temp=35792
+== hwmon
+hwmon0 cpub_thermal_zone 58156
+hwmon1 ddr_thermal_zone 59458
+hwmon2 npu_thermal_zone 58342
+hwmon3 cpul_thermal_zone 59582
+hwmon4 gpu_thermal_zone 58094
+hwmon5 cpul_idle_zone 58156
+hwmon6 cpub_idle_zone 59582
+hwmon7 skin_zone 35916
+hwmon8 pwmfan 
+== dmesg
+[    0.024390] thermal_sys: Registered thermal governor 'fair_share'
+[    0.024394] thermal_sys: Registered thermal governor 'step_wise'
+[    0.024396] thermal_sys: Registered thermal governor 'user_space'
+[    0.024398] thermal_sys: Registered thermal governor 'power_allocator'
+[    0.024748] thermal thermal_zone2: power_allocator: sustainable_power will be estimated
+[    0.024792] thermal thermal_zone3: power_allocator: sustainable_power will be estimated
+[    0.024902] thermal thermal_zone5: power_allocator: sustainable_power will be estimated
+[    0.024931] thermal thermal_zone6: power_allocator: sustainable_power will be estimated
+[    0.024962] thermal thermal_zone7: power_allocator: sustainable_power will be estimated
+[    0.025182] ASID allocator initialised with 65536 entries
+[    0.054257] sunxi:pin-2000000.pinctrl:[INFO]: pinctrl withstand voltage config mode=auto_hard
+[    0.055205] sunxi:pin-7025000.pinctrl:[INFO]: pinctrl withstand voltage config mode=auto_hard
+[    0.065167] sunxi:pin-7025000.pinctrl:[INFO]: Auto power withstand voltage configuration detected, automatically exit!
+[    0.414895] sunxi-ufs-pltfm 4520000.ufs: Cal words efuse addr 0x60 value 0x9c820000, addr 0x64 value 0x51239a96
+[    0.435874] sunxi:sunxi_sidefuse init success!
+[    0.540716] sunxi-ufs-pltfm 4520000.ufs: Cal words efuse addr 0x60 value 0x9c820000, addr 0x64 value 0x51239a96
+[    0.549117] sunxi:pin-2000000.pinctrl:[INFO]: Auto power withstand voltage configuration detected, automatically exit!
+[    0.671529] sunxi-ufs-pltfm 4520000.ufs: Cal words efuse addr 0x60 value 0x9c820000, addr 0x64 value 0x51239a96
+[    0.803069] sunxi-ufs-pltfm 4520000.ufs: Cal words efuse addr 0x60 value 0x9c820000, addr 0x64 value 0x51239a96
+[    7.841840] npu[13d][13d] EXTRA: 0x, SID: 0x0, max_freq: 1200000000, default_freq: 1200000000
+== interrupts
+== nvmem
+0-00500: 000040 00000000 00000000 53520000 2d313035
+mtd0: 000040 7464734d 87e5eff9 e8c8e69a 0fcbdff2
+EFUSE 0x44=0x6c9630f1 0x48=0x597096c9 0x4c=0x00000496
+EFUSE fields(12b): ft_temp=241 s0..s4=[2403, 2412, 2412, 2416, 2405]
+THS +0x00=0x01df002f
+THS +0x04=0x0000001f
+THS +0x08=0x0001c000
+THS +0x10=0x00000000
+THS +0x20=0x0000001f
+THS +0x30=0x00000005
+THS +0xa0=0x07eb07e2
+THS +0xa4=0x07ef07eb
+THS +0xa8=0x000007e4
+THS data s0=1876 s1=1866 s2=1864 s3=1858 s4=1869
+GIC pending SPIs: []
+== mapping
+T idle t=0 cpul_thermal_zone=59458 cpub_thermal_zone=58652 cpul_idle_zone=58652 cpub_idle_zone=59458 gpu_thermal_zone=59520 npu_thermal_zone=58776 ddr_thermal_zone=59272 skin_zone=35891
+T idle t=5 cpul_thermal_zone=58342 cpub_thermal_zone=57722 cpul_idle_zone=57722 cpub_idle_zone=58342 gpu_thermal_zone=58776 npu_thermal_zone=58466 ddr_thermal_zone=59024 skin_zone=35668
+T idle t=10 cpul_thermal_zone=58280 cpub_thermal_zone=56978 cpul_idle_zone=56978 cpub_idle_zone=58280 gpu_thermal_zone=58342 npu_thermal_zone=57908 ddr_thermal_zone=59210 skin_zone=35656
+T idle t=15 cpul_thermal_zone=58590 cpub_thermal_zone=57350 cpul_idle_zone=57350 cpub_idle_zone=58590 gpu_thermal_zone=58094 npu_thermal_zone=58156 ddr_thermal_zone=59210 skin_zone=35718
+T big t=0 cpul_thermal_zone=58590 cpub_thermal_zone=57350 cpul_idle_zone=57350 cpub_idle_zone=58590 gpu_thermal_zone=58094 npu_thermal_zone=58156 ddr_thermal_zone=58218 skin_zone=35842
+T big t=5 cpul_thermal_zone=79709 cpub_thermal_zone=74104 cpul_idle_zone=74222 cpub_idle_zone=79709 gpu_thermal_zone=70977 npu_thermal_zone=69384 ddr_thermal_zone=68676 skin_zone=40083
+T big t=10 cpul_thermal_zone=79768 cpub_thermal_zone=75284 cpul_idle_zone=75284 cpub_idle_zone=80181 gpu_thermal_zone=70977 npu_thermal_zone=68499 ddr_thermal_zone=70033 skin_zone=40036
+T big t=15 cpul_thermal_zone=80476 cpub_thermal_zone=77703 cpul_idle_zone=77703 cpub_idle_zone=80476 gpu_thermal_zone=72157 npu_thermal_zone=69915 ddr_thermal_zone=71390 skin_zone=40095
+T big t=20 cpul_thermal_zone=79886 cpub_thermal_zone=77585 cpul_idle_zone=77585 cpub_idle_zone=79886 gpu_thermal_zone=72983 npu_thermal_zone=71862 ddr_thermal_zone=73632 skin_zone=39823
+T big t=25 cpul_thermal_zone=83485 cpub_thermal_zone=77762 cpul_idle_zone=77762 cpub_idle_zone=82128 gpu_thermal_zone=74812 npu_thermal_zone=71272 ddr_thermal_zone=73337 skin_zone=40425
+T big t=30 cpul_thermal_zone=81833 cpub_thermal_zone=79178 cpul_idle_zone=79178 cpub_idle_zone=81833 gpu_thermal_zone=74812 npu_thermal_zone=72157 ddr_thermal_zone=72806 skin_zone=40484
+T big t=35 cpul_thermal_zone=83308 cpub_thermal_zone=78529 cpul_idle_zone=79827 cpub_idle_zone=83308 gpu_thermal_zone=74989 npu_thermal_zone=71154 ddr_thermal_zone=74812 skin_zone=40461
+T big t=40 cpul_thermal_zone=83839 cpub_thermal_zone=79532 cpul_idle_zone=79532 cpub_idle_zone=81597 gpu_thermal_zone=74576 npu_thermal_zone=74045 ddr_thermal_zone=74930 skin_zone=40319
+T big t=45 cpul_thermal_zone=84311 cpub_thermal_zone=80594 cpul_idle_zone=80594 cpub_idle_zone=83721 gpu_thermal_zone=74399 npu_thermal_zone=75815 ddr_thermal_zone=76759 skin_zone=40744
+T big t=50 cpul_thermal_zone=83957 cpub_thermal_zone=79945 cpul_idle_zone=79945 cpub_idle_zone=83957 gpu_thermal_zone=77054 npu_thermal_zone=75166 ddr_thermal_zone=75874 skin_zone=40756
+T big t=55 cpul_thermal_zone=83485 cpub_thermal_zone=80122 cpul_idle_zone=80122 cpub_idle_zone=82482 gpu_thermal_zone=75284 npu_thermal_zone=74753 ddr_thermal_zone=75697 skin_zone=40496
+T big t=60 cpul_thermal_zone=82305 cpub_thermal_zone=80122 cpul_idle_zone=80122 cpub_idle_zone=82305 gpu_thermal_zone=75815 npu_thermal_zone=73514 ddr_thermal_zone=76582 skin_zone=40461
+T cool t=0 cpul_thermal_zone=82305 cpub_thermal_zone=80122 cpul_idle_zone=80122 cpub_idle_zone=82305 gpu_thermal_zone=75815 npu_thermal_zone=73514 ddr_thermal_zone=76582 skin_zone=40461
+T cool t=5 cpul_thermal_zone=65490 cpub_thermal_zone=65372 cpul_idle_zone=65372 cpub_idle_zone=65490 gpu_thermal_zone=66021 npu_thermal_zone=65962 ddr_thermal_zone=66788 skin_zone=37098
+T cool t=10 cpul_thermal_zone=63779 cpub_thermal_zone=63130 cpul_idle_zone=63130 cpub_idle_zone=63779 gpu_thermal_zone=64428 npu_thermal_zone=63838 ddr_thermal_zone=65313 skin_zone=36755
+T cool t=15 cpul_thermal_zone=63130 cpub_thermal_zone=64790 cpul_idle_zone=64790 cpub_idle_zone=63130 gpu_thermal_zone=63307 npu_thermal_zone=63130 ddr_thermal_zone=64074 skin_zone=36626
+T cool t=20 cpul_thermal_zone=64976 cpub_thermal_zone=64170 cpul_idle_zone=64170 cpub_idle_zone=64976 gpu_thermal_zone=64852 npu_thermal_zone=64728 ddr_thermal_zone=63425 skin_zone=36995
+T cool t=25 cpul_thermal_zone=64356 cpub_thermal_zone=63922 cpul_idle_zone=63922 cpub_idle_zone=64356 gpu_thermal_zone=64232 npu_thermal_zone=64728 ddr_thermal_zone=63307 skin_zone=36871
+T cool t=30 cpul_thermal_zone=64232 cpub_thermal_zone=63240 cpul_idle_zone=63240 cpub_idle_zone=64232 gpu_thermal_zone=64108 npu_thermal_zone=64356 ddr_thermal_zone=64728 skin_zone=36846
+T cool t=35 cpul_thermal_zone=63798 cpub_thermal_zone=62682 cpul_idle_zone=62682 cpub_idle_zone=63798 gpu_thermal_zone=63984 npu_thermal_zone=64232 ddr_thermal_zone=64356 skin_zone=36759
+T cool t=40 cpul_thermal_zone=63426 cpub_thermal_zone=62992 cpul_idle_zone=62992 cpub_idle_zone=63426 gpu_thermal_zone=63364 npu_thermal_zone=63922 ddr_thermal_zone=64480 skin_zone=36685
+T cool t=45 cpul_thermal_zone=63302 cpub_thermal_zone=62806 cpul_idle_zone=62806 cpub_idle_zone=63302 gpu_thermal_zone=63240 npu_thermal_zone=63860 ddr_thermal_zone=64232 skin_zone=36660
+T cool t=50 cpul_thermal_zone=62806 cpub_thermal_zone=62372 cpul_idle_zone=62372 cpub_idle_zone=62806 gpu_thermal_zone=62930 npu_thermal_zone=63984 ddr_thermal_zone=63860 skin_zone=36561
+T cool t=55 cpul_thermal_zone=62868 cpub_thermal_zone=62620 cpul_idle_zone=62620 cpub_idle_zone=62868 gpu_thermal_zone=62124 npu_thermal_zone=62868 ddr_thermal_zone=63612 skin_zone=36573
+T cool t=60 cpul_thermal_zone=62620 cpub_thermal_zone=61256 cpul_idle_zone=61256 cpub_idle_zone=62620 gpu_thermal_zone=61504 npu_thermal_zone=61876 ddr_thermal_zone=63612 skin_zone=36524
+T little t=0 cpul_thermal_zone=62620 cpub_thermal_zone=61814 cpul_idle_zone=61814 cpub_idle_zone=62868 gpu_thermal_zone=62992 npu_thermal_zone=62930 ddr_thermal_zone=62992 skin_zone=36573
+T little t=5 cpul_thermal_zone=71685 cpub_thermal_zone=73868 cpul_idle_zone=73868 cpub_idle_zone=73396 gpu_thermal_zone=70269 npu_thermal_zone=67496 ddr_thermal_zone=70033 skin_zone=38679
+T little t=10 cpul_thermal_zone=74104 cpub_thermal_zone=75874 cpul_idle_zone=75874 cpub_idle_zone=74104 gpu_thermal_zone=72806 npu_thermal_zone=70151 ddr_thermal_zone=71803 skin_zone=38820
+T little t=15 cpul_thermal_zone=73868 cpub_thermal_zone=77821 cpul_idle_zone=77113 cpub_idle_zone=76110 gpu_thermal_zone=74458 npu_thermal_zone=71154 ddr_thermal_zone=72511 skin_zone=39222
+T little t=20 cpul_thermal_zone=76346 cpub_thermal_zone=76169 cpul_idle_zone=77880 cpub_idle_zone=75520 gpu_thermal_zone=75284 npu_thermal_zone=71626 ddr_thermal_zone=73514 skin_zone=39104
+T little t=25 cpul_thermal_zone=76995 cpub_thermal_zone=77880 cpul_idle_zone=77880 cpub_idle_zone=77054 gpu_thermal_zone=75225 npu_thermal_zone=71626 ddr_thermal_zone=74104 skin_zone=39458
+T little t=30 cpul_thermal_zone=77408 cpub_thermal_zone=77998 cpul_idle_zone=77998 cpub_idle_zone=77408 gpu_thermal_zone=75284 npu_thermal_zone=72039 ddr_thermal_zone=73809 skin_zone=39528
+T little t=35 cpul_thermal_zone=77054 cpub_thermal_zone=78116 cpul_idle_zone=78116 cpub_idle_zone=77054 gpu_thermal_zone=75815 npu_thermal_zone=72275 ddr_thermal_zone=74104 skin_zone=39587
+T little t=40 cpul_thermal_zone=77113 cpub_thermal_zone=76936 cpul_idle_zone=78234 cpub_idle_zone=77113 gpu_thermal_zone=74930 npu_thermal_zone=71862 ddr_thermal_zone=74281 skin_zone=39517
+T little t=45 cpul_thermal_zone=76405 cpub_thermal_zone=78411 cpul_idle_zone=78411 cpub_idle_zone=76877 gpu_thermal_zone=76051 npu_thermal_zone=73042 ddr_thermal_zone=75402 skin_zone=39646
+T little t=50 cpul_thermal_zone=77113 cpub_thermal_zone=77998 cpul_idle_zone=77998 cpub_idle_zone=77113 gpu_thermal_zone=76287 npu_thermal_zone=72806 ddr_thermal_zone=74458 skin_zone=39505
+T little t=55 cpul_thermal_zone=76995 cpub_thermal_zone=77585 cpul_idle_zone=77585 cpub_idle_zone=77762 gpu_thermal_zone=76405 npu_thermal_zone=73101 ddr_thermal_zone=74517 skin_zone=39552
+T little t=60 cpul_thermal_zone=77467 cpub_thermal_zone=79296 cpul_idle_zone=78883 cpub_idle_zone=77054 gpu_thermal_zone=75815 npu_thermal_zone=73396 ddr_thermal_zone=75166 skin_zone=39410
+T cool2 t=0 cpul_thermal_zone=77054 cpub_thermal_zone=78883 cpul_idle_zone=78883 cpub_idle_zone=77054 gpu_thermal_zone=75815 npu_thermal_zone=73396 ddr_thermal_zone=75166 skin_zone=39410
+T cool2 t=5 cpul_thermal_zone=65667 cpub_thermal_zone=65549 cpul_idle_zone=65549 cpub_idle_zone=65667 gpu_thermal_zone=65608 npu_thermal_zone=65785 ddr_thermal_zone=66729 skin_zone=37133
+T cool2 t=10 cpul_thermal_zone=63956 cpub_thermal_zone=63720 cpul_idle_zone=63720 cpub_idle_zone=63956 gpu_thermal_zone=64664 npu_thermal_zone=64133 ddr_thermal_zone=65077 skin_zone=36791
+T cool2 t=15 cpul_thermal_zone=63307 cpub_thermal_zone=65162 cpul_idle_zone=65162 cpub_idle_zone=63307 gpu_thermal_zone=63543 npu_thermal_zone=63071 ddr_thermal_zone=64074 skin_zone=36661
+T cool2 t=20 cpul_thermal_zone=65224 cpub_thermal_zone=64170 cpul_idle_zone=64170 cpub_idle_zone=65224 gpu_thermal_zone=62894 npu_thermal_zone=63071 ddr_thermal_zone=63366 skin_zone=37044
+T cool2 t=25 cpul_thermal_zone=65038 cpub_thermal_zone=64294 cpul_idle_zone=64294 cpub_idle_zone=65038 gpu_thermal_zone=64914 npu_thermal_zone=62953 ddr_thermal_zone=63189 skin_zone=37007
+T cool2 t=30 cpul_thermal_zone=64604 cpub_thermal_zone=63488 cpul_idle_zone=63488 cpub_idle_zone=64604 gpu_thermal_zone=64356 npu_thermal_zone=64728 ddr_thermal_zone=63307 skin_zone=36920
+T cool2 t=35 cpul_thermal_zone=64480 cpub_thermal_zone=63054 cpul_idle_zone=63054 cpub_idle_zone=64480 gpu_thermal_zone=64046 npu_thermal_zone=64418 ddr_thermal_zone=64976 skin_zone=36896
+T cool2 t=40 cpul_thermal_zone=64666 cpub_thermal_zone=63116 cpul_idle_zone=63116 cpub_idle_zone=64666 gpu_thermal_zone=63302 npu_thermal_zone=63860 ddr_thermal_zone=64976 skin_zone=36933
+T cool2 t=45 cpul_thermal_zone=63860 cpub_thermal_zone=63054 cpul_idle_zone=63054 cpub_idle_zone=63860 gpu_thermal_zone=63674 npu_thermal_zone=64294 ddr_thermal_zone=64604 skin_zone=36772
+T cool2 t=50 cpul_thermal_zone=63612 cpub_thermal_zone=63054 cpul_idle_zone=63054 cpub_idle_zone=63612 gpu_thermal_zone=63612 npu_thermal_zone=63922 ddr_thermal_zone=64604 skin_zone=36722
+T cool2 t=55 cpul_thermal_zone=62992 cpub_thermal_zone=62992 cpul_idle_zone=62992 cpub_idle_zone=62992 gpu_thermal_zone=63488 npu_thermal_zone=63488 ddr_thermal_zone=64418 skin_zone=36598
+T cool2 t=60 cpul_thermal_zone=63054 cpub_thermal_zone=62744 cpul_idle_zone=62744 cpub_idle_zone=63054 gpu_thermal_zone=63798 npu_thermal_zone=63860 ddr_thermal_zone=64046 skin_zone=36610
+== interrupts after
+RESULT ths_zones PASS (8 zones)
