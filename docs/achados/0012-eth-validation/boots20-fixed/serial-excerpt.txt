@@ -1,0 +1,63 @@
+[135]HELLO! BOOT0 is starting!
+Enter choice: 2
+Linux version 7.4.0-rc1-a733bringup+ (paulo@ia) (aarch64-none-elf-gcc (Alpine Linux) 16.1.0, GNU ld (GNU Binutils) 2.45.1) #3 SMP PREEMPT Tue Dec  1 13:02:32 -03 2026
+[147]HELLO! BOOT0 is starting!
+Enter choice: 2
+Linux version 7.4.0-rc1-a733bringup+ (paulo@ia) (aarch64-none-elf-gcc (Alpine Linux) 16.1.0, GNU ld (GNU Binutils) 2.45.1) #3 SMP PREEMPT Tue Dec  1 13:02:32 -03 2026
+[189]HELLO! BOOT0 is starting!
+Enter choice: 2
+Linux version 7.4.0-rc1-a733bringup+ (paulo@ia) (aarch64-none-elf-gcc (Alpine Linux) 16.1.0, GNU ld (GNU Binutils) 2.45.1) #3 SMP PREEMPT Tue Dec  1 13:02:32 -03 2026
+[187]HELLO! BOOT0 is starting!
+Enter choice: 2
+Linux version 7.4.0-rc1-a733bringup+ (paulo@ia) (aarch64-none-elf-gcc (Alpine Linux) 16.1.0, GNU ld (GNU Binutils) 2.45.1) #3 SMP PREEMPT Tue Dec  1 13:02:32 -03 2026
+[187]HELLO! BOOT0 is starting!
+Enter choice: 2
+Linux version 7.4.0-rc1-a733bringup+ (paulo@ia) (aarch64-none-elf-gcc (Alpine Linux) 16.1.0, GNU ld (GNU Binutils) 2.45.1) #3 SMP PREEMPT Tue Dec  1 13:02:32 -03 2026
+[180]HELLO! BOOT0 is starting!
+Enter choice: 2
+Linux version 7.4.0-rc1-a733bringup+ (paulo@ia) (aarch64-none-elf-gcc (Alpine Linux) 16.1.0, GNU ld (GNU Binutils) 2.45.1) #3 SMP PREEMPT Tue Dec  1 13:02:32 -03 2026
+[187]HELLO! BOOT0 is starting!
+Enter choice: 2
+Linux version 7.4.0-rc1-a733bringup+ (paulo@ia) (aarch64-none-elf-gcc (Alpine Linux) 16.1.0, GNU ld (GNU Binutils) 2.45.1) #3 SMP PREEMPT Tue Dec  1 13:02:32 -03 2026
+[187]HELLO! BOOT0 is starting!
+Enter choice: 2
+Linux version 7.4.0-rc1-a733bringup+ (paulo@ia) (aarch64-none-elf-gcc (Alpine Linux) 16.1.0, GNU ld (GNU Binutils) 2.45.1) #3 SMP PREEMPT Tue Dec  1 13:02:32 -03 2026
+[180]HELLO! BOOT0 is starting!
+Enter choice: 2
+Linux version 7.4.0-rc1-a733bringup+ (paulo@ia) (aarch64-none-elf-gcc (Alpine Linux) 16.1.0, GNU ld (GNU Binutils) 2.45.1) #3 SMP PREEMPT Tue Dec  1 13:02:32 -03 2026
+[140]HELLO! BOOT0 is starting!
+Enter choice: 2
+Linux version 7.4.0-rc1-a733bringup+ (paulo@ia) (aarch64-none-elf-gcc (Alpine Linux) 16.1.0, GNU ld (GNU Binutils) 2.45.1) #3 SMP PREEMPT Tue Dec  1 13:02:32 -03 2026
+[186]HELLO! BOOT0 is starting!
+Enter choice: 2
+Linux version 7.4.0-rc1-a733bringup+ (paulo@ia) (aarch64-none-elf-gcc (Alpine Linux) 16.1.0, GNU ld (GNU Binutils) 2.45.1) #3 SMP PREEMPT Tue Dec  1 13:02:32 -03 2026
+[184]HELLO! BOOT0 is starting!
+Enter choice: 2
+Linux version 7.4.0-rc1-a733bringup+ (paulo@ia) (aarch64-none-elf-gcc (Alpine Linux) 16.1.0, GNU ld (GNU Binutils) 2.45.1) #3 SMP PREEMPT Tue Dec  1 13:02:32 -03 2026
+[189]HELLO! BOOT0 is starting!
+Enter choice: 2
+Linux version 7.4.0-rc1-a733bringup+ (paulo@ia) (aarch64-none-elf-gcc (Alpine Linux) 16.1.0, GNU ld (GNU Binutils) 2.45.1) #3 SMP PREEMPT Tue Dec  1 13:02:32 -03 2026
+[189]HELLO! BOOT0 is starting!
+Enter choice: 2
+Linux version 7.4.0-rc1-a733bringup+ (paulo@ia) (aarch64-none-elf-gcc (Alpine Linux) 16.1.0, GNU ld (GNU Binutils) 2.45.1) #3 SMP PREEMPT Tue Dec  1 13:02:32 -03 2026
+[190]HELLO! BOOT0 is starting!
+Enter choice: 2
+Linux version 7.4.0-rc1-a733bringup+ (paulo@ia) (aarch64-none-elf-gcc (Alpine Linux) 16.1.0, GNU ld (GNU Binutils) 2.45.1) #3 SMP PREEMPT Tue Dec  1 13:02:32 -03 2026
+[182]HELLO! BOOT0 is starting!
+Enter choice: 2
+Linux version 7.4.0-rc1-a733bringup+ (paulo@ia) (aarch64-none-elf-gcc (Alpine Linux) 16.1.0, GNU ld (GNU Binutils) 2.45.1) #3 SMP PREEMPT Tue Dec  1 13:02:32 -03 2026
+[190]HELLO! BOOT0 is starting!
+Enter choice: 2
+Linux version 7.4.0-rc1-a733bringup+ (paulo@ia) (aarch64-none-elf-gcc (Alpine Linux) 16.1.0, GNU ld (GNU Binutils) 2.45.1) #3 SMP PREEMPT Tue Dec  1 13:02:32 -03 2026
+[145]HELLO! BOOT0 is starting!
+Enter choice: 2
+Linux version 7.4.0-rc1-a733bringup+ (paulo@ia) (aarch64-none-elf-gcc (Alpine Linux) 16.1.0, GNU ld (GNU Binutils) 2.45.1) #3 SMP PREEMPT Tue Dec  1 13:02:32 -03 2026
+[187]HELLO! BOOT0 is starting!
+Enter choice: 2
+Linux version 7.4.0-rc1-a733bringup+ (paulo@ia) (aarch64-none-elf-gcc (Alpine Linux) 16.1.0, GNU ld (GNU Binutils) 2.45.1) #3 SMP PREEMPT Tue Dec  1 13:02:32 -03 2026
+[187]HELLO! BOOT0 is starting!
+Enter choice: 2
+Linux version 7.4.0-rc1-a733bringup+ (paulo@ia) (aarch64-none-elf-gcc (Alpine Linux) 16.1.0, GNU ld (GNU Binutils) 2.45.1) #3 SMP PREEMPT Tue Dec  1 13:02:32 -03 2026
+[32m[    0.000000] [0mLinux version 7.4.0-rc1-a733bringup+ (paulo@ia) (aarch64-none-elf-gcc (Alpine Linux) 16.1.0, GNU ld (GNU Binutils) 2.45.1) #3 SMP PREEMPT Tue Dec  1 13:02:32 -03 2026
+[211]HELLO! BOOT0 is starting!
+Enter choice: 1

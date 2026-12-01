@@ -1,0 +1,18 @@
+RESULT kernel PASS 7.4.0-rc1-a733bringup+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 5
+DMESG_ERR [    2.998998] usb 1-1-port2: Cannot enable. Maybe the USB cable is bad?
+DMESG_ERR [    3.830987] usb 1-1-port2: Cannot enable. Maybe the USB cable is bad?
+DMESG_ERR [    4.994987] usb 1-1-port2: Cannot enable. Maybe the USB cable is bad?
+DMESG_ERR [    5.831009] usb 1-1-port2: Cannot enable. Maybe the USB cable is bad?
+DMESG_ERR [    5.831221] usb 1-1-port2: unable to enumerate USB device
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 50 C
+METRIC temp_thermal_zone1 50 C
+METRIC temp_thermal_zone2 49 C
+METRIC temp_thermal_zone3 51 C
+METRIC temp_thermal_zone4 49 C

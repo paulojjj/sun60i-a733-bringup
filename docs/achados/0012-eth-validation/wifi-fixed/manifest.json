@@ -1,0 +1,10 @@
+{
+  "repo_sha": "b7e587edeed9ff7c0646036a089c726f5fab687b",
+  "base_repo": "https://git.kernel.org/pub/scm/linux/kernel/git/sunxi/linux.git",
+  "base_ref": "abcb290978fbfddb56fc77171918dd8b8ef3e81b",
+  "base_sha": "abcb290978fbfddb56fc77171918dd8b8ef3e81b",
+  "kernelrelease": "7.4.0-rc1-a733bringup+",
+  "kernel_head": "694cb6900 (t29/consolidated: 75a2ef347 + LAB combo PHY dev_err_probe; no KASAN)",
+  "modules": "modules of out-f4 (same config, no MODVERSIONS); aic8800 5.0 in updates/ rebuilt with patches-lab/aic8800/0001-quiet-expected-log-errors.patch, stripped",
+  "built_at": "2026-12-01T16:03:49Z"
+}

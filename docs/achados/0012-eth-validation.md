@@ -10,8 +10,8 @@ server is the lab VM (`10.1.50.102`, iperf 3.20). The board runs iperf 3.9.
 
 | criterion (issue #20) | result | evidence |
 |---|---|---|
-| 20/20 automatic boots, each with `uname -r` and link 1000/Full (M2) | **20/20** (0 BOOT0 retries, #10 did not show up) | `0012-eth-validation/boots20/` |
-| `dmesg_errors 0` on every boot | **not met as written**: 7–14 per boot, all from USB/Wi-Fi/combo PHY, **0 from the GMAC** (see below) | `boots20/teste-boot-bNN.txt`, `teste-link-bNN.txt` |
+| 20/20 automatic boots, each with `uname -r` and link 1000/Full (M2) | **20/20** twice (`75a2ef347`, then `694cb6900` with the log fixes); 0 BOOT0 retries | `boots20/`, `boots20-fixed/` |
+| no GMAC/PHY errors and `dmesg_errors_unknown 0` (decision 0011; was `dmesg_errors 0`) | **met** on `694cb6900` (`boots20-fixed/`). First run: 7–14 per boot, all from USB/Wi-Fi/combo PHY, **0 from the GMAC** (see below) | `boots20/teste-boot-bNN.txt`, `teste-link-bNN.txt` |
 | iperf3 60 s per direction, TX ≥ 900 and RX ≥ 900 Mbit/s | **TX 938 / RX 938**, ping loss 0 %, interface errors 0 | `boots20/teste-eth.txt` |
 | 24 h bidirectional load with 2160 ps: 0 errors, 0 link drops, clean dmesg | **open**: stopped by the human after 40 min (4 chunks, 0 errors, 0 link drops); needs a new run | `logs/20261201-112921-semtx-eth-soak` |
 | temperature logged during the 24 h | 62–67 °C over the 40 min | same |
@@ -77,13 +77,49 @@ the kernel in `../wt/f4` @ `75a2ef347`. Not yet confirmed on the board.
 |---|---|---|---|
 | `aic_load_fw 1-1.4:1.{0,1,2}: probe with driver aic_load_fw failed with error -1` (every boot) | The module enumerates as `a69c:8d80` (firmware-load mode). `aic_load_fw` uploads the firmware (dmesg 5.8–6.4 s), the device disconnects and comes back as `a69c:8d81` (Wi-Fi mode, 7.6 s). With `fw_loaded == 1`, `aicwf_usb_probe()` (`aic_load_fw/aicwf_usb.c:1685`) declines 8D81 on purpose so that `aic8800_fdrv` takes it, but it returns `-1` (`-EPERM`). The driver core only stays quiet for `-ENODEV`/`-ENXIO` (`drivers/base/dd.c:638`); any other value is logged by `dev_err`. | no: `aic8800_fdrv` binds right after (9.1 s) | return `-ENODEV` there (one line in our out-of-tree build) |
 | `usb_err:<aicwf_usb_rx_submit_all_urb,234>: bus is not up=0` (boot 12 only) | In `aic_load_fw/aicwf_usb.c:233`, the RX refill work (`aicwf_usb_rx_urb_work`) runs after the bus went to `USB_DOWN_ST` (0) at the post-firmware disconnect. It logs at error level and returns without doing anything. A race at the 8d80 → 8d81 handover. | no | cancel the work before the state change, or drop the message to debug |
-| `ieee80211 phy0: ... ** CAUTION: USING PERMISSIVE CUSTOM REGULATORY RULES **` (every boot) | `aic8800_fdrv/rwnx_mod_params.c:1855–1870`: the `else` that prints the banner is attached to `if (regulatory_set_wiphy_regd_sync(...))`, so it is printed with `wiphy_err` when the self-managed regdomain was set **successfully**. The regdomain comes from the driver's own table with `CONFIG_COUNTRY_CODE = "00"` (world, `aic8800_fdrv/Makefile:9`). | no fault, but the board runs with the world domain, not the country it is used in | fix the `if/else`. Separately, set the module parameter `country_code` for the country of use (a human choice) |
+| `ieee80211 phy0: ... ** CAUTION: USING PERMISSIVE CUSTOM REGULATORY RULES **` (every boot) | `aic8800_fdrv/rwnx_mod_params.c:1855–1870`: the banner is in the `else` of `if (regulatory_set_wiphy_regd_sync(...))`, so it is printed when the self-managed regdomain was set **successfully**, which is by design (it warns that the driver's own permissive rules are in use), but with `wiphy_err`. (An earlier version of this finding and of the commit message called this an inverted `if/else`, which is wrong.) The regdomain comes from the driver's own table with `CONFIG_COUNTRY_CODE = "00"` (world, `aic8800_fdrv/Makefile:9`). | no fault, but the board runs with the world domain, not the country it is used in | log it at notice level (it is printed on success by design; only the level is wrong). Separately, set the module parameter `country_code` for the country of use (a human choice) |
 | `[SERDES-COMBOPHY] parse_dt failed ret=-517` (boot 18 only) | The LAB Armbian driver (`drivers/phy/allwinner/sunxi-cadence-combophy.c:4426`) prints `pr_err` for any `parse_dt` failure, including `-EPROBE_DEFER`. `parse_dt` defers when `serdes1v8-supply = <&reg_cldo5>` (AXP318W PMIC on I2C) is not registered yet, which depends on probe order. The driver core retries the probe later. | no: an ordinary probe deferral, logged at the wrong level | `dev_err_probe()` in the LAB commit. The driver is LAB-only and will be replaced by the upstream USB3 combo PHY mode |
 | `usb 1-1.2: ...`, `usb 1-1-port2: ...` (boots 1–5) | the SSD/cable contact on J4 hub port 2 (above and finding 0009) | yes, hardware (contact), not the kernel | reseat or move the SSD (physical, human) |
 
 None of these is an Ethernet fault, and none needs a kernel change for M2 (decision 0011). The four
 software ones are logging defects in out-of-tree or LAB code. Fixing them would bring the raw
 `dmesg_errors` close to 0, but each fix needs a board run to confirm.
+
+## Log fixes applied and re-validated (2026-12-01)
+
+The human approved fixing the four software logging defects and declined to change the country in
+the driver. The country stays a per-installation choice (`country_code` module parameter); it is
+not a driver default. The consequence analysis (code reading) showed only log levels change:
+
+- `-1` and `-ENODEV` take the same path in the driver core: the error is negated
+  (`drivers/base/dd.c:719`) and the next driver tries (`dd.c:1023–1030`). Only `dev_err` versus
+  `dev_dbg` differs (`dd.c:638–645`).
+- The bus is only in DOWN in the RX refill work during teardown: the cancelled URBs complete and
+  reschedule it. No RX URB is submitted before the bus starts. SLEEP is still logged.
+- If the combo PHY deferral never resolves, the kernel still warns at the end of boot with
+  `deferred probe pending: <reason>` (`dd.c:314`), and now the reason is recorded.
+
+Changes: `patches-lab/aic8800/0001-quiet-expected-log-errors.patch` (repo `b7e587e`) and the
+LAB-only kernel commit `694cb6900` (`dev_err_probe()` in the Armbian combo PHY driver). Artefacts:
+`../wt/out-f4b`, which uses the same modules as `out-f4` except the two stripped AIC8800 modules.
+
+Re-run of the 20-boot campaign, `PER_BOOT="boot link" IPERF_SECONDS=60 lab/run.sh --boots 20
+../wt/out-f4b boot eth` (`logs/20261201-130403-b7e587edeed9`, copy in `boots20-fixed/`):
+
+- **20/20 boots**, link 1000/Full and `eth_dmesg_clean` on every boot, 0 BOOT0 retries;
+- **`dmesg_errors_unknown 0` on all 20 boots** (decision 0011);
+- iperf3 60 s **TX 938 / RX 938 Mbit/s**, ping loss 0 %;
+- raw `dmesg_errors`: 5,5,5,5,5,5,5,5,0,0,0,1,0,3,5,5,5,7,7,7. Every line is the SSD on hub port 2
+  (`Cannot enable` 45, `unable to enumerate` 14, `descriptor read -32` 12, `not accepting address
+  -71` 9). No AIC8800 or combo PHY line remains. Boot 20 logs
+  `ieee80211 phy0: using permissive self-managed regulatory rules (country "00")` at notice level.
+
+Wi-Fi regression with the patched driver: `ENTRY=2 lab/run-sem-tx.sh wifi-bsp 900` with
+`WIFI_SOAK=120` (`logs/20261201-131823-semtx-wifi-bsp`, copy in `wifi-fixed/`). Firmware load, scan
+and connection passed, 120 s stable, RX 255 / TX 300 Mbit/s (267/302 in finding 0011), 0 oops.
+
+The only raw errors left come from hardware (the SSD contact). Reseating or moving the SSD is a
+physical action for the human.
 
 ## Soak test
 
