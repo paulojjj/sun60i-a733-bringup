@@ -1,0 +1,5 @@
+== LAB (prints de diagnóstico do kernel)
+[    1.449709] dwc3-generic-plat 6a00000.usb: LAB: GSNPSID=00000000 GUID=00000000 GCTL=00000000
+[    1.685909] dwc3-generic-plat 6a00000.usb: LAB: subsys USB3P1_BGR 00000000 -> 00030010 GSNPSID=33313130
+[    1.945897] dwc3-generic-plat 6a00000.usb: error -ETIMEDOUT: failed to register DWC3 Core
+== genpd

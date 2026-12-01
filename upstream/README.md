@@ -1,5 +1,5 @@
 # upstream/
 
-Rascunhos preparados pelo elo upstream: séries (`<data>-<slug>/`) e posts (`forum/`).
-**Nada daqui é enviado por agentes.** O humano revisa, adiciona o próprio `Signed-off-by`
-e envia (`b4 send`), seguindo o comando indicado na issue `needs-human` correspondente.
+Drafts prepared by the upstream liaison: series (`<date>-<slug>/`) and posts (`forum/`).
+**Nothing here is sent by agents.** The human reviews, adds their own `Signed-off-by`
+and sends (`b4 send`), following the command given in the corresponding `needs-human` issue.

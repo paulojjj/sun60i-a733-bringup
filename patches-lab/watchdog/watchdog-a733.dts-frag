@@ -1,0 +1,17 @@
+/*
+ * LAB (issue #22, achado 0009): watchdog do A733. Fontes:
+ *  - BSP radxa/allwinner-bsp @ cubie-aiot-v1.4.6 (2045a3ca), configs/linux-6.1/sun60iw2p1.dtsi:
+ *    watchdog@2050000, "allwinner,wdt-v103", reg 0x02050000 0x20, GIC_SPI 106.
+ *  - drivers/watchdog/sunxi_wdt.c do BSP: wdt_v103_reg (ctrl 0x0c, cfg 0x10, mode 0x14, shift 4,
+ *    mask 0x03, val 0x01, magic 0x16AA0000) == sun55i_wdt_reg do mainline; o A523 (sun55iw3p1)
+ *    usa o mesmo wdt-v103 no BSP e "allwinner,sun55i-a523-wdt" no mainline.
+ */
+&{/soc@0} {
+	wdt: watchdog@2050000 {
+		compatible = "allwinner,sun60i-a733-wdt", "allwinner,sun55i-a523-wdt";
+		reg = <0x2050000 0x20>;
+		interrupts = <GIC_SPI 106 IRQ_TYPE_LEVEL_HIGH 0>;
+		clocks = <&hosc>, <&rtc CLK_OSC32K>;
+		clock-names = "hosc", "losc";
+	};
+};

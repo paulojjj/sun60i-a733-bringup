@@ -1,0 +1,41 @@
+diff --git a/drivers/usb/dwc3/host.c b/drivers/usb/dwc3/host.c
+index 89a99c99e..751265261 100644
+--- a/drivers/usb/dwc3/host.c
++++ b/drivers/usb/dwc3/host.c
+@@ -137,7 +137,7 @@ static int dwc3_host_get_irq(struct dwc3 *dwc)
+ 
+ int dwc3_host_init(struct dwc3 *dwc)
+ {
+-	struct property_entry	props[6];
++	struct property_entry	props[8];
+ 	struct platform_device	*xhci;
+ 	int			ret, irq;
+ 	int			prop_idx = 0;
+@@ -173,6 +173,9 @@ int dwc3_host_init(struct dwc3 *dwc)
+ 
+ 	props[prop_idx++] = PROPERTY_ENTRY_BOOL("xhci-sg-trb-cache-size-quirk");
+ 
++	if (device_property_read_bool(dwc->dev, "lab,dma-32bit"))
++		props[prop_idx++] = PROPERTY_ENTRY_BOOL("xhci-no-64bit-quirk"); /* LAB #21 */
++
+ 	props[prop_idx++] = PROPERTY_ENTRY_BOOL("write-64-hi-lo-quirk");
+ 
+ 	if (dwc->usb3_lpm_capable)
+diff --git a/drivers/usb/host/xhci-plat.c b/drivers/usb/host/xhci-plat.c
+index a3307135b..0b49e0792 100644
+--- a/drivers/usb/host/xhci-plat.c
++++ b/drivers/usb/host/xhci-plat.c
+@@ -271,6 +271,9 @@ int xhci_plat_probe(struct platform_device *pdev, struct device *sysdev, const s
+ 		if (device_property_read_bool(tmpdev, "write-64-hi-lo-quirk"))
+ 			xhci->quirks |= XHCI_WRITE_64_HI_LO;
+ 
++		if (device_property_read_bool(tmpdev, "xhci-no-64bit-quirk")) /* LAB #21 */
++			xhci->quirks |= XHCI_NO_64BIT_SUPPORT;
++
+ 		if (device_property_read_bool(tmpdev, "xhci-missing-cas-quirk"))
+ 			xhci->quirks |= XHCI_MISSING_CAS;
+ 
++	if (device_property_read_bool(dev, "lab,dma-32bit")) {
++		ret = dma_set_mask_and_coherent(dwc->sysdev, DMA_BIT_MASK(32));
++		dev_warn(dev, "LAB: DMA limitado a 32 bits (ret=%d)\n", ret);
++	}

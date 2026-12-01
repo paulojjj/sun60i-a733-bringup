@@ -1,82 +1,82 @@
-# Especificação — sun60i-a733-bringup
+# Specification — sun60i-a733-bringup
 
-Versão editável e com diagramas: https://claude.ai/artifact/G1RxrMffhC8Ap2tovTKuB2
-Este arquivo é a cópia de referência para os agentes. Mudanças de meta são gate humano.
+Editable version with diagrams: https://claude.ai/artifact/G1RxrMffhC8Ap2tovTKuB2
+This file is the reference copy for the agents. Goal changes are a human gate.
 
-## 1. Objetivo e escopo
+## 1. Objective and scope
 
-Rodar Debian sem interface gráfica na Radxa Cubie A7A sobre kernel mainline, corrigir os
-bloqueios e enviar as correções à comunidade, com o mínimo de intervenção humana.
+Run headless Debian on the Radxa Cubie A7A on a mainline kernel, fix the blockers and send the
+fixes to the community, with the minimum of human intervention.
 
-**Dentro:** kernel mainline (6.18.y ou 7.x) + séries do A733 em revisão + nossos patches;
-Ethernet gigabit (P1); PCIe/NVMe (P2); estabilidade básica (boot, microSD, USB, temperatura,
-reboot); patches, relatórios e `Tested-by:` para a comunidade.
+**In scope:** mainline kernel (6.18.y or 7.x) + A733 series under review + our patches;
+gigabit Ethernet (P1); PCIe/NVMe (P2); basic stability (boot, microSD, USB, temperature,
+reboot); patches, reports and `Tested-by:` for the community.
 
-**Fora:** GPU, NPU, vídeo, HDMI/DP, câmera; overclock ou tensões fora do padrão de fábrica;
-gravar SPI/eMMC sem aprovação; drivers novos do zero (portar do BSP só com gate).
+**Out of scope:** GPU, NPU, video, HDMI/DP, camera; overclocking or non-factory voltages;
+writing SPI/eMMC without approval; new drivers from scratch (porting from the BSP only with a gate).
 
-## 2. Critérios de sucesso (metas iniciais)
+## 2. Success criteria (initial goals)
 
-| Área | Critério | Como medir |
+| Area | Criterion | How to measure |
 |---|---|---|
-| Boot | 20/20 partidas a frio até o login | serial, `lab/testes/boot.sh` |
-| Ethernet | link 1000 Mb/s full, sem flapping | `ethtool eth0`, `dmesg` |
-| Ethernet | ≥ 900 Mbit/s em cada sentido | `iperf3` 60 s ida e volta |
-| Ethernet | 0 erros / 0 quedas em 24 h de carga | `ethtool -S`, `ip -s link` |
-| Estabilidade | 24 h sem travar, temperatura registrada | `uptime`, sonda térmica |
-| NVMe | detectado em 20/20 boots | `lspci`, `nvme list` |
-| NVMe | leitura/escrita sequenciais, 24 h sem erro | `fio`, `dmesg` |
-| Upstream | patch enviado e respondido por mantenedor | link do lore |
+| Boot | 20/20 cold starts to login | serial, `lab/testes/boot.sh` |
+| Ethernet | 1000 Mb/s full link, no flapping | `ethtool eth0`, `dmesg` |
+| Ethernet | ≥ 900 Mbit/s in each direction | `iperf3` 60 s forward and reverse |
+| Ethernet | 0 errors / 0 drops in 24 h under load | `ethtool -S`, `ip -s link` |
+| Stability | 24 h without hanging, temperature recorded | `uptime`, thermal probe |
+| NVMe | detected in 20/20 boots | `lspci`, `nvme list` |
+| NVMe | sequential read/write, 24 h without errors | `fio`, `dmesg` |
+| Upstream | patch sent and answered by a maintainer | lore link |
 
-## 3. Papéis
+## 3. Roles
 
-Ver `CLAUDE.md` e `.claude/agents/`. Humano: aprova gates, cuida do hardware, assina e envia.
+See `CLAUDE.md` and `.claude/agents/`. Human: approves gates, handles the hardware, signs and sends.
 
-## 4. Fluxo
+## 4. Flow
 
 `status:backlog → status:pronta → status:em-desenvolvimento → status:em-teste → status:em-revisao → status:concluida`
 
-Rejeição do gerente volta para `em-desenvolvimento` com motivo. 3ª rejeição ou gate → `needs-human`.
+A manager rejection goes back to `em-desenvolvimento` with a reason. 3rd rejection or gate → `needs-human`.
 
-## 5. Arquitetura
+## 5. Architecture
 
-- **Repositório** (fonte da verdade): fila de patches sobre base fixa.
-- **Build:** `scripts/build.sh`, no runner self-hosted da VM (repo privado: minutos do Actions
-  limitados). Actions hospedado faz só checagens rápidas (`check.yml`).
-- **Lab:** VM Linux com runner self-hosted, adaptador UART, tomada inteligente; a placa tem
-  kernel seguro (BSP) como padrão e kernel de teste escolhido pela serial a cada teste.
+- **Repository** (source of truth): patch queue on a fixed base.
+- **Build:** `scripts/build.sh`, on the VM's self-hosted runner (private repo: Actions minutes
+  are limited). Hosted Actions only does quick checks (`check.yml`).
+- **Lab:** Linux VM with a self-hosted runner, UART adapter, smart plug; the board has a
+  safe kernel (BSP) as default and a test kernel chosen over serial for each test.
 
-## 6. Marcos
+## 6. Milestones
 
-| Marco | Conteúdo | Gate de saída |
+| Milestone | Contents | Exit gate |
 |---|---|---|
-| M0 Infraestrutura | repo, CI, VM/runner, UART, tomada, agentes | lab instala e inicia sozinho um kernel vindo do pipeline |
-| M1 Linha de base | logs BSP e mainline: dmesg, clk_summary, DT, rede | relatório aprovado pelo gerente |
-| M2 Kernel próprio | nosso mainline compilado e iniciado pelo lab | 20/20 boots automáticos |
-| M3 Ethernet | BSP × mainline (delays RGMII, clocks, PHY), patch, testes | critérios da Ethernet reproduzidos pelo gerente |
-| M4 Comunidade | post no Armbian, `Tested-by`, nossa série | humano revisa, assina e envia |
-| M5 PCIe/NVMe | investigação; porte do BSP só se aprovado | decisão humana de portar |
+| M0 Infrastructure | repo, CI, VM/runner, UART, plug, agents | lab installs and boots on its own a kernel coming from the pipeline |
+| M1 Baseline | BSP and mainline logs: dmesg, clk_summary, DT, network | report approved by the manager |
+| M2 Own kernel | our mainline built and booted by the lab | 20/20 automatic boots |
+| M3 Ethernet | BSP vs mainline (RGMII delays, clocks, PHY), patch, tests | Ethernet criteria reproduced by the manager |
+| M4 Community | Armbian post, `Tested-by`, our series | human reviews, signs and sends |
+| M5 PCIe/NVMe | investigation; BSP port only if approved | human decision to port |
 
 ## 7. Upstream
 
-Política do kernel para IA (Documentation/process/coding-assistants.rst): agentes não colocam
-`Signed-off-by`; patches levam `Assisted-by:`; correção de bug exige reprodução; o humano envia.
-Ordem: fórum do Armbian → mantenedor da série afetada → série própria (linux-sunxi,
-linux-arm-kernel, destinatários do `get_maintainer.pl`).
+Kernel policy for AI (Documentation/process/coding-assistants.rst): agents do not add
+`Signed-off-by`; patches carry `Assisted-by:`; a bug fix requires reproduction; the human sends.
+Order: Armbian forum → maintainer of the affected series → own series (linux-sunxi,
+linux-arm-kernel, recipients from `get_maintainer.pl`).
 
-## 8. Riscos principais
+## 8. Main risks
 
-Tensão errada no PMIC (gate humano); placa travada sem ninguém (tomada + kernel seguro);
-afirmação sem prova (regra de evidência + gerente); trabalho duplicado (pesquisador + post antes);
-séries mudando de versão (base fixa + rebase planejado); consumo do plano Claude (teto de 3
-tentativas por issue); exposição pelo runner (VM isolada, jobs só de PRs do próprio repo).
+Wrong PMIC voltage (human gate); board hung with nobody around (plug + safe kernel);
+claims without proof (evidence rule + manager); duplicated work (researcher + post first);
+series changing versions (fixed base + planned rebase); Claude plan consumption (cap of 3
+attempts per issue); exposure through the runner (isolated VM, jobs only from the repo's own PRs).
 
-## 9. Decisões em aberto
+## 9. Open decisions
 
-- [x] Repositório `paulojjj/sun60i-a733-bringup`, privado por enquanto (29/11/2026).
-- [ ] Host/hypervisor da VM Linux e como o adaptador UART chega até ela.
-- [ ] Modelo da tomada inteligente ou relé USB.
-- [ ] Base do kernel: proposta v7.2.7 + fila do Armbian PR #10712 (decisão 0002, aguardando merge).
-- [ ] Manter ou ajustar as metas da seção 2.
-- [ ] Orçamento semanal de uso do plano Claude.
-- [ ] Quando tornar o repositório público (sugestão: M4).
+- [x] Repository `paulojjj/sun60i-a733-bringup`, private for now (2026-11-29).
+- [ ] Host/hypervisor of the Linux VM and how the UART adapter reaches it.
+- [ ] Smart plug or USB relay model.
+- [ ] Kernel base: proposal v7.2.7 + Armbian PR #10712 queue (decision 0002, awaiting merge).
+- [ ] Keep or adjust the goals in section 2.
+- [ ] Weekly budget for Claude plan usage.
+- [ ] When to make the repository public (suggestion: M4).

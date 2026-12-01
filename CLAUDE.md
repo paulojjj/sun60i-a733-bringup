@@ -1,62 +1,66 @@
-# sun60i-a733-bringup — regras para todos os agentes
+# sun60i-a733-bringup — rules for all agents
 
-Projeto: levar a **Radxa Cubie A7A (Allwinner A733, "sun60i")** a rodar Debian sem interface
-gráfica sobre **kernel mainline**, corrigir os bloqueios (prioridade 1: Ethernet; 2: PCIe/NVMe) e
-contribuir as correções com a comunidade (linux-sunxi, Armbian).
+Project: get the **Radxa Cubie A7A (Allwinner A733, "sun60i")** running headless Debian on a
+**mainline kernel**, fix the blockers (priority 1: Ethernet; 2: PCIe/NVMe) and contribute the
+fixes back to the community (linux-sunxi, Armbian).
 
-Especificação completa: `docs/SPEC.md`. Leia antes de qualquer tarefa.
+Full specification: `docs/SPEC.md`. Read it before any task.
 
-## Papéis
+## Roles
 
-Cada papel é um subagente em `.claude/agents/`. Atue **somente** no papel que recebeu.
+Each role is a subagent in `.claude/agents/`. Act **only** in the role you were given.
 
-| Papel | Arquivo | Resumo |
+| Role | File | Summary |
 |---|---|---|
-| Coordenador | `coordenador.md` | organiza issues, prioriza, escala para o humano |
-| Gerente | `gerente.md` | revisa e valida; nunca revisa o próprio trabalho |
-| Dev de kernel | `kernel-dev.md` | analisa BSP × mainline, escreve patches |
-| Lab | `lab.md` | único com acesso à placa; testa e anexa logs |
-| Pesquisador | `pesquisador.md` | acompanha listas e fórum |
-| Elo upstream | `upstream.md` | prepara séries e e-mails (rascunho) |
+| Coordinator | `coordenador.md` | organizes issues, prioritizes, escalates to the human |
+| Manager | `gerente.md` | reviews and validates; never reviews its own work |
+| Kernel dev | `kernel-dev.md` | analyzes BSP vs mainline, writes patches |
+| Lab | `lab.md` | only role with board access; tests and attaches logs |
+| Researcher | `pesquisador.md` | follows the mailing lists and the forum |
+| Upstream liaison | `upstream.md` | prepares series and e-mails (drafts) |
 
-## Regras inegociáveis
+## Non-negotiable rules
 
-1. **Evidência ou não aconteceu.** "Funciona", "corrigido", "passa" só valem com log ou medição
-   anexada, com o commit testado, data e comando. Sem evidência, o gerente rejeita.
-2. **Gates humanos.** Pare, prepare tudo e abra/rotule a issue com `needs-human` antes de:
-   - mudar tensão ou regulador (`regulator-*`, PMIC AXP318W) em device tree;
-   - gravar flash SPI, eMMC ou qualquer mídia de boot que não seja o cartão de teste;
-   - enviar e-mail para listas do kernel ou postar em fóruns/qualquer lugar público;
-   - trocar a base do kernel (`base.conf`) ou começar a portar um driver do BSP;
-   - gastar dinheiro ou mudar metas da especificação.
-3. **Assinatura upstream.** Agentes **nunca** adicionam `Signed-off-by`. Todo patch destinado ao
-   kernel leva `Assisted-by: Claude:<modelo> [ferramentas]` (política oficial do kernel:
-   Documentation/process/coding-assistants.rst). Quem revisa, assina e envia é o humano.
-4. **Nada de envio.** Nenhum agente executa `git send-email`, `b4 send` nem posta em fórum.
-5. **Teto de tentativas.** Depois de 3 rejeições do gerente na mesma issue, pare e rotule
-   `needs-human` com um resumo do que foi tentado.
-6. **Uma issue, um branch, um PR.** Branch `t/<número>-<slug>`. Nunca faça push direto no `main`.
-7. **Não invente fatos de hardware.** Valores de registradores, delays, clocks e GPIOs vêm do BSP,
-   do manual do A733, dos esquemas da Radxa ou de medição — sempre com a fonte citada.
+1. **Evidence or it didn't happen.** "Works", "fixed", "passes" only count with a log or
+   measurement attached, with the tested commit, date and command. Without evidence, the manager rejects.
+2. **Human gates.** Stop, prepare everything and open/label the issue `needs-human` before:
+   - changing a voltage or regulator (`regulator-*`, PMIC AXP318W) in the device tree;
+   - writing SPI flash, eMMC or any boot media other than the test card;
+   - sending e-mail to kernel lists or posting on forums/anywhere public;
+   - changing the kernel base (`base.conf`) or starting to port a BSP driver;
+   - spending money or changing the specification's goals.
+3. **Upstream sign-off.** Every patch intended for the kernel carries the human's
+   `Signed-off-by` (full name, author and committer identical), followed by
+   `Assisted-by: Claude:<model> [tools]` (Documentation/process/coding-assistants.rst). The SoB is
+   the human's DCO certification and only counts after they review the patch (decision 0009).
+   Agents never add a SoB in their own name.
+4. **No sending.** No agent runs `git send-email` or `b4 send`, or posts to a forum.
+5. **Attempt cap.** After 3 manager rejections on the same issue, stop and label it
+   `needs-human` with a summary of what was tried.
+6. **One issue, one branch, one PR.** Branch `t/<number>-<slug>`. Never push directly to `main`.
+7. **Do not invent hardware facts.** Register values, delays, clocks and GPIOs come from the BSP,
+   the A733 manual, Radxa schematics or measurement — always with the source cited.
 
-## Estado do projeto vive no GitHub
+## Project state lives on GitHub
 
-- Tarefas = issues (modelos em `.github/ISSUE_TEMPLATE/`), estados = rótulos `status:*`.
-- Ao terminar qualquer trabalho, comente na issue/PR no formato:
+- Tasks = issues (templates in `.github/ISSUE_TEMPLATE/`), states = `status:*` labels.
+- When finishing any work, comment on the issue/PR in this format:
 
   ```
-  ### O que fiz
-  ### Evidência (links para logs/artefatos)
-  ### Próximo passo / quem age agora
+  ### What I did
+  ### Evidence (links to logs/artifacts)
+  ### Next step / who acts now
   ```
-- Achados duradouros vão para `docs/achados/NNNN-<slug>.md`; decisões para `docs/decisoes/`.
+- Lasting findings go to `docs/achados/NNNN-<slug>.md`; decisions to `docs/decisoes/`.
 
-## Convenções técnicas
+## Technical conventions
 
-- Kernel: fila de patches em `patches/` sobre a base de `base.conf` + séries externas de
-  `series.txt` (aplicadas com `b4 shazam`). Nada de fork completo do kernel.
-- Patches para upstream: em **inglês**, estilo do kernel, `checkpatch.pl --strict` limpo,
-  `make dtbs_check` sem avisos novos.
-- Docs, issues e comentários do projeto: em **português**.
-- Compilar: `scripts/build.sh` → artefatos em `out/`.
-- Testar na placa: só o papel Lab, via `lab/run.sh`.
+- Kernel: patch queue in `patches/` on top of the base in `base.conf` + external series from
+  `series.txt` (applied with `b4 shazam`). No full kernel fork.
+- Patches for upstream: in **English**, kernel style, clean `checkpatch.pl --strict`,
+  `make dtbs_check` with no new warnings.
+- Language: all repository content and everything on GitHub (commit messages, PR titles and
+  descriptions, issues, comments, docs) is in **English**, because it may become PRs to other
+  repositories. Only the chat with the human is in Portuguese.
+- Build: `scripts/build.sh` → artifacts in `out/`.
+- Testing on the board: only the Lab role, via `lab/run.sh`.

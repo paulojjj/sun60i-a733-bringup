@@ -1,0 +1,251 @@
+diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
+index 7debe1a0e..e5045b186 100644
+--- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
++++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
+@@ -438,24 +438,96 @@ &u2phy {
+ 
+ &dwc3 {
+ 	/*
+-	 * Os gates do barramento MSI-Lite (CCU 0x59c/0x5a4) ficam desligados no mainline e o DWC3 lê
+-	 * GSNPSID errado ("not a DesignWare USB3 DRD Core"). No BSP, msi-lite1/2 ficam ligados com
+-	 * consumidores (achado 0004, 10-clk_summary.txt). O glue liga todos os clocks do nó.
++	 * Teste 30/11: só os clocks que o BSP deixa ligados com o DWC3 funcionando (leitura de
++	 * /dev/mem, logs/20261130-025713-seguro-usb-regs): usb2-mf, usb2-u2-ref, usb2-suspend,
++	 * ahb-usb-sys (0x5c0 bit9) e msi-lite1/2. No BSP bus-usb2 (0x135c bit0), u3-utmi (0x1360),
++	 * u2-pipe (0x1364) e usb2-sys (0x1b30 bit0) ficam DESLIGADOS.
+ 	 */
+-	clocks = <&ccu CLK_BUS_USB2>,
+-		 <&ccu CLK_USB2_MF>,
++	clocks = <&ccu CLK_USB2_MF>,
++		 <&ccu CLK_USB2_U2_REF>,
+ 		 <&ccu CLK_USB2_SUSPEND>,
+ 		 <&ccu CLK_AHB_USB_SYS>,
+-		 <&ccu CLK_USB2_U3_UTMI>,
+-		 <&ccu CLK_USB2_U2_PIPE>,
+-		 <&ccu CLK_USB2_SYS>,
+ 		 <&ccu CLK_BUS_MSI_LITE1>,
+-		 <&ccu CLK_BUS_MSI_LITE2>;
+-	clock-names = "bus_early", "ref", "suspend", "ahb", "utmi", "pipe", "sys",
+-		      "msi-lite1", "msi-lite2";
+-	phys = <&u2phy>;
+-	phy-names = "usb2-phy";
+-	maximum-speed = "high-speed";
++		 <&ccu CLK_BUS_MSI_LITE2>,
++		 <&ccu CLK_AHB_SERDES>,
++		 <&ccu CLK_MBUS_SERDES>;
++	clock-names = "bus_early", "ref", "suspend", "ahb", "msi-lite1", "msi-lite2",
++		      "ahb-serdes", "mbus-serdes";
++	/* PHY USB3 = Combo PHY 0 pelo driver LAB do Armbian PR 10712 (patch 0050). */
++	phys = <&u2phy>, <&combo0_usb>;
++	phy-names = "usb2-phy", "usb3-phy";
+ 	dr_mode = "host";
+ 	status = "okay";
+ };
++
++/*
++ * LAB-ONLY (issue #21, opção "a" aprovada pelo humano em 30/11/2026): Combo PHY Cadence pelo
++ * driver do Armbian PR 10712 (patch 0050, Alastair D'Silva, derivado do BSP), no lugar do
++ * syscon/combophy mainline (desligados). Nó copiado do DTS do Armbian (0054), com os clocks
++ * dcxo-serdes do RTC como no BSP e serdes1v8 = cldo5 (1,8 V fixo, mesmo valor do BSP).
++ */
++&serdes {
++	status = "disabled";
++};
++
++&{/soc@0} {
++	serdes_cdns: serdes@6c00000 {
++		compatible = "allwinner,cadence-combophy";
++		reg = <0x06c00000 0x2000>,
++		      <0x06c06000 0x2000>,
++		      <0x0709016c 0x4>;
++		clocks = <&ccu CLK_SERDES_PHY>, <&rtc CLK_HOSC_SERDES0>, <&rtc CLK_HOSC_SERDES1>;
++		clock-names = "serdes-clk", "dcxo-serdes0-clk", "dcxo-serdes1-clk";
++		resets = <&ccu RST_BUS_SERDES>;
++		reset-names = "serdes-reset";
++		power-domains = <&pck600 PD_PCIE>;
++		serdes1v8-supply = <&reg_cldo5>;
++		#address-cells = <1>;
++		#size-cells = <1>;
++		ranges;
++
++		combo-phy0@6c01000 {
++			reg = <0x06c01000 0xa00>,
++			      <0x06c80000 0x20000>;
++			lane_remap = <0x00 0x01 0x02 0x03>;
++			lane_invert = <0x00 0x00 0x00 0x00>;
++
++			combo0_usb: combo0-usb-phy {
++				#phy-cells = <0>;
++				status = "okay";
++			};
++		};
++	};
++};
++
++/*
++ * LAB-ONLY (issue #21; regulador autorizado pelo humano em 30/11/2026): alimentação do módulo
++ * Wi-Fi FCU760K (AIC8800D80). Esquema Radxa Cubie A7A V1.10, pág. 7 e 13: PM0 = USB_WIFI_PWR
++ * (Q9 NPN -> Q8 P-MOS chaveia VCC-WIFI -> WIFI_3V3, ativo alto); PM1 = WL-REG-ON -> CHIP_EN.
++ * BSP: wifi_power_en / wifi_chip_en, regulator-fixed, enable-active-high, always-on, 1 ms.
++ */
++/ {
++	reg_wifi_pwr: regulator-wifi-power {
++		compatible = "regulator-fixed";
++		regulator-name = "wifi-power-en";
++		regulator-min-microvolt = <3300000>;
++		regulator-max-microvolt = <3300000>;
++		vin-supply = <&reg_dcdc1>;
++		gpio = <&r_pio 1 0 GPIO_ACTIVE_HIGH>; /* PM0 */
++		enable-active-high;
++		startup-delay-us = <1000>;
++		regulator-always-on;
++	};
++
++	reg_wifi_chip: regulator-wifi-chip {
++		compatible = "regulator-fixed";
++		regulator-name = "wifi-chip-en";
++		regulator-min-microvolt = <3300000>;
++		regulator-max-microvolt = <3300000>;
++		vin-supply = <&reg_wifi_pwr>;
++		gpio = <&r_pio 1 1 GPIO_ACTIVE_HIGH>; /* PM1 */
++		enable-active-high;
++		startup-delay-us = <1000>;
++		regulator-always-on;
++	};
++};
+diff --git a/drivers/phy/allwinner/Kconfig b/drivers/phy/allwinner/Kconfig
+index b522e0ded..b2e199305 100644
+--- a/drivers/phy/allwinner/Kconfig
++++ b/drivers/phy/allwinner/Kconfig
+@@ -71,6 +71,11 @@ config PHY_SUN60I_COMBOPHY
+ 	  configures clocks, resets, and analog tuning parameters
+ 	  for PCIe Gen3 operation.
+ 
++config PHY_SUNXI_CADENCE_COMBOPHY_LAB
++	bool "LAB-ONLY: Allwinner A733 Cadence combo PHY (Armbian PR 10712, patch 0050)"
++	depends on ARCH_SUNXI
++	select GENERIC_PHY
++
+ config PHY_SUN60I_U2PHY
+ 	tristate "Allwinner A733 USB 2.0 PHY driver"
+ 	depends on ARCH_SUNXI || COMPILE_TEST
+diff --git a/drivers/phy/allwinner/Makefile b/drivers/phy/allwinner/Makefile
+index 22793d59c..593e7e728 100644
+--- a/drivers/phy/allwinner/Makefile
++++ b/drivers/phy/allwinner/Makefile
+@@ -5,3 +5,4 @@ obj-$(CONFIG_PHY_SUN9I_USB)		+= phy-sun9i-usb.o
+ obj-$(CONFIG_PHY_SUN50I_USB3)		+= phy-sun50i-usb3.o
+ obj-$(CONFIG_PHY_SUN60I_COMBOPHY)	+= phy-sun60i-combophy.o
+ obj-$(CONFIG_PHY_SUN60I_U2PHY)		+= phy-sun60i-u2phy.o
++obj-$(CONFIG_PHY_SUNXI_CADENCE_COMBOPHY_LAB)	+= sunxi-cadence-combophy.o
+diff --git a/drivers/usb/dwc3/core.c b/drivers/usb/dwc3/core.c
+index 84f8beb08..ffa2380ec 100644
+--- a/drivers/usb/dwc3/core.c
++++ b/drivers/usb/dwc3/core.c
+@@ -332,6 +332,25 @@ int dwc3_core_soft_reset(struct dwc3 *dwc)
+ 	if (dwc->current_dr_role == DWC3_GCTL_PRTCAP_HOST)
+ 		return 0;
+ 
++	/*
++	 * LAB-ONLY (issue #21): como o BSP 5.15 (radxa/kernel allwinner-aiot-linux-5.15), em
++	 * host-only não usa DCTL.CSFTRST (não limpa sem o pipe clock do PHY USB3); só pulsa o
++	 * PHYSOFTRST dos PHYs.
++	 */
++	if (dwc->dr_mode == USB_DR_MODE_HOST) {
++		u32 u3 = dwc3_readl(dwc, DWC3_GUSB3PIPECTL(0));
++		u32 u2 = dwc3_readl(dwc, DWC3_GUSB2PHYCFG(0));
++
++		dwc3_writel(dwc, DWC3_GUSB3PIPECTL(0), u3 | DWC3_GUSB3PIPECTL_PHYSOFTRST);
++		dwc3_writel(dwc, DWC3_GUSB2PHYCFG(0), u2 | DWC3_GUSB2PHYCFG_PHYSOFTRST);
++		usleep_range(1000, 2000);
++		dwc3_writel(dwc, DWC3_GUSB3PIPECTL(0), u3 & ~DWC3_GUSB3PIPECTL_PHYSOFTRST);
++		dwc3_writel(dwc, DWC3_GUSB2PHYCFG(0), u2 & ~DWC3_GUSB2PHYCFG_PHYSOFTRST);
++		msleep(50);
++		dev_info(dwc->dev, "LAB: soft reset host-only como no BSP\n");
++		return 0;
++	}
++
+ 	reg = dwc3_readl(dwc, DWC3_DCTL);
+ 	reg |= DWC3_DCTL_CSFTRST;
+ 	reg &= ~DWC3_DCTL_RUN_STOP;
+@@ -1006,6 +1025,60 @@ static bool dwc3_core_is_valid(struct dwc3 *dwc)
+ 	u32 reg;
+ 
+ 	reg = dwc3_readl(dwc, DWC3_GSNPSID);
++	{
++		/*
++		 * LAB-ONLY (issue #21): estado do CCU no instante da leitura do ID e, se o ID vier
++		 * errado, liga um grupo de gates/resets por vez (valores lidos no BSP com o DWC3
++		 * funcionando, logs/20261130-025713-seguro-usb-regs) e relê o GSNPSID.
++		 */
++		void __iomem *ccu = ioremap(0x02002000, 0x2000);
++		static const struct { u16 off; u32 set; const char *nome; } passo[] = {
++			{ 0x5c0, BIT(31) | BIT(29), "ahb 5c0 b31/b29" },
++			{ 0x5e0, BIT(28) | BIT(1) | BIT(0), "mbus 5e0 serdes/iommu" },
++			{ 0x1300, BIT(30), "rst usb-phy0" },
++			{ 0x1308, BIT(31) | BIT(30), "usb-phy1 clk/rst" },
++			{ 0x1304, BIT(24) | BIT(8), "otg rst/gate" },
++			{ 0x130c, 0x00110011, "ehci1/ohci1 rst/gate" },
++			{ 0x135c, BIT(0), "bus-usb2 b0" },
++		};
++		int i, o;
++
++		dev_info(dwc->dev, "LAB: GSNPSID=%08x GUID=%08x GCTL=%08x\n", reg,
++			 dwc3_readl(dwc, DWC3_GUID), dwc3_readl(dwc, DWC3_GCTL));
++		for (o = 0x500; ccu && o < 0x600; o += 16)
++			dev_info(dwc->dev, "LAB: CCU %04x: %08x %08x %08x %08x\n", o, readl(ccu + o),
++				 readl(ccu + o + 4), readl(ccu + o + 8), readl(ccu + o + 12));
++		for (o = 0x1300; ccu && o < 0x13d0; o += 16)
++			dev_info(dwc->dev, "LAB: CCU %04x: %08x %08x %08x %08x\n", o, readl(ccu + o),
++				 readl(ccu + o + 4), readl(ccu + o + 8), readl(ccu + o + 12));
++		{
++			/*
++			 * USB3P1_BGR do subsys do SerDes (BSP sunxi-cadence-combophy.c: ACLK_EN
++			 * BIT(17), HCLK_EN BIT(16), USB2P0_PHY_RSTN BIT(4)); no BSP vale 0x00030010.
++			 */
++			void __iomem *sub = ioremap(0x06c00000, 0x100);
++
++			if (sub) {
++				u32 antes = readl(sub + 0x8);
++
++				writel(0x00030010, sub + 0x8); /* valor exato do BSP */
++				udelay(50);
++				reg = dwc3_readl(dwc, DWC3_GSNPSID);
++				dev_info(dwc->dev, "LAB: subsys USB3P1_BGR %08x -> %08x GSNPSID=%08x\n",
++					 antes, readl(sub + 0x8), reg);
++				iounmap(sub);
++			}
++		}
++		for (i = 0; ccu && DWC3_GSNPS_ID(reg) != DWC31_IP && i < ARRAY_SIZE(passo); i++) {
++			writel(readl(ccu + passo[i].off) | passo[i].set, ccu + passo[i].off);
++			udelay(50);
++			reg = dwc3_readl(dwc, DWC3_GSNPSID);
++			dev_info(dwc->dev, "LAB: passo %d (%s): %04x=%08x GSNPSID=%08x\n", i,
++				 passo[i].nome, passo[i].off, readl(ccu + passo[i].off), reg);
++		}
++		if (ccu)
++			iounmap(ccu);
++	}
+ 	dwc->ip = DWC3_GSNPS_ID(reg);
+ 	if (dwc->ip == DWC4_IP)
+ 		dwc->ip = DWC32_IP;
+diff --git a/drivers/usb/host/xhci.c b/drivers/usb/host/xhci.c
+index 30ac1bc45..2498493c8 100644
+--- a/drivers/usb/host/xhci.c
++++ b/drivers/usb/host/xhci.c
+@@ -214,6 +214,7 @@ int xhci_reset(struct xhci_hcd *xhci, u64 timeout_us)
+ 		udelay(1000);
+ 
+ 	ret = xhci_handshake(&xhci->op_regs->command, CMD_RESET, 0, timeout_us);
++	dev_info(xhci_to_hcd(xhci)->self.controller, "LAB: xhci_reset %s ret=%d USBCMD=%08x USBSTS=%08x\n", "CMD_RESET", ret, readl(&xhci->op_regs->command), readl(&xhci->op_regs->status));
+ 	if (ret)
+ 		return ret;
+ 
+@@ -227,6 +228,7 @@ int xhci_reset(struct xhci_hcd *xhci, u64 timeout_us)
+ 	 * than status until the "Controller Not Ready" flag is cleared.
+ 	 */
+ 	ret = xhci_handshake(&xhci->op_regs->status, STS_CNR, 0, timeout_us);
++	dev_info(xhci_to_hcd(xhci)->self.controller, "LAB: xhci_reset %s ret=%d USBCMD=%08x USBSTS=%08x\n", "STS_CNR", ret, readl(&xhci->op_regs->command), readl(&xhci->op_regs->status));
+ 
+ 	xhci->usb2_rhub.bus_state.port_c_suspend = 0;
+ 	xhci->usb2_rhub.bus_state.suspended_ports = 0;

@@ -1,39 +1,39 @@
-name: Tarefa
-description: Trabalho com critério de aceite mensurável
+name: Task
+description: Work with a measurable acceptance criterion
 labels: ["status:backlog"]
 body:
   - type: dropdown
     id: marco
     attributes:
-      label: Marco
-      options: [M0 Infraestrutura, M1 Linha de base, M2 Kernel próprio, M3 Ethernet, M4 Comunidade, M5 PCIe/NVMe]
+      label: Milestone
+      options: [M0 Infrastructure, M1 Baseline, M2 Own kernel, M3 Ethernet, M4 Community, M5 PCIe/NVMe]
     validations: {required: true}
   - type: dropdown
     id: papel
     attributes:
-      label: Papel responsável
+      label: Responsible role
       options: [kernel-dev, lab, pesquisador, upstream, humano]
     validations: {required: true}
   - type: textarea
     id: objetivo
     attributes:
-      label: Objetivo
+      label: Objective
     validations: {required: true}
   - type: textarea
     id: aceite
     attributes:
-      label: Critério de aceite (mensurável)
-      placeholder: "- [ ] link 1000 Mb/s full em 20/20 boots (ethtool)\n- [ ] ..."
+      label: Acceptance criterion (measurable)
+      placeholder: "- [ ] 1000 Mb/s full link in 20/20 boots (ethtool)\n- [ ] ..."
     validations: {required: true}
   - type: textarea
     id: evidencia
     attributes:
-      label: Evidência esperada
-      placeholder: "logs do lab (resultado.json + serial.log) do commit testado"
+      label: Expected evidence
+      placeholder: "lab logs (resultado.json + serial.log) of the tested commit"
     validations: {required: true}
   - type: checkboxes
     id: gates
     attributes:
-      label: Toca algum gate humano?
+      label: Does it touch any human gate?
       options:
-        - label: tensão/regulador, gravação SPI/eMMC, envio público, base do kernel, porte de driver ou gasto
+        - label: voltage/regulator, SPI/eMMC writing, public sending, kernel base, driver porting or spending

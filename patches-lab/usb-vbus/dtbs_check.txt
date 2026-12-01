@@ -1,0 +1,8 @@
+# dtbs_check da Cubie A7A, 30/11/2026 19:54, árvore ../wt/vbus @ 3acef6f20
+# comando: make ARCH=arm64 CROSS_COMPILE=aarch64-none-elf- O=/tmp/dtc-vbus CHECK_DTBS=y allwinner/sun60i-a733-cubie-a7a.dtb
+## antes (HEAD~1):
+arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dtb: /soc@0/phy@6c80000: failed to match any schema with compatible: ['allwinner,sun60i-a733-combophy0']
+arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dtb: /soc@0/syscon@6c00000: failed to match any schema with compatible: ['allwinner,sun60i-a733-serdes-syscon', 'syscon']
+## depois (com o patch):
+arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dtb: /soc@0/phy@6c80000: failed to match any schema with compatible: ['allwinner,sun60i-a733-combophy0']
+arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dtb: /soc@0/syscon@6c00000: failed to match any schema with compatible: ['allwinner,sun60i-a733-serdes-syscon', 'syscon']

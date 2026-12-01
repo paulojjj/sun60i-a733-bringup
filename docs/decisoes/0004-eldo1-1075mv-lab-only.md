@@ -1,20 +1,20 @@
-# Decisão 0004 — eldo1 (LPDDR5 VDD2L) fixo em 1,075 V no lab
+# Decision 0004 — eldo1 (LPDDR5 VDD2L) fixed at 1.075 V in the lab
 
-- **Data:** 29/11/2026
-- **Quem decidiu:** humano (gate de regulador, regra 2 do CLAUDE.md)
+- **Date:** 2026-11-29
+- **Decided by:** human (regulator gate, rule 2 of CLAUDE.md)
 - **Issue/PR:** #16 / #17
 
-## Contexto
-O esquema da Radxa (pág. 4, `docs/achados/0006-base-b/71-esquema-p4-eldo-bldo.png`) e o DTS do
-Andre marcam o ELDO1 em **0,9 V** (`vcc09-lpddr5`). Mas o BSP em execução mostra **1,075 V** no
-`regulator_summary` (achado 0004). O kernel mainline baixaria a tensão da DRAM com ela em uso.
-A divergência está detalhada no achado 0006.
+## Context
+The Radxa schematic (page 4, `docs/achados/0006-base-b/71-esquema-p4-eldo-bldo.png`) and Andre's DTS
+mark ELDO1 at **0.9 V** (`vcc09-lpddr5`). But the running BSP shows **1.075 V** in
+`regulator_summary` (finding 0004). The mainline kernel would lower the DRAM voltage while it is in use.
+The divergence is detailed in finding 0006.
 
-## Decisão
-No primeiro boot do mainline e nos testes do lab, manter o eldo1 com `min = max = 1075000`. Isso
-é feito pelo `patches/0006-LAB-ONLY-cubie-a7a-keep-eldo1-at-1.075V.patch`, que **nunca vai para
+## Decision
+On the first mainline boot and in lab tests, keep eldo1 at `min = max = 1075000`. This
+is done by `patches/0006-LAB-ONLY-cubie-a7a-keep-eldo1-at-1.075V.patch`, which **never goes to
 upstream**.
 
-## Pendente
-Entender por que o BSP usa 1,075 V e não os 0,9 V do esquema. Depois disso, reportar ao autor do
-DTS ou retirar o patch LAB-ONLY.
+## Pending
+Understand why the BSP uses 1.075 V and not the schematic's 0.9 V. After that, report to the DTS
+author or drop the LAB-ONLY patch.

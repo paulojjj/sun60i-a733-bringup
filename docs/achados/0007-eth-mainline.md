@@ -1,61 +1,72 @@
-# Achado 0007 — Ethernet no mainline (base B): PHY ausente e TX lento
+# Finding 0007 — Ethernet on mainline (base B): missing PHY and slow TX
 
-Data: 29/11/2026. Kernel: 7.4.0-rc1, base B (`sunxi/for-next` @ `abcb290978fb` + séries de `series.txt`
-+ `patches/0001–0006`). Placa: Cubie A7A do lab, cartão de teste, entrada "2: teste".
-Arquivos citados: `0007-eth-mainline/`.
+Date: 2026-11-29. Kernel: 7.4.0-rc1, base B (`sunxi/for-next` @ `abcb290978fb` + series from `series.txt`
++ `patches/0001–0006`). Board: the lab's Cubie A7A, test card, entry "2: teste".
+Files cited: `0007-eth-mainline/`.
 
-## Resumo
+## Summary
 
-- O 1º boot do mainline dava panic por `root=UUID=` sem initramfs. Corrigido com `root=PARTUUID=` na entrada
-  "teste" (`lab/prep-placa.sh`).
-- **PHY ausente** (`MDIO device at address 1 is missing`): corrigido com o compatible por ID
-  `ethernet-phy-id7b74.4412`, como no DT do BSP (achado 0004). Sem o ID, o phylib lê o ID na varredura do
-  barramento antes de soltar o reset do PHY (PH16), que só é liberado quando o dispositivo é registrado.
-- **TX lento**: com `tx-internal-delay-ps = <1620>` o TX ficou em 106 Mbit/s, com 1066 retransmissões em 5 s
-  `[04]`. Com 2160 ps, o valor do BSP (`tx-delay = 12` × 180 ps), o TX vai a 931–938 Mbit/s com 0
-  retransmissões `[05]` `[10]`.
-- Resultado final `[10-final-*]`: boot com 0 erros no dmesg, link 1000/Full, DHCP, ping 0 % de perda, **TX 938 Mbit/s**,
-  **RX 843 Mbit/s**, 0 erros de interface. O eldo1 lido no mainline dá **1075 mV** (decisão 0004) `[10-final-teste-diag]`.
+- The first mainline boot panicked because of `root=UUID=` without an initramfs. Fixed with `root=PARTUUID=` in the "teste"
+  entry (`lab/prep-placa.sh`).
+- **Missing PHY** (`MDIO device at address 1 is missing`): fixed with the ID-based compatible
+  `ethernet-phy-id7b74.4412`, as in the BSP DT (finding 0004). Without the ID, phylib reads the ID during the bus
+  scan before releasing the PHY reset (PH16), which is only released when the device is registered.
+- **Slow TX**: with `tx-internal-delay-ps = <1620>` TX came out at 106 Mbit/s, with 1066 retransmissions in 5 s
+  `[04]`. With 2160 ps, the BSP value (`tx-delay = 12` × 180 ps), TX goes to 931–938 Mbit/s with 0
+  retransmissions `[05]` `[10]`.
+- Final result `[10-final-*]`: boot with 0 errors in dmesg, link 1000/Full, DHCP, ping 0 % loss, **TX 938 Mbit/s**,
+  **RX 843 Mbit/s**, 0 interface errors. eldo1 read on mainline gives **1075 mV** (decision 0004) `[10-final-teste-diag]`.
 
-## Hipótese descartada: clock de 25 MHz do PHY
+## Discarded hypothesis: the PHY's 25 MHz clock
 
-No BSP o `gmac0-phy` fica ligado a 25 MHz (`aw,soc-phy-clk-en`), e o mainline não o liga. Testei um patch no
-`dwmac-sun55i` que pedia um clock `phy` opcional:
+On the BSP `gmac0-phy` is enabled at 25 MHz (`aw,soc-phy-clk-en`), and mainline does not enable it. I tested a patch to
+`dwmac-sun55i` that requested an optional `phy` clock:
 
-- com o clock e compatible c22, o PHY continuou ausente `[02]`;
-- com o clock e compatible por ID, o PHY funcionou `[03]`;
-- **controle sem o clock** e com compatible por ID: `gmac0-phy` desligado e o PHY funciona igual, com TX 932 Mbit/s `[06]`.
+- with the clock and the c22 compatible, the PHY stayed missing `[02]`;
+- with the clock and the ID-based compatible, the PHY worked `[03]`;
+- **control without the clock** and with the ID-based compatible: `gmac0-phy` off and the PHY works the same, with TX 932 Mbit/s `[06]`.
 
-Conclusão: nesta placa o PHY não depende do clock da SoC. O patch foi descartado. Ele está guardado no branch
-`keep/phy-clock-experiment` da worktree `../wt/work-b/linux`.
+Conclusion: on this board the PHY does not depend on the SoC clock. The patch was discarded. It is kept in the branch
+`keep/phy-clock-experiment` of the worktree `../wt/work-b/linux`.
 
-## Pendências
+## Pending items
 
-- ~~RX entre 843 e 872 Mbit/s~~ — **resolvido sem mudar nada no kernel** (ver a seção abaixo).
-- O `checkpatch` aponta `ethernet-phy-id7b74.4412` como não documentado. É um falso positivo conhecido: o padrão está em
-  `ethernet-phy.yaml`. **Confirmado:** `make CHECK_DTBS=y` do DTB da A7A não dá nenhum aviso `[13-dtbs-check]`.
-- Bug do lab corrigido no caminho: o `eth.sh` lia `bits_per_second` com `-F': '`, mas o iperf3 3.9 usa TAB, e por isso
-  sempre dava 0. Os números de "iperf 0" em logs anteriores devem ser ignorados.
+- ~~RX between 843 and 872 Mbit/s~~ — **resolved without changing anything in the kernel** (see the section below).
+- `checkpatch` flags `ethernet-phy-id7b74.4412` as undocumented. It is a known false positive: the pattern is in
+  `ethernet-phy.yaml`. **Confirmed:** `make CHECK_DTBS=y` on the A7A DTB gives no warning `[13-dtbs-check]`.
+- Lab bug fixed along the way: `eth.sh` read `bits_per_second` with `-F': '`, but iperf3 3.9 uses a TAB, and so it
+  always gave 0. The "iperf 0" numbers in earlier logs should be ignored.
 
-## RX: nova medição (29/11/2026 ~22h15) — 938 Mbit/s
+## RX: new measurement (2026-11-29 ~22:15) — 938 Mbit/s
 
-Mesmo build da rodada final (`out/`, `repo_sha` 2539403, 7.4.0-rc1, patches 0001–0006). Nada mudou no DT nem no driver.
+Same build as the final round (`out/`, `repo_sha` 2539403, 7.4.0-rc1, patches 0001–0006). Nothing changed in the DT or the driver.
 
-- `lab/run.sh out rxperf` (novo `lab/testes/rxperf.sh`, iperf3 `-R` de 10 s, CPU por núcleo lida do `/proc/stat`)
+- `lab/run.sh out rxperf` (new `lab/testes/rxperf.sh`, 10 s iperf3 `-R`, per-core CPU read from `/proc/stat`)
   `[11-rxperf-*]`:
-  - **linha de base: 938 Mbit/s**, cerca de 22,5 mil IRQ/s. A cpu0 fica 96 % ocupada (51 % em softirq) porque ela trata
-    o IRQ e também roda o iperf3; mesmo assim, chega a 938;
-  - `-P 2`, RPS em `ff`, IRQ fixo na cpu4 ou na cpu7, iperf3 em `-A 7`, `rx-usecs` 64 ou 300: **todos dão 937–938**;
-  - o padrão de coalescência é `rx-usecs 205`, com ring de 512/1024. `rx-usecs 0` não é aceito;
-  - **não há cpufreq no mainline**: `/sys/devices/system/cpu/cpufreq/` não existe, então a CPU fica na frequência
-    deixada pelo boot. Isso não limita a 1 Gbit/s.
-- `lab/run.sh out eth eth` (duas rodadas de 30 s no mesmo boot, a primeira logo após o boot) `[12-eth2x-*]`:
-  **TX 938 / RX 938** nas duas, com 0 erros. As métricas das duas rodadas estão em `12-eth2x-serial-metricas.txt`.
-  Na época, o `run.sh` sobrescrevia o `teste-eth.txt`; isso foi corrigido.
+  - **baseline: 938 Mbit/s**, about 22.5k IRQ/s. cpu0 is 96 % busy (51 % in softirq) because it handles
+    the IRQ and also runs iperf3; even so, it reaches 938;
+  - `-P 2`, RPS set to `ff`, IRQ pinned to cpu4 or cpu7, iperf3 at `-A 7`, `rx-usecs` 64 or 300: **all give 937–938**;
+  - the default coalescing is `rx-usecs 205`, with ring 512/1024. `rx-usecs 0` is not accepted;
+  - **there is no cpufreq on mainline**: `/sys/devices/system/cpu/cpufreq/` does not exist, so the CPU stays at the frequency
+    left by boot. This does not limit 1 Gbit/s.
+- `lab/run.sh out eth eth` (two 30 s rounds on the same boot, the first right after boot) `[12-eth2x-*]`:
+  **TX 938 / RX 938** in both, with 0 errors. The metrics of the two rounds are in `12-eth2x-serial-metricas.txt`.
+  At the time, `run.sh` overwrote `teste-eth.txt`; this has been fixed.
 
-**Conclusão:** o RX do mainline é igual ao do BSP (939) e passa a meta de 900. Os 843/872 da rodada anterior
-não se repetiram em três medições. Causa provável, **não confirmada**: carga na VM, que também é o servidor iperf3
-(builds do kernel rodavam ao mesmo tempo). Se o número cair de novo, rodar `rxperf` na hora e olhar a carga da VM.
+**Conclusion:** mainline RX equals the BSP's (939) and passes the 900 target. The 843/872 from the previous round
+did not repeat in three measurements. Probable cause, **not confirmed**: load on the VM, which is also the iperf3 server
+(kernel builds were running at the same time). If the number drops again, run `rxperf` right then and look at the VM load.
 
-Pendência separada, sem efeito na rede: falta suporte a cpufreq (DVFS) para o A733 no mainline. Fica para a
-pesquisa (série upstream?), não para o PR #17.
+Separate pending item, with no effect on the network: cpufreq (DVFS) support for the A733 is missing on mainline. It is left for
+research (upstream series?), not for PR #17.
+
+## Fixes after the manager's review (PR #17, 2026-11-29)
+
+- `kernel_head` of the manifests and results in this folder: the value `6e4ec452c` had been written by hand.
+  The tested kernel is **`50c7f6258`** (patches 0001–0006 on top of base B), kept in the branch
+  `keep/tested-50c7f6258` of `../wt/work-b/linux`.
+- The message of patch 0005 was rewritten (RX 938, strap source: schematic v1.10 p18, R175/R176,
+  and why `rgmii-id` and not the BSP's `rgmii`). Only the message changed: the tree of the new HEAD
+  (`6330b60ee`) is identical to that of `50c7f6258` (`git diff 50c7f6258 6330b60ee` empty), so the measurements
+  remain valid. The strap is still read only from the schematic, not checked on the board.
+- `lab/testes/rxperf.sh` now restores the original `rx-usecs` at the end (before, it stayed at 300).

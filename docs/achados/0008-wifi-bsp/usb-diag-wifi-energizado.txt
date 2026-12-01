@@ -1,0 +1,19 @@
+1-1.4 a69c:8d80 AIC Wlan speed=480
+[    0.810657] usb 1-1: new high-speed USB device number 2 using xhci-hcd
+[    0.959311] usb 1-1: New USB device found, idVendor=1a40, idProduct=0101, bcdDevice= 1.11
+[    0.967519] usb 1-1: New USB device strings: Mfr=0, Product=1, SerialNumber=0
+[    0.967529] usb 1-1: Product: USB 2.0 Hub
+[    1.418801] usb 1-1.4: new high-speed USB device number 3 using xhci-hcd
+[    1.620308] usb 1-1.4: New USB device found, idVendor=a69c, idProduct=8d80, bcdDevice= 1.00
+[    1.620330] usb 1-1.4: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+[    1.620340] usb 1-1.4: Product: AIC Wlan
+[    1.620347] usb 1-1.4: Manufacturer: aicsemi
+[    1.620354] usb 1-1.4: SerialNumber: 20220103
+== dispositivos USB
+1-1 1a40:0101 USB 2.0 Hub speed=480
+1-1.4 a69c:8d80 AIC Wlan speed=480
+usb1 1d6b:0002 xHCI Host Controller speed=480
+usb2 1d6b:0003 xHCI Host Controller speed=10000
+usb3 1d6b:0002 EHCI Host Controller speed=480
+usb4 1d6b:0001 OHCI Host Controller speed=12
+RESULT usb_diag PASS

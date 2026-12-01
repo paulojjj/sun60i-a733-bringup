@@ -1,0 +1,29 @@
+[1] 493
+== uname
+5.15.147-10-a733
+== /sys/kernel/debug/gpio (R-PIO)
+gpiochip1: GPIOs 352-415, parent: platform/7025000.pinctrl, 7025000.pinctrl:
+ gpio-354 (                    |usb0-vbus           ) out hi 
+ gpio-358 (PIN_13              )
+ gpio-359 (PIN_15              )
+ gpio-362 (PIN_22              )
+ gpio-363 (                    |Headphone plug      ) in  lo IRQ 
+ gpio-384 (                    |wifi_power_en       ) out hi 
+ gpio-385 (                    |wifi_chip_en        ) out hi 
+ gpio-389 (                    |usb1-vbus           ) out hi 
+== pinmux PM
+pin 352 (PL0): device 7083000.twi function s_twi0 group PL0
+pin 353 (PL1): device 7083000.twi function s_twi0 group PL1
+pin 354 (PL2): GPIO 7025000.pinctrl:354
+pin 356 (PL4): device 7085000.twi function s_twi2 group PL4
+pin 357 (PL5): device 7085000.twi function s_twi2 group PL5
+pin 363 (PL11): GPIO 7025000.pinctrl:363
+pin 364 (PL12): device 7084000.twi function s_twi1 group PL12
+pin 365 (PL13): device 7084000.twi function s_twi1 group PL13
+pin 384 (PM0): GPIO 7025000.pinctrl:384
+pin 385 (PM1): GPIO 7025000.pinctrl:385
+pin 389 (PM5): GPIO 7025000.pinctrl:389
+== reguladores wifi
+ wifi_power_en                    1    0      0 unknown  3300mV     0mA  3300mV  3300mV 
+ wifi_chip_en                     1    0      0 unknown  3300mV     0mA  3300mV  3300mV 
+RESULT gpio_wifi PASS

@@ -1,0 +1,73 @@
+From 8f7ee9cf8ec79bd2366618ef5a0abd057fb86acf Mon Sep 17 00:00:00 2001
+From: paulojjj <paulojjj@users.noreply.github.com>
+Date: Mon, 30 Nov 2026 01:11:09 -0300
+Subject: [PATCH 19/19] LAB-ONLY: arm64: dts: allwinner: cubie-a7a: enable DWC3
+ USB in high-speed host mode
+
+For the on-board AIC8800D80 Wi-Fi behind the board hub (issue #21).
+Not for upstream.
+
+Assisted-by: Claude:claude-opus-5-5 [Claude Code]
+---
+ .../dts/allwinner/sun60i-a733-cubie-a7a.dts   | 34 +++++++++++++++++++
+ .../arm64/boot/dts/allwinner/sun60i-a733.dtsi |  2 +-
+ 2 files changed, 35 insertions(+), 1 deletion(-)
+
+diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
+index 047bcf67d..7debe1a0e 100644
+--- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
++++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
+@@ -425,3 +425,37 @@ &uart0 {
+ 	pinctrl-0 = <&uart0_pb_pins>;
+ 	status = "okay";
+ };
++
++/*
++ * LAB-ONLY (issue #21): USB do DWC3 só em high-speed, para o Wi-Fi AIC8800D80, que fica no hub
++ * da placa (BSP: "usb 1-1.4 ... using xhci-hcd", controlador usb@6a00000, dr_mode host). O modo
++ * USB 3.0 do Combo PHY (patch 7/11 da série do Alastair) não aplica sobre a série de PCIe que
++ * temos, então fica só o PHY USB 2.0. Sem regulador de VBUS: mexer em regulator-* é gate humano.
++ */
++&u2phy {
++	status = "okay";
++};
++
++&dwc3 {
++	/*
++	 * Os gates do barramento MSI-Lite (CCU 0x59c/0x5a4) ficam desligados no mainline e o DWC3 lê
++	 * GSNPSID errado ("not a DesignWare USB3 DRD Core"). No BSP, msi-lite1/2 ficam ligados com
++	 * consumidores (achado 0004, 10-clk_summary.txt). O glue liga todos os clocks do nó.
++	 */
++	clocks = <&ccu CLK_BUS_USB2>,
++		 <&ccu CLK_USB2_MF>,
++		 <&ccu CLK_USB2_SUSPEND>,
++		 <&ccu CLK_AHB_USB_SYS>,
++		 <&ccu CLK_USB2_U3_UTMI>,
++		 <&ccu CLK_USB2_U2_PIPE>,
++		 <&ccu CLK_USB2_SYS>,
++		 <&ccu CLK_BUS_MSI_LITE1>,
++		 <&ccu CLK_BUS_MSI_LITE2>;
++	clock-names = "bus_early", "ref", "suspend", "ahb", "utmi", "pipe", "sys",
++		      "msi-lite1", "msi-lite2";
++	phys = <&u2phy>;
++	phy-names = "usb2-phy";
++	maximum-speed = "high-speed";
++	dr_mode = "host";
++	status = "okay";
++};
+diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
+index 169e6324f..35b3c9ee0 100644
+--- a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
++++ b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
+@@ -663,7 +663,7 @@ combophy0: phy@6c80000 {
+ 			resets = <&ccu RST_BUS_SERDES>;
+ 			power-domains = <&pck600 PD_PCIE>;
+ 			#phy-cells = <1>;
+-			allwinner,serdes-syscon = <&serdes_syscon>;
++			allwinner,serdes-syscon = <&serdes>;
+ 			status = "disabled";
+ 		};
+ 
+-- 
+2.54.1
+
