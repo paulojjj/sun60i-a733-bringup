@@ -67,6 +67,24 @@ never covers GMAC/stmmac/dwmac/eth lines.
 So the M2 criterion "`dmesg_errors 0`" is not met by the raw count, but the Ethernet part of it is.
 The manager decides whether the Ethernet-only reading is acceptable for M2/M3.
 
+## Root causes of the known dmesg errors (2026-12-01, code reading)
+
+Investigated at the human's request, from the boot 20 dmesg (`boots20/dmesg.txt`) and the sources
+that were actually built: the AIC8800 driver in `../wt/aic-f4/USB/driver_fw/drivers/aic8800/` and
+the kernel in `../wt/f4` @ `75a2ef347`. Not yet confirmed on the board.
+
+| dmesg line | root cause | real fault? | possible fix |
+|---|---|---|---|
+| `aic_load_fw 1-1.4:1.{0,1,2}: probe with driver aic_load_fw failed with error -1` (every boot) | The module enumerates as `a69c:8d80` (firmware-load mode). `aic_load_fw` uploads the firmware (dmesg 5.8–6.4 s), the device disconnects and comes back as `a69c:8d81` (Wi-Fi mode, 7.6 s). With `fw_loaded == 1`, `aicwf_usb_probe()` (`aic_load_fw/aicwf_usb.c:1685`) declines 8D81 on purpose so that `aic8800_fdrv` takes it, but it returns `-1` (`-EPERM`). The driver core only stays quiet for `-ENODEV`/`-ENXIO` (`drivers/base/dd.c:638`); any other value is logged by `dev_err`. | no: `aic8800_fdrv` binds right after (9.1 s) | return `-ENODEV` there (one line in our out-of-tree build) |
+| `usb_err:<aicwf_usb_rx_submit_all_urb,234>: bus is not up=0` (boot 12 only) | In `aic_load_fw/aicwf_usb.c:233`, the RX refill work (`aicwf_usb_rx_urb_work`) runs after the bus went to `USB_DOWN_ST` (0) at the post-firmware disconnect. It logs at error level and returns without doing anything. A race at the 8d80 → 8d81 handover. | no | cancel the work before the state change, or drop the message to debug |
+| `ieee80211 phy0: ... ** CAUTION: USING PERMISSIVE CUSTOM REGULATORY RULES **` (every boot) | `aic8800_fdrv/rwnx_mod_params.c:1855–1870`: the `else` that prints the banner is attached to `if (regulatory_set_wiphy_regd_sync(...))`, so it is printed with `wiphy_err` when the self-managed regdomain was set **successfully**. The regdomain comes from the driver's own table with `CONFIG_COUNTRY_CODE = "00"` (world, `aic8800_fdrv/Makefile:9`). | no fault, but the board runs with the world domain, not the country it is used in | fix the `if/else`. Separately, set the module parameter `country_code` for the country of use (a human choice) |
+| `[SERDES-COMBOPHY] parse_dt failed ret=-517` (boot 18 only) | The LAB Armbian driver (`drivers/phy/allwinner/sunxi-cadence-combophy.c:4426`) prints `pr_err` for any `parse_dt` failure, including `-EPROBE_DEFER`. `parse_dt` defers when `serdes1v8-supply = <&reg_cldo5>` (AXP318W PMIC on I2C) is not registered yet, which depends on probe order. The driver core retries the probe later. | no: an ordinary probe deferral, logged at the wrong level | `dev_err_probe()` in the LAB commit. The driver is LAB-only and will be replaced by the upstream USB3 combo PHY mode |
+| `usb 1-1.2: ...`, `usb 1-1-port2: ...` (boots 1–5) | the SSD/cable contact on J4 hub port 2 (above and finding 0009) | yes, hardware (contact), not the kernel | reseat or move the SSD (physical, human) |
+
+None of these is an Ethernet fault, and none needs a kernel change for M2 (decision 0011). The four
+software ones are logging defects in out-of-tree or LAB code. Fixing them would bring the raw
+`dmesg_errors` close to 0, but each fix needs a board run to confirm.
+
 ## Soak test
 
 `lab/testes/eth-soak.sh` runs `iperf3 --bidir` against the VM in chunks of `CHUNK` seconds for
