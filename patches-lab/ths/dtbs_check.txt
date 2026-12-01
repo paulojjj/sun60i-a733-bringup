@@ -1,0 +1,2 @@
+dtbs_check sun60i-a733-cubie-a7a.dtb (CHECK_DTBS=y) on t25/ths a06ab47b9 and c331cbf0f: no output (0 warnings)
+dt_binding_check thermal/allwinner,sun8i-a83t-ths.yaml and nvmem/allwinner,sun4i-a10-sid.yaml: no warnings

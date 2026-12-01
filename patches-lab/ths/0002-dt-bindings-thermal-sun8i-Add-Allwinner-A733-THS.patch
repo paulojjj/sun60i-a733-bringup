@@ -1,0 +1,34 @@
+From 85e3e8dcd5896fa17477875d6520533b0842f887 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Paulo=20Jos=C3=A9=20Rolim=20Braga=20Filho?=
+ <paulojjj@gmail.com>
+Date: Mon, 30 Nov 2026 21:12:49 -0300
+Subject: [PATCH 2/4] dt-bindings: thermal: sun8i: Add Allwinner A733 THS
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+The A733 has a single thermal sensor controller with five sensors. It
+uses a bus clock, a module clock (the 24 MHz GPADC0 clock) and a reset,
+and its calibration data fits in a single nvmem cell.
+
+Signed-off-by: Paulo José Rolim Braga Filho <paulojjj@gmail.com>
+Assisted-by: Claude:claude-opus-5-5 [Claude Code]
+---
+ .../devicetree/bindings/thermal/allwinner,sun8i-a83t-ths.yaml    | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/Documentation/devicetree/bindings/thermal/allwinner,sun8i-a83t-ths.yaml b/Documentation/devicetree/bindings/thermal/allwinner,sun8i-a83t-ths.yaml
+index 792081af5..5b5dd3fde 100644
+--- a/Documentation/devicetree/bindings/thermal/allwinner,sun8i-a83t-ths.yaml
++++ b/Documentation/devicetree/bindings/thermal/allwinner,sun8i-a83t-ths.yaml
+@@ -26,6 +26,7 @@ properties:
+       - allwinner,sun50i-h616-ths
+       - allwinner,sun55i-a523-ths0
+       - allwinner,sun55i-a523-ths1
++      - allwinner,sun60i-a733-ths
+ 
+   clocks:
+     minItems: 1
+-- 
+2.54.1
+

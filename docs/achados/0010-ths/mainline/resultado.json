@@ -1,0 +1,32 @@
+{
+  "manifest": {
+    "repo_sha": "ae1e1e65413ea8f5b1862a8480d533356ba85bde",
+    "base_repo": "https://git.kernel.org/pub/scm/linux/kernel/git/sunxi/linux.git",
+    "base_ref": "abcb290978fbfddb56fc77171918dd8b8ef3e81b",
+    "base_sha": "abcb290978fbfddb56fc77171918dd8b8ef3e81b",
+    "kernelrelease": "7.4.0-rc1-a733bringup+",
+    "kernel_head": "57cfb6d44 + uncommitted A733 THS diff (t25/ths, LAB IRQ 39 placeholder)",
+    "modules": "from out-b (same config, no MODVERSIONS)",
+    "built_at": "2026-12-01T00:06:30Z"
+  },
+  "logdir": "20261130-210634-ae1e1e65413e",
+  "boots": {
+    "requested": 1,
+    "ok": 1
+  },
+  "returned_to_safe": true,
+  "tests": {
+    "ths": {
+      "pass": true,
+      "results": [
+        {
+          "check": "ths_zones",
+          "status": "PASS",
+          "detail": "(5 zones)"
+        }
+      ],
+      "metrics": []
+    }
+  },
+  "pass": true
+}
