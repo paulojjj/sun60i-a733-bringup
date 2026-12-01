@@ -80,3 +80,22 @@ Mbit/s, which started 48 s after boot while services were still starting.
 - Chunk 1 (600 s, uptime 616 s): TX 906 / RX 920 Mbit/s, carrier_changes 1 (the initial link up),
   rx/tx errors 0, 63–64 °C.
 - Results: pending (the run ends about 2026-12-02 11:35).
+
+## Static checks on the same kernel (Plan 0001 Phase 5)
+
+Date: 2026-12-01. Tree: `../wt/f4` @ `75a2ef347`.
+
+- `checkpatch.pl --strict` on our 9 upstream-bound commits: `4bc298529` and `3afd879a8` (GMAC0),
+  `3acef6f20` (VBUS), `0367e836f` and `7daca11f3` (watchdog), and `5f0f4b376`, `7f47522b4`,
+  `67ebdeeee` and `08a1fa23d` (SID/THS). Each one has only the expected `Assisted-by` warning and
+  error. The two GMAC0 commits also had `Missing Signed-off-by`, because they predate decision 0009.
+  `patches/0004` and `patches/0005` now carry the human's author line and `Signed-off-by` (decision
+  0009). The kernel worktree commits will be updated when the series is prepared (Phase 6).
+- `make CHECK_DTBS=y allwinner/sun60i-a733-cubie-a7a.dtb` (dtschema from `~/venv-dt`, 1 min 37 s;
+  output in `0012-eth-validation/dtbs_check-f4.txt`). Nothing comes from our upstream-bound patches:
+  - the `serdes@6c00000` / `syscon@6c00000` nodes (`allwinner,cadence-combophy`, `lane_invert`,
+    `lane_remap`) and the DWC3 `clocks`/`clock-names` come from the LAB commit `75a2ef347`
+    (Armbian combo PHY and DWC3 host, finding 0011). They go away when that commit is dropped;
+  - `phy@6c80000` (`allwinner,sun60i-a733-combophy0`) comes from Alastair's USB 3.0 series
+    (`ba37ca7d5`). The tree only has the `allwinner,sun60i-a733-combophy` binding from the PCIe
+    series. This is a mismatch between the two upstream series, worth a report in Phase 6.
