@@ -1,0 +1,5 @@
+== soak eth0 -> 10.1.50.102: 86400s in 600s chunks, 7.4.0-rc1-a733bringup+, DT : tx-internal-delay-ps 0, rx-internal-delay-ps 0
+CHUNK 1 up=615.72 tx=906 rx=920 Mbit/s carrier_changes=1 rx_err=0 tx_err=0 temp_C= 64 64 64 64 63
+CHUNK 2 up=1215.87 tx=921 rx=935 Mbit/s carrier_changes=1 rx_err=0 tx_err=0 temp_C= 64 62 64 63 64
+CHUNK 3 up=1816.02 tx=921 rx=935 Mbit/s carrier_changes=1 rx_err=0 tx_err=0 temp_C= 64 63 63 65 65
+CHUNK 4 up=2416.16 tx=921 rx=933 Mbit/s carrier_changes=1 rx_err=0 tx_err=0 temp_C= 66 65 65 67 65

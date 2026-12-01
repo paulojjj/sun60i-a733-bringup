@@ -13,8 +13,8 @@ server is the lab VM (`10.1.50.102`, iperf 3.20). The board runs iperf 3.9.
 | 20/20 automatic boots, each with `uname -r` and link 1000/Full (M2) | **20/20** (0 BOOT0 retries, #10 did not show up) | `0012-eth-validation/boots20/` |
 | `dmesg_errors 0` on every boot | **not met as written**: 7–14 per boot, all from USB/Wi-Fi/combo PHY, **0 from the GMAC** (see below) | `boots20/teste-boot-bNN.txt`, `teste-link-bNN.txt` |
 | iperf3 60 s per direction, TX ≥ 900 and RX ≥ 900 Mbit/s | **TX 938 / RX 938**, ping loss 0 %, interface errors 0 | `boots20/teste-eth.txt` |
-| 24 h bidirectional load with 2160 ps: 0 errors, 0 link drops, clean dmesg | running (started 2026-12-01 11:29) | `logs/20261201-112921-semtx-eth-soak` |
-| temperature logged during the 24 h | running | same |
+| 24 h bidirectional load with 2160 ps: 0 errors, 0 link drops, clean dmesg | **open**: stopped by the human after 40 min (4 chunks, 0 errors, 0 link drops); needs a new run | `logs/20261201-112921-semtx-eth-soak` |
+| temperature logged during the 24 h | 62–67 °C over the 40 min | same |
 
 ## 20-boot campaign
 
@@ -96,7 +96,12 @@ Mbit/s, which started 48 s after boot while services were still starting.
   `find` does not follow, which is fixed in the repo since then (`find -L /sys/firmware/devicetree/base`).
 - Chunk 1 (600 s, uptime 616 s): TX 906 / RX 920 Mbit/s, carrier_changes 1 (the initial link up),
   rx/tx errors 0, 63–64 °C.
-- Results: pending (the run ends about 2026-12-02 11:35).
+- **Stopped at the human's request** on 2026-12-01 12:10, after 4 full chunks (40 min, uptime
+  2416 s), by killing the board-side script. `run-sem-tx.sh` then returned the board to the safe
+  kernel (`seguro OK`). Partial data is in `0012-eth-validation/soak-24h-paused/chunks.txt`:
+  bidirectional TX 906–921 / RX 920–935 Mbit/s, carrier_changes stayed at 1 (the initial link up),
+  rx/tx errors 0 and 62–67 °C. There was no oops in the serial log. The final checks (`ethtool -S`
+  deltas, GMAC dmesg) did not run, so **the 24 h criterion is still open** and needs a new run.
 
 ## Static checks on the same kernel (Plan 0001 Phase 5)
 
