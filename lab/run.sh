@@ -3,6 +3,7 @@
 # volta ao kernel seguro e gera logs/<data>-<sha>/ com resultado.json.
 #
 # Uso: run.sh [--boots N] <artefatos> [teste ...]     (testes em lab/testes/<nome>.sh; padrão: boot)
+# PER_BOOT="boot link": também roda esses testes a cada boot (campanha de N boots, issue #20).
 set -uo pipefail
 LAB=$(cd "$(dirname "$0")" && pwd)
 # shellcheck source=lab.conf.example
@@ -10,6 +11,7 @@ source "$LAB/lab.conf"
 source "$LAB/vigia.sh"
 
 BOOTS=1
+PER_BOOT=${PER_BOOT:-}   # tests run after EVERY boot (e.g. "boot link") → teste-<t>-bNN.txt
 if [ "${1:-}" = "--boots" ]; then BOOTS=$2; shift 2; fi
 ART=${1:?uso: run.sh [--boots N] <artefatos> [teste ...]}; shift
 TESTS=("$@"); [ ${#TESTS[@]} -gt 0 ] || TESTS=(boot)
@@ -30,6 +32,11 @@ for i in $(seq 1 "$BOOTS"); do
     if CON boot --entry "$TEST_ENTRY" --power "$LAB/power.sh cycle" --log "$SER" > "$OUT/boot-$i.txt"; then
         if CON exec --log "$SER" -- uname -r | grep -q "$KREL"; then
             BOOT_OK=$((BOOT_OK + 1)); echo "    OK"
+            for t in $PER_BOOT; do
+                CON exec --log "$SER" --timeout 120 -- "EXPECT_KREL=$KREL sh /root/a733-testes/$t.sh" \
+                    > "$OUT/teste-$t-b$(printf %02d "$i").txt" 2>&1
+                grep -hE '^RESULT .* FAIL|^METRIC (dmesg_errors|link_up_s)' "$OUT/teste-$t-b$(printf %02d "$i").txt" | sed 's/^/    /'
+            done
         else
             echo "    FALHA: uname -r não é $KREL" | tee -a "$OUT/boot-$i.txt"
         fi
