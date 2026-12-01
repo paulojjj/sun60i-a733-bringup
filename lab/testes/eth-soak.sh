@@ -14,9 +14,9 @@ snap() { for c in $CNT; do echo "$c $(cat "$ST/$c" 2>/dev/null || echo 0)"; done
 ethdmesg() { dmesg | grep -iE 'dwmac|stmmac|eth0' | grep -ciE 'err|fail|timeout|tx queue|watchdog|link is down'; }
 temps() { t=""; for z in /sys/class/thermal/thermal_zone*/temp; do [ -r "$z" ] && t="$t $(( $(cat "$z") / 1000 ))"; done; echo "$t"; }
 
-echo "== soak $IF -> $S: ${DUR}s in ${CH}s chunks, $(uname -r), tx/rx delay from DT:" \
-     "$(od -An -tu4 --endian=big /proc/device-tree/soc/ethernet@4500000/tx-internal-delay-ps 2>/dev/null)" \
-     "$(od -An -tu4 --endian=big /proc/device-tree/soc/ethernet@4500000/rx-internal-delay-ps 2>/dev/null)"
+N=$(find -L /sys/firmware/devicetree/base -type d -name 'ethernet@4500000' 2>/dev/null | head -n1)
+dly() { od -An -tu1 "$N/$1" 2>/dev/null | awk '{for (i = 1; i <= NF; i++) v = v * 256 + $i} END {print v + 0}'; }
+echo "== soak $IF -> $S: ${DUR}s in ${CH}s chunks, $(uname -r), DT $N: tx-internal-delay-ps $(dly tx-internal-delay-ps), rx-internal-delay-ps $(dly rx-internal-delay-ps)"
 snap > /tmp/soak-c0; CC0=$(cat /sys/class/net/$IF/carrier_changes); DM0=$(ethdmesg)
 END=$(( $(cut -d. -f1 /proc/uptime) + DUR )); n=0; bad=0; tmax=0; txmin=99999; rxmin=99999; txs=0; rxs=0
 while [ "$(cut -d. -f1 /proc/uptime)" -lt "$END" ]; do

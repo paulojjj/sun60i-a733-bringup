@@ -1,0 +1,18 @@
+RESULT kernel PASS 7.4.0-rc1-a733bringup+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 7
+DMESG_ERR [    7.713632] aic_load_fw 1-1.4:1.0: probe with driver aic_load_fw failed with error -1
+DMESG_ERR [    7.714034] aic_load_fw 1-1.4:1.1: probe with driver aic_load_fw failed with error -1
+DMESG_ERR [    7.714415] aic_load_fw 1-1.4:1.2: probe with driver aic_load_fw failed with error -1
+DMESG_ERR [    9.230401] ieee80211 phy0: 
+DMESG_ERR                *******************************************************
+DMESG_ERR                ** CAUTION: USING PERMISSIVE CUSTOM REGULATORY RULES **
+DMESG_ERR                *******************************************************
+METRIC temp_thermal_zone0 50 C
+METRIC temp_thermal_zone1 50 C
+METRIC temp_thermal_zone2 49 C
+METRIC temp_thermal_zone3 50 C
+METRIC temp_thermal_zone4 50 C

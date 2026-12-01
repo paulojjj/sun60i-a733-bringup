@@ -1,0 +1,4 @@
+METRIC link_up_s 0 s
+RESULT link_1000_full PASS 
+METRIC eth_dmesg_errors 0
+RESULT eth_dmesg_clean PASS 

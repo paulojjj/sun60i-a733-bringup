@@ -1,0 +1,82 @@
+# 0012 — Ethernet validation on mainline: 20/20 boots, iperf3 60 s, 24 h soak (issue #20)
+
+Date: 2026-12-01. Kernel: `75a2ef347` on `t29/consolidated` (worktree `../wt/f4`, artefacts
+`../wt/out-f4`, `7.4.0-rc1-a733bringup+` build #2), the Phase 4 kernel (finding 0011). The GMAC0
+node has `phy-mode = "rgmii"`, `tx-internal-delay-ps = <2160>` and `rx-internal-delay-ps = <1800>`.
+The board is the Cubie A7A with 8 GB of RAM, and the link partner is the lab switch. The iperf3
+server is the lab VM (`10.1.50.102`, iperf 3.20). The board runs iperf 3.9.
+
+## Summary
+
+| criterion (issue #20) | result | evidence |
+|---|---|---|
+| 20/20 automatic boots, each with `uname -r` and link 1000/Full (M2) | **20/20** (0 BOOT0 retries, #10 did not show up) | `0012-eth-validation/boots20/` |
+| `dmesg_errors 0` on every boot | **not met as written**: 7–14 per boot, all from USB/Wi-Fi/combo PHY, **0 from the GMAC** (see below) | `boots20/teste-boot-bNN.txt`, `teste-link-bNN.txt` |
+| iperf3 60 s per direction, TX ≥ 900 and RX ≥ 900 Mbit/s | **TX 938 / RX 938**, ping loss 0 %, interface errors 0 | `boots20/teste-eth.txt` |
+| 24 h bidirectional load with 2160 ps: 0 errors, 0 link drops, clean dmesg | running (started 2026-12-01 11:29) | `logs/20261201-112921-semtx-eth-soak` |
+| temperature logged during the 24 h | running | same |
+
+## 20-boot campaign
+
+Command (lab VM, repo `e021ed7`):
+
+```
+PER_BOOT="boot link" IPERF_SECONDS=60 lab/run.sh --boots 20 ../wt/out-f4 boot eth
+```
+
+Log: `logs/20261201-111059-4c9c966a5c8a` (2026-12-01 11:10–11:25). Each boot is a full power cycle
+through the Tuya plug, then menu entry 2 (`teste`) on the serial line. `PER_BOOT` runs `boot.sh`
+and `link.sh` after every boot (files `teste-boot-bNN.txt` and `teste-link-bNN.txt`).
+
+- `resultado.json`: `boots.ok = 20/20`, `returned_to_safe = true`, `pass = true`, no failing check.
+- Every boot reported `link_1000_full PASS` and `eth_dmesg_clean PASS`, with the link up before the
+  test started (`link_up_s 0`).
+- `serial-excerpt.txt`: 21 BOOT0 banners (20 test boots and the return to the safe kernel) and no
+  "BOOT0 não apareceu" retry line.
+
+### dmesg errors
+
+`boot.sh` counts every `err`/`crit`/`alert`/`emerg` line. The count per boot was 14, 14, 11, 14, 14,
+then 7 or 8. All lines fall into five groups, and none comes from the GMAC:
+
+| message | source |
+|---|---|
+| `usb 1-1.2: device descriptor read/64, error -32`, `not accepting address`, `usb 1-1-port2: unable to enumerate` / `Cannot enable` | the USB 3 SSD on hub port 2 (J4), which does not work in that port (finding 0009). Only on boots 1–5. |
+| `aic_load_fw ... probe ... failed with error -1` | the AIC8800 firmware loader, which detaches after loading the firmware (finding 0008) |
+| `usb_err:<aicwf_usb_rx_submit_all_urb,234>: bus is not up=0` | AIC8800 driver during that same handover (1 of 20 boots) |
+| `ieee80211 phy0: ... CAUTION: USING PERMISSIVE CUSTOM REGULATORY RULES` | AIC8800 driver banner |
+| `[SERDES-COMBOPHY] parse_dt failed ret=-517` | the LAB Armbian combo PHY driver deferring its probe (`-EPROBE_DEFER`), then probing (1 of 20 boots) |
+
+So the M2 criterion "`dmesg_errors 0`" is not met by the raw count, but the Ethernet part of it is.
+The manager decides whether the Ethernet-only reading is acceptable for M2/M3.
+
+## Soak test
+
+`lab/testes/eth-soak.sh` runs `iperf3 --bidir` against the VM in chunks of `CHUNK` seconds for
+`SOAK_SECONDS`. It checks, from start to end:
+
+- the `/sys/class/net/eth0/statistics` error and drop counters, and every `ethtool -S` counter whose
+  name contains err/drop/fail/overflow/underflow/timeout/missed/crc/collision;
+- `carrier_changes`;
+- new stmmac/dwmac/eth0 error lines in dmesg.
+
+It logs every chunk with the temperatures of the 5 thermal zones (THS, finding 0010). It runs through
+`run-sem-tx.sh`, which watches for a hung board (serial silence plus no ping) and returns to the safe
+kernel at the end.
+
+Rehearsal: `ENTRY=2 lab/run-sem-tx.sh eth-soak 600` with `SOAK_SECONDS=120 CHUNK=30`
+(`logs/20261201-112511-semtx-eth-soak`, copy in `soak-rehearsal/`). It ran 4 chunks with 0 failures,
+error counters PASS, link drops PASS and GMAC dmesg clean, with temp_max 61 °C. Bidirectional
+throughput was TX 919–921 / RX 933–936 Mbit/s. The exception was the first chunk, at 702/716
+Mbit/s, which started 48 s after boot while services were still starting.
+
+24 h run: `SOAK_SECONDS=86400 CHUNK=600`, `ENTRY=2 lab/run-sem-tx.sh eth-soak 90000`, started
+2026-12-01 11:29 (`logs/20261201-112921-semtx-eth-soak`).
+- Live DT check during the run (2026-12-01 11:45, SSH to the test kernel): `/boot/teste/sun60i-a733-cubie-a7a.dtb`
+  has md5 `fab0bda1…`, the same as `../wt/out-f4/dtbs`. Under `/sys/firmware/devicetree/base`,
+  `tx-internal-delay-ps` reads `00 00 08 70` (2160) and `rx-internal-delay-ps` reads `00 00 07 08` (1800).
+  The script's own header printed 0 for both in this run. `/proc/device-tree` is a symlink that
+  `find` does not follow, which is fixed in the repo since then (`find -L /sys/firmware/devicetree/base`).
+- Chunk 1 (600 s, uptime 616 s): TX 906 / RX 920 Mbit/s, carrier_changes 1 (the initial link up),
+  rx/tx errors 0, 63–64 °C.
+- Results: pending (the run ends about 2026-12-02 11:35).

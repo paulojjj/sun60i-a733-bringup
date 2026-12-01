@@ -1,0 +1,19 @@
+RESULT kernel PASS 7.4.0-rc1-a733bringup+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 8
+DMESG_ERR [    7.201669] usb_err:<aicwf_usb_rx_submit_all_urb,234>: bus is not up=0
+DMESG_ERR [    7.722249] aic_load_fw 1-1.4:1.0: probe with driver aic_load_fw failed with error -1
+DMESG_ERR [    7.722642] aic_load_fw 1-1.4:1.1: probe with driver aic_load_fw failed with error -1
+DMESG_ERR [    7.722933] aic_load_fw 1-1.4:1.2: probe with driver aic_load_fw failed with error -1
+DMESG_ERR [    9.257141] ieee80211 phy0: 
+DMESG_ERR                *******************************************************
+DMESG_ERR                ** CAUTION: USING PERMISSIVE CUSTOM REGULATORY RULES **
+DMESG_ERR                *******************************************************
+METRIC temp_thermal_zone0 50 C
+METRIC temp_thermal_zone1 50 C
+METRIC temp_thermal_zone2 49 C
+METRIC temp_thermal_zone3 50 C
+METRIC temp_thermal_zone4 49 C
