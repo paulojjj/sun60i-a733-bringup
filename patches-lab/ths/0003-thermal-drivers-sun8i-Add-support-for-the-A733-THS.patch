@@ -1,26 +1,36 @@
-From 1261a0c3e7810974ce01b02857f53b1979ecd9f9 Mon Sep 17 00:00:00 2001
+From 587e54aef5eef0dabd7b216031f6aebfc3e0f342 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Paulo=20Jos=C3=A9=20Rolim=20Braga=20Filho?=
  <paulojjj@gmail.com>
-Date: Mon, 30 Nov 2026 21:12:49 -0300
+Date: Mon, 30 Nov 2026 21:25:46 -0300
 Subject: [PATCH 3/4] thermal/drivers/sun8i: Add support for the A733 THS
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 The A733 has one THS controller with five sensors. Their placement, from
-the vendor BSP thermal zones and checked by loading the A55 and the A76
-cores separately on a Radxa Cubie A7A:
+the vendor BSP:
   sensor 0 - A55 (little) cores
   sensor 1 - DRAM controller
   sensor 2 - NPU
   sensor 3 - A76 (big) cores
   sensor 4 - GPU
 
+The BSP device tree zones name sensors 0 and 3 the other way round, but
+the BSP driver itself uses sensor 0 for the little and sensor 3 for the
+big cluster (CPUL_SENSOR_NUM/CPUB_SENSOR_NUM), and loading each cluster
+on a Radxa Cubie A7A warms the matching sensor slightly more (by about
+2 degrees C), so the driver's mapping is used.
+
 The conversion constants and the eFuse layout come from the BSP driver
 (sunxi_thermal.c, sun60iw2). The calibration data is a run of 12-bit
 fields at eFuse offset 0x44: the factory test temperature followed by
 the reading of each sensor at that temperature. Unlike the A523, the BSP
 uses no extra compensation on the A733, so ft_deviation is 0.
+
+The controller is set up with the existing sun50i_h6_thermal_init(), as
+on the A523. This differs from the BSP in two ways: the sampling period
+is 0.25 s instead of the BSP's shorter one (period value 28), and the
+data interrupt is enabled, while the BSP polls only.
 
 On the Cubie A7A the calibration registers end up with the same values
 the BSP kernel writes (0x07eb07e2, 0x07ef07eb, 0x000007e4) and the

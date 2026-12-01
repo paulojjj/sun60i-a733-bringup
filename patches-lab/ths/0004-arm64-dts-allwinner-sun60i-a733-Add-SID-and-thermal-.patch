@@ -1,7 +1,7 @@
-From a06ab47b9cc17c712a480035b6caccea6bd0b53f Mon Sep 17 00:00:00 2001
+From c331cbf0f7994bcdba041078a47e9ba20fbe03e1 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Paulo=20Jos=C3=A9=20Rolim=20Braga=20Filho?=
  <paulojjj@gmail.com>
-Date: Mon, 30 Nov 2026 21:12:49 -0300
+Date: Mon, 30 Nov 2026 21:25:46 -0300
 Subject: [PATCH 4/4] arm64: dts: allwinner: sun60i-a733: Add SID and thermal
  sensor
 MIME-Version: 1.0
@@ -12,23 +12,25 @@ Add the SID/eFuse node with the THS calibration cell, the THS node and
 thermal zones for its five sensors.
 
 Address, clocks and reset come from the vendor BSP device tree. The BSP
+maps 0x500 bytes; 0x400 is used here as on the A523, since the highest
+THS register is at 0xd4 and the rest of that window is unused. The BSP
 node has no interrupt; SPI 39 was confirmed on a Radxa Cubie A7A, where
-the THS data interrupt fires and is acknowledged on it.
+the THS data interrupt fires every sampling period and is acknowledged
+on it, with no other SPI left pending.
 
-The BSP zones name sensor 0 "cpub" and sensor 3 "cpul", but its own
-driver and a load test show sensor 0 follows the A55 cores and sensor 3
-the A76 cores, so the zones here use the measured mapping. Only the
+The zones follow the sensor mapping of the BSP driver (sensor 0: A55,
+sensor 3: A76) rather than the swapped names of the BSP zones. Only the
 critical trip points from the BSP are added for now, since there is no
 CPU frequency scaling yet to act as a cooling device.
 
 Signed-off-by: Paulo José Rolim Braga Filho <paulojjj@gmail.com>
 Assisted-by: Claude:claude-opus-5-5 [Claude Code]
 ---
- .../arm64/boot/dts/allwinner/sun60i-a733.dtsi | 95 +++++++++++++++++++
- 1 file changed, 95 insertions(+)
+ .../arm64/boot/dts/allwinner/sun60i-a733.dtsi | 96 +++++++++++++++++++
+ 1 file changed, 96 insertions(+)
 
 diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
-index a507a743f..4a7fe3a36 100644
+index a507a743f..2887d5b32 100644
 --- a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
 +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
 @@ -488,6 +488,30 @@ i2c12: i2c@251c000 {
@@ -62,10 +64,11 @@ index a507a743f..4a7fe3a36 100644
  		gic: interrupt-controller@3400000 {
  			compatible = "arm,gic-v3";
  			reg = <0x03400000 0x10000>, <0x03460000 0x100000>;
-@@ -736,4 +760,75 @@ rtc: rtc@7090000 {
+@@ -736,4 +760,76 @@ rtc: rtc@7090000 {
  			#clock-cells = <1>;
  		};
  	};
++
 +	thermal-zones {
 +		cpul-thermal {
 +			polling-delay-passive = <100>;

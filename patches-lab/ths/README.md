@@ -14,3 +14,8 @@
   the A523 v6 series being merged first.
 - Tested kernel: `../wt/out-ths` (Image built from the tree above before the commits were split, same diff;
   modules from `out-b`, same config, no MODVERSIONS).
+- Review of PR #28 (manager, approved with conditions): the 0003/0004 messages were revised (the sensor mapping
+  rests on the BSP driver defines with the load test as support, the init/period/interrupt differences versus
+  the BSP, the 0x400 register size), and a blank line was added before `thermal-zones`. Now `t25/ths` @
+  `c331cbf0f`. The tested tree is kept as `keep/ths-tested-a06ab47b9`; the code is the same and the DTB is
+  identical (compared with `dtc`).
