@@ -47,6 +47,23 @@ then 7 or 8. All lines fall into five groups, and none comes from the GMAC:
 | `ieee80211 phy0: ... CAUTION: USING PERMISSIVE CUSTOM REGULATORY RULES` | AIC8800 driver banner |
 | `[SERDES-COMBOPHY] parse_dt failed ret=-517` | the LAB Armbian combo PHY driver deferring its probe (`-EPROBE_DEFER`), then probing (1 of 20 boots) |
 
+Why the hub port 2 errors stop after boot 5: the full dmesg of boot 20 (`boots20/dmesg.txt`) has
+no `1-1.2` line at all. The hub reports ports 3 (Lexar flash drive) and 4 (AIC8800), and the PNY
+drive enumerates on the bottom USB-A port (`2-1`). Port 2 never even reports a connect. Finding 0009
+(rounds 2–4) found the same SSD (A-DATA SD600Q) failing on that J4 port with both the BSP and the
+mainline kernel, and showed the port itself works with a flash drive. Its absence elsewhere was a
+bad contact that was fixed by reseating it. So on boots 1–5 the hub saw a connect and enumeration
+failed (-32/-71), and from boot 6 on it saw nothing. Both are the same SSD/cable contact fault, not
+a kernel change: all 20 boots ran the same kernel and DTB. Nobody touched the board during the
+campaign. The human can confirm this, but it was not checked physically.
+
+The manager's ruling (issue #20, 2026-12-01) accepts the AIC8800, combo PHY and hub port 2 groups
+as unrelated to Ethernet (the combo PHY deferral is to be re-examined at the PCIe/NVMe milestone).
+It recommends the criterion "no GMAC/PHY errors and no unexplained errors". Changing the criterion
+text is a human gate. `lab/testes/boot.sh` now reports `dmesg_errors` (raw) and
+`dmesg_errors_unknown`, and fails on unknown > 0. Its allowlist cites a source for each entry and
+never covers GMAC/stmmac/dwmac/eth lines.
+
 So the M2 criterion "`dmesg_errors 0`" is not met by the raw count, but the Ethernet part of it is.
 The manager decides whether the Ethernet-only reading is acceptable for M2/M3.
 
