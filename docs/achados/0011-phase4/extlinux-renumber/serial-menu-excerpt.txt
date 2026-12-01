@@ -1,0 +1,13 @@
+1:	seguro: Radxa BSP 5.15.147-10-a733
+2:	teste: kernel em /boot/teste
+3:	wifi (AIC8800 liberado): Radxa BSP 5.15.147-10-a733
+4:	teste [usbvbus]: kernel em /boot/teste
+5:	teste [wdt]: kernel em /boot/teste
+6:	teste dwc3.lab_bgr=0: kernel em /boot/teste
+7:	teste dwc3.lab_softrst=0: kernel em /boot/teste
+Enter choice: 7
+7:	teste dwc3.lab_softrst=0: kernel em /boot/teste
+Retrieving file: /boot/teste/Image
+31865344 bytes read in 1327 ms (22.9 MiB/s)
+append: root=PARTUUID=63042c4c-89ab-4bb4-8d9d-15119601e586 rootwait rw console=ttyS0,115200 earlycon panic=10 dwc3.lab_softrst=0
+Retrieving file: /boot/teste/sun60i-a733-cubie-a7a.dtb

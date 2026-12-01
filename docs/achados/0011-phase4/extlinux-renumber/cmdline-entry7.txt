@@ -1,0 +1,2 @@
+7.4.0-rc1-a733bringup+
+root=PARTUUID=63042c4c-89ab-4bb4-8d9d-15119601e586 rootwait rw console=ttyS0,115200 earlycon panic=10 dwc3.lab_softrst=0

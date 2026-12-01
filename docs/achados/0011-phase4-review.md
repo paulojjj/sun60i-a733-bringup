@@ -6,7 +6,7 @@ Issue #29 (part of #22). Date: 2026-11-30. Patches: `patches-lab/phase4/`. Evide
 
 All kernel work now lives in one tree, `t29/consolidated` (worktree `../wt/f4`), built **without
 KASAN**. With that kernel boot, Ethernet, USB (4 USB-A ports), THS, watchdog and Wi-Fi all work. Wi-Fi
-ran 600 s under load with 0 oops, at RX 267 / TX 302 Mbit/s. The KASAN kernel gave ~150/190.
+ran 600 s under load with 0 oops, at RX 267 / TX 302 Mbit/s.
 
 Each lab workaround was retested on its own. Still needed: the Armbian combo PHY driver, the
 `USB3P1_BGR` write, the host-only soft reset of the DWC3, the DWC3 itself (for the hub and the Wi-Fi)
@@ -54,12 +54,12 @@ Artifacts are in `../wt/out-f4`.
 | all LAB on | E1 `run.sh` + `ENTRY=2 run-sem-tx.sh wifi-bsp` | xHCI USB 3.1. 2 disks: 137 MB/s USB 3 and 32 MB/s USB 2. Wi-Fi: connects, 600 s stable, 0 oops, RX 267 / TX 302 Mbit/s, internet 127 Mbit/s. Eth 938/938. THS: 5 zones. | reference state |
 | `USB3P1_BGR = 0x00030010` | E2, entry `teste-dwc3.labbgr` (`dwc3.lab_bgr=0`) | The Armbian driver leaves `0x00330033`. GSNPSID still reads 0x33313130, but `xhci-hcd: can't setup: -110` (HCRST timeout). | **still needed** |
 | host-only soft reset (PHYSOFTRST, as in the BSP) | E3, entry `teste-dwc3.labsoftrst` (`dwc3.lab_softrst=0`) | `DWC3 controller soft reset failed`, then probe -110 | **still needed** |
-| Armbian combo PHY driver | code reading | the PCIe series driver (`phy-sun60i-combophy.c`) only accepts `PHY_TYPE_PCIE`, with no USB3 mode. Without a USB3 pipe the xHCI hung (finding 0008). | **still needed**, until Alastair's USB3 combo PHY patch (7/11) appears |
-| KASAN kernel | E1 | normal kernel: Wi-Fi stable and ~1.7× faster | **removed** (the cause was RF, finding 0008) |
-| `lab,dma-32bit` | E1 (8 GB, no quirk) | 600 s, 0 oops | **removed** |
+| Armbian combo PHY driver | code reading only (**not tested on hardware** without it) | the PCIe series driver (`phy-sun60i-combophy.c`) only accepts `PHY_TYPE_PCIE`, with no USB3 mode. Without a USB3 pipe the xHCI hung (finding 0008). | **still needed**, until Alastair's USB3 combo PHY patch (7/11) appears |
+| KASAN kernel | E1 | normal kernel: Wi-Fi stable for 600 s, 0 oops (no like-for-like throughput run with KASAN is logged, so no speed-up is claimed) | **removed** (the cause was RF, finding 0008) |
+| `lab,dma-32bit` | E1 (8 GB, no quirk) | 600 s, 0 oops. A single 600 s run on the 8 GB board; the M2 soak and Phase 5 regression runs will widen this | **removed** |
 | systemd `RuntimeWatchdogSec=15` | E4 `ENTRY=2 run-sem-tx.sh watchdog` | systemd: `Using hardware watchdog 'sunxi-wdt'`, set to 16 s. The test reset came 9.0 s after feeding stopped (T = 10 s). | **keep**: before the DTS watchdog node it did nothing on mainline; now it really resets a hung board |
 | `0006-LAB-ONLY` eldo1 1.075 V | — | not retested | waiting for Radxa's answer (draft 0001) |
-| extlinux entries 4–9 (`mem=`, `slub_debug`, `eldo09`, `wifi-mem2g`) | — | no longer used by any open test | to clean up (renumbers entries 10–13; the scripts use `ENTRY=<n>`) |
+| extlinux entries 4–9 (`mem=`, `slub_debug`, `eldo09`, `wifi-mem2g`) | 2026-12-01, `logs/20261201-103134-extlinux-renumber` | removed (backup `extlinux.conf.bak-20261201` on the board). Serial menu now: 1 `seguro`, 2 `teste`, 3 `wifi`, 4 `teste-usbvbus`, 5 `teste-wdt`, 6 `teste-dwc3.labbgr`, 7 `teste-dwc3.labsoftrst`; entry 7 booted with `dwc3.lab_softrst=0` | **done**. The E2/E3 commands below used the old numbers 12/13, which are now 6/7 |
 
 ## What becomes a patch, and where
 
@@ -97,6 +97,9 @@ All runs used kernel `75a2ef347`, except E0, which used the same tree without th
 | `e2-no-bgr/` | `logs/20261130-230730-semtx-usb-diag` | `ENTRY=12 lab/run-sem-tx.sh usb-diag` |
 | `e3-no-softrst/` | `logs/20261130-230928-semtx-usb-diag` | `ENTRY=13 lab/run-sem-tx.sh usb-diag` |
 | `e4-watchdog/` | `logs/20261130-231126-semtx-watchdog` | `ENTRY=2 lab/run-sem-tx.sh watchdog` |
+| `extlinux-renumber/` | `logs/20261201-103134-extlinux-renumber` | `lab/console.py boot --entry 7 --power "lab/power.sh cycle"` after removing entries 4–9 |
+
+`run-sem-tx.sh` writes no `manifest.json`. For E1-soak and E2–E4 one was written afterwards (2026-12-01, field `derived`): every run's serial banner is the same build as E1 (`#2 SMP PREEMPT Mon Nov 30 22:44:29 -03 2026`), whose `manifest.json` from `run.sh` names kernel `75a2ef347`.
 
 In E1 the Wi-Fi scan check of `run.sh` fails only because `run.sh` does not copy the Wi-Fi
 credentials; `run-sem-tx.sh` does. The scan saw the network "casa" at -47 dBm.

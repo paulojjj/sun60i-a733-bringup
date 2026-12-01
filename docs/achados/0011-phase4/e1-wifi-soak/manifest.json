@@ -1,0 +1,11 @@
+{
+  "derived": "written 2026-12-01: run-sem-tx.sh does not emit a manifest; the kernel is identified by matching the serial 'Linux version' banner with the E1 run (logs/20261130-224508-4c9c966a5c8a), whose manifest.json comes from run.sh",
+  "log": "logs/20261130-225325-semtx-wifi-bsp",
+  "command": "ENTRY=2 lab/run-sem-tx.sh wifi-bsp",
+  "linux_version_banner": "Linux version 7.4.0-rc1-a733bringup+ (paulo@ia) (aarch64-none-elf-gcc (Alpine Linux) 16.1.0, GNU ld (GNU Binutils) 2.45.1) #2 SMP PREEMPT Mon Nov 30 22:44:29 -03 2026",
+  "kernel_head": "75a2ef3472b0 (t29/consolidated: usb-vbus + wdt + THS + LAB DWC3/Wi-Fi/Armbian combo PHY; dwc3.lab_bgr/lab_softrst switches; no KASAN)",
+  "kernelrelease": "7.4.0-rc1-a733bringup+",
+  "base_sha": "abcb290978fbfddb56fc77171918dd8b8ef3e81b",
+  "repo_sha": "4c9c966a5c8a36393fe938c96421d511f3ebd01b",
+  "built_at": "2026-12-01T01:45:08Z"
+}
