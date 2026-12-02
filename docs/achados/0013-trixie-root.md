@@ -28,5 +28,7 @@ repo commit b7e587e).
 - `boot-trixie-serial.log`: Debian 13 boots, autologin on ttyS0, `systemctl is-system-running` =
   running, no failed units; eth0 10.1.50.116 (DHCP, NetworkManager); iperf3 938 Mbit/s.
 - `net.ifnames=0` keeps `eth0`/`wlan0`, which the lab scripts use (without it: `end0`, `wlx…`).
-- Not done: the trixie modules are a copy; after a new test kernel, re-run `prep-trixie.sh`
-  (without `--mkfs`) to refresh `/boot/trixie` and the modules.
+- Not done: `/boot/trixie` and the trixie modules are a copy and do not follow `lab/deploy.sh`.
+  To move trixie to a new test kernel: copy `Image`, the DTB and `manifest.json` to `/boot/trixie`
+  and `/lib/modules/<krel>` to p4 `/usr/lib/modules/` (then `depmod`). `prep-trixie.sh` is for a
+  fresh install (debootstrap does not update an existing root).
