@@ -17,6 +17,8 @@ temps() { t=""; for z in /sys/class/thermal/thermal_zone*/temp; do [ -r "$z" ] &
 N=$(find -L /sys/firmware/devicetree/base -type d -name 'ethernet@4500000' 2>/dev/null | head -n1)
 dly() { od -An -tu1 "$N/$1" 2>/dev/null | awk '{for (i = 1; i <= NF; i++) v = v * 256 + $i} END {print v + 0}'; }
 echo "== soak $IF -> $S: ${DUR}s in ${CH}s chunks, $(uname -r), DT $N: tx-internal-delay-ps $(dly tx-internal-delay-ps), rx-internal-delay-ps $(dly rx-internal-delay-ps)"
+# Wi-Fi state (the AIC8800 is the prime suspect of the 4h41 freeze of 2026-12-01; finding 0008: its TX corrupts DRAM)
+echo "WIFI modules=$(lsmod | grep -cE '^aic') ifaces=$(ls /sys/class/ieee80211 2>/dev/null | tr '\n' ' ') cmdline_blacklist=$(tr ' ' '\n' < /proc/cmdline | grep '^module_blacklist=' || echo none)"
 snap > /tmp/soak-c0; CC0=$(cat /sys/class/net/$IF/carrier_changes); DM0=$(ethdmesg)
 END=$(( $(cut -d. -f1 /proc/uptime) + DUR )); n=0; bad=0; tmax=0; txmin=99999; rxmin=99999; txs=0; rxs=0
 while [ "$(cut -d. -f1 /proc/uptime)" -lt "$END" ]; do
