@@ -1,0 +1,36 @@
+12:	teste dwc3.lab_bgr=0: kernel em /boot/teste
+13:	teste dwc3.lab_softrst=0: kernel em /boot/teste
+12:	teste dwc3.lab_bgr=0: kernel em /boot/teste
+append: root=PARTUUID=63042c4c-89ab-4bb4-8d9d-15119601e586 rootwait rw console=ttyS0,115200 earlycon panic=10 dwc3.lab_bgr=0
+Kernel command line: root=PARTUUID=63042c4c-89ab-4bb4-8d9d-15119601e586 rootwait rw console=ttyS0,115200 earlycon panic=10 dwc3.lab_bgr=0
+sunxi-wdt 2050000.watchdog: Watchdog enabled (timeout=16 sec, nowayout=0)
+dwc3-generic-plat 6a00000.usb: LAB: GSNPSID=33313130 (lab_bgr=0 lab_softrst=1)
+dwc3-generic-plat 6a00000.usb: LAB: host-only soft reset (BSP style)
+xhci-hcd xhci-hcd.1.auto: xHCI Host Controller
+xhci-hcd xhci-hcd.1.auto: new USB bus registered, assigned bus number 1
+xhci-hcd xhci-hcd.1.auto: can't setup: -110
+xhci-hcd xhci-hcd.1.auto: USB bus 1 deregistered
+xci-hcd xhci-hcd.1.auto: probe with driver xhci-hcd failed with error -110
+systemd[1]: Using hardware watchdog 'sunxi-wdt', version 0, device /dev/watchdog
+systemd[1]: Set hardware watchdog to 16s.
+== dmesg usb/dwc3/phy/pck
+[    0.000000] Kernel command line: root=PARTUUID=63042c4c-89ab-4bb4-8d9d-15119601e586 rootwait rw console=ttyS0,115200 earlycon panic=10 dwc3.lab_bgr=0
+[    1.255354] dwc3-generic-plat 6a00000.usb: LAB: GSNPSID=33313130 (lab_bgr=0 lab_softrst=1)
+[    1.313516] dwc3-generic-plat 6a00000.usb: LAB: host-only soft reset (BSP style)
+[    1.314316] xhci-hcd xhci-hcd.1.auto: xHCI Host Controller
+[    1.314337] xhci-hcd xhci-hcd.1.auto: new USB bus registered, assigned bus number 1
+[   14.754010] xhci-hcd xhci-hcd.1.auto: can't setup: -110
+[   14.754025] xhci-hcd xhci-hcd.1.auto: USB bus 1 deregistered
+[   14.754046] xhci-hcd xhci-hcd.1.auto: probe with driver xhci-hcd failed with error -110
+[    0.000000] Kernel command line: root=PARTUUID=63042c4c-89ab-4bb4-8d9d-15119601e586 rootwait rw console=ttyS0,115200 earlycon panic=10 dwc3.lab_bgr=0
+[    0.781469] sunxi-wdt 2050000.watchdog: Watchdog enabled (timeout=16 sec, nowayout=0)
+[    1.255354] dwc3-generic-plat 6a00000.usb: LAB: GSNPSID=33313130 (lab_bgr=0 lab_softrst=1)
+[    1.313516] dwc3-generic-plat 6a00000.usb: LAB: host-only soft reset (BSP style)
+[    1.314316] xhci-hcd xhci-hcd.1.auto: xHCI Host Controller
+[    1.314337] xhci-hcd xhci-hcd.1.auto: new USB bus registered, assigned bus number 1
+[   14.754010] xhci-hcd xhci-hcd.1.auto: can't setup: -110
+[   14.754025] xhci-hcd xhci-hcd.1.auto: USB bus 1 deregistered
+[   14.754046] xhci-hcd xhci-hcd.1.auto: probe with driver xhci-hcd failed with error -110
+dwc3-generic-plat: 6a00000.usb module 
+12:	teste dwc3.lab_bgr=0: kernel em /boot/teste
+13:	teste dwc3.lab_softrst=0: kernel em /boot/teste

@@ -1,0 +1,215 @@
+{
+  "manifest": {
+    "repo_sha": "4c9c966a5c8a36393fe938c96421d511f3ebd01b",
+    "base_repo": "https://git.kernel.org/pub/scm/linux/kernel/git/sunxi/linux.git",
+    "base_ref": "abcb290978fbfddb56fc77171918dd8b8ef3e81b",
+    "base_sha": "abcb290978fbfddb56fc77171918dd8b8ef3e81b",
+    "kernelrelease": "7.4.0-rc1-a733bringup+",
+    "kernel_head": "08a1fa23dc6c (t29/consolidated: t22/usb-vbus + wdt + THS; no KASAN, series Combo PHY, no dwc3 core.c hacks)",
+    "modules": "built with this config; aic8800 5.0 in updates/",
+    "built_at": "2026-12-01T01:33:03Z"
+  },
+  "logdir": "20261130-223356-4c9c966a5c8a",
+  "boots": {
+    "requested": 1,
+    "ok": 1
+  },
+  "returned_to_safe": true,
+  "tests": {
+    "boot": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc1-a733bringup+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "54",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "55",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "53",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "55",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "55",
+          "unit": "C"
+        }
+      ]
+    },
+    "eth": {
+      "pass": true,
+      "results": [
+        {
+          "check": "iface",
+          "status": "PASS",
+          "detail": "eth0"
+        },
+        {
+          "check": "carrier",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "link_1000_full",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "ipv4",
+          "status": "PASS",
+          "detail": "10.1.50.114/24"
+        },
+        {
+          "check": "ping",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "iperf_tx_900",
+          "status": "PASS",
+          "detail": "938"
+        },
+        {
+          "check": "iperf_rx_900",
+          "status": "PASS",
+          "detail": "938"
+        },
+        {
+          "check": "if_errors",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "link_speed",
+          "value": "1000",
+          "unit": "Mb/s"
+        },
+        {
+          "name": "ping_loss",
+          "value": "0",
+          "unit": "%"
+        },
+        {
+          "name": "iperf_tx",
+          "value": "938",
+          "unit": "Mbit/s"
+        },
+        {
+          "name": "iperf_rx",
+          "value": "938",
+          "unit": "Mbit/s"
+        },
+        {
+          "name": "if_errors",
+          "value": "0",
+          "unit": ""
+        }
+      ]
+    },
+    "ths": {
+      "pass": true,
+      "results": [
+        {
+          "check": "ths_zones",
+          "status": "PASS",
+          "detail": "(5 zones)"
+        }
+      ],
+      "metrics": []
+    },
+    "usb-diag": {
+      "pass": true,
+      "results": [
+        {
+          "check": "usb_diag",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": []
+    },
+    "usb-vbus": {
+      "pass": false,
+      "results": [
+        {
+          "check": "usb_vbus",
+          "status": "FAIL",
+          "detail": "(1 discos)"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "leitura_sda",
+          "value": "37.1",
+          "unit": "MB/s"
+        },
+        {
+          "name": "discos_usb",
+          "value": "1",
+          "unit": ""
+        }
+      ]
+    },
+    "wifi-bsp": {
+      "pass": false,
+      "results": [
+        {
+          "check": "load_fw",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wlan_iface",
+          "status": "FAIL",
+          "detail": ""
+        }
+      ],
+      "metrics": []
+    }
+  },
+  "pass": false
+}

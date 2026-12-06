@@ -1,0 +1,10 @@
+{
+  "repo_sha": "4c9c966a5c8a36393fe938c96421d511f3ebd01b",
+  "base_repo": "https://git.kernel.org/pub/scm/linux/kernel/git/sunxi/linux.git",
+  "base_ref": "abcb290978fbfddb56fc77171918dd8b8ef3e81b",
+  "base_sha": "abcb290978fbfddb56fc77171918dd8b8ef3e81b",
+  "kernelrelease": "7.4.0-rc1-a733bringup+",
+  "kernel_head": "08a1fa23dc6c (t29/consolidated: t22/usb-vbus + wdt + THS; no KASAN, series Combo PHY, no dwc3 core.c hacks)",
+  "modules": "built with this config; aic8800 5.0 in updates/",
+  "built_at": "2026-12-01T01:33:03Z"
+}

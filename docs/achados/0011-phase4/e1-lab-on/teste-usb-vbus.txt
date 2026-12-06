@@ -1,0 +1,90 @@
+[3] 497
+== uname
+7.4.0-rc1-a733bringup+
+== reguladores
+vcc-5v  users=14
+vcc-pl-usb enabled users=3
+vcc5v0-usb30-otg enabled users=1
+vcc5v0-usb20 enabled users=1
+vdd-cpus-usb enabled users=1
+vcc-io-sd-emmc-ph-usb enabled users=5
+== pinos
+PINO PL2 mux=1 dado=1
+PINO PM5 mux=1 dado=1
+== dmesg usb/phy
+[    0.451875] SCSI subsystem initialized
+[    0.678549] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 239)
+[    1.602589] ehci-platform 4200000.usb: EHCI Host Controller
+[    1.602614] ehci-platform 4200000.usb: new USB bus registered, assigned bus number 3
+[    1.602685] ehci-platform 4200000.usb: irq 449, io mem 0x04200000
+[    1.603083] ohci-platform 4200400.usb: Generic Platform OHCI controller
+[    1.603111] ohci-platform 4200400.usb: new USB bus registered, assigned bus number 4
+[    1.603233] ohci-platform 4200400.usb: irq 450, io mem 0x04200400
+[    1.614618] ehci-platform 4200000.usb: USB 2.0 started, EHCI 1.00
+[    1.614722] usb usb3: Product: EHCI Host Controller
+[    1.614724] usb usb3: Manufacturer: Linux 7.4.0-rc1-a733bringup+ ehci_hcd
+[    1.614727] usb usb3: SerialNumber: 4200000.usb
+[    1.662774] usb usb4: Product: Generic Platform OHCI controller
+[    1.662780] usb usb4: Manufacturer: Linux 7.4.0-rc1-a733bringup+ ohci_hcd
+[    1.814622] usb 1-1: new high-speed USB device number 2 using xhci-hcd
+[    1.951903] usb 1-1: New USB device found: idVendor=1a40, idProduct=0101, bcdDevice=1.11
+[    1.952264] usb 1-1: New USB device strings: Mfr=0, Product=1, SerialNumber=0
+[    1.952273] usb 1-1: Product: USB 2.0 Hub
+[    2.134704] usb 2-1: new SuperSpeed USB device number 2 using xhci-hcd
+[    2.151225] usb 2-1: New USB device found: idVendor=154b, idProduct=00ed, bcdDevice=1.10
+[    2.151987] usb 2-1: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+[    2.151996] usb 2-1: Product: USB 3.0 FD
+[    2.152001] usb 2-1: Manufacturer: PNY
+[    2.153185] scsi host0: usb-storage 2-1:1.0
+[    3.163204] scsi 0:0:0:0: Direct-Access     PNY      USB 3.0 FD       PMAP PQ: 0 ANSI: 6
+[    3.214115] sd 0:0:0:0: [sda] 121110528 512-byte logical blocks: (62.0 GB/57.8 GiB)
+[    3.214364] sd 0:0:0:0: [sda] Write Protect is off
+[    3.214373] sd 0:0:0:0: [sda] Mode Sense: 45 00 00 00
+[    3.214622] sd 0:0:0:0: [sda] Write cache: disabled, read cache: enabled, doesn't support DPO or FUA
+[    3.275672] sd 0:0:0:0: [sda] Attached SCSI removable disk
+[    5.900304] scsi host1: usb-storage 1-1.3:1.0
+[    6.273643] sd 0:0:0:0: Attached scsi generic sg0 type 0
+[    7.045113] scsi 1:0:0:0: Direct-Access     Lexar    USB Flash Drive  1100 PQ: 0 ANSI: 4
+[    7.045671] sd 1:0:0:0: Attached scsi generic sg1 type 0
+[    7.046576] sd 1:0:0:0: [sdb] 31285248 512-byte logical blocks: (16.0 GB/14.9 GiB)
+[    7.047110] sd 1:0:0:0: [sdb] Write Protect is off
+[    7.047119] sd 1:0:0:0: [sdb] Mode Sense: 43 00 00 00
+[    7.047605] sd 1:0:0:0: [sdb] No Caching mode page found
+[    7.047613] sd 1:0:0:0: [sdb] Assuming drive cache: write through
+[    7.116068] sd 1:0:0:0: [sdb] Attached SCSI removable disk
+== lsusb
+Bus 002 Device 002: ID 154b:00ed PNY USB 3.0 FD
+Bus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+Bus 001 Device 009: ID a69c:8d81 AICSemi AIC 8800D80
+Bus 001 Device 007: ID 05dc:a81d Lexar Media, Inc. LJDTT16G [JumpDrive 16GB]
+Bus 001 Device 002: ID 1a40:0101 Terminus Technology Inc. Hub
+Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 004 Device 001: ID 1d6b:0001 Linux Foundation 1.1 root hub
+Bus 003 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+/:  Bus 04.Port 1: Dev 1, Class=root_hub, Driver=ohci-platform/1p, 12M
+/:  Bus 03.Port 1: Dev 1, Class=root_hub, Driver=ehci-platform/1p, 480M
+/:  Bus 02.Port 1: Dev 1, Class=root_hub, Driver=xhci-hcd/1p, 10000M
+    |__ Port 1: Dev 2, If 0, Class=Mass Storage, Driver=usb-storage, 5000M
+/:  Bus 01.Port 1: Dev 1, Class=root_hub, Driver=xhci-hcd/1p, 480M
+    |__ Port 1: Dev 2, If 0, Class=Hub, Driver=hub/4p, 480M
+        |__ Port 3: Dev 7, If 0, Class=Mass Storage, Driver=usb-storage, 480M
+        |__ Port 4: Dev 9, If 2, Class=Vendor Specific Class, Driver=aic8800_fdrv, 480M
+        |__ Port 4: Dev 9, If 0, Class=Wireless, Driver=, 480M
+        |__ Port 4: Dev 9, If 1, Class=Wireless, Driver=, 480M
+== discos
+NAME    TRAN  SIZE MODEL
+sda     usb  57.8G USB_3.0_FD
+sdb     usb  14.9G USB_Flash_Drive
+mmcblk0      58.3G 
+zram0         3.9G 
+-- /dev/sda (usb/)
+134217728 bytes (134 MB, 128 MiB) copied, 0.979686 s, 137 MB/s
+METRIC leitura_sda 137 MB/s
+-- /dev/sdb (usb/)
+134217728 bytes (134 MB, 128 MiB) copied, 4.1952 s, 32.0 MB/s
+METRIC leitura_sdb 32.0 MB/s
+METRIC discos_usb 2
+RESULT usb_vbus PASS
+[2]   Terminated              ( while sleep 20; do
+    echo BATIMENTO $(cut -d' ' -f1 /proc/uptime);
+done )

@@ -1,0 +1,32 @@
+12:	teste dwc3.lab_bgr=0: kernel em /boot/teste
+13:	teste dwc3.lab_softrst=0: kernel em /boot/teste
+13:	teste dwc3.lab_softrst=0: kernel em /boot/teste
+append: root=PARTUUID=63042c4c-89ab-4bb4-8d9d-15119601e586 rootwait rw console=ttyS0,115200 earlycon panic=10 dwc3.lab_softrst=0
+Kernel command line: root=PARTUUID=63042c4c-89ab-4bb4-8d9d-15119601e586 rootwait rw console=ttyS0,115200 earlycon panic=10 dwc3.lab_softrst=0
+sunxi-wdt 2050000.watchdog: Watchdog enabled (timeout=16 sec, nowayout=0)
+dwc3-generic-plat 6a00000.usb: LAB: USB3P1_BGR 00330033 -> 00030010
+dwc3-generic-plat 6a00000.usb: LAB: GSNPSID=33313130 (lab_bgr=1 lab_softrst=0)
+dwc3-generic-plat 6a00000.usb: DWC3 controller soft reset failed.
+dwc3-generic-plat 6a00000.usb: error -ETIMEDOUT: failed to initialize core
+dwc3-generic-plat 6a00000.usb: probe with driver dwc3-generic-plat failed with error -110
+systemd[1]: Using hardware watchdog 'sunxi-wdt', version 0, device /dev/watchdog
+systemd[1]: Set hardware watchdog to 16s.
+== dmesg usb/dwc3/phy/pck
+[    0.000000] Kernel command line: root=PARTUUID=63042c4c-89ab-4bb4-8d9d-15119601e586 rootwait rw console=ttyS0,115200 earlycon panic=10 dwc3.lab_softrst=0
+[    1.255228] dwc3-generic-plat 6a00000.usb: LAB: USB3P1_BGR 00330033 -> 00030010
+[    1.255245] dwc3-generic-plat 6a00000.usb: LAB: GSNPSID=33313130 (lab_bgr=1 lab_softrst=0)
+[    1.505339] dwc3-generic-plat 6a00000.usb: DWC3 controller soft reset failed.
+[    1.516381] dwc3-generic-plat 6a00000.usb: error -ETIMEDOUT: failed to initialize core
+[    1.516409] dwc3-generic-plat 6a00000.usb: error -ETIMEDOUT: failed to register DWC3 Core
+[    1.516416] dwc3-generic-plat 6a00000.usb: probe with driver dwc3-generic-plat failed with error -110
+[    0.000000] Kernel command line: root=PARTUUID=63042c4c-89ab-4bb4-8d9d-15119601e586 rootwait rw console=ttyS0,115200 earlycon panic=10 dwc3.lab_softrst=0
+[    0.780858] sunxi-wdt 2050000.watchdog: Watchdog enabled (timeout=16 sec, nowayout=0)
+[    1.255228] dwc3-generic-plat 6a00000.usb: LAB: USB3P1_BGR 00330033 -> 00030010
+[    1.255245] dwc3-generic-plat 6a00000.usb: LAB: GSNPSID=33313130 (lab_bgr=1 lab_softrst=0)
+[    1.505339] dwc3-generic-plat 6a00000.usb: DWC3 controller soft reset failed.
+[    1.516381] dwc3-generic-plat 6a00000.usb: error -ETIMEDOUT: failed to initialize core
+[    1.516409] dwc3-generic-plat 6a00000.usb: error -ETIMEDOUT: failed to register DWC3 Core
+[    1.516416] dwc3-generic-plat 6a00000.usb: probe with driver dwc3-generic-plat failed with error -110
+dwc3-generic-plat: module 
+12:	teste dwc3.lab_bgr=0: kernel em /boot/teste
+13:	teste dwc3.lab_softrst=0: kernel em /boot/teste

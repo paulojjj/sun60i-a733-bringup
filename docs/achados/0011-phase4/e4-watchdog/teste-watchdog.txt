@@ -1,0 +1,48 @@
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+== uname
+7.4.0-rc1-a733bringup+
+== sysfs
+identity=sunxi-wdt
+timeout=16
+max_timeout=16
+min_timeout=1
+state=active
+bootstatus=0
+status=0x8200
+Device:        /dev/watchdog0
+Identity:      sunxi-wdt [version 0]
+Timeout:       16 seconds
+Pre-timeout:    0 seconds
+Timeleft:      12 seconds
+[    0.823723] sunxi-wdt 2050000.watchdog: Watchdog enabled (timeout=16 sec, nowayout=0)
+[    1.134290] dwmac-sun55i 4500000.ethernet: Enable RX Mitigation via HW Watchdog Timer
+[    2.839967] systemd[1]: Using hardware watchdog 'sunxi-wdt', version 0, device /dev/watchdog
+[    2.839996] systemd[1]: Set hardware watchdog to 16s.
+RESULT watchdog_probe PASS
+systemd: RuntimeWatchdogUSec=16s
+systemd depois: RuntimeWatchdogUSec=0 state=inactive
+WDT armado timeout=10
+WDT alimentado 20 s sem reset: ok
+RESULT watchdog_keepalive PASS
+WDT sem_alimentar=0.0
+WDT sem_alimentar=0.5
+WDT sem_alimentar=1.0
+WDT sem_alimentar=1.5
+WDT sem_alimentar=2.0
+WDT sem_alimentar=2.5
+WDT sem_alimentar=3.0
+WDT sem_alimentar=3.5
+WDT sem_alimentar=4.0
+WDT sem_alimentar=4.5
+WDT sem_alimentar=5.0
+WDT sem_alimentar=5.5
+WDT sem_alimentar=6.0
+WDT sem_alimentar=6.5
+WDT sem_alimentar=7.0
+WDT sem_alimentar=7.5
+WDT sem_alimentar=8.0
+WDT sem_alimentar=8.5
+WDT sem_alimentar=9.0
+Timeout, server 10.1.50.114 not responding.

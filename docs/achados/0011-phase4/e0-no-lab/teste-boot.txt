@@ -1,0 +1,12 @@
+[1] 355
+RESULT kernel PASS 7.4.0-rc1-a733bringup+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 0
+METRIC temp_thermal_zone0 54 C
+METRIC temp_thermal_zone1 55 C
+METRIC temp_thermal_zone2 53 C
+METRIC temp_thermal_zone3 55 C
+METRIC temp_thermal_zone4 55 C

@@ -1,0 +1,56 @@
+12:	teste dwc3.lab_bgr=0: kernel em /boot/teste
+13:	teste dwc3.lab_softrst=0: kernel em /boot/teste
+sunxi-wdt 2050000.watchdog: Watchdog enabled (timeout=16 sec, nowayout=0)
+dwc3-generic-plat 6a00000.usb: LAB: USB3P1_BGR 00330033 -> 00030010
+dwc3-generic-plat 6a00000.usb: LAB: GSNPSID=33313130 (lab_bgr=1 lab_softrst=1)
+dwc3-generic-plat 6a00000.usb: LAB: host-only soft reset (BSP style)
+xhci-hcd xhci-hcd.1.auto: xHCI Host Controller
+xhci-hcd xhci-hcd.1.auto: new USB bus registered, assigned bus number 1
+xhci-hcd xhci-hcd.1.auto: hcc params 0x0118ffc5 hci version 0x120 quirks 0x0008808000000010
+xhci-hcd xhci-hcd.1.auto: irq 446, io mem 0x06a00000
+xci-hcd xhci-hcd.1.auto: xHCI Host Controller
+xhci-hcd xhci-hcd.1.auto: new USB bus registered, assigned bus number 2
+xhci-hcd xhci-hcd.1.auto: Host supports USB 3.1 Enhanced SuperSpeed
+usb usb1: Manufacturer: Linux 7.4.0-rc1-a733bringup+ xhci-hcd
+usb usb1: SerialNumber: xhci-hcd.1.auto
+usb usb2: Manufacturer: Linux 7.4.0-rc1-a733bringup+ xhci-hcd
+usb usb2: SerialNumber: xhci-hcd.1.auto
+usb 1-1: new high-speed USB device number 2 using xhci-hcd
+usb 2-1: new SuperSpeed USB device number 2 using xhci-hcd
+systemd[1]: Using hardware watchdog 'sunxi-wdt', version 0, device /dev/watchdog
+systemd[1]: Set hardware watchdog to 16s.
+         Starting [0;1;39mColdpusb 1-1.3: new high-speed USB device number 4 using xhci-hcd
+usb 1-1.4: new high-speed USB device number 5 using xhci-hcd
+usb 1-1.4: new high-speed USB device number 11 using xhci-hcd
+Device:        /dev/watchdog0
+[    0.823723] sunxi-wdt 2050000.watchdog: Watchdog enabled (timeout=16 sec, nowayout=0)
+[    2.839967] systemd[1]: Using hardware watchdog 'sunxi-wdt', version 0, device /dev/watchdog
+[    2.839996] systemd[1]: Set hardware watchdog to 16s.
+RESULT watchdog_probe PASS
+usb 1-1.2: new full-speed USB device number 13 using xhci-hcd
+usb 1-1.2: new full-speed USB device number 14 using xhci-hcd
+usb 1-1.2: new full-speed USB device number 17 using xhci-hcd
+RESULT watchdog_keepalive PASS
+WDT sem_alimentar=0.0
+WDT sem_alimentar=0.5
+WDT sem_alimentar=1.0
+WDT sem_alimentar=1.5
+WDT sem_alimentar=2.0
+WDT sem_alimentar=2.5
+WDT sem_alimentar=3.0
+WDT sem_alimentar=3.5
+WDT sem_alimentar=4.0
+WDT sem_alimentar=4.5
+WDT sem_alimentar=5.0
+WDT sem_alimentar=5.5
+WDT sem_alimentar=6.0
+WDT sem_alimentar=6.5
+WDT sem_alimentar=7.0
+WDT sem_alimentar=7.5
+WDT sem_alimentar=8.0
+WDT sem_alimentar=8.5
+WDT sem_alimentar=9.0
+12:	teste dwc3.lab_bgr=0: kernel em /boot/teste
+13:	teste dwc3.lab_softrst=0: kernel em /boot/teste
+12:	teste dwc3.lab_bgr=0: kernel em /boot/teste
+13:	teste dwc3.lab_softrst=0: kernel em /boot/teste

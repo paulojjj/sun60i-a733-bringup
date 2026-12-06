@@ -76,6 +76,10 @@ stays (with the reason), and the rest goes.
 Output: a finding with the "before × after" table and the list of workarounds that become patches
 or go away.
 
+**Done 2026-11-30: finding 0011 (issue #29).** Still needed: Armbian combo PHY, `USB3P1_BGR`,
+host-only soft reset, DWC3 + PM0/PM1. Removed: KASAN, `lab,dma-32bit`. Kept: systemd watchdog.
+Open: eldo1 (Radxa), extlinux cleanup.
+
 ## Phase 5 — Validation
 
 `dtbs_check` and `checkpatch --strict` clean; lab regression (boot, serial, Ethernet, USB, Wi-Fi)
