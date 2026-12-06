@@ -19,7 +19,7 @@ E=${ENTRY:-trixie-lockup}; H=${HOST:-${TEST_BOARD_HOST:-10.1.50.116}}; S=$BOARD_
 OUT="$LAB/../logs/$(date +%Y%m%d-%H%M%S)-semserial-$N"; mkdir -p "$OUT"
 SO=(-o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=accept-new)
 filt() { grep -v -i -E "post-quantum|store now|openssh.com/pq"; }
-espera() { local i; for i in $(seq 1 40); do sleep 8; ssh "${SO[@]}" "root@$1" true 2>/dev/null && return 0; done; return 1; }
+espera() { local _; for _ in $(seq 1 40); do sleep 8; ssh "${SO[@]}" "root@$1" true 2>/dev/null && return 0; done; return 1; }
 log() { echo "[$(date +%T)] $*" | tee -a "$OUT/resultado.txt"; }
 
 restaura() { # board must be reachable at $1 with the card's p3 at path $2
