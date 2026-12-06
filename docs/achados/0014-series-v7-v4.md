@@ -111,3 +111,10 @@ the `Assisted-by:` tag, which this base's checkpatch does not know. The v7 `0005
    two files above (or drop 0006, as a separate voltage decision), then lab boot + eth smoke.
    Because Chen-Yu may adjust the rails while applying, it may also be worth waiting for the
    applied version in sunxi/dt-for-7.5 and moving straight to it.
+
+## Related notes (from the upstream role, #56 / PR #65; not checked in this issue)
+
+- v7's base `e100b2aed274` differs from `base.conf`. Changing `base.conf` is a human gate. As
+  shown above, v7 applies on our current base, so this is not needed to adopt v7.
+- Item 4 (msi-lite0 critical) has been superseded by Alastair D'Silva's GMAC v2 0/7 series.
+- Item 1 is in mainline as a256b8c8083e. Both belong to separate `series.txt` updates.
