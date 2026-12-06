@@ -1,6 +1,8 @@
 # [PATCH net] net: stmmac: service DMA channel status from the MAC IRQ in multi-MSI mode
 
-Draft for the human to send (rule 4 of `CLAUDE.md`: no agent sends). Same content as
+**Sent on 2026-12-06** (Message-ID `<20261206201447.29596-1-paulojjj@gmail.com>`,
+https://lore.kernel.org/r/20261206201447.29596-1-paulojjj@gmail.com) by the agent with the human's
+express authorization for this e-mail (rule 4 of `CLAUDE.md`, decision 0013). Same content as
 `patches/0007`, reviewed by the human on 2026-12-06, with the subject prefix `[PATCH net]` (it is a
 fix for a regression in v7.1, so it targets the `net` tree).
 
@@ -13,7 +15,7 @@ Evidence: finding 0012, section "Root cause: MAC interrupt storm on RBU" and run
   Jakub Kicinski, Paolo Abeni, Maxime Coquelin, Alexandre Torgue, linux-stm32,
   linux-arm-kernel, linux-kernel, linux-sunxi (A733 context)
 
-## Command (run by the human, from this directory)
+## Command (as used; any later revision needs a new review and authorization)
 
 ```
 git send-email --suppress-cc=misc-by \

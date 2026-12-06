@@ -386,3 +386,31 @@ Date: 2026-12-01. Tree: `../wt/f4` @ `75a2ef347`.
   - `phy@6c80000` (`allwinner,sun60i-a733-combophy0`) comes from Alastair's USB 3.0 series
     (`ba37ca7d5`). The tree only has the `allwinner,sun60i-a733-combophy` binding from the PCIe
     series. This is a mismatch between the two upstream series, worth a report in Phase 6.
+
+## 6 h soak of the root-cause fix, interrupted (2026-12-06)
+
+Kernel `out-f4e` (`7.4.0-rc1-a733lockup+`, with `patches/0007`), entry `trixie-lockup`, no serial,
+`lab/run-sem-serial.sh soak24h-rootfix-f4e 88200 'IPERF_SERVER=10.1.50.102 SOAK_SECONDS=86400
+CHUNK=600 sh /root/a733-testes/eth-soak.sh'` (to be stopped at 6 h). Files:
+`0012-eth-validation/soak6h-rootfix-f4e-20261206/`.
+
+- Chunks 1–10 (0–6030 s, iperf3 `--bidir` 600 s each) were clean: TX 838–911, RX 602–713 Mbit/s,
+  `rx_err=0 tx_err=0`, no carrier change after link-up, 56–63 °C.
+- The runner then logged `RESULT FREEZE after 6105 s (ssh rc=255)` at 17:41:00.
+- **Operator error at the same time.** At 17:40:18 an agent ran `lab/run-sem-serial.sh` by hand
+  (log directory `20261206-174018-semserial-x`, empty and later removed) to check a code change. Its
+  first step cannot reach the safe kernel (the board was on `trixie-lockup`) and power-cycles the
+  board. The runner's freeze detector needs 6 failed pings at 10 s intervals (~60 s), which matches
+  a power cut at about 17:40:20–17:40:30 and the 17:41:00 verdict. The plug has no log of its own,
+  so the only record of the power cut is the agent session transcript.
+- **Conclusion:** the run is not evidence of a freeze, but it is not a clean 6 h result either. A
+  freeze in the 75 s between chunk 10 and the power cut cannot be strictly excluded. The fix is
+  proven stable under bidirectional load for **1 h 40 min** (plus the 600 s runs above). A rerun was
+  started and then cancelled by the human. The 24 h criterion moves to the release mixed-load soak
+  (issue #55, DOD-STAB-02).
+
+## Upstream
+
+`patches/0007` was sent to netdev as `[PATCH net]` on 2026-12-06 with the human's express
+authorization (decision 0013): https://lore.kernel.org/r/20261206201447.29596-1-paulojjj@gmail.com
+(Message-ID `<20261206201447.29596-1-paulojjj@gmail.com>`).
