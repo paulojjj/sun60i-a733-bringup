@@ -13,7 +13,7 @@ server is the lab VM (`10.1.50.102`, iperf 3.20). The board runs iperf 3.9.
 | 20/20 automatic boots, each with `uname -r` and link 1000/Full (M2) | **20/20** twice (`75a2ef347`, then `694cb6900` with the log fixes); 0 BOOT0 retries | `boots20/`, `boots20-fixed/` |
 | no GMAC/PHY errors and `dmesg_errors_unknown 0` (decision 0011; was `dmesg_errors 0`) | **met** on `694cb6900` (`boots20-fixed/`). First run: 7–14 per boot, all from USB/Wi-Fi/combo PHY, **0 from the GMAC** (see below) | `boots20/teste-boot-bNN.txt`, `teste-link-bNN.txt` |
 | iperf3 60 s per direction, TX ≥ 900 and RX ≥ 900 Mbit/s | **TX 938 / RX 938**, ping loss 0 %, interface errors 0 | `boots20/teste-eth.txt` |
-| 24 h bidirectional load with 2160 ps: 0 errors, 0 link drops, clean dmesg | **open**: stopped by the human after 40 min (4 chunks, 0 errors, 0 link drops); needs a new run | `logs/20261201-112921-semtx-eth-soak` |
+| 24 h bidirectional load with 2160 ps: 0 errors, 0 link drops, clean dmesg | **failing**: the board freezes under load (4 h 41 min, 540 s, <60 s); lockup detectors point to a bus-level stall on the TX descriptor read (see "Freezes under load") | `logs/20261201-112921-semtx-eth-soak` |
 | temperature logged during the 24 h | 62–67 °C over the 40 min | same |
 
 ## 20-boot campaign
@@ -156,6 +156,63 @@ Mbit/s, which started 48 s after boot while services were still starting.
   bidirectional TX 906–921 / RX 920–935 Mbit/s, carrier_changes stayed at 1 (the initial link up),
   rx/tx errors 0 and 62–67 °C. There was no oops in the serial log. The final checks (`ethtool -S`
   deltas, GMAC dmesg) did not run, so **the 24 h criterion is still open** and needs a new run.
+
+## Freezes under load and the lockup-detector run (2026-12-03)
+
+Two soak runs froze the board with no oops on the serial (evidence committed in `18389c8`):
+`freeze-1-wifi-on/` (f4b kernel, after ~4 h 41 min) and `freeze-2-wifi-off/` (same kernel with
+`module_blacklist=aic8800_fdrv,aic_load_fw`, after ~540 s). So the Wi-Fi driver is not the cause.
+
+Third run, with lockup detectors: kernel `7.4.0-rc1-a733lockup+` (f4 tree plus
+`CONFIG_ARM64_PSEUDO_NMI`, the buddy hard-lockup detector and the hung-task detector; build
+`../wt/build-f4c`). It was installed with `lab/prep-lockup-entry.sh` as extlinux entry 10
+`trixie-lockup` (Debian trixie root, finding 0013). Kernel arguments: `softlockup_panic=1
+hung_task_panic=1 nmi_watchdog=1 irqchip.gicv3_pseudo_nmi=1 softlockup_all_cpu_backtrace=1
+hardlockup_all_cpu_backtrace=1 panic=0 loglevel=8`, Wi-Fi blacklisted. Command:
+`eth-soak` rehearsal (`SOAK_SECONDS=120 CHUNK=30`) on 2026-12-03 00:58
+(`logs/20261203-005814-semtx-eth-soak`, copy in `freeze-3-lockup-detectors/`).
+
+The board stalled in the first chunk, a few seconds after iperf3 started. This time the
+detectors printed the state before the panic:
+
+1. `rcu: INFO: rcu_preempt self-detected stall on CPU` (CPU0, 5433 ticks).
+2. `watchdog: BUG: soft lockup - CPU#1 stuck for 26s! [iperf3:398]`, then
+   `Kernel panic - not syncing: softlockup: hung tasks`.
+
+- **CPU1** (`iperf3`) spins in `queued_spin_lock_slowpath` ← `__lock_sock_fast` ←
+  `tcp_get_info` ← `getsockopt(TCP_INFO)`. It waits for the socket lock and is only a victim.
+- **CPU0** (`ksoftirqd/0`) holds that socket: NAPI RX (`stmmac_napi_poll_rx`) → TCP ACK →
+  `tcp_write_xmit` → `stmmac_xmit` → `dwmac4_rd_prepare_tx_desc+0x14`.
+- CPUs 2–7 are idle.
+
+CPU0 was sampled twice, by the RCU stall dump and by the soft-lockup NMI backtrace about 26 s
+later. **Both register dumps are identical, including `pc`, `sp`, `x0`–`x29`.** So the CPU is not
+looping in software. It sits on one instruction. With `addr2line`/`objdump` on
+`../wt/build-f4c/vmlinux`:
+
+- `pc` = `dwmac4_rd_prepare_tx_desc+0x14` = `ldp w2, w8, [x0, #8]`. This is the read of `des2`/`des3`
+  of a TX descriptor (`addr2line`: `dwmac4_descs.c:317`; the loads come from lines 312–314, `p->des3` and `p->des2`). `x0 = 0xffff800082cc5ec0` is the
+  descriptor in the DMA-coherent ring (vmalloc address, non-cacheable mapping).
+- `lr` = `stmmac_xmit+0x4c0` (`stmmac_main.c:4971`), the fragment loop with `i = 0` (`x28 = 0`).
+
+**Working hypothesis:** a plain CPU read of the GMAC descriptor ring in DRAM never completes. The
+bus path between the CPU and memory, which the GMAC DMA also uses, is stuck. This is a bus-level
+hang, not a driver logic bug. The pseudo-NMI can still interrupt the CPU, and the load restarts
+after it. That fits the earlier "freeze without oops": with no detectors, nothing prints.
+
+Already compared and identical to the BSP DT (`0004-bsp/21-dt-completo.dts`):
+`snps,fixed-burst`, `snps,axi-config` (`wr_osr_lmt 0xf`, `rd_osr_lmt 0xf`,
+`blen 256 128 64 32 16 8 4`). Differences still to check:
+
+- Clocks: BSP `stmmaceth, pclk, phy, ptp_ref` (with `assigned-clock-rates` 25 MHz on the PHY
+  clock) vs mainline `stmmaceth, mbus, ptp_ref`.
+- BSP `snps,en-tx-lpi-clockgating` and `aw,soc-phy-clk-en`.
+- BSP driver `sunxi-gmac-210` vs mainline `dwmac-sun55i`.
+- Mainline binds the `Generic PHY` driver, while the BSP uses the Maxio driver.
+- MBUS/DRAM settings that the BSP sets outside the GMAC node.
+
+Not yet known: whether the BSP kernel survives the same soak. That is option (a) of 2026-12-02,
+and it would separate a hardware/firmware cause from a mainline one.
 
 ## Static checks on the same kernel (Plan 0001 Phase 5)
 
