@@ -1,8 +1,8 @@
 # Definition of done: Debian 13 (trixie) on the mainline kernel, Radxa Cubie A7A
 
 - **Version:** 0.1 (first version), 2026-12-06. Owner: product role (`.claude/agents/produto.md`).
-- **Status:** **proposed**. It needs the human's approval (decision 0012, issue #32). Until then it is
-  a working proposal and changes nothing in `docs/SPEC.md`.
+- **Status:** **accepted** by the human on 2026-12-06 (decision 0012, issue #32), with all
+  recommendations D1–D12. Changes to it follow the gate rules of the `produto` role.
 - **Question it answers:** what is still missing before a user can run headless Debian 13 (trixie) on
   the mainline kernel on the Cubie A7A, and trust it?
 
@@ -120,7 +120,7 @@ Common evidence for every row: `resultado.json` and the log directory from `lab/
 | DOD-REG-03 | Generic kernel suites | nice | kselftest and LTP subsets (e.g. `timers`, `net`, LTP `syscalls`) on trixie | no failure that also passes on the BSP | R6, R7 |
 | DOD-UP-01 | Upstream state is known | must | table in DOC-02: every patch of the release kernel as merged / sent (lore link) / local-only (reason) | complete and matching `manifest.json` | R16 |
 | DOD-UP-02 | Contribution sent | must (SPEC) | human sends `Tested-by` or a patch | lore link with a maintainer reply | R1 |
-| DOD-UP-03 | The stmmac regression is reported | should | draft for netdev about `patches/0007` (regression from 1b9707e6f1a9), sent by the human | lore link | finding 0012; R16 |
+| DOD-UP-03 | The stmmac regression is reported | should | `[PATCH net]` for netdev about `patches/0007` (regression from 1b9707e6f1a9), sent with the human's express authorization (decision 0013) | lore link | finding 0012; R16 |
 | DOD-DOC-01 | User guide | must | `docs/` guide: build, make the card, install trixie, update the kernel; a lab run following only the guide (BOOT-01) | BOOT-01 passes with the guide alone | R3, R4 |
 | DOD-DOC-02 | Known limitations | must | page listing what does not work or needs care (LAB-only items, eldo1, antenna, no NVMe, no cpufreq/fan, Bluetooth, USB J4 port, out-of-tree Wi-Fi, country) + UP-01 table | reviewed by the manager | R4 (per-board notes) |
 | DOD-DOC-03 | Community report | should | Armbian forum post (SPEC M4), drafted by upstream, posted by the human | post link | R1, R3 |

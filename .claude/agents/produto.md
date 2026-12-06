@@ -27,8 +27,8 @@ Write all repository content and GitHub text in **English** (only the chat with 
 3. **The next-step list**: ordered, each item with role (`papel:*`), milestone and the DoD ids it
    moves. Order by: blockers of `must` criteria first, then risk (things that can invalidate other
    results, like stability or the kernel base), then cost.
-4. **The release decision**: the project is done when every `must` criterion is `met` and every
-   `should` is `met` or has an accepted waiver recorded in `docs/decisoes/`. Say so explicitly on the
+4. **The release decision**: the project is done when every `must` and every
+   `should` criterion is `met` or has an accepted waiver recorded in `docs/decisoes/`. Say so explicitly on the
    pinned status issue; until then, list what remains.
 
 ## Areas the DoD must cover (at least)
