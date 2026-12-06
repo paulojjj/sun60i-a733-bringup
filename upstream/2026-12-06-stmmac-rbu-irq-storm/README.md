@@ -16,7 +16,7 @@ Evidence: finding 0012, section "Root cause: MAC interrupt storm on RBU" and run
 ## Command (run by the human, from this directory)
 
 ```
-git send-email \
+git send-email --suppress-cc=misc-by \
   --to="Maxime Chevallier <maxime.chevallier@bootlin.com>" \
   --to=netdev@vger.kernel.org \
   --cc="Russell King <linux@armlinux.org.uk>" \
@@ -34,7 +34,8 @@ git send-email \
   0001-net-stmmac-service-DMA-channel-status-from-the-MAC-IRQ.patch
 ```
 
-Before sending: send it to yourself first (`--to=<your address>` only, no `--cc`) to check the
-encoding of the name in `From:`. `git send-email` needs an SMTP setup (`sendemail.*` in git config).
+Before sending: send it to yourself first (`git send-email --suppress-cc=all --to=<your address> 0001-*.patch`)
+to check the encoding of the name in `From:`. `--suppress-cc=misc-by` keeps `git send-email` from
+trying to Cc the `Assisted-by:` trailer, which is not an e-mail address. `git send-email` needs an SMTP setup (`sendemail.*` in git config).
 
 After sending: put the lore link in issue #20 and in finding 0012 (DOD-UP-01/UP-03).
