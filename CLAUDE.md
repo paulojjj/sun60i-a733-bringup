@@ -18,6 +18,7 @@ Each role is a subagent in `.claude/agents/`. Act **only** in the role you were 
 | Lab | `lab.md` | only role with board access; tests and attaches logs |
 | Researcher | `pesquisador.md` | follows the mailing lists and the forum |
 | Upstream liaison | `upstream.md` | prepares series and e-mails (drafts) |
+| Product owner | `produto.md` | owns the definition of done and test plan; picks the next step; declares the project done |
 
 ## Non-negotiable rules
 
