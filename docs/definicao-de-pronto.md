@@ -79,7 +79,7 @@ Common evidence for every row: `resultado.json` and the log directory from `lab/
 | ID | Capability | Prio | Test | Pass threshold | Ref |
 |---|---|---|---|---|---|
 | DOD-STAB-01 | Runs 24 h under mixed load | must | 24 h: `stress-ng --cpu 8 --vm 2 --vm-bytes 50%` + `iperf3 --bidir` (eth) + `fio` verify on microSD and a USB disk + Wi-Fi traffic; temperature logged every 60 s | no hang, oops, panic or watchdog reset; dmesg rule; fio verify 0 errors; temperatures recorded (see STAB-04) | R1 ("24 h without hanging"), R8, R10 |
-| DOD-STAB-02 | Ethernet 24 h soak | must | `lab/testes/eth-soak.sh`, `SOAK_SECONDS=86400 CHUNK=600`, kernel with `patches/0007` | 0 errors; drops per decision D5 (section 7); `carrier_changes` stays at the initial value; GMAC dmesg clean | R1 |
+| DOD-STAB-02 | Ethernet 24 h soak | must | `lab/testes/eth-soak.sh`, `SOAK_SECONDS=86400 CHUNK=600`, kernel with `patches/0007` | 0 errors; drops ≤ the BSP rate measured with the same test (decision 0012, D5); `carrier_changes` stays at the initial value; GMAC dmesg clean | R1 |
 | DOD-STAB-03 | RAM is reliable with the radio on | must | `lab/testes/wifi-memtester.sh` (memtester while Wi-Fi transmits), 3 consecutive runs, plus memtester with the radio off | 0 memtester failures, 0 oops in all runs | R11; finding 0008 (RF coupling into DRAM DQ16/DQ18) |
 | DOD-STAB-04 | Temperature stays safe without cpufreq | must | THS zones logged during STAB-01 | no critical-trip shutdown; peak ≤ the BSP peak under CPU load (83.8 °C, finding 0010) | R17 (finding 0010) |
 | DOD-STAB-05 | Long reboot campaign | should | 100 cycles, alternating cold power cycle and `systemctl reboot` | 100/100 reach login with the BOOT-02 checks | project choice (5 × the SPEC sample) |
@@ -95,10 +95,10 @@ Common evidence for every row: `resultado.json` and the log directory from `lab/
 | DOD-ETH-03 | Simultaneous TX+RX throughput | should | `iperf3 --bidir` 600 s | each direction ≥ 90 % of the BSP baseline (BSP 931/933 Mbit/s, finding 0012) | R17; 90 % is a project choice |
 | DOD-ETH-04 | Stable MAC address | should | read `eth0` MAC on 20 boots | identical on 20/20 boots (DHCP leases survive reboots) | project choice |
 | DOD-WIFI-01 | Wi-Fi connects | must | trixie + NetworkManager, WPA2 AP on 5 GHz, on each boot of a 20-boot campaign | `wlan0` present and associated on 20/20 boots; firmware from a documented source | human priority (Wi-Fi before NVMe); R4 (non-free firmware note) |
-| DOD-WIFI-02 | Wi-Fi under load | must | `lab/testes/wifi-bsp.sh` with iperf3 both directions, duration per decision D7 | no hang/oops; throughput recorded against the mainline baseline (RX 267 / TX 302 Mbit/s, finding 0011) | R17 |
+| DOD-WIFI-02 | Wi-Fi under load | must | `lab/testes/wifi-bsp.sh` with iperf3 both directions, 1 h on its own (decision 0012, D7), plus the Wi-Fi share of STAB-01 | no hang/oops; throughput recorded against the mainline baseline (RX 267 / TX 302 Mbit/s, finding 0011) | R17 |
 | DOD-WIFI-03 | The RF-DRAM coupling is under control | must | STAB-03 in the antenna position given in DOC-02 | STAB-03 passes; DOC-02 has the antenna placement with a photo | finding 0008 |
 | DOD-WIFI-04 | Regulatory domain per installation | should | set `country_code` as documented | `iw reg get` shows the chosen country | finding 0012 (human declined a driver default) |
-| DOD-BT-01 | Bluetooth (AIC8800 combo) | should | `bluetoothctl` scan and pair a device | device found and paired; no hang | scope is decision D8 |
+| DOD-BT-01 | Bluetooth (AIC8800 combo) | should | `bluetoothctl` scan and pair a device | device found and paired; no hang | `should` per decision 0012 (D8) |
 | DOD-USB-01 | USB-A ports work | must | `lab/testes/usb-vbus.sh` on all 4 ports | each port enumerates a disk; USB 3 ≥ 137 MB/s and USB 2 ≥ 32 MB/s read (mainline baseline, finding 0011) | R17 |
 | DOD-USB-02 | USB storage under load | should | fio verify 1 h on a USB 3 disk | 0 I/O errors; dmesg rule | R10 |
 | DOD-STOR-01 | microSD root is reliable | must | fio sequential + random read/write with verify, 1 h, on the root card; also part of STAB-01 | 0 verify errors; 0 mmc errors in dmesg; throughput recorded | R10 |
@@ -145,7 +145,7 @@ No criterion is `met` unless a manager-approved PR or result exists. Branch path
 | DOD-KERN-04 | should | missing | AIC8800 built by hand (`../wt/aic-f4`) | #21 |
 | DOD-KERN-05 | should | partial | static checks in finding 0012 (Phase 5) for 9 commits; not on the final queue | #20 |
 | DOD-STAB-01 | must | missing | only Ethernet-only soaks so far | — |
-| DOD-STAB-02 | must | partial | 600 s bidir OK with `patches/0007`; 24 h run in progress until ~2026-12-07 16:00 -03 (finding 0012) | #20 |
+| DOD-STAB-02 | must | partial | 600 s bidir OK with `patches/0007`; the fix soak was shortened to 6 h by the human (ends 2026-12-06 ~22:00 -03); the 24 h run is done on the release kernel (finding 0012) | #20 |
 | DOD-STAB-03 | must | partial | 0 failures in 3+4 runs with the antenna moved (finding 0008, `mem=2G` and 8 GB); not on the release kernel | #21 |
 | DOD-STAB-04 | must | partial | THS works; 62–67 °C under Ethernet load (finding 0012); no CPU-load run on the release kernel | #25 |
 | DOD-STAB-05 | should | missing | — | — |
@@ -168,7 +168,7 @@ No criterion is `met` unless a manager-approved PR or result exists. Branch path
 | DOD-THERM-01 | must | **met** | finding 0010, PR #28 merged after manager review | #25 |
 | DOD-THERM-02 | nice | blocked | no A733 PWM driver, no OPPs upstream (findings 0009, 0010) | — |
 | DOD-CPU-01 | should | missing | — | — |
-| DOD-RTC-01 | should | missing | battery presence unknown | — |
+| DOD-RTC-01 | should | missing | no RTC battery fitted (board photos 2026-11-30, `docs/fontes-fotos/frente.jpg`: the 2-pin `RTC` connector is empty, no coin-cell holder on either side); test the "without battery" branch | — |
 | DOD-SER-01 | must | partial | autologin on ttyS0 on trixie (finding 0013); PR not reviewed; adapter currently unplugged | #31 |
 | DOD-GPIO-01 | nice | missing | — | — |
 | DOD-REG-01 | must | partial | `lab/run.sh` + `lab/testes/*` with `resultado.json` exist; no trixie profile, no DoD ids | — |
@@ -212,29 +212,28 @@ The coordinator turns them into issues.
 ## 6. Release decision
 
 The trixie release is **done** when every `must` is `met` and every `should` is `met` or has an
-accepted waiver in `docs/decisoes/`. The product role says so on the pinned status issue (#8). Today:
+accepted waiver in `docs/decisoes/`. Decision 0012 waives, for this release only, DOD-NVME-01,
+DOD-NVME-02 (no adapter) and DOD-UP-02 (maintainer reply); they stay project goals, and
+DOD-UP-01 (upstream state known) still gates. The product role says so on the pinned status issue (#8). Today:
 **not done** — 26 of 27 `must` criteria are open (section 4).
 
-## 7. Decisions for the human (first version)
+## 7. Decisions of the human (first version)
 
-- **D1** Approve this DoD v0.1: the criteria list and the `must`/`should`/`nice` split.
-- **D2** NVMe (NVME-01/02) is a SPEC goal but blocked on hardware. Gate the first trixie release on
-  it, or record a waiver for this release? Recommendation: waiver for the release, keep it a project goal.
-- **D3** UP-02 ("patch sent and answered by a maintainer", SPEC) depends on maintainers' timing.
-  Gate the release, or waiver? Recommendation: UP-01 (state known) gates; UP-02 gets a waiver.
-- **D4** Durations and samples: 24 h mixed soak (SPEC), 20 boots / 20 reboots (`must`),
-  100 cycles (`should`), 20 power cuts (`should`), REG-01 ≤ 2 h. Keep, change?
-- **D5** Ethernet "0 drops in 24 h" (SPEC): the BSP itself shows `rx_dropped` +6 and
-  `mmc_rx_fifo_overflow` +14 in 30 min of bidir (finding 0012). Keep 0, or accept "≤ the BSP rate"?
-  Recommendation: 0 errors; drops ≤ the BSP rate measured with the same test.
-- **D6** ETH-03 threshold (bidir ≥ 90 % of the BSP) as `should`?
-- **D7** Wi-Fi: is the out-of-tree AIC8800 driver acceptable for the release (documented), and how
-  long is WIFI-02 (recommendation: 1 h on its own, plus the 24 h STAB-01)?
-- **D8** Bluetooth: `should` (as proposed) or out of scope?
-- **D9** LAB-only items in the release kernel (eldo1 1.075 V, Armbian combo PHY driver, DWC3
-  workarounds, PM0/PM1): acceptable if listed in DOC-02, or must they be gone first?
-- **D10** Base: release on the pinned `sunxi/for-next` (v7.4-rc1 based), or wait for a tagged
-  release (changing `base.conf` is a human gate)?
-- **D11** Hardware: is an RTC battery fitted? When can the serial adapter be reconnected (needed
-  for hang evidence in STAB-01)?
-- **D12** Create a milestone/label for the trixie release, or keep using M2–M5 as in section 5?
+Answered on 2026-12-06: the human accepted every recommendation (decision 0012).
+
+- **D1** DoD v0.1 approved as written (criteria and priority split).
+- **D2** NVMe: waiver for the trixie release; it stays a project goal.
+- **D3** UP-01 gates; UP-02 (maintainer reply) gets a waiver for the release.
+- **D4** Durations and samples kept: 24 h mixed soak, 20 boots / 20 reboots, 100 cycles (`should`),
+  20 power cuts (`should`), REG-01 ≤ 2 h.
+- **D5** Ethernet: 0 errors; drops ≤ the BSP rate measured with the same test.
+- **D6** ETH-03 (bidir ≥ 90 % of the BSP) is a `should`.
+- **D7** The out-of-tree AIC8800 driver is acceptable if documented; WIFI-02 runs 1 h on its own,
+  plus the 24 h STAB-01.
+- **D8** Bluetooth is a `should`.
+- **D9** LAB-only items (eldo1 1.075 V, Armbian combo PHY driver, DWC3 workarounds, PM0/PM1) may ship
+  if listed in DOC-02.
+- **D10** Release on the pinned `sunxi/for-next` base (v7.4-rc1 based); no base change.
+- **D11** No RTC battery is fitted (confirmed on the board photos). The date for reconnecting the
+  serial adapter is still open (needed before STAB-01).
+- **D12** A new label `marco:trixie` tracks the release work.

@@ -1,8 +1,8 @@
 # 0012 — Definition of done for Debian 13 (trixie) on the mainline kernel
 
 - **Date:** 2026-12-06
-- **Status:** **proposed** (awaiting the human; gate "change the specification's goals", rule 2 of
-  `CLAUDE.md`)
+- **Status:** **accepted** by the human on 2026-12-06 (gate "change the specification's goals", rule 2
+  of `CLAUDE.md`): all recommendations of section 7 of the DoD
 - **Issue/PR:** #32
 - **Proposed by:** product role (`.claude/agents/produto.md`)
 
@@ -45,3 +45,20 @@ Listed as D1–D12 in section 7 of `docs/definicao-de-pronto.md`. The main ones:
   next-step list (section 5 of the DoD).
 - Changing scope or lowering a `must` later needs a new decision; refining tests and thresholds
   within the approved scope is done by the product role.
+
+## Decision (2026-12-06)
+
+The human accepted every recommendation (D1–D12, recorded in section 7 of
+`docs/definicao-de-pronto.md`):
+
+- DoD v0.1 adopted as written.
+- Waivers for the first trixie release only: DOD-NVME-01/02 (no adapter) and DOD-UP-02 (maintainer
+  reply). They stay project goals; DOD-UP-01 still gates.
+- Ethernet: 0 errors, drops ≤ the BSP rate; bidir ≥ 90 % of the BSP is a `should`.
+- Out-of-tree AIC8800 driver acceptable if documented; Wi-Fi load test 1 h plus the 24 h mixed soak;
+  Bluetooth `should`; LAB-only items may ship if listed in DOC-02.
+- Release on the pinned `sunxi/for-next` base.
+- No RTC battery fitted (board photos). Serial reconnection date still open.
+- Release work tracked with the label `marco:trixie`.
+- Separately, the soak of the Ethernet fix was shortened to 6 h; the 24 h runs are done on the release
+  kernel.
