@@ -27,7 +27,7 @@ Each role is a subagent in `.claude/agents/`. Act **only** in the role you were 
 2. **Human gates.** Stop, prepare everything and open/label the issue `needs-human` before:
    - changing a voltage or regulator (`regulator-*`, PMIC AXP318W) in the device tree;
    - writing SPI flash, eMMC or any boot media other than the test card;
-   - sending e-mail to kernel lists or posting on forums/anywhere public;
+   - sending e-mail to kernel lists (only as in rule 4) or posting on forums/anywhere public;
    - changing the kernel base (`base.conf`) or starting to port a BSP driver;
    - spending money or changing the specification's goals.
 3. **Upstream sign-off.** Every patch intended for the kernel carries the human's
@@ -35,7 +35,12 @@ Each role is a subagent in `.claude/agents/`. Act **only** in the role you were 
    `Assisted-by: Claude:<model> [tools]` (Documentation/process/coding-assistants.rst). The SoB is
    the human's DCO certification and only counts after they review the patch (decision 0009).
    Agents never add a SoB in their own name.
-4. **No sending.** No agent runs `git send-email` or `b4 send`, or posts to a forum.
+4. **Sending only with express authorization.** An agent may run `git send-email` or `b4 send` to a
+   kernel list only after the human has reviewed the exact final e-mail (patch files, recipients,
+   subject and version) and has given an **express authorization for that specific e-mail** in the
+   chat (decision 0013). The authorization covers only that e-mail: a new version (v2, v3...), a reply
+   to reviewers or any other e-mail needs a new review and a new authorization. Record the
+   authorization and the lore link in the issue. Agents never post to forums or anywhere else public.
 5. **Attempt cap.** After 3 manager rejections on the same issue, stop and label it
    `needs-human` with a summary of what was tried.
 6. **One issue, one branch, one PR.** Branch `t/<number>-<slug>`. Never push directly to `main`.

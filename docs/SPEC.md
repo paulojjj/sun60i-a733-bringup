@@ -30,7 +30,7 @@ writing SPI/eMMC without approval; new drivers from scratch (porting from the BS
 
 ## 3. Roles
 
-See `CLAUDE.md` and `.claude/agents/`. Human: approves gates, handles the hardware, signs and sends.
+See `CLAUDE.md` and `.claude/agents/`. Human: approves gates, handles the hardware, signs, and sends or expressly authorizes each e-mail (decision 0013).
 
 ## 4. Flow
 
@@ -54,13 +54,13 @@ A manager rejection goes back to `em-desenvolvimento` with a reason. 3rd rejecti
 | M1 Baseline | BSP and mainline logs: dmesg, clk_summary, DT, network | report approved by the manager |
 | M2 Own kernel | our mainline built and booted by the lab | 20/20 automatic boots |
 | M3 Ethernet | BSP vs mainline (RGMII delays, clocks, PHY), patch, tests | Ethernet criteria reproduced by the manager |
-| M4 Community | Armbian post, `Tested-by`, our series | human reviews, signs and sends |
+| M4 Community | Armbian post, `Tested-by`, our series | human reviews, signs, and sends or authorizes the send (decision 0013) |
 | M5 PCIe/NVMe | investigation; BSP port only if approved | human decision to port |
 
 ## 7. Upstream
 
 Kernel policy for AI (Documentation/process/coding-assistants.rst): agents do not add
-`Signed-off-by`; patches carry `Assisted-by:`; a bug fix requires reproduction; the human sends.
+`Signed-off-by`; patches carry `Assisted-by:`; a bug fix requires reproduction; only the human sends, or an agent sends after the human's express authorization for that specific e-mail (decision 0013).
 Order: Armbian forum → maintainer of the affected series → own series (linux-sunxi,
 linux-arm-kernel, recipients from `get_maintainer.pl`).
 
