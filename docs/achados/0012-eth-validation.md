@@ -214,6 +214,24 @@ Already compared and identical to the BSP DT (`0004-bsp/21-dt-completo.dts`):
 Not yet known: whether the BSP kernel survives the same soak. That is option (a) of 2026-12-02,
 and it would separate a hardware/firmware cause from a mainline one.
 
+### Same soak on the BSP and on mainline (2026-12-06)
+
+Both runs use the same board, cable, switch and iperf3 server (VM `10.1.50.102`), and the same
+`eth-soak.sh` with `SOAK_SECONDS=1800 CHUNK=300`, Wi-Fi blacklisted. The serial adapter was not
+connected, so each run was started over SSH with its output written on the VM. A board freeze shows
+up as the SSH session timing out and pings failing. Mainline was booted by temporarily setting
+`default trixie-lockup` in the test card's `extlinux.conf`, restored to `default seguro` afterwards.
+
+| kernel | start | result | evidence |
+|---|---|---|---|
+| BSP `5.15.147-10-a733` (entry `seguro`) | 12:14 | **PASS**: 6/6 chunks, TX 931 / RX 933 Mbit/s, carrier_changes 1, GMAC dmesg clean, 63–67 °C. Counters: `rx_dropped` +6, `mmc_rx_fifo_overflow` +14 | `bsp-vs-mainline-20261206/bsp/` (`logs/20261206-121405-bsp-eth-soak`) |
+| mainline `7.4.0-rc1-a733lockup+` (entry `trixie-lockup`) | 12:45:23 | **FREEZE** about 40 s in: SSH `Timeout, server 10.1.50.116 not responding` at 12:46:03, no ping | `bsp-vs-mainline-20261206/mainline/` (`logs/20261206-124522-mainline-eth-soak`) |
+
+The freeze does not happen on the BSP kernel under the same load for 30 min. On mainline it
+reproduces within a minute. **The cause is on the mainline side** (driver, DT or clock/bus setup),
+not the board hardware, the cable or the network. Next: compare the BSP and mainline GMAC setup
+(the list above) and test one change at a time on entry 10.
+
 ## Static checks on the same kernel (Plan 0001 Phase 5)
 
 Date: 2026-12-01. Tree: `../wt/f4` @ `75a2ef347`.

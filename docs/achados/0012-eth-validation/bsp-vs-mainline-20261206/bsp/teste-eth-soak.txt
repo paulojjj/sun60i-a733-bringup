@@ -1,0 +1,40 @@
+== soak eth0 -> 10.1.50.102: 1800s in 300s chunks, 5.15.147-10-a733, DT /sys/firmware/devicetree/base/soc@3000000/ethernet@4500000: tx-internal-delay-ps 0, rx-internal-delay-ps 0
+WIFI modules=0 ifaces= cmdline_blacklist=module_blacklist=aic8800_fdrv,aic_load_fw,aic_btusb
+CHUNK 1 up=323.71 tx=931 rx=933 Mbit/s carrier_changes=1 rx_err=0 tx_err=0 temp_C= 64 64 64 64 64 63 64 36
+CHUNK 2 up=623.89 tx=931 rx=933 Mbit/s carrier_changes=1 rx_err=0 tx_err=0 temp_C= 63 64 64 63 63 64 63 36
+CHUNK 3 up=924.08 tx=931 rx=933 Mbit/s carrier_changes=1 rx_err=0 tx_err=0 temp_C= 65 64 64 65 65 63 65 37
+CHUNK 4 up=1224.26 tx=932 rx=933 Mbit/s carrier_changes=1 rx_err=0 tx_err=0 temp_C= 65 65 65 65 64 64 65 37
+CHUNK 5 up=1524.44 tx=931 rx=933 Mbit/s carrier_changes=1 rx_err=0 tx_err=0 temp_C= 67 66 66 67 66 66 67 37
+CHUNK 6 up=1824.62 tx=931 rx=933 Mbit/s carrier_changes=1 rx_err=0 tx_err=0 temp_C= 66 65 65 66 65 64 66 37
+METRIC chunks 6
+METRIC chunks_failed 0
+METRIC temp_max 67 C
+METRIC iperf_bidir_tx_min 931 Mbit/s
+METRIC iperf_bidir_rx_min 933 Mbit/s
+METRIC iperf_bidir_tx_avg 931 Mbit/s
+METRIC iperf_bidir_rx_avg 933 Mbit/s
+RESULT error_counters FAIL rx_dropped+6 mmc_rx_fifo_overflow+14 
+RESULT link_drops PASS carrier_changes 1
+RESULT eth_dmesg_clean PASS 
+DMESG_ETH [    5.546405] sunxi:stmmac-4500000.ethernet:[INFO]: Not found delay-maps in dts
+DMESG_ETH [    5.549066] sunxi:stmmac-4500000.ethernet:[INFO]: RGMII use internal transmit clock
+DMESG_ETH [    5.549474] dwmac-sunxi 4500000.ethernet: User ID: 0x20, Synopsys ID: 0x53
+DMESG_ETH [    5.549504] dwmac-sunxi 4500000.ethernet: 	DWMAC4/5
+DMESG_ETH [    5.549511] dwmac-sunxi 4500000.ethernet: DMA HW capability register supported
+DMESG_ETH [    5.549515] dwmac-sunxi 4500000.ethernet: RX Checksum Offload Engine supported
+DMESG_ETH [    5.549519] dwmac-sunxi 4500000.ethernet: TX Checksum insertion supported
+DMESG_ETH [    5.549523] dwmac-sunxi 4500000.ethernet: Wake-Up On Lan supported
+DMESG_ETH [    5.567273] dwmac-sunxi 4500000.ethernet: Enable RX Mitigation via HW Watchdog Timer
+DMESG_ETH [    5.567441] dwmac-sunxi 4500000.ethernet: Enabled RFS Flow TC (entries=8)
+DMESG_ETH [    5.567452] dwmac-sunxi 4500000.ethernet: Using 32 bits DMA width
+DMESG_ETH [    6.239663] sunxi:stmmac-4500000.ethernet:[INFO]: probe success (Version 0.3.2)
+DMESG_ETH [    6.871747] dwmac-sunxi 4500000.ethernet eth0: PHY [stmmac-0:01] driver [MAE0621A/B-Q3C(I) Gigabit Ethernet] (irq=POLL)
+DMESG_ETH [    6.872357] dwmac-sunxi 4500000.ethernet eth0: Register MEM_TYPE_PAGE_POOL RxQ-0
+DMESG_ETH [    6.882448] dwmac4: Master AXI performs fixed burst length
+DMESG_ETH [    6.882463] dwmac-sunxi 4500000.ethernet eth0: No Safety Features support found
+DMESG_ETH [    6.893718] dwmac-sunxi 4500000.ethernet eth0: IEEE 1588-2008 Advanced Timestamp supported
+DMESG_ETH [    6.893875] dwmac-sunxi 4500000.ethernet eth0: configuring for phy/rgmii link mode
+DMESG_ETH [    9.954995] dwmac-sunxi 4500000.ethernet eth0: Link is Up - 1Gbps/Full - flow control off
+DMESG_ETH [    9.955060] IPv6: ADDRCONF(NETDEV_CHANGE): eth0: link becomes ready
+RESULT iperf_chunks PASS 6
+SOAK_DONE
