@@ -1,0 +1,4 @@
+[13:38:08] running on trixie-lockup (7.4.0-rc1-a733lockup+): iperf3 -c 10.1.50.102 -t 300 -i 60 | tail -5
+[13:43:19] RESULT OK after 311 s (ssh rc=0)
+default seguro
+[13:43:59] back on the safe kernel

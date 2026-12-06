@@ -260,6 +260,25 @@ candidate to test, because it is a DT-only change.
 before (`lpi-en-20261206/`, `logs/20261206-131810-mainline-lpi-eth-soak`). The original DTB
 (`fab0bda1…`) and `default seguro` were restored. The AXI LPI bit is not the cause.
 
+### What triggers the freeze (2026-12-06)
+
+These runs were on mainline entry 10 (`7.4.0-rc1-a733lockup+`, original DTB `fab0bda1…`, no Wi-Fi).
+They used `lab/run-sem-serial.sh`, with no serial adapter. A freeze means the SSH session died and
+6 pings in a row failed. Logs are in `isolation-20261206/<run>/`.
+
+| run | load | result |
+|---|---|---|
+| A | 8 × `memtester 700M 1` (5.6 GB), no network load, 300 s | OK (no failure reported) |
+| B | `iperf3 -R` (board receives only), 300 s | OK: 939 Mbit/s, 32.8 GB, 176 retransmits |
+| C | `iperf3` (board sends only), 300 s | OK: 939 Mbit/s, 32.8 GB, 9935 retransmits |
+| D | `iperf3 --bidir` after `ethtool -K eth0 sg off tso off gso off gro off` | **FREEZE** after 51 s |
+| E | `iperf3 --bidir` with the GMAC IRQs set to CPU2 | **FREEZE** after 51 s; the affinity printout did not reach the VM, so whether the move took effect is unconfirmed |
+
+Before D, all three GMAC interrupts (`eth0:mac`, `eth0:tx-0`, `eth0:rx-0`, GIC SPI 172/173/174) fired on
+CPU0. **The freeze needs both directions at once.** Each direction alone at line rate, and heavy
+DRAM load without network, run 300 s cleanly. Segmentation and receive offloads do not matter.
+On the BSP, `--bidir` runs 30 min without a problem.
+
 ## Static checks on the same kernel (Plan 0001 Phase 5)
 
 Date: 2026-12-01. Tree: `../wt/f4` @ `75a2ef347`.

@@ -1,0 +1,4 @@
+               total        used        free      shared  buff/cache   available
+Mem:            7940         163        7763           0          86        7777
+memtester_rc=124
+done
