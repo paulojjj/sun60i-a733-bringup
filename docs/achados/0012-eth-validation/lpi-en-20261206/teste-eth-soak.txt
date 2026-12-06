@@ -1,0 +1,3 @@
+== soak eth0 -> 10.1.50.102: 1800s in 300s chunks, 7.4.0-rc1-a733lockup+, DT /sys/firmware/devicetree/base/soc@0/ethernet@4500000: tx-internal-delay-ps 2160, rx-internal-delay-ps 1800
+WIFI modules=0 ifaces= cmdline_blacklist=module_blacklist=aic8800_fdrv,aic_load_fw
+Timeout, server 10.1.50.116 not responding.

@@ -200,9 +200,10 @@ bus path between the CPU and memory, which the GMAC DMA also uses, is stuck. Thi
 hang, not a driver logic bug. The pseudo-NMI can still interrupt the CPU, and the load restarts
 after it. That fits the earlier "freeze without oops": with no detectors, nothing prints.
 
-Already compared and identical to the BSP DT (`0004-bsp/21-dt-completo.dts`):
-`snps,fixed-burst`, `snps,axi-config` (`wr_osr_lmt 0xf`, `rd_osr_lmt 0xf`,
-`blen 256 128 64 32 16 8 4`). Differences still to check:
+Compared with the BSP DT (`0004-bsp/21-dt-completo.dts`): `snps,fixed-burst`, `wr_osr_lmt 0xf`,
+`rd_osr_lmt 0xf` and `blen 256 128 64 32 16 8 4` are the same. **Correction (2026-12-06):** the BSP
+`stmmac-axi-config` also has `snps,lpi_en`, which mainline lacks. The first comparison missed it; see
+"Register comparison" below. Other differences:
 
 - Clocks: BSP `stmmaceth, pclk, phy, ptp_ref` (with `assigned-clock-rates` 25 MHz on the PHY
   clock) vs mainline `stmmaceth, mbus, ptp_ref`.
@@ -231,6 +232,33 @@ The freeze does not happen on the BSP kernel under the same load for 30 min. On 
 reproduces within a minute. **The cause is on the mainline side** (driver, DT or clock/bus setup),
 not the board hardware, the cable or the network. Next: compare the BSP and mainline GMAC setup
 (the list above) and test one change at a time on entry 10.
+
+### Register comparison, BSP vs mainline (2026-12-06)
+
+`lab/testes/gmac-regs.sh` dumps, read-only through `/dev/mem`, the GMAC0 MAC/MTL/DMA registers,
+the glue block at `0x4508000` and the CCU MBUS/GMAC clock registers. It skips the MMC counters.
+It ran with eth0 up and idle on both kernels (`gmac-regs-20261206/{bsp,mainline}.txt`). Differences:
+
+| register | BSP | mainline | meaning (stmmac `dwmac4*.h`, `ccu-sun60i-a733.c`) |
+|---|---|---|---|
+| `DMA_SYS_BUS_MODE` `0x1004` | `0x8f0f08ff` | `0x0f0f08ff` | bit 31 `DMA_AXI_EN_LPI`, set from `snps,lpi_en` in the BSP `stmmac-axi-config`; missing in mainline |
+| CCU `0x1410` gmac0-phy | `0x80000005` (on, 150 MHz / 6 = 25 MHz) | `0x00000000` (off) | clock output to the PHY; the board has its own 25 MHz crystal next to the PHY (`docs/fontes.md`) |
+| CCU `0x5e0`, `0x5e4` | `0xf0050003`, `0x805` | `0xf0000000`, `0x800` | MBUS gates of other masters; the GMAC0 gate (`0x5e4` bit 11) is on in both |
+| MAC `0x0dc` 1 µs tick | `0x19` | `0xc7` | follows the CSR clock rate as each kernel reports it |
+| MTL `0xd30` RxQ0 op mode | `…c4a0` | `…c4e0` | bit 6 (do not drop TCP/IP checksum-error frames) |
+| DMA ch0 `0x1134` IRQ enable | `0xd041` | `0xd1c1` | mainline also enables RBU and RS interrupts |
+| hash/VLAN `0x010`, `0x014`, `0x050`, `0x060`, ring addresses | differ | | multicast filters and buffer addresses; not configuration |
+
+The `DMA_AXI_EN_LPI` bit lets the GMAC AXI master answer the interconnect's low-power request
+(the AXI low-power handshake). If the bus asks and the master never answers, a stall on the bus
+path is a plausible result. That fits the CPU load that never completes. This is the first
+candidate to test, because it is a DT-only change.
+
+**Tested, rejected (2026-12-06 13:18).** The DTB of entry 10 was replaced by the same DTB plus
+`snps,lpi_en;` in `stmmac-axi-config`. Source: `../wt/out-f4c-lpi/a.dts`, md5 `ebd92b4c…`. On the board,
+`DMA_SYS_BUS_MODE` read `0x8f0f08ff`, as on the BSP. The same 30 min soak froze about 40 s in, like
+before (`lpi-en-20261206/`, `logs/20261206-131810-mainline-lpi-eth-soak`). The original DTB
+(`fab0bda1…`) and `default seguro` were restored. The AXI LPI bit is not the cause.
 
 ## Static checks on the same kernel (Plan 0001 Phase 5)
 
