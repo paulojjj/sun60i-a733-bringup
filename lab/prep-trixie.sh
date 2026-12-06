@@ -83,8 +83,12 @@ mkdir -p $MNT/usr/lib/modules
 cp -a /lib/modules/$KREL $MNT/usr/lib/modules/
 chroot $MNT depmod $KREL
 [ -d /lib/firmware/aic8800_fw ] && mkdir -p $MNT/usr/lib/firmware && cp -a /lib/firmware/aic8800_fw $MNT/usr/lib/firmware/
-mkdir -p /root/a733-testes $MNT/root/a733-testes
-cp -a /root/a733-testes/. $MNT/root/a733-testes/ 2>/dev/null || true
+# The lab runners copy tests to /root/a733-testes while the board is on the safe kernel (p3), so
+# trixie mounts p3 at /mnt/p3 and uses the same directory through a symlink.
+mkdir -p /root/a733-testes $MNT/mnt/p3
+P3UUID=$(blkid -s UUID -o value /dev/mmcblk0p3)
+grep -q ' /mnt/p3 ' $MNT/etc/fstab 2>/dev/null || echo "UUID=$P3UUID /mnt/p3 ext4 defaults,nofail 0 2" >> $MNT/etc/fstab
+rm -rf $MNT/root/a733-testes && ln -s /mnt/p3/root/a733-testes $MNT/root/a733-testes
 
 chroot $MNT systemctl enable ssh NetworkManager systemd-timesyncd >/dev/null
 chroot $MNT apt-get clean
