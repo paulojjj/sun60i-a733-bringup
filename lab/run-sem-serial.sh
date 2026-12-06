@@ -10,6 +10,11 @@ set -uo pipefail
 LAB=$(cd "$(dirname "$0")" && pwd)
 source "$LAB/lab.conf"
 N=${1:?name}; TO=${2:?timeout_s}; CMD=${3:?command}
+# With the TTL adapter plugged in, a power cycle without TX held in break can leave the board
+# unable to start (issue #10; happened on 2026-11-30 18:37). Use lab/run-sem-tx.sh in that case,
+# which holds TX during the cut. Guard restored from f59afbb (lost in the 2026-12-06 rewrite).
+[ -e "${SERIAL_DEV:-/dev/ttyUSB0}" ] && [ -z "${FORCA_SEM_SERIAL:-}" ] && {
+	echo "ERROR: serial adapter present (${SERIAL_DEV:-/dev/ttyUSB0}); use lab/run-sem-tx.sh (or FORCA_SEM_SERIAL=1)"; exit 1; }
 E=${ENTRY:-trixie-lockup}; H=${HOST:-${TEST_BOARD_HOST:-10.1.50.116}}; S=$BOARD_HOST
 OUT="$LAB/../logs/$(date +%Y%m%d-%H%M%S)-semserial-$N"; mkdir -p "$OUT"
 SO=(-o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=accept-new)
