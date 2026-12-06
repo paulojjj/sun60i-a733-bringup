@@ -152,7 +152,7 @@ No criterion is `met` unless a manager-approved PR or result exists. Branch path
 | DOD-STAB-06 | should | partial | E4 reset after 9.0 s (finding 0011, PR #30 not approved); not enabled in the trixie image | #29 |
 | DOD-SAFE-01 | must | partial | 37 rails equal to the BSP on the Wi-Fi LAB kernel (finding 0009, PR #24 merged); not re-measured on the release kernel | #22 |
 | DOD-ETH-01 | must | partial | 1000/Full on 40/40 boots (finding 0012), not manager-approved, not on trixie | #20 |
-| DOD-ETH-02 | must | partial | 938/938 Mbit/s (finding 0012) and 938 on trixie (finding 0013); not manager-approved | #20 |
+| DOD-ETH-02 | must | partial | 938/938 Mbit/s (finding 0012) and 939/939 on trixie (finding 0013, log of 2026-12-06); not manager-approved | #20 |
 | DOD-ETH-03 | should | missing | bidir 912/673 Mbit/s vs BSP 931/933: RX at 72 % of the BSP (finding 0012, run M) | #20 |
 | DOD-ETH-04 | should | missing | not checked | — |
 | DOD-WIFI-01 | must | partial | connects on mainline with the out-of-tree driver (findings 0011, 0012); not on trixie, not in a boot campaign | #21 |
@@ -175,8 +175,8 @@ No criterion is `met` unless a manager-approved PR or result exists. Branch path
 | DOD-REG-02 | should | missing | — | — |
 | DOD-REG-03 | nice | missing | — | — |
 | DOD-UP-01 | must | missing | partial lists in `patches/README.md`, decision 0003 and `consolidated-series.txt`; no single table | — |
-| DOD-UP-02 | must | missing | nothing sent yet (Phase 6 of plan 0001) | — |
-| DOD-UP-03 | should | missing | fix and fallback in finding 0012 | #20 |
+| DOD-UP-02 | must | partial | stmmac patch sent 2026-12-06 (see UP-03); no maintainer reply yet | #20 |
+| DOD-UP-03 | should | met | `[PATCH net]` sent 2026-12-06 with the human's authorization: https://lore.kernel.org/r/20261206201447.29596-1-paulojjj@gmail.com | #20 |
 | DOD-DOC-01 | must | missing | finding 0013 is a lab note, not a user guide | — |
 | DOD-DOC-02 | must | missing | — | — |
 | DOD-DOC-03 | should | missing | — | — |
