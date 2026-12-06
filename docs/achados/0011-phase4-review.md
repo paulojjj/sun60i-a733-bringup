@@ -79,7 +79,7 @@ Artifacts are in `../wt/out-f4`.
 
 ## Not done / open
 
-- eldo1 (Radxa) and the extlinux cleanup (above).
+- eldo1 (Radxa): tracked in #64. The extlinux cleanup was done (a97ebdd, boot menu 1–7).
 - `dtbs_check` of the LAB commit was not run: it is LAB-only and uses Armbian's non-upstream
   `allwinner,cadence-combophy` binding.
 - Ethernet: the 24 h / 20-boot M2 run is still pending. This review used single runs.
