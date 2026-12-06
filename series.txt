@@ -46,12 +46,12 @@ cover.1792439398.git.vinicius.eduardo.pedrosa@gmail.com
 #    v6 do Enzo (o pio do A733 tem 10 interrupções, sem o banco PA). O 1/3 (driver) conflita com
 #    os itens 1 e 2 e vem rebaseado em patches/0001; sem ele, as IRQs de GPIO caem no banco errado
 #    e o PK escreve fora de irq_array.
-20261124215048.42074-1-pmazzini@gmail.com -P 2-3
+20261124215048.42074-1-pmazzini@gmail.com -P 2-3 -v 3
 
 # 9. "arm64: dts: allwinner: add A733 and Radxa Cubie A7 support" v6 (Enzo Adriano, 26/11/2026).
 #    sun60i-a733.dtsi + DTS da Cubie A7A (Andre Przywara, 20261126172253.1097838-1-andre.przywara@arm.com,
 #    incorporado aqui como 5/5), A7S e A7Z. Base declarada: sunxi/for-next abcb290978fb.
-20261126-a733-cubie-a7s-dt-v6-0@gmail.com
+20261126-a733-cubie-a7s-dt-v6-0@gmail.com -v 6
 
 # Próximas (fora desta base; ver decisão 0003):
 # - PCIe/USB do Alastair D'Silva: 20261125062948.1234677-1-alastair@d-silva.org,
