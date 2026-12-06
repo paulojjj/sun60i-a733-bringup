@@ -1,0 +1,4 @@
+== soak eth0 -> 10.1.50.102: 86400s in 600s chunks, 7.4.0-rc1-a733lockup+, DT /sys/firmware/devicetree/base/soc@0/ethernet@4500000: tx-internal-delay-ps 2160, rx-internal-delay-ps 1800
+WIFI modules=0 ifaces= cmdline_blacklist=module_blacklist=aic8800_fdrv,aic_load_fw
+CHUNK 1 up=630.09 tx=905 rx=702 Mbit/s carrier_changes=1 rx_err=0 tx_err=0 temp_C= 60 60 58 60 59
+CHUNK 2 up=1230.17 tx=888 rx=603 Mbit/s carrier_changes=1 rx_err=0 tx_err=0 temp_C= 61 61 60 61 60

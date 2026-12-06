@@ -13,7 +13,7 @@ server is the lab VM (`10.1.50.102`, iperf 3.20). The board runs iperf 3.9.
 | 20/20 automatic boots, each with `uname -r` and link 1000/Full (M2) | **20/20** twice (`75a2ef347`, then `694cb6900` with the log fixes); 0 BOOT0 retries | `boots20/`, `boots20-fixed/` |
 | no GMAC/PHY errors and `dmesg_errors_unknown 0` (decision 0011; was `dmesg_errors 0`) | **met** on `694cb6900` (`boots20-fixed/`). First run: 7–14 per boot, all from USB/Wi-Fi/combo PHY, **0 from the GMAC** (see below) | `boots20/teste-boot-bNN.txt`, `teste-link-bNN.txt` |
 | iperf3 60 s per direction, TX ≥ 900 and RX ≥ 900 Mbit/s | **TX 938 / RX 938**, ping loss 0 %, interface errors 0 | `boots20/teste-eth.txt` |
-| 24 h bidirectional load with 2160 ps: 0 errors, 0 link drops, clean dmesg | **failing on the tested kernels**: the board froze under load (4 h 41 min, 540 s, <60 s). Root cause found: MAC interrupt storm on RBU from mainline commit 1b9707e6f1a9; fix `patches/0007` passes 600 s bidir (see "Root cause"). 24 h run with the fix still to do | `logs/20261201-112921-semtx-eth-soak` |
+| 24 h bidirectional load with 2160 ps: 0 errors, 0 link drops, clean dmesg | **failing on the tested kernels**: the board froze under load (4 h 41 min, 540 s, <60 s). Root cause found: MAC interrupt storm on RBU from mainline commit 1b9707e6f1a9; fix `patches/0007` (MAC IRQ services the DMA status) passes 600 s bidir (see "Root cause"). 24 h run with the fix still to do | `logs/20261201-112921-semtx-eth-soak` |
 | temperature logged during the 24 h | 62–67 °C over the 40 min | same |
 
 ## 20-boot campaign
@@ -348,6 +348,25 @@ positive. Upstream context: Luis Lang's "net: stmmac: dwmac4: mask interrupts…
 RPS storm during suspend after the same commit; it does not cover this runtime case. Another possible
 upstream fix is to handle the DMA status in the MAC interrupt handler when multi-MSI is on. Which one
 to send is for the netdev discussion (human gate).
+
+**Root-cause fix (tested 2026-12-06, run M), now `patches/0007`.** Masking RBU/RPS (run L) only hides
+the defect: in multi-MSI mode no abnormal DMA event is ever cleared on the MAC line. That includes
+FBE (fatal bus error), which has been enabled since before v7.1: an FBE would storm the same way and
+the TX channel would never be reset. `patches/0007-net-stmmac-service-DMA-channel-status-from-the-MAC-I.patch`
+makes `stmmac_mac_interrupt()` also call `stmmac_dma_interrupt()`, the same per-channel servicing the
+shared (non-MSI) handler does. RBU/RPS stay enabled, so the counters from 1b9707e6f1a9 work. Kernel
+`../wt/out-f4e` (`ef8c1b078` on `694cb6900`, branch `t20/rbu-root-fix` of the f4 worktree, same
+config and DTB as `out-f4c`).
+
+| run | kernel | result |
+|---|---|---|
+| M | `out-f4e`, `iperf3 --bidir` 600 s, IRQ enable still `0xd1c1` | **OK**, TX 912 / RX 673 Mbit/s; `eth0:mac` 718 = `rx_buf_unav_irq` 718 (about 1.2/s); `rx_process_stopped_irq` 0 |
+
+Each RBU now costs one MAC interrupt, which also confirms that RBU is signalled on that line.
+Throughput is the same as with the mask (run L: 912/680). The mask variant is kept as
+`alt-0007-dwmac4-mask-RBU-RPS-in-multi-MSI.patch` as a fallback for the netdev discussion. The 24 h
+soak of run L was stopped by hand after 25 min (two 10 min chunks: 905/702 and 888/603 Mbit/s, 0 errors;
+`*-semserial-soak24h-fix-f4d`) to test this fix instead.
 
 ## Static checks on the same kernel (Plan 0001 Phase 5)
 
