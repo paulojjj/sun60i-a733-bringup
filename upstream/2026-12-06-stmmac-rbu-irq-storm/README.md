@@ -1,0 +1,40 @@
+# [PATCH net] net: stmmac: service DMA channel status from the MAC IRQ in multi-MSI mode
+
+Draft for the human to send (rule 4 of `CLAUDE.md`: no agent sends). Same content as
+`patches/0007`, reviewed by the human on 2026-12-06, with the subject prefix `[PATCH net]` (it is a
+fix for a regression in v7.1, so it targets the `net` tree).
+
+Evidence: finding 0012, section "Root cause: MAC interrupt storm on RBU" and run M.
+
+## Recipients (`scripts/get_maintainer.pl`, plus the author of the commit being fixed)
+
+- To: Maxime Chevallier (stmmac maintainer), netdev
+- Cc: Russell King (author of 1b9707e6f1a9), Andrew Lunn, David S. Miller, Eric Dumazet,
+  Jakub Kicinski, Paolo Abeni, Maxime Coquelin, Alexandre Torgue, linux-stm32,
+  linux-arm-kernel, linux-kernel, linux-sunxi (A733 context)
+
+## Command (run by the human, from this directory)
+
+```
+git send-email \
+  --to="Maxime Chevallier <maxime.chevallier@bootlin.com>" \
+  --to=netdev@vger.kernel.org \
+  --cc="Russell King <linux@armlinux.org.uk>" \
+  --cc="Andrew Lunn <andrew+netdev@lunn.ch>" \
+  --cc="David S. Miller <davem@davemloft.net>" \
+  --cc="Eric Dumazet <edumazet@kernel.org>" \
+  --cc="Jakub Kicinski <kuba@kernel.org>" \
+  --cc="Paolo Abeni <pabeni@redhat.com>" \
+  --cc="Maxime Coquelin <mcoquelin.stm32@gmail.com>" \
+  --cc="Alexandre Torgue <alexandre.torgue@foss.st.com>" \
+  --cc=linux-stm32@st-md-mailman.stormreply.com \
+  --cc=linux-arm-kernel@lists.infradead.org \
+  --cc=linux-kernel@vger.kernel.org \
+  --cc=linux-sunxi@lists.linux.dev \
+  0001-net-stmmac-service-DMA-channel-status-from-the-MAC-IRQ.patch
+```
+
+Before sending: send it to yourself first (`--to=<your address>` only, no `--cc`) to check the
+encoding of the name in `From:`. `git send-email` needs an SMTP setup (`sendemail.*` in git config).
+
+After sending: put the lore link in issue #20 and in finding 0012 (DOD-UP-01/UP-03).
