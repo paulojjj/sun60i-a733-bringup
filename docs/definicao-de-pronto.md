@@ -183,10 +183,10 @@ No criterion is `met` unless a manager-approved PR or result exists. Branch path
 
 | Priority | met | partial | missing | blocked | total |
 |---|---|---|---|---|---|
-| must | 1 | 17 | 7 | 2 | 27 |
-| should | 0 | 2 | 14 | 0 | 16 |
+| must | 1 | 18 | 6 | 2 | 27 |
+| should | 1 | 2 | 13 | 0 | 16 |
 | nice | 0 | 0 | 2 | 1 | 3 |
-| **total** | **1** | **19** | **23** | **3** | **46** |
+| **total** | **2** | **20** | **21** | **3** | **46** |
 
 ## 5. Next steps (ordered)
 
