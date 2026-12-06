@@ -53,8 +53,8 @@ cover.1792439398.git.vinicius.eduardo.pedrosa@gmail.com
 #    sun60i-a733.dtsi + DTS da Cubie A7A (Andre Przywara, 20261126172253.1097838-1-andre.przywara@arm.com,
 #    incorporado aqui como 5/5), A7S e A7Z. Base declarada: sunxi/for-next abcb290978fb.
 20261126-a733-cubie-a7s-dt-v6-0@gmail.com -v 6
-#    Kept at v6: v7 (20261203-a733-cubie-a7s-dt-v7-0@gmail.com) changes PMIC regulator constraints
-#    and supplies in the A7A DTS (human gate). See docs/achados/0014-series-v7-v4.md
+#    Kept at v6 (human decision, option C, #51): v7 (20261203-a733-cubie-a7s-dt-v7-0@gmail.com) changes PMIC regulator constraints
+#    and supplies in the A7A DTS; wait until it is applied. See docs/achados/0014-series-v7-v4.md
 
 # Próximas (fora desta base; ver decisão 0003):
 # - PCIe/USB do Alastair D'Silva: 20261125062948.1234677-1-alastair@d-silva.org,

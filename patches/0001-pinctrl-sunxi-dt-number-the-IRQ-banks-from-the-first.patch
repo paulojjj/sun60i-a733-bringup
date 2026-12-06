@@ -25,14 +25,16 @@ Reviewed-by: Andre Przywara <andre.przywara@arm.com>
 Tested-by: Andre Przywara <andre.przywara@arm.com>
 Fixes: f5e2cd34b12f ("pinctrl: sunxi: allow reading mux values from DT")
 Fixes: 3fa025dfe1e7 ("pinctrl: sunxi: support A733 generation MMIO register layout")
-Fixes: 648be4cd9517 ("pinctrl: sunxi: Add support for the Allwinner A523")
-Fixes: 0535bfbfa97b ("pinctrl: sunxi: add support for the Allwinner A733")
 Link: https://patch.msgid.link/20261203024338.13729-2-pmazzini@gmail.com
 [a733-bringup: context-only rebase on top of "pinctrl: sunxi: use
  automatic voltage detection on A733" v4, which touches the same
  a733_pinctrl_data line (io_bias_cfg_variant). Added and removed lines
- are unchanged. Carried in patches/ only until the author rebases; not
- for submission.]
+ are unchanged. Trailers: Reviewed-by/Tested-by from Andre Przywara
+ (95d61030-bf40-4508-9836-946333f08211@arm.com) and the two Fixes tags
+ from the author's reply (20261203030308.17770-1-pmazzini@gmail.com);
+ two further Fixes tags suggested only by the Sashiko AI bot were left
+ out. Carried in patches/ only until the author rebases; not for
+ submission.]
 Assisted-by: Claude:claude-opus-5-5 [Claude Code]
 ---
  drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c | 6 +++++-

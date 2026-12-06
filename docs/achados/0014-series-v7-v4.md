@@ -26,13 +26,23 @@ Orange Pi Zero Plus2 files. v7 applies cleanly on our base, so **no base change 
   A523/A733 maps. For the A733 (PA has no IRQ mux, PB..PK have 14) both versions number PB..PK
   as 0..9.
 - Review: Andre Przywara gave Reviewed-by and Tested-by (A523, A733, H616) and asked LinusW to
-  take it into v7.4 fixes. Alastair D'Silva re-tested v4 on the Orange Pi 4 Pro (PF6 card detect,
-  PL edge IRQs). It has not been applied yet.
+  take it into v7.4 fixes (`95d61030-bf40-4508-9836-946333f08211@arm.com`). Alastair D'Silva
+  re-tested v4 on the Orange Pi 4 Pro, covering PF6 card detect and PL edge IRQs
+  (`20261203070135.3740142-1-alastair@d-silva.org`). It has not been applied yet.
 - No regulator or voltage content.
 
 **Adopted in this PR**: `series.txt` item 8 -> v4 (`-P 2-3 -v 4`). `patches/0001` was regenerated
 from v4 1/3, with only the context line changed (`POW_MODE_SEL` -> `POW_AUTO`). The author, date
-and tags are v4's.
+and the tags in the posted patch are kept, and Andre's tags come from his reply. The Fixes tags are
+only the two the author sent in his reply (`20261203030308.17770-1-pmazzini@gmail.com`):
+f5e2cd34b12f and 3fa025dfe1e7. b4 also collected two more (648be4cd9517, 0535bfbfa97b), but those
+were suggested only by the Sashiko AI bot (`sashiko-outbox-247033@kernel.org`), so they are left
+out. The bracketed note in the patch says so.
+
+Compared with v3 (on main before this PR), the resulting tree differs only in
+`prepare_function_table()` (the counting now starts at -1) and in comments. The irq_bank_map and
+its use in the NCAT3 layout were already in v3 ("v3: apply irq_bank_map to the A733 register layout
+too", v4 cover). So the GPIO IRQ register addressing on the A733 is the same as on main.
 
 ## Series 9, v6 -> v7
 
@@ -59,17 +69,25 @@ Context for the gated items:
   `patches/0006` (LAB-ONLY, human gate approved 2026-11-29) pins it at 1.075 V because v6 would
   set 0.9 V. In v7, 1.075 V falls inside the new range, so the kernel should leave the boot0 value
   in place and `patches/0006` may become unnecessary. Dropping it is a voltage decision for the
-  human. On the list, Andre said the range is the union of the VDD2H and VDD2L ranges. Chen-Yu Tsai
-  said VDD2L is 0.87-0.97 V for dual-rail and the same as VDD2H for single-rail operation. He also
-  offered to fix the comments while applying, and to align dcdc7 (vcc-dram) max with the other
-  boards at 1.12 V (v7 still has 1.10 V). So the merged file may differ from v7 again.
+  human. On the list:
+  - Chen-Yu Tsai (`CAGb2v643D+5GhVyNSfXS94VLsOufM65--WSspg=RYsvgKMvUaQ@mail.gmail.com`) said VDD2L
+    is 0.87-0.97 V for dual-rail and the same as VDD2H for single-rail operation. He suggested
+    aligning the dcdc7 (vcc-dram) max with the other boards at 1.12 V (v7 still has 1.10 V) and
+    offered to fix it while applying.
+  - Andre (`7d9eb9dd-7c37-45f3-aaec-70356e080cc8@arm.com`) agreed, and said the eldo1 range is the
+    union of the VDD2H and VDD2L ranges.
+  - Enzo (`20261205-a733-dt-v7-11-reply@gmail.com`) agreed with 1.12 V.
+
+  So the merged file may differ from v7 again.
 - vcc-pk-supply: finding 0006 already recorded that the schematic feeds VCC-PK from BLDO1
   (1.8 V). v7 matches the schematic. bldo1 is not always-on, so it is now enabled through the pio.
 - swout2 feeds VCC-IO/PH (the RGMII bank) and the SD card. Without always-on, it stays enabled
   only while its consumers (pio banks B/F/H and mmc0 vmmc) hold it.
 
-Review state of v7: Rob Herring acked 1/5. Vinicius booted the A7Z DTB. Chen-Yu (sunxi maintainer)
-is discussing the A7A rails and offered to fix while applying. Nothing has been applied yet. Sashiko
+Review state of v7: Rob Herring acked 1/5 (`179639744236.3263934.1743619792647968431.robh@kernel.org`).
+Vinicius booted the A7Z DTB (`20261204103348.59056-1-vinicius.eduardo.pedrosa@gmail.com`). Chen-Yu
+(sunxi maintainer) is discussing the A7A rails and offered to fix them while applying (message-id
+above). Nothing has been applied yet. Sashiko
 flagged only things that are prerequisites listed in the cover (AXP318W binding, IRQ-bank binding,
 UART binding).
 
@@ -102,7 +120,8 @@ the `Assisted-by:` tag, which this base's checkpatch does not know. The v7 `0005
 
 ## Recommendation
 
-1. **Series 8 -> v4: adopt now** (this PR). No hardware-facing change on the A733. It is reviewed
+1. **Series 8 -> v4: adopt now** (this PR). There is no A733 register-addressing change compared
+   with v3 (see above), and no regulator content. It is reviewed
    and tested by the A733 people, and it is the revision that v7 and the maintainers refer to.
 2. **Series 9 -> v7: keep pinned at v6, `needs-human`.** v7 changes regulator constraints and
    supplies on our board (eldo1 range, VCC-PK 3.3 -> 1.8 V, always-on removed from swout2/5V/2.4V).
@@ -111,6 +130,13 @@ the `Assisted-by:` tag, which this base's checkpatch does not know. The v7 `0005
    two files above (or drop 0006, as a separate voltage decision), then lab boot + eth smoke.
    Because Chen-Yu may adjust the rails while applying, it may also be worth waiting for the
    applied version in sunxi/dt-for-7.5 and moving straight to it.
+
+## Decision
+
+2026-12-06, human, recorded on #51: **option C**. Series 9 stays at v6 until the maintainer
+(Chen-Yu) applies it; then revisit with the applied version. Series 8 v4 goes ahead in PR #66
+(lab boot smoke passed, see the PR). The v7 rebases in `0014-series-v7-v4/` are kept as a starting
+point for that revisit.
 
 ## Related notes (from the upstream role, #56 / PR #65; not checked in this issue)
 
