@@ -1,0 +1,4 @@
+[19:26:38] running on trixie-lockup (7.4.0-rc1-a733bringup+): uname -r; ethtool eth0 | grep -E "Speed|Duplex|Link detected"; iperf3 -c 10.1.50.102 -t 20 -f m | tail -3 | head -2; iperf3 -c 10.1.50.102 -t 20 -f m -R | tail -3 | head -2; echo "== dmesg pinctrl/gpio/irq errors"; dmesg | grep -iE "pinctrl|gpio|pio|irq" | grep -iE "err|fail|warn|invalid|out of|bug" | head -20; echo "== count"; dmesg | grep -iE "pinctrl|gpio" | grep -ciE "err|fail|invalid"; echo "== pio irqs"; grep -iE "pinctrl|pio|gpio" /proc/interrupts | tr -s " " | cut -c1-90; echo "== mmc cd"; cat /sys/kernel/debug/gpio 2>/dev/null | grep -iE "cd|PF6" | head -3; dmesg | grep -iE "mmc0|mmc1" | head -5; echo "== oops"; dmesg | grep -ciE "oops|BUG:|Call trace"
+[19:27:29] RESULT OK after 51 s (ssh rc=0)
+default seguro
+[19:28:09] back on the safe kernel

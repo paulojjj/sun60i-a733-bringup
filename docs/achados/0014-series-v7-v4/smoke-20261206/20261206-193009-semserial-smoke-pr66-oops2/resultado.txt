@@ -1,0 +1,4 @@
+[19:31:05] running on trixie-lockup (7.4.0-rc1-a733bringup+): dmesg | grep -inE "oops|BUG:|Call trace" | cut -c1-300
+[19:31:16] RESULT OK after 11 s (ssh rc=0)
+default seguro
+[19:31:56] back on the safe kernel
