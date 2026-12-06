@@ -279,6 +279,19 @@ CPU0. **The freeze needs both directions at once.** Each direction alone at line
 DRAM load without network, run 300 s cleanly. Segmentation and receive offloads do not matter.
 On the BSP, `--bidir` runs 30 min without a problem.
 
+Two more `--bidir` runs (180 s each) changed the bus and clock setup:
+
+| run | change | result |
+|---|---|---|
+| F | DTB with `wr_osr_lmt`/`rd_osr_lmt` 1 and `blen` 16/8/4 (`F-axi-osr1-blen16.dts`, md5 `71827fdd…`); `DMA_SYS_BUS_MODE` read `0x0101080f` | **FREEZE** after 51 s |
+| G | CCU written to the BSP values right before the test: `0x1410` gmac0-phy 25 MHz on, `0x5e0` and `0x5e4` extra MBUS gates. Bits 16/18 of `0x5e0` did not stick (`0xf0000003`) | **FREEZE** after 51 s |
+
+The original DTB was restored after F. So neither the AXI burst/outstanding limits, nor AXI LPI, nor
+the PHY clock output, nor the extra MBUS gates prevent the freeze. The remaining differences are in
+the driver. Next: compare the BSP `sunxi-gmac`/`dwmac-sunxi` source with mainline stmmac on the
+paths that differ in the register dump (MTL RX op mode bit 6, DMA ch0 IRQ enable RBU/RS). Then look
+at the TX/RX DMA handling under simultaneous traffic.
+
 ## Static checks on the same kernel (Plan 0001 Phase 5)
 
 Date: 2026-12-01. Tree: `../wt/f4` @ `75a2ef347`.

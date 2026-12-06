@@ -1,0 +1,10 @@
+[13:55:35] running on trixie-lockup (7.4.0-rc1-a733lockup+): python3 -I -c 'import mmap,os
+fd=os.open("/dev/mem",os.O_RDWR|os.O_SYNC)
+def acc(base):
+    return memoryview(mmap.mmap(fd,0x2000,mmap.MAP_SHARED,mmap.PROT_READ|mmap.PROT_WRITE,offset=base)).cast("I")
+c=acc(0x02002000)
+for off,val in ((0x1410,0x80000005),(0x5e0,0xf0050003),(0x5e4,0x00000805)):
+    old=c[off//4]; c[off//4]=val; print("CCU 0x%x: 0x%08x -> 0x%08x (now 0x%08x)"%(off,old,val,c[off//4]))'; iperf3 -c 10.1.50.102 --bidir -t 180 -i 60 | tail -6
+[13:56:26] RESULT FREEZE after 51 s (ssh rc=255)
+default seguro
+[13:57:45] back on the safe kernel

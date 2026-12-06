@@ -1,0 +1,5 @@
+[13:52:04] running on trixie-lockup (7.4.0-rc1-a733lockup+): python3 -I -c "
+import mmap,os;fd=os.open(\"/dev/mem\",os.O_RDONLY|os.O_SYNC);m=mmap.mmap(fd,4096,mmap.MAP_SHARED,mmap.PROT_READ,offset=0x4501000);print(\"DMA_SYS_BUS_MODE\",hex(memoryview(m).cast(\"I\")[1]))"; iperf3 -c 10.1.50.102 --bidir -t 180 -i 60 | tail -6
+[13:52:55] RESULT FREEZE after 51 s (ssh rc=255)
+default seguro
+[13:54:14] back on the safe kernel
