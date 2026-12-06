@@ -1,0 +1,4 @@
+[17:53:47] running on trixie (7.4.0-rc1-a733bringup+): uname -r; cat /etc/debian_version; ethtool eth0 | grep -E "Speed|Duplex"; iperf3 -c 10.1.50.102 -t 30 -f m | tail -4; iperf3 -c 10.1.50.102 -t 30 -f m -R | tail -4
+[17:54:58] RESULT OK after 71 s (ssh rc=0)
+default seguro
+[17:55:38] back on the safe kernel

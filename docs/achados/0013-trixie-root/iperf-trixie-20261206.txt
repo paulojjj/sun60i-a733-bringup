@@ -1,0 +1,12 @@
+7.4.0-rc1-a733bringup+
+13.8
+	Speed: 1000Mb/s
+	Duplex: Full
+[  5]   0.00-30.01  sec  3.28 GBytes   939 Mbits/sec  996            sender
+[  5]   0.00-30.02  sec  3.28 GBytes   939 Mbits/sec                  receiver
+
+iperf Done.
+[  5]   0.00-30.00  sec  3.28 GBytes   940 Mbits/sec   18            sender
+[  5]   0.00-30.00  sec  3.28 GBytes   939 Mbits/sec                  receiver
+
+iperf Done.

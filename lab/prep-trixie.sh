@@ -1,0 +1,119 @@
+#!/bin/bash
+# Runs ON THE BOARD (Radxa Debian 11 root on mmcblk0p3). Installs Debian stable (trixie) on
+# mmcblk0p4 with debootstrap and adds the extlinux entry "trixie": the current test kernel
+# (/boot/teste, copied to /boot/trixie so later deploys do not change it) with root on p4.
+# p4 is created by lab/resize-initrd.sh. Nothing on p3 is changed except /boot/trixie/ and a new
+# entry at the end of /boot/extlinux/extlinux.conf (backup: extlinux.conf.antes-trixie).
+# debootstrap and the archive keyring come from trixie itself (bullseye's are too old):
+#   /root/trixie-tools/root = dpkg -x of debootstrap_*.deb and debian-archive-keyring_*.deb.
+# Usage: prep-trixie.sh [--mkfs]   (--mkfs formats p4; required on the first run)
+set -euo pipefail
+DEV=/dev/mmcblk0p4
+MNT=/mnt/trixie
+SUITE=trixie
+MIRROR=http://deb.debian.org/debian
+TOOLS=/root/trixie-tools/root
+KDIR=/boot/teste
+DTB=sun60i-a733-cubie-a7a.dtb
+PKGS=systemd-sysv,udev,dbus,openssh-server,network-manager,systemd-timesyncd,systemd-resolved,iproute2,iputils-ping,ethtool,iperf3,memtester,usbutils,pciutils,iw,wpasupplicant,wireless-regdb,python3,curl,ca-certificates,kmod,busybox,less,vim-tiny,locales
+
+[ -b $DEV ] || { echo "ERROR: $DEV missing (run the resize step first)" >&2; exit 1; }
+KREL=$(python3 -c 'import json; print(json.load(open("/boot/teste/manifest.json"))["kernelrelease"])')
+[ -d /lib/modules/$KREL ] || { echo "ERROR: /lib/modules/$KREL missing" >&2; exit 1; }
+
+if [ "${1:-}" = "--mkfs" ]; then
+    mountpoint -q $MNT && { echo "ERROR: $MNT is mounted" >&2; exit 1; }
+    mkfs.ext4 -F -L trixie $DEV
+fi
+mkdir -p $MNT
+mountpoint -q $MNT || mount $DEV $MNT
+if [ "${1:-}" != "--mkfs" ] && [ -e $MNT/etc/debian_version ]; then
+    echo "ERROR: $DEV already has a root (Debian $(cat $MNT/etc/debian_version)); use --mkfs to reinstall," >&2
+    echo "       or see finding 0013 to only refresh the kernel" >&2
+    umount $MNT; exit 1
+fi
+
+echo "== debootstrap $SUITE"
+DEBOOTSTRAP_DIR=$TOOLS/usr/share/debootstrap $TOOLS/usr/sbin/debootstrap \
+    --arch=arm64 --variant=minbase --include=$PKGS \
+    --keyring=$TOOLS/usr/share/keyrings/debian-archive-keyring.gpg \
+    $SUITE $MNT $MIRROR
+
+echo "== configuration"
+PARTUUID=$(blkid -s PARTUUID -o value $DEV)
+echo a7a-trixie > $MNT/etc/hostname
+printf '127.0.0.1\tlocalhost\n127.0.1.1\ta7a-trixie\n::1\tlocalhost ip6-localhost ip6-loopback\n' > $MNT/etc/hosts
+cat > $MNT/etc/fstab <<EOF
+PARTUUID=$PARTUUID / ext4 defaults,noatime 0 1
+EOF
+rm -f $MNT/etc/apt/sources.list
+cat > $MNT/etc/apt/sources.list.d/debian.sources <<EOF
+Types: deb
+URIs: $MIRROR
+Suites: $SUITE $SUITE-updates
+Components: main contrib non-free non-free-firmware
+Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+
+Types: deb
+URIs: http://security.debian.org/debian-security
+Suites: $SUITE-security
+Components: main contrib non-free non-free-firmware
+Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+EOF
+# root: SSH key only (same key as the Radxa image), plus autologin on the serial console so
+# lab/console.py exec keeps working.
+install -d -m 700 $MNT/root/.ssh
+install -m 600 /root/.ssh/authorized_keys $MNT/root/.ssh/authorized_keys
+install -d $MNT/etc/systemd/system/serial-getty@ttyS0.service.d
+cat > $MNT/etc/systemd/system/serial-getty@ttyS0.service.d/autologin.conf <<'EOF'
+[Service]
+ExecStart=
+ExecStart=-/sbin/agetty --autologin root --keep-baud 115200,57600,38400,9600 - $TERM
+EOF
+# NetworkManager manages every interface (Debian default only manages those absent from
+# /etc/network/interfaces, which minbase does not ship).
+cat > $MNT/etc/NetworkManager/conf.d/10-a733-lab.conf <<'EOF'
+[main]
+plugins=keyfile
+[ifupdown]
+managed=true
+EOF
+echo 'LANG=C.UTF-8' > $MNT/etc/default/locale
+ln -sf /usr/share/zoneinfo/America/Sao_Paulo $MNT/etc/localtime
+echo America/Sao_Paulo > $MNT/etc/timezone
+
+echo "== kernel modules $KREL and firmware"
+rm -rf $MNT/usr/lib/modules/$KREL
+mkdir -p $MNT/usr/lib/modules
+cp -a /lib/modules/$KREL $MNT/usr/lib/modules/
+chroot $MNT depmod $KREL
+[ -d /lib/firmware/aic8800_fw ] && mkdir -p $MNT/usr/lib/firmware && cp -a /lib/firmware/aic8800_fw $MNT/usr/lib/firmware/
+# The lab runners copy tests to /root/a733-testes while the board is on the safe kernel (p3), so
+# trixie mounts p3 at /mnt/p3 and uses the same directory through a symlink.
+mkdir -p /root/a733-testes $MNT/mnt/p3
+P3UUID=$(blkid -s UUID -o value /dev/mmcblk0p3)
+grep -q ' /mnt/p3 ' $MNT/etc/fstab 2>/dev/null || echo "UUID=$P3UUID /mnt/p3 ext4 defaults,nofail 0 2" >> $MNT/etc/fstab
+rm -rf $MNT/root/a733-testes && ln -s /mnt/p3/root/a733-testes $MNT/root/a733-testes
+
+chroot $MNT systemctl enable ssh NetworkManager systemd-timesyncd >/dev/null
+chroot $MNT apt-get clean
+sync
+
+echo "== kernel copy and extlinux entry"
+mkdir -p /boot/trixie
+cp $KDIR/Image $KDIR/$DTB $KDIR/manifest.json /boot/trixie/
+E=/boot/extlinux/extlinux.conf
+if ! grep -q '^label trixie$' $E; then
+    cp $E $E.antes-trixie
+    cat >> $E <<EOF
+
+label trixie
+	menu label trixie: Debian 13 on mmcblk0p4, kernel in /boot/trixie ($KREL)
+	linux /boot/trixie/Image
+	fdt /boot/trixie/$DTB
+	append root=PARTUUID=$PARTUUID rootwait rw console=ttyS0,115200 earlycon panic=10 net.ifnames=0
+EOF
+fi
+grep -n '^label' $E
+umount $MNT
+echo "trixie ready: PARTUUID=$PARTUUID kernel=$KREL"
