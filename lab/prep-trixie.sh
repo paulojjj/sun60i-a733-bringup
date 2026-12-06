@@ -27,6 +27,11 @@ if [ "${1:-}" = "--mkfs" ]; then
 fi
 mkdir -p $MNT
 mountpoint -q $MNT || mount $DEV $MNT
+if [ "${1:-}" != "--mkfs" ] && [ -e $MNT/etc/debian_version ]; then
+    echo "ERROR: $DEV already has a root (Debian $(cat $MNT/etc/debian_version)); use --mkfs to reinstall," >&2
+    echo "       or see finding 0013 to only refresh the kernel" >&2
+    umount $MNT; exit 1
+fi
 
 echo "== debootstrap $SUITE"
 DEBOOTSTRAP_DIR=$TOOLS/usr/share/debootstrap $TOOLS/usr/sbin/debootstrap \

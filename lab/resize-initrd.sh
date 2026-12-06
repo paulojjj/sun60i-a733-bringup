@@ -13,6 +13,8 @@ OUT=/boot/resize
 W=$(mktemp -d)
 trap 'rm -rf "$W"' EXIT
 
+[ ! -b ${DISK}p4 ] || { echo "ERROR: ${DISK}p4 already exists; the resize was done" >&2; exit 1; }
+[ "$(findmnt -n -o SOURCE /)" = ${DISK}p3 ] || { echo "ERROR: / is not ${DISK}p3 (the size check below assumes it)" >&2; exit 1; }
 P3_START=$(sfdisk -d $DISK | awk -F'[=,]' '/p3 :/{gsub(/ /,"",$2); print $2}')
 [ -n "$P3_START" ] || { echo "ERROR: p3 start not found" >&2; exit 1; }
 P3_SIZE=$((P3_MIB * 2048))
@@ -40,6 +42,7 @@ mount -t proc proc /proc; mount -t sysfs sys /sys; mount -t devtmpfs dev /dev
 fail() { echo "RESIZE: FAILED: \$*"; echo "RESIZE: partition table untouched unless stated above"; exec sh; }
 i=0; while [ ! -b $DISK"p3" ] && [ \$i -lt 30 ]; do sleep 1; i=\$((i+1)); done
 echo "RESIZE: before"; sfdisk -d $DISK
+[ ! -b $DISK"p4" ] || fail "p4 already exists (resize already done; remove the resize entry)"
 sfdisk -d $DISK | grep -q "p3 : start= *$P3_START," || fail "p3 start changed"
 e2fsck -f -y ${DISK}p3; [ \$? -le 1 ] || fail "e2fsck 1"
 resize2fs ${DISK}p3 $BLOCKS || fail "resize2fs shrink"
