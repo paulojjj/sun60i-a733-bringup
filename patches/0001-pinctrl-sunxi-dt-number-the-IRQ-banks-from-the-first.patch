@@ -1,61 +1,74 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Pablo Mazzini <pmazzini@gmail.com>
-Date: Tue, 24 Nov 2026 21:50:46 +0000
-Subject: [PATCH 1/5] pinctrl: sunxi: dt: number the IRQ banks from the first
+Date: Thu, 3 Dec 2026 02:43:35 +0000
+Subject: [PATCH 1/6] pinctrl: sunxi: dt: number the IRQ banks from the first
  one that has IRQs
 
-prepare_function_table() numbers the IRQ banks from PA, even when PA
-has none. The static drivers number only the banks that have IRQs, and
-use irq_bank_map when the IRQ registers do not start at bank 0.
+prepare_function_table() starts counting the IRQ banks at bank 0, so
+on SoCs without PortA the first IRQ bank gets number 1. On the A523
+and A733 this numbers PB to PK as 1 to 10, and PK is written past the
+end of irq_array. Start counting at -1 instead, so that the IRQ banks
+match the interrupts in the DT.
 
-Do the same here, and give the A523 and A733, whose IRQ registers
-start at PB, the map they need. Apply the map to the A733 register
-layout too, which so far ignored it. This also fixes PK on both, which
-was numbered 10 and written past the end of irq_array.
+irq_bank_map then maps them to the hardware, and both SoCs need one
+for different reasons. The A523 does not implement PortA, but has IRQ
+registers for it, which its map skips. The A733 uses the NCAT3 layout,
+where the IRQ registers are part of the GPIO bank registers, so its
+map gives the GPIO bank. Apply the map to that layout too, which so
+far ignored it.
 
 Signed-off-by: Pablo Mazzini <pmazzini@gmail.com>
+Tested-by: Norman Herms <dockseed@proton.me> # Radxa Cubie A7S (A733)
 Reviewed-by: Alastair D'Silva <alastair@d-silva.org>
 Tested-by: Alastair D'Silva <alastair@d-silva.org> # OrangePi 4 Pro
-Tested-by: Norman Herms <dockseed@proton.me> # Radxa Cubie A7S (A733)
+Reviewed-by: Andre Przywara <andre.przywara@arm.com>
+Tested-by: Andre Przywara <andre.przywara@arm.com>
 Fixes: f5e2cd34b12f ("pinctrl: sunxi: allow reading mux values from DT")
-Fixes: 648be4cd9517 ("pinctrl: sunxi: Add support for the Allwinner A523")
 Fixes: 3fa025dfe1e7 ("pinctrl: sunxi: support A733 generation MMIO register layout")
-Fixes: 0535bfbfa97b ("pinctrl: sunxi: add support for the Allwinner A733")
-Link: https://patch.msgid.link/20261124215048.42074-2-pmazzini@gmail.com
-[a733-bringup: context-only rebase on top of "pinctrl: sunxi: a733: do not
- switch the mux to read IRQ lines" and "pinctrl: sunxi: use automatic
- voltage detection on A733" v4, which touch the same a733_pinctrl_data
- lines. Added and removed lines are unchanged. Carried in patches/ only
- until the author rebases; not for submission.]
+Link: https://patch.msgid.link/20261203024338.13729-2-pmazzini@gmail.com
+[a733-bringup: context-only rebase on top of "pinctrl: sunxi: use
+ automatic voltage detection on A733" v4, which touches the same
+ a733_pinctrl_data line (io_bias_cfg_variant). Added and removed lines
+ are unchanged. Trailers: Reviewed-by/Tested-by from Andre Przywara
+ (95d61030-bf40-4508-9836-946333f08211@arm.com) and the two Fixes tags
+ from the author's reply (20261203030308.17770-1-pmazzini@gmail.com);
+ two further Fixes tags suggested only by the Sashiko AI bot were left
+ out. Carried in patches/ only until the author rebases; not for
+ submission.]
 Assisted-by: Claude:claude-opus-5-5 [Claude Code]
 ---
- drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c | 2 +-
- drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c | 5 ++++-
- drivers/pinctrl/sunxi/pinctrl-sunxi-dt.c    | 8 +++-----
+ drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c | 6 +++++-
+ drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c | 6 +++++-
+ drivers/pinctrl/sunxi/pinctrl-sunxi-dt.c    | 4 ++--
  drivers/pinctrl/sunxi/pinctrl-sunxi.h       | 7 ++++---
- 4 files changed, 12 insertions(+), 10 deletions(-)
+ 4 files changed, 16 insertions(+), 7 deletions(-)
 
 diff --git a/drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c b/drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c
-index 001bd42af..f71a22992 100644
+index 001bd42af..9ebe0136d 100644
 --- a/drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c
 +++ b/drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c
-@@ -17,7 +17,7 @@ static const u8 a523_nr_bank_pins[SUNXI_PINCTRL_MAX_BANKS] =
+@@ -17,7 +17,11 @@ static const u8 a523_nr_bank_pins[SUNXI_PINCTRL_MAX_BANKS] =
  /*	  PA  PB  PC  PD  PE  PF  PG  PH  PI  PJ  PK */
  	{  0, 15, 17, 24, 16,  7, 15, 20, 17, 28, 24 };
  
 -static const unsigned int a523_irq_bank_map[] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 };
++/*
++ * The A523 does not implement PortA, but has IRQ registers for it, so
++ * the map has to skip them.
++ */
 +static const unsigned int a523_irq_bank_map[] = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
  
  static const u8 a523_irq_bank_muxes[SUNXI_PINCTRL_MAX_BANKS] =
  /*	  PA  PB  PC  PD  PE  PF  PG  PH  PI  PJ  PK */
 diff --git a/drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c b/drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c
-index c66f57385..11b30a191 100644
+index c66f57385..50faeb14f 100644
 --- a/drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c
 +++ b/drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c
-@@ -21,8 +21,11 @@ static const u8 a733_irq_bank_muxes[SUNXI_PINCTRL_MAX_BANKS] =
+@@ -21,8 +21,12 @@ static const u8 a733_irq_bank_muxes[SUNXI_PINCTRL_MAX_BANKS] =
  /*	  PA  PB  PC  PD  PE  PF  PG  PH  PI  PJ  PK */
  	{  0, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14};
  
++/* Maps from the interrupts in the DT to the GPIO banks. */
 +static const unsigned int a733_irq_bank_map[] = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
 +
  static struct sunxi_pinctrl_desc a733_pinctrl_data = {
@@ -66,37 +79,20 @@ index c66f57385..11b30a191 100644
  };
  
 diff --git a/drivers/pinctrl/sunxi/pinctrl-sunxi-dt.c b/drivers/pinctrl/sunxi/pinctrl-sunxi-dt.c
-index 8bcd56659..1577897a0 100644
+index 8bcd56659..18d9933e2 100644
 --- a/drivers/pinctrl/sunxi/pinctrl-sunxi-dt.c
 +++ b/drivers/pinctrl/sunxi/pinctrl-sunxi-dt.c
-@@ -209,7 +209,7 @@ static int prepare_function_table(struct device *dev, struct device_node *pnode,
+@@ -208,8 +208,8 @@ static int prepare_function_table(struct device *dev, struct device_node *pnode,
+ 	 * Assign the function's memory and fill in GPIOs, IRQ and a sentinel.
  	 * The extra functions will be filled in later.
  	 */
- 	irq_bank = 0;
+-	irq_bank = 0;
 -	last_bank = 0;
++	irq_bank = -1;
 +	last_bank = -1;
  	for (i = 0; i < npins; i++) {
  		struct sunxi_desc_pin *pin = &pins[i];
  		int bank = (pin->pin.number - pin_base) / PINS_PER_BANK;
-@@ -222,16 +222,14 @@ static int prepare_function_table(struct device *dev, struct device_node *pnode,
- 		func[1].muxval = 1;
- 
- 		if (irq_mux) {
--			if (bank > last_bank)
-+			if (last_bank >= 0 && bank > last_bank)
- 				irq_bank++;
- 			func[lastfunc].muxval = irq_mux;
- 			func[lastfunc].irqbank = irq_bank;
- 			func[lastfunc].irqnum = pin->pin.number % PINS_PER_BANK;
- 			func[lastfunc].name = "irq";
--		}
--
--		if (bank > last_bank)
- 			last_bank = bank;
-+		}
- 
- 		pin->functions = func;
- 
 diff --git a/drivers/pinctrl/sunxi/pinctrl-sunxi.h b/drivers/pinctrl/sunxi/pinctrl-sunxi.h
 index 7b36c5c22..50b4b70e8 100644
 --- a/drivers/pinctrl/sunxi/pinctrl-sunxi.h
@@ -118,3 +114,6 @@ index 7b36c5c22..50b4b70e8 100644
  }
  
  static inline u32 sunxi_irq_cfg_reg(const struct sunxi_pinctrl *pctl,
+-- 
+2.54.1
+

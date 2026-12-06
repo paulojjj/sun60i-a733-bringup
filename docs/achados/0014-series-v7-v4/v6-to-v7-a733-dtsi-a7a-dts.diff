@@ -1,0 +1,482 @@
+diff --git a/Documentation/devicetree/bindings/arm/sunxi.yaml b/Documentation/devicetree/bindings/arm/sunxi.yaml
+index 7a7f96f21..cd97a0886 100644
+--- a/Documentation/devicetree/bindings/arm/sunxi.yaml
++++ b/Documentation/devicetree/bindings/arm/sunxi.yaml
+@@ -857,19 +857,12 @@ properties:
+           - const: radxa,cubie-a5e
+           - const: allwinner,sun55i-a527
+ 
+-      - description: Radxa Cubie A7A
++      - description: Radxa Cubie A7A, A7S and A7Z
+         items:
+-          - const: radxa,cubie-a7a
+-          - const: allwinner,sun60i-a733
+-
+-      - description: Radxa Cubie A7S
+-        items:
+-          - const: radxa,cubie-a7s
+-          - const: allwinner,sun60i-a733
+-
+-      - description: Radxa Cubie A7Z
+-        items:
+-          - const: radxa,cubie-a7z
++          - enum:
++              - radxa,cubie-a7a
++              - radxa,cubie-a7s
++              - radxa,cubie-a7z
+           - const: allwinner,sun60i-a733
+ 
+       - description: Remix Mini PC
+diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
+index 9017cadf6..e1e1db00b 100644
+--- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
++++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
+@@ -22,6 +22,12 @@ chosen {
+ 		stdout-path = "serial0:115200n8";
+ 	};
+ 
++	osc32k: clock-osc32k {
++		compatible = "fixed-clock";
++		#clock-cells = <0>;
++		clock-frequency = <32768>;
++	};
++
+ 	leds {
+ 		compatible = "gpio-leds";
+ 
+@@ -45,19 +51,12 @@ status-led {
+ 		};
+ 	};
+ 
+-	osc32k: osc32k-clk {
+-		compatible = "fixed-clock";
+-		#clock-cells = <0>;
+-		clock-frequency = <32768>;
+-	};
+-
+ 	/* discrete SY8089A DC/DC step-down regulator */
+ 	reg_vcc2v4: regulator-2v4 {
+ 		compatible = "regulator-fixed";
+ 		regulator-name = "ldo-input";
+ 		regulator-min-microvolt = <2400000>;
+ 		regulator-max-microvolt = <2400000>;
+-		regulator-always-on;
+ 		vin-supply = <&reg_vcc5v>;
+ 	};
+ 
+@@ -67,7 +66,6 @@ reg_vcc5v: regulator-5v {
+ 		regulator-name = "vcc-5v";
+ 		regulator-min-microvolt = <5000000>;
+ 		regulator-max-microvolt = <5000000>;
+-		regulator-always-on;
+ 	};
+ };
+ 
+@@ -103,6 +101,10 @@ &cpu7 {
+ 	cpu-supply = <&reg_dcdc3>;
+ };
+ 
++&hosc {
++	clock-frequency = <26000000>;
++};
++
+ &i2c0 {
+ 	pinctrl-names = "default";
+ 	pinctrl-0 = <&i2c0_pg_pins>;
+@@ -121,27 +123,22 @@ &mmc0 {
+ 	bus-width = <4>;
+ 	cap-sd-highspeed;
+ 	cap-mmc-highspeed;
+-	cap-sdio-irq;
+ 	cd-gpios = <&pio 5 6 GPIO_ACTIVE_LOW>;   /* PF6 */
+ 	disable-wp;
+ 	vmmc-supply = <&reg_swout2>;
+ 	status = "okay";
+ };
+ 
+-&hosc {
+-	clock-frequency = <26000000>;
+-};
+-
+ &pio {
+-	vcc-pb-supply = <&reg_swout2>;	// via VCC-IO
++	vcc-pb-supply = <&reg_swout2>;	/* via VCC-IO */
+ 	vcc-pc-supply = <&reg_cldo5>;
+ 	vcc-pd-supply = <&reg_swout1>;
+ 	vcc-pe-supply = <&reg_bldo1>;
+-	vcc-pf-supply = <&reg_swout2>;	// via VCC-IO
++	vcc-pf-supply = <&reg_swout2>;	/* via VCC-IO */
+ 	vcc-pg-supply = <&reg_aldo1>;
+-	vcc-ph-supply = <&reg_swout2>;	// via VCC-IO
++	vcc-ph-supply = <&reg_swout2>;	/* via VCC-IO */
+ 	vcc-pj-supply = <&reg_swout1>;
+-	vcc-pk-supply = <&reg_aldo1>;
++	vcc-pk-supply = <&reg_bldo1>;
+ };
+ 
+ &r_i2c0 {
+@@ -149,14 +146,12 @@ &r_i2c0 {
+ 	pinctrl-0 = <&r_i2c0_pl_pins>;
+ 	status = "okay";
+ 
+-	axp318w: pmic@36 {
++	pmic@36 {
+ 		compatible = "x-powers,axp318w";
+ 		reg = <0x36>;
+-		interrupt-parent = <&nmi_intc>;
+-		interrupts = <0 IRQ_TYPE_LEVEL_LOW>;
++		interrupts-extended = <&nmi_intc 0 IRQ_TYPE_LEVEL_LOW>;
+ 		interrupt-controller;
+ 		#interrupt-cells = <1>;
+-
+ 		aldo156in-supply = <&reg_vcc5v>;
+ 		aldo234in-supply = <&reg_aldo1>;
+ 		bldoin-supply = <&reg_vcc2v4>;
+@@ -170,7 +165,65 @@ axp318w: pmic@36 {
+ 		vin678-supply = <&reg_vcc5v>;
+ 
+ 		regulators {
+-			reg_dcdc1: dcdc1 {
++			reg_aldo1: aldo1 {
++				/* PortL (this PMIC) and USB 3.3V supply #1 */
++				regulator-name = "vcc-pl-usb";
++				regulator-min-microvolt = <3300000>;
++				regulator-max-microvolt = <3300000>;
++				regulator-always-on;
++			};
++
++			aldo5 {
++				regulator-name = "vcc-ac101-codec";
++				regulator-min-microvolt = <3300000>;
++				regulator-max-microvolt = <3300000>;
++			};
++
++			reg_bldo1: bldo1 {
++				regulator-name = "vcc-pe-pk-mcsi";
++				regulator-min-microvolt = <1800000>;
++				regulator-max-microvolt = <1800000>;
++			};
++
++			bldo2 {
++				regulator-name = "vcc-lvds-lcd";
++				regulator-min-microvolt = <1800000>;
++				regulator-max-microvolt = <1800000>;
++			};
++
++			bldo4 {
++				regulator-name = "vcc18-codec";
++				regulator-min-microvolt = <1800000>;
++				regulator-max-microvolt = <1800000>;
++			};
++
++			cldo1 {
++				regulator-name = "vcc18-lpddr";
++				regulator-min-microvolt = <1800000>;
++				regulator-max-microvolt = <1800000>;
++				regulator-always-on;
++			};
++
++			cldo2 {
++				regulator-name = "vcc18-hdmi";
++				regulator-min-microvolt = <1800000>;
++				regulator-max-microvolt = <1800000>;
++			};
++
++			cldo3 {
++				regulator-name = "vcc-pll-dram-avcc";
++				regulator-min-microvolt = <1800000>;
++				regulator-max-microvolt = <1800000>;
++				regulator-always-on;
++			};
++
++			reg_cldo5: cldo5 {
++				regulator-name = "vcc-pc-combo";
++				regulator-min-microvolt = <1800000>;
++				regulator-max-microvolt = <1800000>;
++			};
++
++			dcdc1 {
+ 				/* VCC3V3 on GPIO connector and power LED */
+ 				regulator-name = "vcc-wifi-hub-pci-gpio-led";
+ 				regulator-min-microvolt = <3300000>;
+@@ -178,7 +231,7 @@ reg_dcdc1: dcdc1 {
+ 				regulator-always-on;
+ 			};
+ 
+-			reg_dcdc2: dcdc2 {
++			dcdc2 {
+ 				regulator-name = "vdd-sys-dram-ve-combo";
+ 				regulator-min-microvolt = <800000>;
+ 				regulator-max-microvolt = <800000>;
+@@ -192,7 +245,7 @@ reg_dcdc3: dcdc3 {
+ 				regulator-always-on;
+ 			};
+ 
+-			reg_dcdc4: dcdc4 {
++			dcdc4 {
+ 				regulator-name = "vdd-gpu";
+ 				regulator-min-microvolt = <800000>;
+ 				regulator-max-microvolt = <960000>;
+@@ -205,7 +258,7 @@ reg_dcdc5: dcdc5 {
+ 				regulator-always-on;
+ 			};
+ 
+-			reg_dcdc6: dcdc6 {
++			dcdc6 {
+ 				/* Voltage set by DRAM init routine */
+ 				regulator-name = "vcc-draml-vddq";
+ 				regulator-min-microvolt = <500000>;
+@@ -213,7 +266,7 @@ reg_dcdc6: dcdc6 {
+ 				regulator-always-on;
+ 			};
+ 
+-			reg_dcdc7: dcdc7 {
++			dcdc7 {
+ 				/* Voltage set by DRAM init routine */
+ 				regulator-name = "vcc-dram";
+ 				regulator-min-microvolt = <1050000>;
+@@ -221,7 +274,7 @@ reg_dcdc7: dcdc7 {
+ 				regulator-always-on;
+ 			};
+ 
+-			reg_dcdc8: dcdc8 {
++			dcdc8 {
+ 				regulator-name = "vcc-ufs-io";
+ 				regulator-min-microvolt = <1200000>;
+ 				regulator-max-microvolt = <1200000>;
+@@ -237,107 +290,48 @@ reg_dcdc9: dcdc9 {
+ 				regulator-max-microvolt = <1260000>;
+ 			};
+ 
+-			reg_swout1: swout1 {
+-				regulator-name = "vcc-pd-pj-lcd-ephy";
+-			};
+-
+-			reg_swout2: swout2 {
+-				/* SoC VCC-IO and USB 3.3V supply #2 */
+-				regulator-name = "vcc-io-sd-emmc-ph-usb";
+-				regulator-always-on;
+-			};
+-
+-			reg_aldo1: aldo1 {
+-				/* PortL (this PMIC) and USB 3.3V supply #1 */
+-				regulator-name = "vcc-pl-usb";
+-				regulator-min-microvolt = <3300000>;
+-				regulator-max-microvolt = <3300000>;
+-				regulator-always-on;
+-			};
+-
+-			reg_aldo5: aldo5 {
+-				regulator-name = "vcc-ac101-codec";
+-				regulator-min-microvolt = <3300000>;
+-				regulator-max-microvolt = <3300000>;
+-			};
+-
+-			reg_bldo1: bldo1 {
+-				regulator-name = "vcc-pe-pk-mcsi";
+-				regulator-min-microvolt = <1800000>;
+-				regulator-max-microvolt = <1800000>;
+-			};
+-
+-			reg_bldo2: bldo2 {
+-				regulator-name = "vcc-lvds-lcd";
+-				regulator-min-microvolt = <1800000>;
+-				regulator-max-microvolt = <1800000>;
+-			};
+-
+-			reg_bldo4: bldo4 {
+-				regulator-name = "vcc18-codec";
+-				regulator-min-microvolt = <1800000>;
+-				regulator-max-microvolt = <1800000>;
+-			};
+-
+-			reg_cldo1: cldo1 {
+-				regulator-name = "vcc18-lpddr";
+-				regulator-min-microvolt = <1800000>;
+-				regulator-max-microvolt = <1800000>;
+-				regulator-always-on;
+-			};
+-
+-			reg_cldo2: cldo2 {
+-				regulator-name = "vcc18-hdmi";
+-				regulator-min-microvolt = <1800000>;
+-				regulator-max-microvolt = <1800000>;
+-			};
+-
+-			reg_cldo3: cldo3 {
+-				regulator-name = "vcc-pll-dram-avcc";
+-				regulator-min-microvolt = <1800000>;
+-				regulator-max-microvolt = <1800000>;
+-				regulator-always-on;
+-			};
+-
+-			reg_cldo5: cldo5 {
+-				regulator-name = "vcc-pc-combo";
+-				regulator-min-microvolt = <1800000>;
+-				regulator-max-microvolt = <1800000>;
+-			};
+-
+-			reg_dldo1: dldo1 {
++			dldo1 {
+ 				regulator-name = "vcc-efuse";
+ 				regulator-min-microvolt = <1800000>;
+ 				regulator-max-microvolt = <1800000>;
+ 				regulator-always-on;
+ 			};
+ 
+-			reg_dldo6: dldo6 {
++			dldo6 {
+ 				regulator-name = "vcc-ufs";
+ 				regulator-min-microvolt = <2500000>;
+ 				regulator-max-microvolt = <2500000>;
+ 			};
+ 
+-			reg_eldo1: eldo1 {
++			eldo1 {
+ 				regulator-name = "vcc09-lpddr5";
+-				regulator-min-microvolt = <900000>;
+-				regulator-max-microvolt = <900000>;
++				regulator-min-microvolt = <870000>;
++				regulator-max-microvolt = <1120000>;
+ 				regulator-always-on;
+ 			};
+ 
+-			reg_eldo6: eldo6 {
++			eldo6 {
+ 				regulator-name = "vdd-cpus-usb";
+ 				regulator-min-microvolt = <800000>;
+ 				regulator-max-microvolt = <800000>;
+ 				regulator-always-on;
+ 			};
+ 
+-			reg_rtc_ldo: rtc-ldo {
++			rtc-ldo {
+ 				regulator-name = "vcc-rtc";
+ 				regulator-min-microvolt = <1800000>;
+ 				regulator-max-microvolt = <1800000>;
+ 				regulator-always-on;
+ 			};
++
++			reg_swout1: swout1 {
++				regulator-name = "vcc-pd-pj-lcd-ephy";
++			};
++
++			reg_swout2: swout2 {
++				/* SoC VCC-IO and USB 3.3V supply #2 */
++				regulator-name = "vcc-io-sd-emmc-ph-usb";
++			};
+ 		};
+ 	};
+ };
+@@ -351,8 +345,7 @@ rtc@51 {
+ 		compatible = "haoyu,hym8563";
+ 		reg = <0x51>;
+ 		#clock-cells = <0>;
+-		interrupt-parent = <&r_pio>;
+-		interrupts = <0 3 IRQ_TYPE_EDGE_FALLING>;	/* PL3 */
++		interrupts-extended = <&r_pio 0 3 IRQ_TYPE_LEVEL_LOW>; /* PL3 */
+ 	};
+ };
+ 
+diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
+index e062b0800..63f5322cc 100644
+--- a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
++++ b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
+@@ -53,57 +53,57 @@ core7 {
+ 		};
+ 
+ 		cpu0: cpu@0 {
+-			compatible = "arm,cortex-a55";
+ 			device_type = "cpu";
++			compatible = "arm,cortex-a55";
+ 			reg = <0x0>;
+ 			enable-method = "psci";
+ 		};
+ 
+ 		cpu1: cpu@100 {
+-			compatible = "arm,cortex-a55";
+ 			device_type = "cpu";
++			compatible = "arm,cortex-a55";
+ 			reg = <0x100>;
+ 			enable-method = "psci";
+ 		};
+ 
+ 		cpu2: cpu@200 {
+-			compatible = "arm,cortex-a55";
+ 			device_type = "cpu";
++			compatible = "arm,cortex-a55";
+ 			reg = <0x200>;
+ 			enable-method = "psci";
+ 		};
+ 
+ 		cpu3: cpu@300 {
+-			compatible = "arm,cortex-a55";
+ 			device_type = "cpu";
++			compatible = "arm,cortex-a55";
+ 			reg = <0x300>;
+ 			enable-method = "psci";
+ 		};
+ 
+ 		cpu4: cpu@400 {
+-			compatible = "arm,cortex-a55";
+ 			device_type = "cpu";
++			compatible = "arm,cortex-a55";
+ 			reg = <0x400>;
+ 			enable-method = "psci";
+ 		};
+ 
+ 		cpu5: cpu@500 {
+-			compatible = "arm,cortex-a55";
+ 			device_type = "cpu";
++			compatible = "arm,cortex-a55";
+ 			reg = <0x500>;
+ 			enable-method = "psci";
+ 		};
+ 
+ 		cpu6: cpu@600 {
+-			compatible = "arm,cortex-a76";
+ 			device_type = "cpu";
++			compatible = "arm,cortex-a76";
+ 			reg = <0x600>;
+ 			enable-method = "psci";
+ 		};
+ 
+ 		cpu7: cpu@700 {
+-			compatible = "arm,cortex-a76";
+ 			device_type = "cpu";
++			compatible = "arm,cortex-a76";
+ 			reg = <0x700>;
+ 			enable-method = "psci";
+ 		};
+@@ -175,26 +175,26 @@ i2c0_pg_pins: i2c0-pg-pins {
+ 			mmc0_pins: mmc0-pins {
+ 				pins = "PF0", "PF1", "PF2", "PF3", "PF4", "PF5";
+ 				function = "mmc0";
+-				allwinner,pinmux = <2>;
+ 				drive-strength = <30>;
+ 				bias-pull-up;
++				allwinner,pinmux = <2>;
+ 			};
+ 
+ 			mmc1_pins: mmc1-pins {
+ 				pins = "PG0", "PG1", "PG2", "PG3", "PG4", "PG5";
+ 				function = "mmc1";
+-				allwinner,pinmux = <2>;
+ 				drive-strength = <30>;
+ 				bias-pull-up;
++				allwinner,pinmux = <2>;
+ 			};
+ 
+ 			mmc2_pins: mmc2-pins {
+-				pins = "PC5", "PC6", "PC8", "PC9", "PC10", "PC11",
+-				       "PC13", "PC14", "PC15", "PC16";
++				pins = "PC0", "PC1", "PC5", "PC6", "PC8", "PC9",
++				       "PC10", "PC11", "PC13", "PC14", "PC15", "PC16";
+ 				function = "mmc2";
+-				allwinner,pinmux = <3>;
+ 				drive-strength = <30>;
+ 				bias-pull-up;
++				allwinner,pinmux = <3>;
+ 			};
+ 
+ 			uart0_pb_pins: uart0-pb-pins {

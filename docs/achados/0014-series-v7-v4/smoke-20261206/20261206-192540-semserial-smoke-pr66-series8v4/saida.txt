@@ -1,0 +1,20 @@
+7.4.0-rc1-a733bringup+
+	Speed: 1000Mb/s
+	Duplex: Full
+	Link detected: yes
+[  5]   0.00-20.02  sec  2.19 GBytes   939 Mbits/sec                  receiver
+
+[  5]   0.00-20.00  sec  2.19 GBytes   939 Mbits/sec                  receiver
+
+== dmesg pinctrl/gpio/irq errors
+== count
+0
+== pio irqs
+ 22: 0 0 0 0 0 0 0 0 sunxi_pio_edge 3 Edge hym8563
+ 255: 0 0 0 0 0 0 0 0 sunxi_pio_edge 134 Edge 4020000.mmc cd
+== mmc cd
+ gpio-166 (                    |cd                  ) in  lo IRQ ACTIVE LOW
+[    1.466074] mmc0: new high speed SDXC card at address 544c
+[    1.466642] mmcblk0: mmc0:544c MSSD0 58.3 GiB
+== oops
+1

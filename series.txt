@@ -41,17 +41,20 @@ cover.1792439398.git.vinicius.eduardo.pedrosa@gmail.com
 #    rebaseado em patches/0003. O autor vai reenviar; trocar pela versão nova quando sair.
 20260923-allwinner-a733-gmac-support-v3-0-15735155a789@baylibre.com -P 2-5
 
-# 8. "pinctrl: sunxi: number the IRQ banks from the first one that has IRQs" v3 RESEND
-#    (Pablo Mazzini, 24/11/2026), patches 2-3 (binding e DT do A523). Pré-requisito de schema da
-#    v6 do Enzo (o pio do A733 tem 10 interrupções, sem o banco PA). O 1/3 (driver) conflita com
-#    os itens 1 e 2 e vem rebaseado em patches/0001; sem ele, as IRQs de GPIO caem no banco errado
-#    e o PK escreve fora de irq_array.
-20261124215048.42074-1-pmazzini@gmail.com -P 2-3 -v 3
+# 8. "pinctrl: sunxi: number the IRQ banks from the first one that has IRQs" v4
+#    (Pablo Mazzini, 03/12/2026), patches 2-3 (binding and A523 DT, same content as v3). Schema
+#    prerequisite of Enzo's DT series (the A733 pio has 10 interrupts, no PA bank). The 1/3
+#    (driver) conflicts with item 2 on one context line and comes rebased in patches/0001;
+#    without it, GPIO IRQs land in the wrong bank and PK is written past irq_array.
+#    v3 -> v4 comparison: docs/achados/0014-series-v7-v4.md
+20261203024338.13729-1-pmazzini@gmail.com -P 2-3 -v 4
 
 # 9. "arm64: dts: allwinner: add A733 and Radxa Cubie A7 support" v6 (Enzo Adriano, 26/11/2026).
 #    sun60i-a733.dtsi + DTS da Cubie A7A (Andre Przywara, 20261126172253.1097838-1-andre.przywara@arm.com,
 #    incorporado aqui como 5/5), A7S e A7Z. Base declarada: sunxi/for-next abcb290978fb.
 20261126-a733-cubie-a7s-dt-v6-0@gmail.com -v 6
+#    Kept at v6 (human decision, option C, #51): v7 (20261203-a733-cubie-a7s-dt-v7-0@gmail.com) changes PMIC regulator constraints
+#    and supplies in the A7A DTS; wait until it is applied. See docs/achados/0014-series-v7-v4.md
 
 # Próximas (fora desta base; ver decisão 0003):
 # - PCIe/USB do Alastair D'Silva: 20261125062948.1234677-1-alastair@d-silva.org,
