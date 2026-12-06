@@ -21,5 +21,5 @@ agents. Sending stays a human gate (rule 2): the gate is now met by the express 
 
 ## Consequences
 
-- `CLAUDE.md` rules 2 and 4 and `.claude/agents/upstream.md` are updated.
+- `CLAUDE.md` rules 2 and 4, `.claude/agents/upstream.md` and `docs/SPEC.md` (sections 3, 6 and 7) are updated.
 - The human's `Signed-off-by` still requires the human's review of the patch (decision 0009).
