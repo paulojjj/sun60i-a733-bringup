@@ -1,0 +1,4 @@
+[13:45:16] running on trixie-lockup (7.4.0-rc1-a733lockup+): ethtool -k eth0 | grep -E "^(tcp-segmentation|generic-segmentation|generic-receive|scatter-gather|tx-checksumming|rx-checksumming):"; cat /proc/interrupts | grep -i -E "eth|4500000|macirq|queue"; ethtool -K eth0 sg off tso off gso off gro off; ethtool -k eth0 | grep -E "^(tcp-segmentation|generic-segmentation|scatter-gather|generic-receive)"; iperf3 -c 10.1.50.102 --bidir -t 180 -i 60 | tail -6
+[13:46:07] RESULT FREEZE after 51 s (ssh rc=255)
+default seguro
+[13:47:37] back on the safe kernel

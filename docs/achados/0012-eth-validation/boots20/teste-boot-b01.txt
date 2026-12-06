@@ -1,0 +1,25 @@
+RESULT kernel PASS 7.4.0-rc1-a733bringup+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 14
+DMESG_ERR [    6.617385] usb 1-1.2: device descriptor read/64, error -32
+DMESG_ERR [    6.909402] usb 1-1.2: device descriptor read/64, error -32
+DMESG_ERR [    7.393380] usb 1-1.2: device descriptor read/64, error -32
+DMESG_ERR [    7.685995] usb 1-1.2: device descriptor read/64, error -32
+DMESG_ERR [    8.897328] usb 1-1.2: device not accepting address 7, error -71
+DMESG_ERR [    9.493328] usb 1-1.2: device not accepting address 8, error -71
+DMESG_ERR [    9.493483] usb 1-1-port2: unable to enumerate USB device
+DMESG_ERR [   10.489772] aic_load_fw 1-1.4:1.0: probe with driver aic_load_fw failed with error -1
+DMESG_ERR [   10.490114] aic_load_fw 1-1.4:1.1: probe with driver aic_load_fw failed with error -1
+DMESG_ERR [   10.490372] aic_load_fw 1-1.4:1.2: probe with driver aic_load_fw failed with error -1
+DMESG_ERR [   11.997789] ieee80211 phy0: 
+DMESG_ERR                *******************************************************
+DMESG_ERR                ** CAUTION: USING PERMISSIVE CUSTOM REGULATORY RULES **
+DMESG_ERR                *******************************************************
+METRIC temp_thermal_zone0 55 C
+METRIC temp_thermal_zone1 56 C
+METRIC temp_thermal_zone2 54 C
+METRIC temp_thermal_zone3 56 C
+METRIC temp_thermal_zone4 55 C

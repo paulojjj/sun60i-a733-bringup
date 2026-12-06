@@ -1,0 +1,4 @@
+[15:19:23] running on trixie-lockup (7.4.0-rc1-a733lockup+): IPERF_SERVER=10.1.50.102 SOAK_SECONDS=86400 CHUNK=600 sh /root/a733-testes/eth-soak.sh
+[15:44:45] RESULT OK after 1522 s (ssh rc=255)
+default seguro
+[15:45:26] back on the safe kernel

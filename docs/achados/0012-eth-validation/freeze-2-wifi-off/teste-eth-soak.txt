@@ -1,0 +1,6 @@
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+== soak eth0 -> 10.1.50.102: 86400s in 600s chunks, 7.4.0-rc1-a733bringup+, DT /sys/firmware/devicetree/base/soc@0/ethernet@4500000: tx-internal-delay-ps 2160, rx-internal-delay-ps 1800
+WIFI modules=0 ifaces= cmdline_blacklist=module_blacklist=aic8800_fdrv,aic_load_fw
+Timeout, server 10.1.50.114 not responding.

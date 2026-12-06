@@ -18,6 +18,17 @@ ERRS=$(dmesg --level=err,crit,alert,emerg 2>/dev/null | wc -l)
 echo "METRIC dmesg_errors $ERRS"
 dmesg --level=err,crit,alert,emerg 2>/dev/null | head -n 30 | sed 's/^/DMESG_ERR /'
 
+# Known error lines unrelated to the board bring-up under test (issue #20; ruling by the manager).
+# Each entry cites its source. NEVER add GMAC/stmmac/dwmac/eth/PHY-of-the-GMAC lines here.
+#  - usb 1-1.2 / 1-1-port2: USB 3 SSD with a bad contact on J4 hub port 2 (findings 0009, 0012)
+#  - aic_load_fw, aicwf usb_err, ieee80211 regulatory banner: AIC8800 Wi-Fi driver (findings 0008, 0012)
+#  - SERDES-COMBOPHY -517: LAB Armbian combo PHY probe deferral (findings 0011, 0012)
+KNOWN='usb 1-1\.2|usb 1-1-port2|aic_load_fw|aicwf_usb|ieee80211 phy[0-9]+: *$|^ *\*+ *$|PERMISSIVE CUSTOM REGULATORY|SERDES-COMBOPHY\] parse_dt failed ret=-517'
+UNK=$(dmesg --level=err,crit,alert,emerg 2>/dev/null | grep -vE "$KNOWN" | grep -cE '.')
+echo "METRIC dmesg_errors_unknown $UNK"
+dmesg --level=err,crit,alert,emerg 2>/dev/null | grep -vE "$KNOWN" | head -n 20 | sed 's/^/DMESG_UNKNOWN /'
+[ "$UNK" -eq 0 ] && r dmesg_unknown PASS || r dmesg_unknown FAIL "$UNK"
+
 for z in /sys/class/thermal/thermal_zone*/temp; do
     [ -r "$z" ] && echo "METRIC temp_$(basename "$(dirname "$z")") $(( $(cat "$z") / 1000 )) C"
 done

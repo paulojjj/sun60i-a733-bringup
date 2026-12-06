@@ -1,0 +1,6 @@
+{
+  "kernelrelease": "7.4.0-rc1-a733lockup+",
+  "kernel_head": "ef8c1b078 (694cb6900 + LAB stmmac_mac_interrupt services DMA status; RBU/RPS stay enabled)",
+  "purpose": "issue #20: root-cause fix alternative to patches/0007",
+  "built_at": "2026-12-06T18:38:35Z"
+}

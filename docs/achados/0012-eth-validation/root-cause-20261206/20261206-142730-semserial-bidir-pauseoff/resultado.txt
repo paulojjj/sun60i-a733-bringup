@@ -1,0 +1,4 @@
+[14:28:35] running on trixie-lockup (7.4.0-rc1-a733lockup+): ethtool -A eth0 autoneg off rx off tx off; sleep 3; ethtool -a eth0; dmesg | grep -i "flow control" | tail -2; iperf3 -c 10.1.50.102 --bidir -t 180 | tail -6
+[14:28:46] RESULT OK after 11 s (ssh rc=0)
+default seguro
+[14:29:27] back on the safe kernel

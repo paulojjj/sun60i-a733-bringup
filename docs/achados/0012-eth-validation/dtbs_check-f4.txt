@@ -1,0 +1,17 @@
+arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dtb: usb@6a00000 (allwinner,sun60i-a733-dwc3): clock-names:4: 'utmi' was expected
+	from schema $id: http://devicetree.org/schemas/usb/allwinner,sun60i-a733-dwc3.yaml
+arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dtb: usb@6a00000 (allwinner,sun60i-a733-dwc3): clock-names:5: 'pipe' was expected
+	from schema $id: http://devicetree.org/schemas/usb/allwinner,sun60i-a733-dwc3.yaml
+arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dtb: usb@6a00000 (allwinner,sun60i-a733-dwc3): clock-names:6: 'sys' was expected
+	from schema $id: http://devicetree.org/schemas/usb/allwinner,sun60i-a733-dwc3.yaml
+arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dtb: usb@6a00000 (allwinner,sun60i-a733-dwc3): clock-names: ['bus_early', 'ref', 'suspend', 'ahb', 'msi-lite1', 'msi-lite2', 'ahb-serdes', 'mbus-serdes'] is too long
+	from schema $id: http://devicetree.org/schemas/usb/allwinner,sun60i-a733-dwc3.yaml
+arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dtb: usb@6a00000 (allwinner,sun60i-a733-dwc3): clocks: [[14, 221], [14, 219], [14, 220], [14, 69], [14, 55], [14, 56], [14, 68], [14, 81]] is too long
+	from schema $id: http://devicetree.org/schemas/usb/allwinner,sun60i-a733-dwc3.yaml
+arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dtb: /soc@0/phy@6c80000: failed to match any schema with compatible: ['allwinner,sun60i-a733-combophy0']
+arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dtb: /soc@0/syscon@6c00000: failed to match any schema with compatible: ['allwinner,sun60i-a733-serdes-syscon', 'syscon']
+arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dtb: /soc@0/serdes@6c00000: failed to match any schema with compatible: ['allwinner,cadence-combophy']
+arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dtb: combo-phy0@6c01000: lane_remap: b'\x00\x00\x00\x00\x00\x00\x00\x01\x00\x00\x00\x02\x00\x00\x00\x03' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dtb: combo-phy0@6c01000: lane_invert: b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+	from schema $id: http://devicetree.org/schemas/dt-core.yaml

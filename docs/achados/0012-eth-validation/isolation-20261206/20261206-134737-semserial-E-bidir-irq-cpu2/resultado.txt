@@ -1,0 +1,4 @@
+[13:48:31] running on trixie-lockup (7.4.0-rc1-a733lockup+): for i in $(grep -i -E "eth0|4500000" /proc/interrupts | cut -d: -f1); do echo 4 > /proc/irq/$i/smp_affinity; echo irq $i -> $(cat /proc/irq/$i/smp_affinity); done; iperf3 -c 10.1.50.102 --bidir -t 180 -i 60 | tail -6; grep -i -E "eth0|4500000" /proc/interrupts
+[13:49:22] RESULT FREEZE after 51 s (ssh rc=255)
+default seguro
+[13:50:41] back on the safe kernel

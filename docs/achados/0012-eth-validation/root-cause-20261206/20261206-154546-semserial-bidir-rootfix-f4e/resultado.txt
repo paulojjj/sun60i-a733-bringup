@@ -1,0 +1,4 @@
+[15:46:43] running on trixie-lockup (7.4.0-rc1-a733lockup+): L=/root/a733-testes/rootfix-$(date +%s).log; sh /root/a733-testes/gmac-poke.sh 0x04501134; (while :; do echo "$(cut -d" " -f1 /proc/uptime) mac=$(grep "eth0:mac" /proc/interrupts | tr -s " " | cut -d" " -f3) rx=$(grep "eth0:rx-0" /proc/interrupts | tr -s " " | cut -d" " -f3) tx=$(grep "eth0:tx-0" /proc/interrupts | tr -s " " | cut -d" " -f3) $(ethtool -S eth0 | grep -E "rx_buf_unav_irq|rx_process_stopped_irq|fatal_bus" | tr -s " \n" " ")" | tee -a $L; sync $L; sleep 30; done) & iperf3 -c 10.1.50.102 --bidir -t 600 | tail -5; kill %1
+[15:56:54] RESULT OK after 611 s (ssh rc=0)
+default seguro
+[15:57:35] back on the safe kernel

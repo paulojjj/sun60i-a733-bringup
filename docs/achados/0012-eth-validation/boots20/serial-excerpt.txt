@@ -1,0 +1,93 @@
+[228]HELLO! BOOT0 is starting!
+Enter choice: 2
+Linux version 7.4.0-rc1-a733bringup+ (paulo@ia) (aarch64-none-elf-gcc (Alpine Linux) 16.1.0, GNU ld (GNU Binutils) 2.45.1) #2 SMP PREEMPT Mon Nov 30 22:44:29 -03 2026
+radxa-cubie-a7a login: root (autfbcon: Taking over console
+Last login: Tue Dec  1 14:07:02 UTC 2026 on ttyAS0
+[211]HELLO! BOOT0 is starting!
+Enter choice: 2
+Linux version 7.4.0-rc1-a733bringup+ (paulo@ia) (aarch64-none-elf-gcc (Alpine Linux) 16.1.0, GNU ld (GNU Binutils) 2.45.1) #2 SMP PREEMPT Mon Nov 30 22:44:29 -03 2026
+radxa-cubie-a7a login: root (automatic login)
+[152]HELLO! BOOT0 is starting!
+Enter choice: 2
+Linux version 7.4.0-rc1-a733bringup+ (paulo@ia) (aarch64-none-elf-gcc (Alpine Linux) 16.1.0, GNU ld (GNU Binutils) 2.45.1) #2 SMP PREEMPT Mon Nov 30 22:44:29 -03 2026
+radxa-cubie-a7a login: root (automatic login)
+Last login: Tue Dec  1 14:07:02 UTC 2026 on ttyAS0
+[203]HELLO! BOOT0 is starting!
+Enter choice: 2
+Linux version 7.4.0-rc1-a733bringup+ (paulo@ia) (aarch64-none-elf-gcc (Alpine Linux) 16.1.0, GNU ld (GNU Binutils) 2.45.1) #2 SMP PREEMPT Mon Nov 30 22:44:29 -03 2026
+radxa-cubie-a7a login: root (automatic login)
+[182]HELLO! BOOT0 is starting!
+Enter choice: 2
+Linux version 7.4.0-rc1-a733bringup+ (paulo@ia) (aarch64-none-elf-gcc (Alpine Linux) 16.1.0, GNU ld (GNU Binutils) 2.45.1) #2 SMP PREEMPT Mon Nov 30 22:44:29 -03 2026
+radxa-cubie-a7a login: root (automatic login)
+Last login: Tue Dec  1 14:07:02 UTC 2026 on ttyAS0
+[179]HELLO! BOOT0 is starting!
+Enter choice: 2
+Linux version 7.4.0-rc1-a733bringup+ (paulo@ia) (aarch64-none-elf-gcc (Alpine Linux) 16.1.0, GNU ld (GNU Binutils) 2.45.1) #2 SMP PREEMPT Mon Nov 30 22:44:29 -03 2026
+radxa-cubie-a7a login: root (automatic login)
+Last login: Tue Dec  1 14:07:02 UTC 2026 on ttyAS0
+[187]HELLO! BOOT0 is starting!
+Enter choice: 2
+Linux version 7.4.0-rc1-a733bringup+ (paulo@ia) (aarch64-none-elf-gcc (Alpine Linux) 16.1.0, GNU ld (GNU Binutils) 2.45.1) #2 SMP PREEMPT Mon Nov 30 22:44:29 -03 2026
+radxa-cubie-a7a login: root (automatic login)
+[183]HELLO! BOOT0 is starting!
+Enter choice: 2
+Linux version 7.4.0-rc1-a733bringup+ (paulo@ia) (aarch64-none-elf-gcc (Alpine Linux) 16.1.0, GNU ld (GNU Binutils) 2.45.1) #2 SMP PREEMPT Mon Nov 30 22:44:29 -03 2026
+radxa-cubie-a7a login: root (automatic login)
+Last login: Tue Dec  1 14:07:02 UTC 2026 on ttyAS0
+[182]HELLO! BOOT0 is starting!
+Enter choice: 2
+Linux version 7.4.0-rc1-a733bringup+ (paulo@ia) (aarch64-none-elf-gcc (Alpine Linux) 16.1.0, GNU ld (GNU Binutils) 2.45.1) #2 SMP PREEMPT Mon Nov 30 22:44:29 -03 2026
+radxa-cubie-a7a login: root (automatic login)
+[190]HELLO! BOOT0 is starting!
+Enter choice: 2
+Linux version 7.4.0-rc1-a733bringup+ (paulo@ia) (aarch64-none-elf-gcc (Alpine Linux) 16.1.0, GNU ld (GNU Binutils) 2.45.1) #2 SMP PREEMPT Mon Nov 30 22:44:29 -03 2026
+radxa-cubie-a7a login: root (automatic login)
+[145]HELLO! BOOT0 is starting!
+Enter choice: 2
+Linux version 7.4.0-rc1-a733bringup+ (paulo@ia) (aarch64-none-elf-gcc (Alpine Linux) 16.1.0, GNU ld (GNU Binutils) 2.45.1) #2 SMP PREEMPT Mon Nov 30 22:44:29 -03 2026
+radxa-cubie-a7a login: root (automatic login)
+[187]HELLO! BOOT0 is starting!
+Enter choice: 2
+Linux version 7.4.0-rc1-a733bringup+ (paulo@ia) (aarch64-none-elf-gcc (Alpine Linux) 16.1.0, GNU ld (GNU Binutils) 2.45.1) #2 SMP PREEMPT Mon Nov 30 22:44:29 -03 2026
+radxa-cubie-a7a login: root (automatic login)
+[189]HELLO! BOOT0 is starting!
+Enter choice: 2
+Linux version 7.4.0-rc1-a733bringup+ (paulo@ia) (aarch64-none-elf-gcc (Alpine Linux) 16.1.0, GNU ld (GNU Binutils) 2.45.1) #2 SMP PREEMPT Mon Nov 30 22:44:29 -03 2026
+radxa-cubie-a7a login: root (automatic login)
+Last login: Tue Dec  1 14:07:02 UTC 2026 on ttyAS0
+[190]HELLO! BOOT0 is starting!
+Enter choice: 2
+Linux version 7.4.0-rc1-a733bringup+ (paulo@ia) (aarch64-none-elf-gcc (Alpine Linux) 16.1.0, GNU ld (GNU Binutils) 2.45.1) #2 SMP PREEMPT Mon Nov 30 22:44:29 -03 2026
+radxa-cubie-a7a login: root (automatic login)
+Last login: Tue Dec  1 14:07:02 UTC 2026 on ttyAS0
+[183]HELLO! BOOT0 is starting!
+Enter choice: 2
+Linux version 7.4.0-rc1-a733bringup+ (paulo@ia) (aarch64-none-elf-gcc (Alpine Linux) 16.1.0, GNU ld (GNU Binutils) 2.45.1) #2 SMP PREEMPT Mon Nov 30 22:44:29 -03 2026
+radxa-cubie-a7a login: root (automatic login)
+[179]HELLO! BOOT0 is starting!
+Enter choice: 2
+Linux version 7.4.0-rc1-a733bringup+ (paulo@ia) (aarch64-none-elf-gcc (Alpine Linux) 16.1.0, GNU ld (GNU Binutils) 2.45.1) #2 SMP PREEMPT Mon Nov 30 22:44:29 -03 2026
+radxa-cubie-a7a login: root (automatic login)
+[199]HELLO! BOOT0 is starting!
+Enter choice: 2
+Linux version 7.4.0-rc1-a733bringup+ (paulo@ia) (aarch64-none-elf-gcc (Alpine Linux) 16.1.0, GNU ld (GNU Binutils) 2.45.1) #2 SMP PREEMPT Mon Nov 30 22:44:29 -03 2026
+radxa-cubie-a7a login: root (automatic login)
+[189]HELLO! BOOT0 is starting!
+Enter choice: 2
+Linux version 7.4.0-rc1-a733bringup+ (paulo@ia) (aarch64-none-elf-gcc (Alpine Linux) 16.1.0, GNU ld (GNU Binutils) 2.45.1) #2 SMP PREEMPT Mon Nov 30 22:44:29 -03 2026
+radxa-cubie-a7a login: root (automatic login)
+[155]HELLO! BOOT0 is starting!
+Enter choice: 2
+Linux version 7.4.0-rc1-a733bringup+ (paulo@ia) (aarch64-none-elf-gcc (Alpine Linux) 16.1.0, GNU ld (GNU Binutils) 2.45.1) #2 SMP PREEMPT Mon Nov 30 22:44:29 -03 2026
+radxa-cubie-a7a login: root (automatic login)
+Last login: Tue Dec  1 14:07:02 UTC 2026 on ttyAS0
+[191]HELLO! BOOT0 is starting!
+Enter choice: 2
+Linux version 7.4.0-rc1-a733bringup+ (paulo@ia) (aarch64-none-elf-gcc (Alpine Linux) 16.1.0, GNU ld (GNU Binutils) 2.45.1) #2 SMP PREEMPT Mon Nov 30 22:44:29 -03 2026
+radxa-cubie-a7a login: root (automatic login)
+[32m[    0.000000] [0mLinux version 7.4.0-rc1-a733bringup+ (paulo@ia) (aarch64-none-elf-gcc (Alpine Linux) 16.1.0, GNU ld (GNU Binutils) 2.45.1) #2 SMP PREEMPT Mon Nov 30 22:44:29 -03 2026
+[208]HELLO! BOOT0 is starting!
+Enter choice: 1
+radxa-cubie-a7a login: root (automatic login)
+Last login: Tue Dec  1 14:07:03 UTC 2026 on ttyS0

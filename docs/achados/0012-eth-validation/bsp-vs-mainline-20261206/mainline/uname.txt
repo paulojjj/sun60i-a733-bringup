@@ -1,0 +1,2 @@
+Linux a7a-trixie 7.4.0-rc1-a733lockup+ #1 SMP PREEMPT Wed Dec  2 21:07:57 -03 2026 aarch64 GNU/Linux
+root=PARTUUID=18ecec53-0398-e049-a411-f8aa93d460f2 rootwait rw console=ttyS0,115200 earlycon net.ifnames=0 panic=0 softlockup_panic=1 hung_task_panic=1 nmi_watchdog=1 irqchip.gicv3_pseudo_nmi=1 softlockup_all_cpu_backtrace=1 hardlockup_all_cpu_backtrace=1 loglevel=8 ignore_loglevel module_blacklist=aic8800_fdrv,aic_load_fw

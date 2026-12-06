@@ -1,0 +1,13 @@
+== soak eth0 -> 10.1.50.102: 86400s in 600s chunks, 7.4.0-rc1-a733lockup+, DT /sys/firmware/devicetree/base/soc@0/ethernet@4500000: tx-internal-delay-ps 2160, rx-internal-delay-ps 1800
+WIFI modules=0 ifaces= cmdline_blacklist=module_blacklist=aic8800_fdrv,aic_load_fw
+CHUNK 1 up=629.99 tx=911 rx=696 Mbit/s carrier_changes=1 rx_err=0 tx_err=0 temp_C= 60 60 59 59 59
+CHUNK 2 up=1230.07 tx=859 rx=632 Mbit/s carrier_changes=1 rx_err=0 tx_err=0 temp_C= 62 62 60 63 61
+CHUNK 3 up=1830.15 tx=850 rx=631 Mbit/s carrier_changes=1 rx_err=0 tx_err=0 temp_C= 62 61 60 62 60
+CHUNK 4 up=2430.24 tx=838 rx=649 Mbit/s carrier_changes=1 rx_err=0 tx_err=0 temp_C= 61 61 60 61 61
+CHUNK 5 up=3030.32 tx=884 rx=713 Mbit/s carrier_changes=1 rx_err=0 tx_err=0 temp_C= 59 59 59 60 59
+CHUNK 6 up=3630.39 tx=893 rx=707 Mbit/s carrier_changes=1 rx_err=0 tx_err=0 temp_C= 58 57 57 57 56
+CHUNK 7 up=4230.47 tx=855 rx=655 Mbit/s carrier_changes=1 rx_err=0 tx_err=0 temp_C= 60 60 59 61 60
+CHUNK 8 up=4830.55 tx=886 rx=709 Mbit/s carrier_changes=1 rx_err=0 tx_err=0 temp_C= 62 61 60 62 60
+CHUNK 9 up=5430.63 tx=861 rx=611 Mbit/s carrier_changes=1 rx_err=0 tx_err=0 temp_C= 60 60 59 61 59
+CHUNK 10 up=6030.71 tx=881 rx=602 Mbit/s carrier_changes=1 rx_err=0 tx_err=0 temp_C= 62 62 61 63 61
+Timeout, server 10.1.50.116 not responding.

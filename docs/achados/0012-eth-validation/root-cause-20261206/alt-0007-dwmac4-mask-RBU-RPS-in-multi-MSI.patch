@@ -1,0 +1,81 @@
+From ff4890815467a61f84e7375960a59315eb5bd76a Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Paulo=20Jos=C3=A9=20Rolim=20Braga=20Filho?=
+ <paulojjj@gmail.com>
+Date: Sun, 6 Dec 2026 15:17:25 -0300
+Subject: [PATCH] net: stmmac: dwmac4: don't enable RBU/RPS interrupts in
+ multi-MSI mode
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Since commit 1b9707e6f1a9 ("net: stmmac: enable RPS and RBU interrupts")
+the DMA channel default interrupt mask includes the receive buffer
+unavailable (RBU) and receive process stopped (RPS) interrupts.
+
+In multi-MSI mode (DMA_BUS_MODE INTM mode 1) these abnormal events are not
+signalled on the per-channel RX interrupt but on the common MAC
+interrupt. stmmac_mac_interrupt() only handles the common MAC events: it
+neither reads nor clears the DMA channel status, and it always returns
+IRQ_HANDLED. When the RX ring runs out of buffers, the level-triggered
+MAC interrupt therefore stays asserted and the CPU taking it is stuck in
+an endless interrupt storm.
+
+On the Allwinner A733 (GMAC210, Radxa Cubie A7A) a bidirectional iperf3
+test hangs the board within about a minute. Right before the hang the
+eth0:mac interrupt count jumps from 0 to over 118000 in about 1.4 s while
+the channel 0 status reads 0x44c5 (AIS and RBU set). Clearing RBU/RPS in
+the channel interrupt enable register, as before that commit, avoids the
+hang: 600 s of bidirectional traffic at 912/680 Mbit/s and no MAC
+interrupts at all.
+
+Don't enable RBU and RPS when multi-MSI is in use. The counters they feed
+stay at zero in that mode, as they did before the commit above.
+
+Fixes: 1b9707e6f1a9 ("net: stmmac: enable RPS and RBU interrupts")
+Signed-off-by: Paulo José Rolim Braga Filho <paulojjj@gmail.com>
+Assisted-by: Claude:claude-opus-5-5 [Claude Code]
+---
+ .../net/ethernet/stmicro/stmmac/dwmac4_dma.c  | 20 +++++++++++++++----
+ 1 file changed, 16 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac4_dma.c b/drivers/net/ethernet/stmicro/stmmac/dwmac4_dma.c
+index 14ac3f0e5..5b81dc239 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac4_dma.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac4_dma.c
+@@ -102,8 +102,14 @@ static void dwmac4_dma_init_channel(struct stmmac_priv *priv,
+ 	writel(value, ioaddr + DMA_CHAN_CONTROL(dwmac4_addrs, chan));
+ 
+ 	/* Mask interrupts by writing to CSR7 */
+-	writel(DMA_CHAN_INTR_DEFAULT_MASK,
+-	       ioaddr + DMA_CHAN_INTR_ENA(dwmac4_addrs, chan));
++	value = DMA_CHAN_INTR_DEFAULT_MASK;
++	/* With per-channel interrupts (INTM mode 1) the RBU/RPS abnormal events
++	 * are signalled on the common MAC interrupt line, whose handler does not
++	 * clear the channel status: the line then stays asserted forever.
++	 */
++	if (dma_cfg->multi_msi_en)
++		value &= ~(DMA_CHAN_INTR_ENA_RBU | DMA_CHAN_INTR_ENA_RPS);
++	writel(value, ioaddr + DMA_CHAN_INTR_ENA(dwmac4_addrs, chan));
+ }
+ 
+ static void dwmac4_dma_deinit_channel(struct stmmac_priv *priv,
+@@ -132,8 +138,14 @@ static void dwmac410_dma_init_channel(struct stmmac_priv *priv,
+ 	writel(value, ioaddr + DMA_CHAN_CONTROL(dwmac4_addrs, chan));
+ 
+ 	/* Mask interrupts by writing to CSR7 */
+-	writel(DMA_CHAN_INTR_DEFAULT_MASK_4_10,
+-	       ioaddr + DMA_CHAN_INTR_ENA(dwmac4_addrs, chan));
++	value = DMA_CHAN_INTR_DEFAULT_MASK_4_10;
++	/* With per-channel interrupts (INTM mode 1) the RBU/RPS abnormal events
++	 * are signalled on the common MAC interrupt line, whose handler does not
++	 * clear the channel status: the line then stays asserted forever.
++	 */
++	if (dma_cfg->multi_msi_en)
++		value &= ~(DMA_CHAN_INTR_ENA_RBU | DMA_CHAN_INTR_ENA_RPS);
++	writel(value, ioaddr + DMA_CHAN_INTR_ENA(dwmac4_addrs, chan));
+ }
+ 
+ static void dwmac410_dma_deinit_channel(struct stmmac_priv *priv,
+-- 
+2.54.1
+

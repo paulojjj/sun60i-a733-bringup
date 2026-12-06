@@ -1,0 +1,33 @@
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+== soak eth0 -> 10.1.50.102: 86400s in 600s chunks, 7.4.0-rc1-a733bringup+, DT /sys/firmware/devicetree/base/soc@0/ethernet@4500000: tx-internal-delay-ps 2160, rx-internal-delay-ps 1800
+CHUNK 1 up=615.69 tx=906 rx=917 Mbit/s carrier_changes=1 rx_err=0 tx_err=0 temp_C= 64 63 63 66 63
+CHUNK 2 up=1215.83 tx=921 rx=934 Mbit/s carrier_changes=1 rx_err=0 tx_err=0 temp_C= 64 63 63 63 63
+CHUNK 3 up=1815.98 tx=920 rx=933 Mbit/s carrier_changes=1 rx_err=0 tx_err=0 temp_C= 65 64 63 64 63
+CHUNK 4 up=2416.12 tx=921 rx=934 Mbit/s carrier_changes=1 rx_err=0 tx_err=0 temp_C= 65 65 63 63 63
+CHUNK 5 up=3016.26 tx=919 rx=935 Mbit/s carrier_changes=1 rx_err=0 tx_err=0 temp_C= 64 64 63 66 64
+CHUNK 6 up=3616.41 tx=921 rx=935 Mbit/s carrier_changes=1 rx_err=0 tx_err=0 temp_C= 65 64 63 65 64
+CHUNK 7 up=4216.56 tx=921 rx=934 Mbit/s carrier_changes=1 rx_err=0 tx_err=0 temp_C= 67 66 65 67 66
+CHUNK 8 up=4816.71 tx=921 rx=935 Mbit/s carrier_changes=1 rx_err=0 tx_err=0 temp_C= 66 65 64 66 64
+CHUNK 9 up=5416.86 tx=921 rx=935 Mbit/s carrier_changes=1 rx_err=0 tx_err=0 temp_C= 65 64 63 64 63
+CHUNK 10 up=6017.02 tx=919 rx=934 Mbit/s carrier_changes=1 rx_err=0 tx_err=0 temp_C= 65 63 65 64 64
+CHUNK 11 up=6617.16 tx=921 rx=934 Mbit/s carrier_changes=1 rx_err=0 tx_err=0 temp_C= 64 64 62 64 63
+CHUNK 12 up=7217.31 tx=920 rx=935 Mbit/s carrier_changes=1 rx_err=0 tx_err=0 temp_C= 63 63 63 63 64
+CHUNK 13 up=7817.46 tx=893 rx=913 Mbit/s carrier_changes=1 rx_err=0 tx_err=0 temp_C= 65 65 64 66 64
+CHUNK 14 up=8417.62 tx=921 rx=934 Mbit/s carrier_changes=1 rx_err=0 tx_err=0 temp_C= 64 64 63 65 64
+CHUNK 15 up=9017.77 tx=919 rx=931 Mbit/s carrier_changes=1 rx_err=0 tx_err=0 temp_C= 66 65 63 66 65
+CHUNK 16 up=9617.92 tx=920 rx=935 Mbit/s carrier_changes=1 rx_err=0 tx_err=0 temp_C= 65 65 63 65 64
+CHUNK 17 up=10218.07 tx=921 rx=934 Mbit/s carrier_changes=1 rx_err=0 tx_err=0 temp_C= 65 65 65 67 65
+CHUNK 18 up=10818.22 tx=921 rx=934 Mbit/s carrier_changes=1 rx_err=0 tx_err=0 temp_C= 66 65 64 66 65
+CHUNK 19 up=11418.37 tx=920 rx=935 Mbit/s carrier_changes=1 rx_err=0 tx_err=0 temp_C= 67 66 65 67 66
+CHUNK 20 up=12018.52 tx=919 rx=935 Mbit/s carrier_changes=1 rx_err=0 tx_err=0 temp_C= 67 68 66 68 67
+CHUNK 21 up=12618.67 tx=920 rx=936 Mbit/s carrier_changes=1 rx_err=0 tx_err=0 temp_C= 68 67 66 68 67
+CHUNK 22 up=13218.81 tx=919 rx=935 Mbit/s carrier_changes=1 rx_err=0 tx_err=0 temp_C= 68 68 66 70 67
+CHUNK 23 up=13818.96 tx=919 rx=934 Mbit/s carrier_changes=1 rx_err=0 tx_err=0 temp_C= 68 67 66 69 67
+CHUNK 24 up=14419.10 tx=919 rx=935 Mbit/s carrier_changes=1 rx_err=0 tx_err=0 temp_C= 68 68 66 69 66
+CHUNK 25 up=15019.25 tx=921 rx=934 Mbit/s carrier_changes=1 rx_err=0 tx_err=0 temp_C= 69 69 69 70 68
+CHUNK 26 up=15619.40 tx=909 rx=924 Mbit/s carrier_changes=1 rx_err=0 tx_err=0 temp_C= 67 67 66 68 67
+CHUNK 27 up=16219.55 tx=919 rx=935 Mbit/s carrier_changes=1 rx_err=0 tx_err=0 temp_C= 68 67 66 68 67
+CHUNK 28 up=16819.70 tx=919 rx=934 Mbit/s carrier_changes=1 rx_err=0 tx_err=0 temp_C= 67 66 65 68 66
+Timeout, server 10.1.50.114 not responding.

@@ -1,0 +1,41 @@
+--- a/aic_load_fw/aicwf_usb.c
++++ b/aic_load_fw/aicwf_usb.c
+@@ -231,7 +231,10 @@
+     struct aicwf_usb_buf *usb_buf;
+ 
+     if (usb_dev->state != USB_UP_ST) {
+-        usb_err("bus is not up=%d\n", usb_dev->state);
++        /* USB_DOWN_ST is expected here: the RX refill work can run after
++         * the device disconnected to restart with the new firmware. */
++        if (usb_dev->state != USB_DOWN_ST)
++            usb_err("bus is not up=%d\n", usb_dev->state);
+         return;
+     }
+     if (usb_dev->app_cmp) {
+@@ -1688,7 +1691,9 @@
+ 	    id->idProduct == USB_DEVICE_ID_AIC_8800D41 ||
+ 	    id->idProduct == USB_DEVICE_ID_AIC_8800D81X2 ||
+ 	    id->idProduct == USB_DEVICE_ID_AIC_8800D89X2)){
+-		return -1;
++		/* firmware already loaded: leave this device to aic8800_fdrv.
++		 * -ENODEV makes the driver core reject the match quietly. */
++		return -ENODEV;
+ 	}
+ 
+     usb_dev = kzalloc(sizeof(struct aic_usb_dev), GFP_ATOMIC);
+--- a/aic8800_fdrv/rwnx_mod_params.c
++++ b/aic8800_fdrv/rwnx_mod_params.c
+@@ -1864,10 +1864,9 @@
+ #endif
+ 
+ 	else{
+-		wiphy_err(wiphy,"\n"
+-				  "*******************************************************\n"
+-				  "** CAUTION: USING PERMISSIVE CUSTOM REGULATORY RULES **\n"
+-				  "*******************************************************\n");
++		/* success: informational, not an error */
++		wiphy_notice(wiphy, "using permissive self-managed regulatory rules (country \"%s\")\n",
++			     default_ccode);
+ 	}
+ 	 rtnl_unlock();
+ #endif

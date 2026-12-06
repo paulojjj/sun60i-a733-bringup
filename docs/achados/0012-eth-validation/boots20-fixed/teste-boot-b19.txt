@@ -1,0 +1,20 @@
+RESULT kernel PASS 7.4.0-rc1-a733bringup+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 7
+DMESG_ERR [    2.469827] usb 1-1.2: device descriptor read/64, error -32
+DMESG_ERR [    2.765844] usb 1-1.2: device descriptor read/64, error -32
+DMESG_ERR [    3.253830] usb 1-1.2: device descriptor read/64, error -32
+DMESG_ERR [    3.553838] usb 1-1.2: device descriptor read/64, error -32
+DMESG_ERR [    4.780543] usb 1-1.2: device not accepting address 5, error -71
+DMESG_ERR [    5.383738] usb 1-1.2: device not accepting address 6, error -71
+DMESG_ERR [    5.386134] usb 1-1-port2: unable to enumerate USB device
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 46 C
+METRIC temp_thermal_zone1 47 C
+METRIC temp_thermal_zone2 45 C
+METRIC temp_thermal_zone3 47 C
+METRIC temp_thermal_zone4 46 C

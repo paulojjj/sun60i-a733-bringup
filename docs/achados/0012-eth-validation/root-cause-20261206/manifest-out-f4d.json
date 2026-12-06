@@ -1,0 +1,6 @@
+{
+  "kernelrelease": "7.4.0-rc1-a733lockup+",
+  "kernel_head": "3f8bb8807 (694cb6900 + LAB dwmac4 RBU/RPS mask under multi-MSI) + same config as out-f4c",
+  "purpose": "issue #20: test the fix for the bidir freeze (macirq storm on RBU)",
+  "built_at": "2026-12-06T18:04:53Z"
+}

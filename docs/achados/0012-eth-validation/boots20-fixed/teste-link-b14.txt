@@ -1,0 +1,5 @@
+dwmac-sun55i 4500000.ethernet eth0: Link is Up - 1Gbps/Full - flow control rx/tx
+METRIC link_up_s 2 s
+RESULT link_1000_full PASS 
+METRIC eth_dmesg_errors 0
+RESULT eth_dmesg_clean PASS 

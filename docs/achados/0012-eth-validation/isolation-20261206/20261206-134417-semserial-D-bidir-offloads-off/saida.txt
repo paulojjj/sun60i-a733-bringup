@@ -1,0 +1,11 @@
+rx-checksumming: on
+tx-checksumming: on
+scatter-gather: on
+ 443:          0          0          0          0          0          0          0          0  GICv3             204 Level     eth0:mac
+ 444:         94          0          0          0          0          0          0          0  GICv3             205 Level     eth0:tx-0
+ 445:         64          0          0          0          0          0          0          0  GICv3             206 Level     eth0:rx-0
+scatter-gather: off
+tcp-segmentation-offload: off
+generic-segmentation-offload: off
+generic-receive-offload: off
+Timeout, server 10.1.50.116 not responding.

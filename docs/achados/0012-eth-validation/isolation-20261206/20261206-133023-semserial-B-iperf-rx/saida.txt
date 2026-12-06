@@ -1,0 +1,5 @@
+[ ID] Interval           Transfer     Bitrate         Retr
+[  5]   0.00-300.07 sec  32.8 GBytes   939 Mbits/sec  176            sender
+[  5]   0.00-300.06 sec  32.8 GBytes   939 Mbits/sec                  receiver
+
+iperf Done.

@@ -1,0 +1,126 @@
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+ETAPA 0 estado inicial (15.24 s)
+7.4.0-rc1-a733bringup+
+(cmdline sem blacklist)
+Bus 001 Device 009: ID a69c:8d81 AICSemi AIC 8800D80
+aic8800_fdrv          561152  0
+cfg80211              946176  1 aic8800_fdrv
+rfkill                 24576  4 cfg80211
+aic_load_fw            73728  1 aic8800_fdrv
+/lib/modules/7.4.0-rc1-a733bringup+/updates/aic8800_fdrv.ko
+/lib/modules/7.4.0-rc1-a733bringup+/updates/aic_load_fw.ko
+aic8800_fw
+wpa_supplicant=/sbin/wpa_supplicant dhclient=- udhcpc=- iw=/sbin/iw nmcli=/usr/bin/nmcli 
+parâmetros do fdrv: (nenhum)
+ETAPA 1 cfg80211 (15.83 s)
+ETAPA 2 aic_load_fw_usb (17.89 s)
+aic_load_fw já carregado (udev)
+insmod rc=0
+[   31.890691] vdd-gpu: disabling
+[   31.891065] vcc-ufs-io: disabling
+[   31.891387] vcc-pe-pk-mcsi: disabling
+[   31.891696] vcc-lvds-lcd: disabling
+[   31.892008] vcc18-hdmi: disabling
+[   31.892323] vcc-ufs: disabling
+Bus 001 Device 009: ID a69c:8d81 AICSemi AIC 8800D80
+RESULT load_fw PASS
+ETAPA 3 aic8800_fdrv_usb (32.95 s)
+aic8800_fdrv já carregado (udev)
+insmod rc=0
+RESULT wlan_iface PASS wlan0
+	txpower 18.00 dBm
+ETAPA 4 scan (51.11 s)
+redes vistas: 19
+BSS 50:88:11:af:43:13(on wlan0)
+	freq: 2412
+	signal: -1.00 dBm
+	SSID: BE5000-teste
+BSS b4:b2:e9:47:82:90(on wlan0)
+	freq: 2412
+	signal: -43.00 dBm
+	SSID: casa
+BSS b4:b2:e9:47:82:91(on wlan0)
+	freq: 2412
+	signal: -43.00 dBm
+	SSID: casa-iot
+BSS e8:45:8b:3c:0d:c0(on wlan0)
+	freq: 2412
+	signal: -69.00 dBm
+	SSID: CLIENTES ACUCENA
+BSS 34:fc:a1:dc:59:1f(on wlan0)
+	freq: 2417
+	signal: -70.00 dBm
+	SSID: Arivaldo_2.4G
+BSS 78:dd:33:3f:fd:34(on wlan0)
+	freq: 2427
+	signal: -68.00 dBm
+	SSID: NERI_VIRTUAL NET
+BSS e8:6e:44:da:62:86(on wlan0)
+	freq: 2447
+	signal: -57.00 dBm
+	SSID: Breno
+BSS 48:51:cf:cb:f8:d5(on wlan0)
+	freq: 2437
+	signal: -70.00 dBm
+	SSID: MENYTECH GARCOM ACC
+BSS 1c:61:b4:75:68:a1(on wlan0)
+	freq: 2457
+	signal: -58.00 dBm
+	SSID: brisa-2991425
+BSS 78:dd:33:3f:fd:38(on wlan0)
+	freq: 5180
+	signal: -75.00 dBm
+	SSID: NERI_VIRTUAL NET-5G
+BSS e8:6e:44:da:62:88(on wlan0)
+	freq: 5200
+	signal: -73.00 dBm
+	SSID: Breno_5G
+BSS 50:88:11:af:43:14(on wlan0)
+	freq: 5200
+	signal: -20.00 dBm
+	SSID: BE5000-teste
+BSS b4:b2:e9:47:82:9b(on wlan0)
+	freq: 5700
+	signal: -47.00 dBm
+	SSID: casa-adm
+BSS b4:b2:e9:47:82:9c(on wlan0)
+	freq: 5700
+	signal: -47.00 dBm
+	SSID: casa
+BSS 1c:61:b4:75:68:a3(on wlan0)
+	freq: 5805
+	signal: -84.00 dBm
+	SSID: brisa-2991425
+RESULT scan PASS
+ETAPA 5 conexão (55.72 s)
+[2KDevice 'wlan0' successfully activated with 'c405ef6f-3a19-49e8-8532-4b4fca55ed3c'.
+Connected to b4:b2:e9:47:82:9c (on wlan0)
+	SSID: casa
+	freq: 5700
+	RX: 832 bytes (4 packets)
+	TX: 1705 bytes (14 packets)
+	signal: -47 dBm
+	rx bitrate: 324.2 MBit/s 80MHz HE-MCS 6 HE-NSS 1 HE-GI 0 HE-DCM 0
+	tx bitrate: 600.4 MBit/s 80MHz HE-MCS 11 HE-NSS 1 HE-GI 0 HE-DCM 0
+wlan0            UP             10.1.91.115/24 fe80::3dd2:9d60:c75c:1d0a/64 
+RESULT conexao PASS ip=10.1.91.115 gw=10.1.91.254
+[   57.377653] rx eapol
+[   57.380962] rx eapol
+ETAPA 6 vazão (58.41 s)
+5 packets transmitted, 5 received, 0% packet loss, time 4006ms
+rtt min/avg/max/mdev = 2.703/14.975/57.043/21.190 ms
+METRIC wifi_download_internet 121 Mbit/s
+IPERF_SERVIDOR 10.1.91.115 30
+Server listening on 5201
+-----------------------------------------------------------
+iperf3: interrupt - the server has terminated
+ETAPA 7 estabilidade 120s (144.73 s)
+RESULT estabilidade PASS 120s
+	signal: -47 dBm
+	rx bitrate: 432.4 MBit/s 80MHz HE-MCS 8 HE-NSS 1 HE-GI 0 HE-DCM 0
+	tx bitrate: 480.3 MBit/s 80MHz HE-MCS 9 HE-NSS 1 HE-GI 0 HE-DCM 0
+ETAPA 8 fim (264.06 s)
+METRIC wifi_iperf_placa_rx 255 Mbit/s
+METRIC wifi_iperf_placa_tx 300 Mbit/s

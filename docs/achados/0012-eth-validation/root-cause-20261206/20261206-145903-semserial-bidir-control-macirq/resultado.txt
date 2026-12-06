@@ -1,0 +1,4 @@
+[14:59:58] running on trixie-lockup (7.4.0-rc1-a733lockup+): L=/root/a733-testes/macirq-$(date +%s).log; P=/root/a733-testes/gmac-poke.sh; (while :; do echo "$(cut -d" " -f1 /proc/uptime) mac=$(grep "eth0:mac" /proc/interrupts | tr -s " " | cut -d" " -f3-6) rx=$(grep "eth0:rx-0" /proc/interrupts | tr -s " " | cut -d" " -f3-6) $(sh $P 0x04501160 | cut -d" " -f2)" >> $L; sync $L; sleep 1; done) & sleep 1; echo $L; iperf3 -c 10.1.50.102 --bidir -t 180 | tail -3
+[15:00:49] RESULT FREEZE after 51 s (ssh rc=255)
+default seguro
+[15:02:08] back on the safe kernel

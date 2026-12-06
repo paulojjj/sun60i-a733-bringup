@@ -1,0 +1,40 @@
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+== soak eth0 -> 10.1.50.102: 120s in 30s chunks, 7.4.0-rc1-a733bringup+, tx/rx delay from DT:  
+CHUNK 1 up=48.33 tx=702 rx=716 Mbit/s carrier_changes=1 rx_err=0 tx_err=0 temp_C= 56 56 55 57 55
+CHUNK 2 up=78.47 tx=919 rx=936 Mbit/s carrier_changes=1 rx_err=0 tx_err=0 temp_C= 57 57 56 58 57
+CHUNK 3 up=108.61 tx=920 rx=936 Mbit/s carrier_changes=1 rx_err=0 tx_err=0 temp_C= 59 59 58 61 58
+CHUNK 4 up=138.74 tx=921 rx=933 Mbit/s carrier_changes=1 rx_err=0 tx_err=0 temp_C= 59 59 58 60 59
+METRIC chunks 4
+METRIC chunks_failed 0
+METRIC temp_max 61 C
+METRIC iperf_bidir_tx_min 702 Mbit/s
+METRIC iperf_bidir_rx_min 716 Mbit/s
+METRIC iperf_bidir_tx_avg 865 Mbit/s
+METRIC iperf_bidir_rx_avg 880 Mbit/s
+RESULT error_counters PASS 
+RESULT link_drops PASS carrier_changes 1
+RESULT eth_dmesg_clean PASS 
+DMESG_ETH [    1.079133] dwmac-sun55i 4500000.ethernet: IRQ sfty not found
+DMESG_ETH [    1.079746] dwmac-sun55i 4500000.ethernet: User ID: 0x20, Synopsys ID: 0x53
+DMESG_ETH [    1.079759] dwmac-sun55i 4500000.ethernet: 	DWMAC4/5
+DMESG_ETH [    1.079767] dwmac-sun55i 4500000.ethernet: DMA HW capability register supported
+DMESG_ETH [    1.079773] dwmac-sun55i 4500000.ethernet: Active PHY interface: RGMII (1)
+DMESG_ETH [    1.079778] dwmac-sun55i 4500000.ethernet: RX Checksum Offload Engine supported
+DMESG_ETH [    1.079784] dwmac-sun55i 4500000.ethernet: TX Checksum insertion supported
+DMESG_ETH [    1.079788] dwmac-sun55i 4500000.ethernet: Wake-Up On Lan supported
+DMESG_ETH [    1.079840] dwmac-sun55i 4500000.ethernet: Enable RX Mitigation via HW Watchdog Timer
+DMESG_ETH [    1.079853] dwmac-sun55i 4500000.ethernet: device MAC address 36:89:6c:0f:b8:c3
+DMESG_ETH [    1.079862] dwmac-sun55i 4500000.ethernet: Enabled RFS Flow TC (entries=10)
+DMESG_ETH [    1.079869] dwmac-sun55i 4500000.ethernet: Using 32/40 bits DMA host/device width
+DMESG_ETH [    7.448191] dwmac-sun55i 4500000.ethernet eth0: Register MEM_TYPE_PAGE_POOL RxQ-0
+DMESG_ETH [    7.450435] dwmac-sun55i 4500000.ethernet eth0: PHY [stmmac-0:01] driver [Generic PHY] (irq=POLL)
+DMESG_ETH [    7.452224] dwmac4: Master AXI performs fixed burst length
+DMESG_ETH [    7.452242] dwmac-sun55i 4500000.ethernet eth0: No Safety Features support found
+DMESG_ETH [    7.461989] dwmac-sun55i 4500000.ethernet eth0: IEEE 1588-2008 Advanced Timestamp supported
+DMESG_ETH [    7.462206] dwmac-sun55i 4500000.ethernet eth0: registered PTP clock
+DMESG_ETH [    7.462212] dwmac-sun55i 4500000.ethernet eth0: configuring for phy/rgmii-id link mode
+DMESG_ETH [   11.558478] dwmac-sun55i 4500000.ethernet eth0: Link is Up - 1Gbps/Full - flow control rx/tx
+RESULT iperf_chunks PASS 4
+SOAK_DONE

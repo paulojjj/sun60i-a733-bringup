@@ -1,0 +1,2 @@
+/root/a733-testes/macirq-1796579609.log
+Timeout, server 10.1.50.116 not responding.
