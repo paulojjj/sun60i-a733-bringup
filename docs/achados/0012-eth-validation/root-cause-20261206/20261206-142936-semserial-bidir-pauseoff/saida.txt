@@ -1,0 +1,6 @@
+RX:		off
+TX:		off
+
+[   12.929382] dwmac-sun55i 4500000.ethernet eth0: Link is Up - 1Gbps/Full - flow control off
+[   35.457290] dwmac-sun55i 4500000.ethernet eth0: Link is Up - 1Gbps/Full - flow control off
+Timeout, server 10.1.50.116 not responding.

@@ -1,0 +1,4 @@
+[14:43:51] running on trixie-lockup (7.4.0-rc1-a733lockup+): P=/root/a733-testes/gmac-poke.sh; sh $P 0x04501134 0x180 0; iperf3 -c 10.1.50.102 --bidir -t 600 | tail -6; sh $P 0x04501134; grep -E "rx_buf_unav|rx_process_stopped|fatal_bus" /dev/null; ethtool -S eth0 | grep -E "rx_buf_unav|process_stopped|fatal_bus|rx_normal_irq|tx_normal"
+[14:54:02] RESULT OK after 611 s (ssh rc=0)
+default seguro
+[14:54:43] back on the safe kernel

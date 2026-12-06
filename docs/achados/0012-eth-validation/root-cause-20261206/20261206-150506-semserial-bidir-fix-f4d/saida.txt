@@ -1,0 +1,15 @@
+0x04501134: 0x0000d041 -> 0x0000d041
+443: 0 0 0 GICv3 204 Level eth0:mac
+444: 98 0 0 GICv3 205 Level eth0:tx-0
+445: 66 0 0 GICv3 206 Level eth0:rx-0
+[  5][TX-C]   0.00-600.05 sec  63.7 GBytes   912 Mbits/sec                  receiver
+[  7][RX-C]   0.00-600.01 sec  47.5 GBytes   680 Mbits/sec  2606            sender
+[  7][RX-C]   0.00-600.05 sec  47.5 GBytes   680 Mbits/sec                  receiver
+
+iperf Done.
+443: 0 0 0 GICv3 204 Level eth0:mac
+444: 18604 0 0 GICv3 205 Level eth0:tx-0
+445: 5427 0 0 GICv3 206 Level eth0:rx-0
+     rx_buf_unav_irq: 0
+     rx_process_stopped_irq: 0
+     fatal_bus_error_irq: 0

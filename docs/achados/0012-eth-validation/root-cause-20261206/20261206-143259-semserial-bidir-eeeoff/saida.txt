@@ -1,0 +1,5 @@
+EEE settings for eth0:
+	EEE status: not supported
+EEE settings for eth0:
+	EEE status: not supported
+Timeout, server 10.1.50.116 not responding.

@@ -13,7 +13,7 @@ server is the lab VM (`10.1.50.102`, iperf 3.20). The board runs iperf 3.9.
 | 20/20 automatic boots, each with `uname -r` and link 1000/Full (M2) | **20/20** twice (`75a2ef347`, then `694cb6900` with the log fixes); 0 BOOT0 retries | `boots20/`, `boots20-fixed/` |
 | no GMAC/PHY errors and `dmesg_errors_unknown 0` (decision 0011; was `dmesg_errors 0`) | **met** on `694cb6900` (`boots20-fixed/`). First run: 7–14 per boot, all from USB/Wi-Fi/combo PHY, **0 from the GMAC** (see below) | `boots20/teste-boot-bNN.txt`, `teste-link-bNN.txt` |
 | iperf3 60 s per direction, TX ≥ 900 and RX ≥ 900 Mbit/s | **TX 938 / RX 938**, ping loss 0 %, interface errors 0 | `boots20/teste-eth.txt` |
-| 24 h bidirectional load with 2160 ps: 0 errors, 0 link drops, clean dmesg | **failing**: the board freezes under load (4 h 41 min, 540 s, <60 s); lockup detectors point to a bus-level stall on the TX descriptor read (see "Freezes under load") | `logs/20261201-112921-semtx-eth-soak` |
+| 24 h bidirectional load with 2160 ps: 0 errors, 0 link drops, clean dmesg | **failing on the tested kernels**: the board froze under load (4 h 41 min, 540 s, <60 s). Root cause found: MAC interrupt storm on RBU from mainline commit 1b9707e6f1a9; fix `patches/0007` passes 600 s bidir (see "Root cause"). 24 h run with the fix still to do | `logs/20261201-112921-semtx-eth-soak` |
 | temperature logged during the 24 h | 62–67 °C over the 40 min | same |
 
 ## 20-boot campaign
@@ -291,6 +291,63 @@ the PHY clock output, nor the extra MBUS gates prevent the freeze. The remaining
 the driver. Next: compare the BSP `sunxi-gmac`/`dwmac-sunxi` source with mainline stmmac on the
 paths that differ in the register dump (MTL RX op mode bit 6, DMA ch0 IRQ enable RBU/RS). Then look
 at the TX/RX DMA handling under simultaneous traffic.
+
+### Root cause: MAC interrupt storm on RBU (2026-12-06)
+
+**The freeze is a regression in mainline stmmac, commit 1b9707e6f1a9 ("net: stmmac: enable RPS and
+RBU interrupts", v7.1).** Evidence in `root-cause-20261206/`. All runs used `lab/run-sem-serial.sh`
+on entry 10, `iperf3 --bidir` against the VM.
+
+**What the BSP driver is.** The BSP module is `sunxi_stmmac` 0.3.2 (`bsp/drivers/stmmac/dwmac-sunxi.c`,
+radxa/allwinner-bsp `cubie-aiot-v1.4.8`, variant `allwinner,sunxi-gmac-210`) on top of the kernel's
+own stmmac core. The core in radxa/kernel `allwinner-aiot-linux-5.15` differs from stock v5.15.147
+only by PHY fixups (YT8531C/MAE0621A LEDs, MAE0621A EEE off) in `stmmac_main.c`. The glue matches the
+mainline `dwmac-sun55i.c` setup for this variant: 32-bit host DMA width, SPH disabled, multi-MSI.
+So the driver difference is the stmmac core, 5.15 vs 7.4.
+
+**Ruled out first.** Pause frames off (`ethtool -A eth0 autoneg off rx off tx off`; the BSP links
+with "flow control off"): FREEZE after 51 s. EEE: `ethtool --show-eee` reports "not supported", so
+nothing to turn off (that run also froze after 51 s).
+
+**The register difference that matters.** DMA ch0 interrupt enable (`0x4501134`): BSP `0xd041`,
+mainline `0xd1c1`, i.e. mainline also sets bit 7 (RBU) and bit 8 (RPS). In stock v5.15.147 to v7.0
+`DMA_CHAN_INTR_ABNORMAL(_4_10)` is AIE | FBE. Commit 1b9707e6f1a9 (v7.1, between v7.0 and v7.1 in
+`dwmac4_dma.h`) adds RPS and RBU "so that the statistic counters can be updated".
+
+| run | change | result |
+|---|---|---|
+| H | RBU/RPS cleared with `lab/testes/gmac-poke.sh 0x04501134 0x180 0` before the test, 180 s | **OK**, TX 907 / RX 689 Mbit/s |
+| I | same, 600 s | **OK**, TX 898 / RX 695 Mbit/s |
+| J | control (no poke), counters every 5 s | **FREEZE** after 63 s; `rx_buf_unav_irq` stays **0** |
+| K | control, `/proc/interrupts` and DMA ch0 status logged every 1 s to the card with `sync` | **FREEZE** after 51 s; see below |
+| L | kernel `out-f4d` with the fix below (no poke), 600 s | **OK**, TX 912 / RX 680 Mbit/s, `eth0:mac` **0** interrupts |
+
+Run K (`macirq-1796579609.log`), the last two samples before the board died:
+
+```
+28.82 mac=0      rx=60   DMA ch0 status 0x00000404
+30.23 mac=118585 rx=239  DMA ch0 status 0x000044c5   (AIS | RBU | RI | TBU | TI)
+```
+
+**Mechanism.** With multi-MSI the driver sets `DMA_BUS_MODE` INTM mode 1 (`dwmac4_dma.c`). Measured
+here: the RBU abnormal event is not delivered on `eth0:rx-0` (the RX handler never counts it,
+`rx_buf_unav_irq` 0) but on the common `eth0:mac` line. `stmmac_mac_interrupt()` only runs
+`stmmac_common_interrupt()`: it does not read or clear the DMA channel status and always returns
+`IRQ_HANDLED`, so the genirq spurious detector never disables it. The level interrupt stays asserted
+and CPU0 is stuck taking it. That also explains the lockup-detector picture of 2026-12-03: the
+interrupted softirq context (`dwmac4_rd_prepare_tx_desc+0x14`) never advances, so its registers are
+identical 26 s apart. It was not a bus stall. RBU only happens when the RX ring runs dry, which needs
+the CPU busy with TX at the same time: hence bidir only.
+
+**Fix (tested, run L).** `patches/0007-net-stmmac-dwmac4-don-t-enable-RBU-RPS-interrupts-in.patch`:
+in multi-MSI mode, `dwmac4_dma_init_channel()`/`dwmac410_dma_init_channel()` leave RBU and RPS
+disabled, as before v7.1. Kernel `../wt/out-f4d` (`3f8bb8807` on `694cb6900`, same config and DTB
+`fab0bda1…` as `out-f4c`), installed as entry 10. `checkpatch --strict`: only the unknown-commit
+warnings (the local tree is shallow; the commit is in v7.1) and the usual `Assisted-by` false
+positive. Upstream context: Luis Lang's "net: stmmac: dwmac4: mask interrupts…" (July 2026) fixes an
+RPS storm during suspend after the same commit; it does not cover this runtime case. Another possible
+upstream fix is to handle the DMA status in the MAC interrupt handler when multi-MSI is on. Which one
+to send is for the netdev discussion (human gate).
 
 ## Static checks on the same kernel (Plan 0001 Phase 5)
 
