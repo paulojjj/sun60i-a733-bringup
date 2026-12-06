@@ -41,7 +41,10 @@ else
     git -C "$SRC" remote set-url origin "$BASE_REPO"
     git -C "$SRC" fetch --depth 1 origin "refs/tags/$BASE_REF:refs/tags/$BASE_REF" 2>/dev/null \
         || git -C "$SRC" fetch --depth 1 origin "$BASE_REF"
-    git -C "$SRC" am --abort 2>/dev/null || true
+    # A failed build leaves an am session behind; "am --abort" needs a committer identity (GIT_ID)
+    # and the directory is removed anyway, otherwise every later build fails at the first series.
+    git "${GIT_ID[@]}" -C "$SRC" am --abort 2>/dev/null || true
+    rm -rf "$SRC/.git/rebase-apply" "$SRC/.git/rebase-merge"
     git -C "$SRC" reset --hard FETCH_HEAD 2>/dev/null || git -C "$SRC" reset --hard "$BASE_REF"
     git -C "$SRC" clean -fdq
 fi

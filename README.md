@@ -22,7 +22,7 @@ lab, researcher, upstream liaison). The human decides at the gates and sends the
 | `scripts/` | build and utilities |
 | `lab/` | lab scripts (VM + board) |
 | `docs/` | specification, decisions, findings |
-| `upstream/` | drafts of series and posts (the human sends them) |
+| `upstream/` | drafts of series and posts (the human sends them, or authorizes each send: decision 0013) |
 
 ## Quick start
 

@@ -1,8 +1,6 @@
 {
   "permissions": {
     "deny": [
-      "Bash(git send-email:*)",
-      "Bash(b4 send:*)",
       "Bash(git push --force:*)",
       "Bash(git push -f:*)",
       "Bash(git push origin main:*)",
@@ -17,6 +15,10 @@
       "Bash(fdisk:*)",
       "Bash(devmem:*)",
       "Bash(devmem2:*)"
+    ],
+    "ask": [
+      "Bash(git send-email:*)",
+      "Bash(b4 send:*)"
     ]
   }
 }
