@@ -1,0 +1,7 @@
+# /etc/default/a733-extlinux: settings of a733-extlinux-update (package a733-extlinux).
+# Mount point of the partition U-Boot reads extlinux.conf from (the Radxa root, p3).
+BOOTPART=/mnt/p3
+# DTB path inside /usr/lib/linux-image-<version>/.
+DTB=allwinner/sun60i-a733-cubie-a7a.dtb
+# Kernel command line. Empty = root=PARTUUID of / + the lab defaults (ttyS0, net.ifnames=0).
+APPEND=""
