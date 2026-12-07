@@ -7,6 +7,11 @@ on:
   pull_request:
     types: [opened, synchronize, reopened, labeled]
   workflow_dispatch:
+    inputs:
+      profile:
+        description: "Build profile (profiles/<name>, e.g. release); empty = none"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -30,6 +35,7 @@ jobs:
       - name: Compilar
         env:
           WORK: ${{ runner.temp }}/../a733-work   # persiste entre execuções (cache da árvore)
+          PROFILE: ${{ inputs.profile }}
         run: scripts/build.sh
       - uses: actions/upload-artifact@v4
         with:
