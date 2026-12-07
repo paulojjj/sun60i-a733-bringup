@@ -65,10 +65,10 @@ top of the base, `kernel_head` `1f6aed28d79c`.
   (3 files, +10/-3), i.e. series 8 v3 -> v4 and the rebased `patches/0001` from #66 (lab smoke-tested
   there).
 
-## Ready for series 9 v7 (#69), checked 2026-12-07
+## Series 9 v7 (#69, merged 2026-12-07)
 
-`profiles/release/v7/` holds what changes when `series.txt` item 9 moves to v7. On the #69 tree
-(`a2c91be7dc03`) the profile applies with `git am --3way` except:
+With `series.txt` item 9 at v7, two patches differ from the v6 profile (they were staged in
+`v7/` until #69 merged, then moved into `patches/`):
 - **0020** (USB-A VBUS + EHCI1/OHCI1): context conflict only (v7 sorts the board nodes and moved
   `&i2c0`/`&mmc0`); rebased with `&ehci1` after the CPUs and `&ohci1` after `&mmc0`. Same nodes and
   values; author and Signed-off-by kept (the content the human signed is unchanged).
@@ -78,4 +78,3 @@ top of the base, `kernel_head` `1f6aed28d79c`.
 With those: the A7A DTB builds, and `CHECK_DTBS` gives the **same 10 warnings** as the tested f4
 kernel (`docs/achados/0012-eth-validation/dtbs_check-f4.txt`: all from the LAB combo PHY/DWC3
 nodes and Alastair's combo PHY binding), none new.
-When #69 merges: replace `patches/0020` with `v7/0020`, add `v7/0034`, delete `v7/`.
