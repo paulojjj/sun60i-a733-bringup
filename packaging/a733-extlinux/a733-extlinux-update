@@ -41,9 +41,19 @@ if [ -z "$APPEND" ]; then
     APPEND="root=PARTUUID=$PARTUUID rootwait rw console=ttyS0,115200 earlycon panic=10 net.ifnames=0"
 fi
 
-# Installed a733 kernels, highest version first (sort -V: predictable, a reinstalled old kernel
-# does not become the default). Build each release with a higher KREL_SUFFIX (-r1, -r2, ...).
-KRELS=$(ls "$SYSROOT"/boot/vmlinuz-*a733* 2>/dev/null | sed "s|^$SYSROOT/boot/vmlinuz-||" | sort -rV || true)
+# Installed a733 kernels, newest first. Order key: the linux-image package Version
+# (YYYYmmddHHMMSS+g<sha> from scripts/mkdeb.py, i.e. build time), then the kernel release (sort -V).
+# So a newer build wins even if its release string sorts lower (e.g. after a base change), and
+# reinstalling an old .deb does not make it the default. Kernels without a package (or no
+# dpkg-query) get key 0 and fall back to sort -V. Issue #73.
+pkgver() {
+    v=""
+    command -v dpkg-query >/dev/null 2>&1 &&
+        v=$(dpkg-query -W -f='${Version}' "linux-image-$1" 2>/dev/null || true)
+    echo "${v:-0}"
+}
+KRELS=$(ls "$SYSROOT"/boot/vmlinuz-*a733* 2>/dev/null | sed "s|^$SYSROOT/boot/vmlinuz-||" |
+    while read -r k; do echo "$(pkgver "$k") $k"; done | sort -k1,1r -k2,2rV | cut -d' ' -f2 || true)
 
 mkdir -p "$DEST"
 for k in $KRELS; do
