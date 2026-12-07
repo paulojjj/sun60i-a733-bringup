@@ -66,6 +66,19 @@ if [ ${#PATCHES[@]} -gt 0 ]; then
     git "${GIT_ID[@]}" -C "$SRC" am --3way "${PATCHES[@]}"
 fi
 
+# Optional named profile (e.g. PROFILE=release): profiles/<name>/patches/*.patch applied after
+# patches/, and profiles/<name>/*.config merged after config/*.config. See profiles/<name>/README.md.
+PROFILE=${PROFILE:-}
+PROFILE_CONFIGS=()
+if [ -n "$PROFILE" ]; then
+    PDIR="$ROOT/profiles/$PROFILE"
+    [ -d "$PDIR" ] || { echo "ERRO: perfil $PROFILE não existe ($PDIR)" >&2; exit 1; }
+    echo "==> Perfil $PROFILE"
+    PP=("$PDIR"/patches/*.patch)
+    [ ${#PP[@]} -gt 0 ] && git "${GIT_ID[@]}" -C "$SRC" am --3way "${PP[@]}"
+    PROFILE_CONFIGS=("$PDIR"/*.config)
+fi
+
 echo "==> Configuração"
 mkdir -p "$BLD"
 if [ -n "${BASE_CONFIG:-}" ]; then
@@ -73,7 +86,7 @@ if [ -n "${BASE_CONFIG:-}" ]; then
 else
     make -C "$SRC" O="$BLD" defconfig >/dev/null
 fi
-"$SRC/scripts/kconfig/merge_config.sh" -m -O "$BLD" "$BLD/.config" "$ROOT"/config/*.config
+"$SRC/scripts/kconfig/merge_config.sh" -m -O "$BLD" "$BLD/.config" "$ROOT"/config/*.config ${PROFILE_CONFIGS[@]+"${PROFILE_CONFIGS[@]}"}
 make -C "$SRC" O="$BLD" olddefconfig >/dev/null
 "$SRC/scripts/config" --file "$BLD/.config" --set-str LOCALVERSION "$LOCALVERSION" --disable LOCALVERSION_AUTO
 
@@ -85,6 +98,8 @@ rm -rf "$OUT"; mkdir -p "$OUT/dtbs"
 cp "$BLD/arch/arm64/boot/Image" "$OUT/"
 cp "$BLD"/arch/arm64/boot/dts/allwinner/sun60i-*.dtb "$OUT/dtbs/" 2>/dev/null || echo "AVISO: nenhum DTB sun60i gerado"
 cp "$BLD/.config" "$OUT/config"
+# Every commit on top of the base, oldest first: the patch list of this kernel (DOD-KERN-01).
+git -C "$SRC" log --reverse --format='%h %s' "$BASE_SHA"..HEAD > "$OUT/patches.txt"
 STAGE=$(mktemp -d)
 make -C "$SRC" O="$BLD" INSTALL_MOD_PATH="$STAGE" INSTALL_MOD_STRIP=1 modules_install >/dev/null
 tar -C "$STAGE" -czf "$OUT/modules.tar.gz" lib
@@ -100,6 +115,8 @@ cat > "$OUT/manifest.json" <<EOF
   "base_sha": "$BASE_SHA",
   "kernelrelease": "$KREL",
   "kernel_head": "$(git -C "$SRC" rev-parse HEAD)",
+  "profile": "${PROFILE:-none}",
+  "patch_count": $(wc -l < "$OUT/patches.txt"),
   "built_at": "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 }
 EOF
