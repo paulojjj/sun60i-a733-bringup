@@ -2,7 +2,8 @@
 # Ciclo completo de teste: instala, inicia o kernel de teste pela serial, roda os testes,
 # volta ao kernel seguro e gera logs/<data>-<sha>/ com resultado.json.
 #
-# Uso: run.sh [--boots N] <artefatos> [teste ...]     (testes em lab/testes/<nome>.sh; padrão: boot)
+# Uso: run.sh [--boots N] [--profile P] <artefatos> [teste ...]   (testes em lab/testes/<nome>.sh; padrão: boot)
+# --profile P: sources lab/profiles/P.conf (default tests, entry by label, DoD map; #54).
 # PER_BOOT="boot link": também roda esses testes a cada boot (campanha de N boots, issue #20).
 set -uo pipefail
 LAB=$(cd "$(dirname "$0")" && pwd)
@@ -12,9 +13,24 @@ source "$LAB/vigia.sh"
 
 BOOTS=1
 PER_BOOT=${PER_BOOT:-}   # tests run after EVERY boot (e.g. "boot link") → teste-<t>-bNN.txt
-if [ "${1:-}" = "--boots" ]; then BOOTS=$2; shift 2; fi
-ART=${1:?uso: run.sh [--boots N] <artefatos> [teste ...]}; shift
-TESTS=("$@"); [ ${#TESTS[@]} -gt 0 ] || TESTS=(boot)
+PROFILE=""; PROFILE_TESTS=""; SKIP_KERNEL_DEPLOY=0; TEST_ENTRY_LABEL=""; DOD_MAP=""
+while [ $# -gt 0 ]; do
+    case $1 in
+        --boots) BOOTS=$2; shift 2 ;;
+        --profile) PROFILE=$2; shift 2 ;;
+        *) break ;;
+    esac
+done
+if [ -n "$PROFILE" ]; then
+    [ -f "$LAB/profiles/$PROFILE.conf" ] || { echo "ERROR: no profile lab/profiles/$PROFILE.conf" >&2; exit 1; }
+    # shellcheck source=profiles/trixie.conf
+    source "$LAB/profiles/$PROFILE.conf"
+fi
+ART=${1:?uso: run.sh [--boots N] [--profile P] <artefatos> [teste ...]}; shift
+TESTS=("$@")
+# shellcheck disable=SC2206
+[ ${#TESTS[@]} -gt 0 ] || TESTS=(${PROFILE_TESTS:-boot})
+RUN_START=$(date +%s)
 
 SHA=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["repo_sha"][:12])' "$ART/manifest.json")
 KREL=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["kernelrelease"])' "$ART/manifest.json")
@@ -24,7 +40,23 @@ SER="$OUT/serial.log"
 CON() { python3 "$LAB/console.py" "$@"; }
 
 echo "==> logs em $OUT"
-"$LAB/deploy.sh" "$ART" > "$OUT/deploy.txt" 2>&1 || { echo "FALHA no deploy (placa no kernel seguro?)"; cat "$OUT/deploy.txt"; exit 1; }
+if [ "$SKIP_KERNEL_DEPLOY" = 1 ]; then
+    # Kernel installed as a package (#53): copy only the test scripts, through the safe kernel.
+    # shellcheck disable=SC2086
+    { ssh $SSH_OPTS "$BOARD_USER@$BOARD_HOST" 'mkdir -p /root/a733-testes' &&
+      scp $SSH_OPTS "$LAB"/testes/*.sh "$BOARD_USER@$BOARD_HOST:/root/a733-testes/"; } > "$OUT/deploy.txt" 2>&1 \
+        || { echo "FALHA ao copiar os testes (placa no kernel seguro?)"; cat "$OUT/deploy.txt"; exit 1; }
+else
+    "$LAB/deploy.sh" "$ART" > "$OUT/deploy.txt" 2>&1 || { echo "FALHA no deploy (placa no kernel seguro?)"; cat "$OUT/deploy.txt"; exit 1; }
+fi
+if [ -n "$TEST_ENTRY_LABEL" ]; then
+    # The menu number of a label (1-based, as console.py types it), read on the safe kernel.
+    # shellcheck disable=SC2086
+    TEST_ENTRY=$(ssh $SSH_OPTS "$BOARD_USER@$BOARD_HOST" \
+        "awk '/^label /{n++} \$0==\"label $TEST_ENTRY_LABEL\"{print n; exit}' /boot/extlinux/extlinux.conf")
+    [ -n "$TEST_ENTRY" ] || { echo "ERROR: no entry 'label $TEST_ENTRY_LABEL' in extlinux.conf" >&2; exit 1; }
+    echo "==> entrada $TEST_ENTRY_LABEL = $TEST_ENTRY" | tee -a "$OUT/deploy.txt"
+fi
 
 BOOT_OK=0
 for i in $(seq 1 "$BOOTS"); do
@@ -47,6 +79,25 @@ done
 
 if [ "$BOOT_OK" -gt 0 ]; then
     CON exec --log "$SER" --timeout 60 -- dmesg > "$OUT/dmesg.txt" || true
+    if [ "$SKIP_KERNEL_DEPLOY" = 1 ]; then
+        # Packaged kernel (#53): the manifest installed on the board must be the artifacts' one.
+        CON exec --log "$SER" --timeout 30 -- "cat /usr/share/doc/linux-image-$KREL/manifest.json" \
+            > "$OUT/manifest-board.txt" 2>&1 || true
+        python3 - "$ART/manifest.json" "$OUT/manifest-board.txt" > "$OUT/teste-manifest.txt" <<'PY'
+import json, re, sys
+want = json.load(open(sys.argv[1]))
+text = open(sys.argv[2], errors="replace").read()
+m = re.search(r"\{.*\}", text, re.S)
+try:
+    got = json.loads(m.group(0)) if m else {}
+except ValueError:
+    got = {}
+keys = ("repo_sha", "kernel_head", "kernelrelease", "built_at")
+diff = [k for k in keys if want.get(k) != got.get(k)]
+print("RESULT manifest_match %s %s" % ("FAIL" if diff else "PASS", ("differs: " + " ".join(diff)) if diff else want.get("repo_sha", "")[:12]))
+PY
+        grep '^RESULT' "$OUT/teste-manifest.txt" | sed 's/^/    /'
+    fi
     for t in "${TESTS[@]}"; do
         echo "==> teste $t"
         F="$OUT/teste-$t.txt"; n=2   # o mesmo teste repetido não sobrescreve o anterior
@@ -63,6 +114,7 @@ echo "==> voltando ao kernel seguro"
 SAFE="FALHA"
 if CON boot --entry "$SAFE_ENTRY" --power "$LAB/power.sh cycle" --log "$SER" > "$OUT/volta-seguro.txt"; then SAFE="OK"; fi
 
-python3 "$LAB/summarize.py" "$OUT" "$BOOTS" "$BOOT_OK" "$SAFE" > "$OUT/resultado.json"
+DURATION_S=$(( $(date +%s) - RUN_START )) PROFILE="$PROFILE" DOD_MAP="$DOD_MAP" \
+    python3 "$LAB/summarize.py" "$OUT" "$BOOTS" "$BOOT_OK" "$SAFE" > "$OUT/resultado.json"
 cat "$OUT/resultado.json"
 [ "$SAFE" = "OK" ] || { echo "ATENÇÃO: placa não voltou ao kernel seguro — needs-human"; exit 3; }

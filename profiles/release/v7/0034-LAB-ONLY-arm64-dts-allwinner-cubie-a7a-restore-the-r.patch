@@ -1,0 +1,32 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Paulo=20Jos=C3=A9=20Rolim=20Braga=20Filho?=
+ <paulojjj@gmail.com>
+Date: Sun, 6 Dec 2026 23:50:08 -0300
+Subject: [PATCH] LAB-ONLY: arm64: dts: allwinner: cubie-a7a: restore the
+ reg_dcdc1 label
+
+Series 9 v7 dropped most reg_* labels of the AXP318W regulators. The
+LAB-only Wi-Fi enables (PM0/PM1, decision 0007) take dcdc1 (3.3 V) as
+vin-supply, so give dcdc1 its label back. No electrical change.
+
+Assisted-by: Claude:claude-opus-5-5 [Claude Code]
+---
+ arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
+index e148ab7ae..d2f8105a7 100644
+--- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
++++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
+@@ -296,7 +296,7 @@ reg_cldo5: cldo5 {
+ 				regulator-max-microvolt = <1800000>;
+ 			};
+ 
+-			dcdc1 {
++			reg_dcdc1: dcdc1 {
+ 				/* VCC3V3 on GPIO connector and power LED */
+ 				regulator-name = "vcc-wifi-hub-pci-gpio-led";
+ 				regulator-min-microvolt = <3300000>;
+-- 
+2.54.1
+

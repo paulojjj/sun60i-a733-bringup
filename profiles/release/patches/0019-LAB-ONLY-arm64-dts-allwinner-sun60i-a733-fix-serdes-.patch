@@ -1,0 +1,26 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: paulojjj <paulojjj@users.noreply.github.com>
+Date: Mon, 30 Nov 2026 18:58:27 -0300
+Subject: [PATCH 19/32] LAB-ONLY: arm64: dts: allwinner: sun60i-a733: fix
+ serdes label between the USB 3.0 and PCIe series
+
+---
+ arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
+index 169e6324f..35b3c9ee0 100644
+--- a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
++++ b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
+@@ -663,7 +663,7 @@ combophy0: phy@6c80000 {
+ 			resets = <&ccu RST_BUS_SERDES>;
+ 			power-domains = <&pck600 PD_PCIE>;
+ 			#phy-cells = <1>;
+-			allwinner,serdes-syscon = <&serdes_syscon>;
++			allwinner,serdes-syscon = <&serdes>;
+ 			status = "disabled";
+ 		};
+ 
+-- 
+2.54.1
+

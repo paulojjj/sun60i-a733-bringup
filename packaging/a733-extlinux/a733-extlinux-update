@@ -1,0 +1,107 @@
+#!/bin/sh
+# a733-extlinux-update: keep the packaged-kernel entries of the Cubie A7A boot menu (#53).
+#
+# U-Boot reads the menu from the boot partition ($BOOTPART, the Radxa root p3, mounted on trixie
+# at /mnt/p3), not from the trixie root. This script copies every installed a733 kernel package
+# (/boot/vmlinuz-*a733*) to $BOOTPART/boot/trixie-pkg/<krel>/ and rewrites ONLY the block between
+# the markers below in $BOOTPART/boot/extlinux/extlinux.conf:
+#   trixie-pkg       newest installed kernel
+#   trixie-pkg-prev  the previous one (fallback), if any
+# Everything outside the markers (the safe entry, `default`, the lab entries) is left untouched,
+# and the block is appended at the end so existing entry numbers do not change.
+#
+# Called by /etc/kernel/postinst.d and /etc/kernel/postrm.d (Debian kernel hook convention), or
+# by hand. Settings: /etc/default/a733-extlinux.
+set -eu
+
+# SYSROOT and A733_PARTUUID exist only for offline tests (scripts/test-extlinux-hook.sh).
+SYSROOT=${SYSROOT:-}
+BOOTPART=/mnt/p3
+DTB=allwinner/sun60i-a733-cubie-a7a.dtb
+APPEND=""
+# shellcheck disable=SC1091
+[ -r "$SYSROOT/etc/default/a733-extlinux" ] && . "$SYSROOT/etc/default/a733-extlinux"
+
+CONF="$SYSROOT$BOOTPART/boot/extlinux/extlinux.conf"
+DEST="$SYSROOT$BOOTPART/boot/trixie-pkg"
+BEGIN="## BEGIN a733-extlinux (managed by a733-extlinux-update, do not edit)"
+END="## END a733-extlinux"
+
+die() { echo "a733-extlinux-update: $*" >&2; exit 1; }
+
+# Without the boot partition, warn and leave: failing here would leave apt half-way (#73 review).
+# The next install/remove (or a733-extlinux-update by hand) brings the menu up to date.
+if [ ! -f "$CONF" ]; then
+    echo "a733-extlinux-update: WARNING: $CONF not found (is $BOOTPART mounted?); menu NOT updated" >&2
+    exit 0
+fi
+if [ -z "$APPEND" ]; then
+    PARTUUID=${A733_PARTUUID:-$(findmnt -no PARTUUID /)} || die "cannot read the PARTUUID of /"
+    [ -n "$PARTUUID" ] || die "empty PARTUUID for /"
+    APPEND="root=PARTUUID=$PARTUUID rootwait rw console=ttyS0,115200 earlycon panic=10 net.ifnames=0"
+fi
+
+# Installed a733 kernels, newest first. Order key: the linux-image package Version
+# (YYYYmmddHHMMSS+g<sha> from scripts/mkdeb.py, i.e. build time), then the kernel release (sort -V).
+# So a newer build wins even if its release string sorts lower (e.g. after a base change), and
+# reinstalling an old .deb does not make it the default. Kernels without a package (or no
+# dpkg-query) get key 0 and fall back to sort -V. Issue #73.
+pkgver() {
+    v=""
+    command -v dpkg-query >/dev/null 2>&1 &&
+        v=$(dpkg-query -W -f='${Version}' "linux-image-$1" 2>/dev/null || true)
+    echo "${v:-0}"
+}
+KRELS=$(ls "$SYSROOT"/boot/vmlinuz-*a733* 2>/dev/null | sed "s|^$SYSROOT/boot/vmlinuz-||" |
+    while read -r k; do echo "$(pkgver "$k") $k"; done | sort -k1,1r -k2,2rV | cut -d' ' -f2 || true)
+
+mkdir -p "$DEST"
+for k in $KRELS; do
+    src_dtb="$SYSROOT/usr/lib/linux-image-$k/$DTB"
+    [ -f "$src_dtb" ] || die "missing $src_dtb"
+    mkdir -p "$DEST/$k"
+    cp "$SYSROOT/boot/vmlinuz-$k" "$DEST/$k/Image.new" && mv "$DEST/$k/Image.new" "$DEST/$k/Image"
+    cp "$src_dtb" "$DEST/$k/dtb.new" && mv "$DEST/$k/dtb.new" "$DEST/$k/$(basename "$DTB")"
+done
+# Drop copies of kernels that are no longer installed.
+for d in "$DEST"/*/; do
+    [ -d "$d" ] || continue
+    k=$(basename "$d")
+    echo "$KRELS" | grep -qxF "$k" || rm -rf "$d"
+done
+
+block=$(mktemp)
+{
+    echo "$BEGIN"
+    n=0
+    for k in $KRELS; do
+        n=$((n + 1))
+        case $n in
+            1) label=trixie-pkg; what="newest" ;;
+            2) label=trixie-pkg-prev; what="fallback" ;;
+            *) break ;;
+        esac
+        printf 'label %s\n' "$label"
+        printf '\tmenu label %s: Debian 13 (packaged kernel, %s) %s\n' "$label" "$what" "$k"
+        printf '\tlinux /boot/trixie-pkg/%s/Image\n' "$k"
+        printf '\tfdt /boot/trixie-pkg/%s/%s\n' "$k" "$(basename "$DTB")"
+        printf '\tappend %s\n' "$APPEND"
+    done
+    echo "$END"
+} > "$block"
+
+new=$(mktemp)
+# Copy the file without the old managed block, then append the new one.
+awk -v b="$BEGIN" -v e="$END" '$0 == b {skip = 1} !skip {print} $0 == e {skip = 0}' "$CONF" > "$new"
+cat "$block" >> "$new"
+rm -f "$block"
+
+if cmp -s "$new" "$CONF"; then
+    rm -f "$new"
+else
+    cp "$CONF" "$CONF.a733-extlinux.bak"
+    cp "$new" "$CONF.new" && mv "$CONF.new" "$CONF"
+    rm -f "$new"
+fi
+sync
+echo "a733-extlinux-update: $(echo "$KRELS" | grep -c . || true) kernel(s) in the menu: $(echo $KRELS)"

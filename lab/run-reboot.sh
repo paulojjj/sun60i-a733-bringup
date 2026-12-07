@@ -1,0 +1,102 @@
+#!/usr/bin/env bash
+# Warm-reboot and power-off campaign on the test entry (#43; DOD-BOOT-03, BOOT-04, STAB-05).
+# Runs on the VM WITH the serial adapter. The kernel must already be installed (deploy.sh, or the
+# .deb of #53 with --profile trixie, which picks the entry by label).
+#
+# Usage: run-reboot.sh [--profile P] reboot|poweroff|alternate N <artifacts>
+#   reboot   : N x `systemctl reboot` sent on the serial shell; BOOT0, menu and login must follow
+#              without a power cycle. A reboot without BOOT0 is counted (issue #10) and the board
+#              is recovered with a power cycle (TX held in break).
+#   poweroff : N x `systemctl poweroff`; waits for "reboot: Power down", then powers on through the
+#              plug (power.sh cycle).
+#   alternate: N cycles, odd = power cycle through the plug, even = `systemctl reboot` (STAB-05).
+# BOOT0 retries inside console.py (power-cycle boots) are counted from the serial log notes:
+# BOOT-02/03 need 0 retries.
+# After every boot (pass/fail, BOOT-03): boot.sh (uname, dmesg rule), `systemctl is-system-running`
+# = running, 0 failed units, and the root ext4 state: no recovery/orphan/error lines in dmesg (the
+# trixie entry mounts / rw without an initramfs, so systemd never fscks it). Ends on the safe kernel. Output: logs/<date>-reboot-<mode>/ + resultado.json.
+set -uo pipefail
+LAB=$(cd "$(dirname "$0")" && pwd)
+# shellcheck source=lab.conf.example
+source "$LAB/lab.conf"
+
+PROFILE=""; TEST_ENTRY_LABEL=""
+if [ "${1:-}" = "--profile" ]; then PROFILE=$2; shift 2; fi
+if [ -n "$PROFILE" ]; then
+    # shellcheck source=profiles/trixie.conf
+    source "$LAB/profiles/$PROFILE.conf"
+fi
+MODE=${1:?usage: run-reboot.sh [--profile P] reboot|poweroff|alternate N <artifacts>}
+N=${2:?N}
+ART=${3:?artifacts (for manifest.json)}
+case $MODE in reboot|poweroff|alternate) ;; *) echo "ERROR: mode must be reboot, poweroff or alternate" >&2; exit 1 ;; esac
+[ -e "$SERIAL_DEV" ] || { echo "ERROR: serial adapter $SERIAL_DEV not found: this campaign needs it" >&2; exit 1; }
+
+KREL=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["kernelrelease"])' "$ART/manifest.json")
+OUT="$LAB/../logs/$(date +%Y%m%d-%H%M%S)-reboot-$MODE"
+mkdir -p "$OUT"; cp "$ART/manifest.json" "$OUT/"
+SER="$OUT/serial.log"
+CON() { python3 "$LAB/console.py" "$@"; }
+# shellcheck disable=SC2086
+SSH_SAFE() { ssh $SSH_OPTS "$BOARD_USER@$BOARD_HOST" "$@"; }
+
+if [ -n "$TEST_ENTRY_LABEL" ]; then
+    TEST_ENTRY=$(SSH_SAFE "awk '/^label /{n++} \$0==\"label $TEST_ENTRY_LABEL\"{print n; exit}' /boot/extlinux/extlinux.conf")
+    [ -n "$TEST_ENTRY" ] || { echo "ERROR: no entry 'label $TEST_ENTRY_LABEL'" >&2; exit 1; }
+fi
+# The tests run from /root/a733-testes (p3; trixie sees it through its symlink).
+# shellcheck disable=SC2086
+scp $SSH_OPTS "$LAB"/testes/boot.sh "$BOARD_USER@$BOARD_HOST:/root/a733-testes/" > /dev/null || {
+    echo "ERROR: cannot copy the tests (board on the safe kernel?)" >&2; exit 1; }
+echo "==> logs in $OUT (entry $TEST_ENTRY, mode $MODE, N=$N)"
+
+check_boot() {  # $1 = run number; writes teste-boot-rNN.txt with RESULT lines
+    local f
+    f="$OUT/teste-boot-r$(printf %02d "$1").txt"
+    CON exec --log "$SER" --timeout 180 -- \
+        "EXPECT_KREL=$KREL sh /root/a733-testes/boot.sh; st=\$(systemctl is-system-running); fu=\$(systemctl --failed --no-legend | wc -l); fs=\$(dmesg | grep -E 'EXT4-fs \\(mmcblk0p[0-9]\\)' | grep -ciE 'recovery|orphan|error'); [ \"\$st\" = running ] && echo \"RESULT system_running PASS\" || echo \"RESULT system_running FAIL \$st\"; [ \"\$fu\" = 0 ] && echo \"RESULT failed_units PASS\" || echo \"RESULT failed_units FAIL \$fu\"; [ \"\$fs\" = 0 ] && echo \"RESULT root_fs_clean PASS\" || echo \"RESULT root_fs_clean FAIL \$fs ext4 recovery/orphan/error lines\"" \
+        > "$f" 2>&1
+    grep -E '^RESULT .* FAIL|^METRIC dmesg_errors' "$f" | sed 's/^/    /'
+}
+retries() { grep -c 'BOOT0 não apareceu (tentativa' "$SER" 2>/dev/null || true; }
+
+echo "==> first boot of the test entry (power cycle)"
+CON boot --entry "$TEST_ENTRY" --power "$LAB/power.sh cycle" --log "$SER" > "$OUT/boot-00.txt" \
+    || { echo "FAIL: first boot: $(cat "$OUT/boot-00.txt")"; N=0; }
+OK=0; NO_BOOT0=0; OTHER=0; RETRY=0
+for i in $(seq 1 "$N"); do
+    echo "==> $MODE $i/$N"
+    r0=$(retries)
+    m=$MODE
+    [ "$MODE" = alternate ] && { [ $((i % 2)) -eq 1 ] && m=cycle || m=reboot; }
+    if [ "$m" = cycle ]; then
+        CON boot --entry "$TEST_ENTRY" --power "$LAB/power.sh cycle" --log "$SER" > "$OUT/boot-$i.txt"; rc=$?
+    elif [ "$m" = reboot ]; then
+        CON boot --entry "$TEST_ENTRY" --send "systemctl reboot" --log "$SER" > "$OUT/boot-$i.txt"; rc=$?
+    else
+        CON boot --entry "$TEST_ENTRY" --send "systemctl poweroff" --send-wait "reboot: Power down" \
+            --power "$LAB/power.sh cycle" --log "$SER" > "$OUT/boot-$i.txt"; rc=$?
+    fi
+    RETRY=$((RETRY + $(retries) - r0))
+    case $rc in
+        0) OK=$((OK + 1)); echo "    OK"; check_boot "$i" ;;
+        2) NO_BOOT0=$((NO_BOOT0 + 1)); echo "    no BOOT0 (issue #10): power-cycle recovery"
+           CON boot --entry "$TEST_ENTRY" --power "$LAB/power.sh cycle" --log "$SER" >> "$OUT/boot-$i.txt" || break ;;
+        *) OTHER=$((OTHER + 1)); echo "    FAIL rc=$rc: $(tail -n1 "$OUT/boot-$i.txt")"
+           CON boot --entry "$TEST_ENTRY" --power "$LAB/power.sh cycle" --log "$SER" >> "$OUT/boot-$i.txt" || break ;;
+    esac
+done
+
+echo "==> back to the safe kernel"
+SAFE=FALHA
+CON boot --entry "$SAFE_ENTRY" --power "$LAB/power.sh cycle" --log "$SER" > "$OUT/volta-seguro.txt" && SAFE=OK
+{
+    echo "RESULT ${MODE}_ok $([ "$OK" -eq "$N" ] && [ "$N" -gt 0 ] && echo PASS || echo FAIL) $OK/$N"
+    echo "METRIC no_boot0 $NO_BOOT0"
+    echo "METRIC boot0_retries $RETRY"
+    echo "RESULT boot0_first_try $([ "$NO_BOOT0" -eq 0 ] && [ "$RETRY" -eq 0 ] && echo PASS || echo FAIL) no_boot0=$NO_BOOT0 retries=$RETRY"
+    echo "METRIC other_failures $OTHER"
+} > "$OUT/teste-campaign.txt"
+python3 "$LAB/summarize.py" "$OUT" "$N" "$OK" "$SAFE" > "$OUT/resultado.json"
+cat "$OUT/teste-campaign.txt"
+[ "$SAFE" = OK ] || { echo "WARNING: board did not return to the safe kernel: needs-human"; exit 3; }
