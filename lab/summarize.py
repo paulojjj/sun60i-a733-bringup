@@ -38,4 +38,23 @@ summary = {
     "tests": tests,
     "pass": boots_ok == boots and safe == "OK" and all(t["pass"] for t in tests.values()),
 }
+if os.environ.get("PROFILE"):
+    summary["profile"] = os.environ["PROFILE"]
+if os.environ.get("DURATION_S"):
+    summary["duration_s"] = int(os.environ["DURATION_S"])
+# DoD view (#54): DOD_MAP is a JSON {dod_id: [test, ...]}; an id passes when all its tests ran
+# and passed, is "not_run" when one of them did not run.
+dod_map = os.environ.get("DOD_MAP")
+if dod_map:
+    with open(dod_map, encoding="utf-8") as fh:
+        mapping = {k: v for k, v in json.load(fh).items() if not k.startswith("_")}
+    dod = {}
+    for dod_id, names in mapping.items():
+        ran = [n for n in names if n in tests]
+        if len(ran) < len(names):
+            status = "not_run"
+        else:
+            status = "pass" if all(tests[n]["pass"] for n in names) else "fail"
+        dod[dod_id] = {"status": status, "tests": names}
+    summary["dod"] = dod
 print(json.dumps(summary, indent=2, ensure_ascii=False))

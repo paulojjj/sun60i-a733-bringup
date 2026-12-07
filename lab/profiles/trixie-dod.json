@@ -1,0 +1,12 @@
+{
+  "_comment": "DoD id -> tests of lab/testes/ whose RESULT lines must all PASS (docs/definicao-de-pronto.md). A DoD id whose test did not run is 'not_run'. One run checks one boot: BOOT-02/ETH-01/SER-01/WIFI-01 need the 20-boot campaign (--boots 20) for the full criterion; STAB-03 here is only its radio-off memtester part.",
+  "DOD-BOOT-02": ["boot"],
+  "DOD-SER-01": ["boot"],
+  "DOD-ETH-01": ["link"],
+  "DOD-ETH-02": ["eth"],
+  "DOD-WIFI-01": ["wifi-bsp"],
+  "DOD-USB-01": ["usb-vbus"],
+  "DOD-THERM-01": ["ths"],
+  "DOD-STAB-03": ["memtester"],
+  "DOD-STAB-06": ["watchdog"]
+}
