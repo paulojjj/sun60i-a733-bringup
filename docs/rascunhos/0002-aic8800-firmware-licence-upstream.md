@@ -1,40 +1,31 @@
 # Draft 0002 — AIC8800 firmware licence and mainline plan (Radxa / AIC)
 
 Status: **draft, not sent** (human gate, CLAUDE.md rule 2 and decision 0013). Issue #61.
-Channel: GitHub issue on `radxa-pkg/aic8800` (Radxa packages the vendor driver and firmware there;
-AIC has no public tracker). Optional copy: Radxa forum, Cubie A7A category.
-Before sending: check that no such issue already exists in `radxa-pkg/aic8800` (open and closed),
-and re-check the linux-wireless RFC state (links below).
+
+**Existing threads (checked 2026-12-07), so we do NOT open a new issue:**
+- `radxa-pkg/aic8800#109` (open, 2026-10-21, no reply): asks the redistribution terms of the
+  AIC8800D80 **SDIO** firmware. Same question as ours, for SDIO. → we add a comment there (below).
+- `#54`: Radxa confirmed with AIC that the driver source is GPL-2 (firmware not covered).
+- `#25`: Radxa: files under `src/` are AIC's unmodified release, without a licence.
+- `#30` (closed): "Does Aicsemi have any plans to upstream this driver?" Radxa: "Aicsemi did not
+  respond to this question." → asking again adds nothing; we only offer to test.
+
+Channel: comment on https://github.com/radxa-pkg/aic8800/issues/109 (public, from the human's
+account). Before sending: re-read #109 for new replies.
 
 ---
 
-**Title:** Firmware redistribution licence for AIC8800 (USB), and any plan for a mainline driver?
+Same need here for the **USB** variant (AIC8800D80 on the Radxa Cubie A7A, `src/USB/driver_fw/fw/aic8800D80/`,
+tag `5.0+git20260123.5f7be68d-11`). We build the GPL-2 driver for a mainline kernel and ship it as a
+prebuilt module package, but we cannot redistribute the firmware without explicit terms, so users
+must fetch `aic8800-firmware` from Radxa.
 
-Hi,
+An explicit binary-redistribution licence from AIC for the `fw/` files (SDIO and USB), in a form
+acceptable to `linux-firmware`, would unblock distributions and is also a precondition for any
+mainline driver (the linux-wireless AIC8800 SDIO RFC, July 2026, lists the same blocker:
+https://lwn.net/Articles/1084468/).
 
-I'm working on mainline Linux support for the Radxa Cubie A7A (Allwinner A733), whose Wi-Fi is the
-AIC8800 on USB (`aic8800_fdrv` with the D80 firmware). We currently build your driver from this
-repository (tag `5.0+git20260123.5f7be68d-11`) out of tree and ship it as a prebuilt module package.
-Thank you for maintaining it.
-
-Two questions:
-
-1. **Firmware licence.** The files under `src/USB/driver_fw/fw/` have no licence file of their
-   own; `debian/copyright` lists all of `src/*` as GPL-2, which would include the firmware binaries,
-   but there is no source for them. Could AIC (or Radxa on their behalf) publish an explicit
-   redistribution licence for the firmware, ideally one acceptable to
-   `linux-firmware` (for example the usual "redistribution in binary form, unmodified" terms)?
-   Without it, distributions cannot ship the firmware and no driver can be accepted in mainline.
-   The SDIO driver RFC on linux-wireless (July 2026) lists the same missing permission as a blocker.
-
-2. **Mainline driver.** Is AIC or Radxa working on, or planning, a mainline (`drivers/net/wireless`)
-   driver for the USB variant? The linux-wireless maintainers asked for a redesign of the vendor
-   code rather than a port (netdev, October 2025). If someone starts that work, we can test on the
-   Cubie A7A and report results.
-
-References:
-- RFC, AIC8800 SDIO FullMAC driver (linux-wireless, July 2026): https://lwn.net/Articles/1084468/
-- Review of the earlier v1 (netdev, October 2025): https://lists.openwall.net/netdev/2025/10/21/79
+If AIC or anyone starts a mainline driver for the USB variant, we can test it on the Cubie A7A.
 
 Thanks,
 <human's name>
