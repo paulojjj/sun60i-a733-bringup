@@ -175,7 +175,7 @@ No criterion is `met` unless a manager-approved PR or result exists. Branch path
 | DOD-REG-02 | should | missing | — | — |
 | DOD-REG-03 | nice | missing | — | — |
 | DOD-UP-01 | must | missing | partial lists in `patches/README.md`, decision 0003 and `consolidated-series.txt`; no single table | — |
-| DOD-UP-02 | must | partial | stmmac patch sent 2026-12-06 (see UP-03); no maintainer reply yet | #20 |
+| DOD-UP-02 | must | partial | stmmac patch sent 2026-12-06 (see UP-03); the maintainer replied that net 686b5f47f8cc already fixes it and ours was withdrawn | #20, #67 |
 | DOD-UP-03 | should | partial | `[PATCH net]` sent 2026-12-06 (https://lore.kernel.org/r/20261206201447.29596-1-paulojjj@gmail.com), but it duplicated net 686b5f47f8cc (Maxime Chevallier) and was withdrawn; `series.txt` item 10 is now that upstream fix. The regression is fixed upstream, not reported by us | #20, #67 |
 | DOD-DOC-01 | must | missing | finding 0013 is a lab note, not a user guide | — |
 | DOD-DOC-02 | must | missing | — | — |
