@@ -66,6 +66,8 @@ if [ ${#PATCHES[@]} -gt 0 ]; then
     git "${GIT_ID[@]}" -C "$SRC" am --3way "${PATCHES[@]}"
 fi
 
+# KREL_SUFFIX (e.g. -r2) makes the kernel release unique, so that two packaged kernels can be
+# installed side by side (#53: newest + fallback boot entries).
 echo "==> Configuração"
 mkdir -p "$BLD"
 if [ -n "${BASE_CONFIG:-}" ]; then
@@ -75,7 +77,7 @@ else
 fi
 "$SRC/scripts/kconfig/merge_config.sh" -m -O "$BLD" "$BLD/.config" "$ROOT"/config/*.config
 make -C "$SRC" O="$BLD" olddefconfig >/dev/null
-"$SRC/scripts/config" --file "$BLD/.config" --set-str LOCALVERSION "$LOCALVERSION" --disable LOCALVERSION_AUTO
+"$SRC/scripts/config" --file "$BLD/.config" --set-str LOCALVERSION "${LOCALVERSION}${KREL_SUFFIX:-}" --disable LOCALVERSION_AUTO
 
 echo "==> Compilando com $JOBS jobs"
 make -C "$SRC" O="$BLD" -j"$JOBS" Image dtbs modules
