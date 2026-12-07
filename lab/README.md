@@ -68,3 +68,11 @@ lab/run.sh out boot eth                  # + Ethernet test (M3)
 ```
 
 Logs end up in `logs/<date>-<sha>/` (not versioned; the workflow attaches them as an artifact).
+
+## Lab Wi-Fi profile (board only, not in git)
+
+The NetworkManager profile `casa` (with its credentials) lives only on the board, in
+`/etc/NetworkManager/system-connections/` of p3; `prep-trixie.sh` copies it to p4. It is pinned to
+5 GHz (`band=a`, 2026-12-07, #54): after a power cycle the lab AP rejected the 5 GHz association and
+then band-steered the 2.4 GHz client away (`WNM: Disassociation Imminent`), which NetworkManager
+reports as a wrong key and gives up. Recreate it with `band=a` if the board is reinstalled.
