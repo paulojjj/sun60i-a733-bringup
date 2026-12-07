@@ -4,6 +4,8 @@
 # Uses apt, so the a733-extlinux hook adds/updates the entries trixie-pkg / trixie-pkg-prev in
 # p3's extlinux.conf. It never changes "default" nor any other entry.
 # Usage: deploy-deb.sh <dir with linux-image-*.deb and a733-extlinux_*.deb>   (scripts/mkdeb.py)
+# Optional in the same dir, installed too: aic8800-usb-modules-*.deb (Wi-Fi, #61) and Radxa's
+# aic8800-firmware_*.deb (needed by it if the board does not have it yet).
 set -euo pipefail
 LAB=$(cd "$(dirname "$0")" && pwd)
 # shellcheck source=lab.conf.example
@@ -20,9 +22,10 @@ SSH() { ssh $SSH_OPTS "$T" "$@"; }
 SSH 'grep -q trixie /etc/os-release && mountpoint -q /mnt/p3' \
     || { echo "ERROR: $T is not on trixie with p3 on /mnt/p3" >&2; exit 1; }
 SSH 'mkdir -p /root/a733-debs && rm -f /root/a733-debs/*.deb'
+W=(); for f in "$D"/aic8800-usb-modules-*_arm64.deb "$D"/aic8800-firmware_*.deb; do [ -e "$f" ] && W+=("$f"); done
 # shellcheck disable=SC2086
-scp $SSH_OPTS "${H[0]}" "${K[0]}" "$T:/root/a733-debs/"
+scp $SSH_OPTS "${H[0]}" "${K[0]}" "${W[@]}" "$T:/root/a733-debs/"
 SSH "cp /mnt/p3/boot/extlinux/extlinux.conf /root/a733-debs/extlinux.conf.before"
-SSH "apt-get install -y /root/a733-debs/$(basename "${H[0]}") /root/a733-debs/$(basename "${K[0]}")"
+SSH "apt-get install -y /root/a733-debs/*.deb"
 SSH "diff -u /root/a733-debs/extlinux.conf.before /mnt/p3/boot/extlinux/extlinux.conf || true; sync"
 echo "==> Installed. Entries: trixie-pkg (new) and trixie-pkg-prev (previous, if any)."

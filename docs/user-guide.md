@@ -86,9 +86,9 @@ Wi-Fi after a kernel update needs the AIC8800 module rebuilt for the new kernel:
 
 ## 7. Wi-Fi
 
-TODO (#61): install the AIC8800 driver (DKMS) on trixie; today the lab installs Radxa's
-`aic8800-firmware` and `aic8800-usb-dkms` packages (`lab/instala-aic8800.sh`) and the driver
-patches in `patches-lab/aic8800/`.
+The AIC8800 driver is not in mainline. It ships prebuilt for each kernel as
+`aic8800-usb-modules-<krel>_*.deb` (`packaging/README.md`, #61); install it together with the
+kernel `.deb` and Radxa's `aic8800-firmware` package. Draft: not yet validated on the board.
 
 - **Antenna:** keep it away from the DRAM and SoC (finding 0008, `docs/limitations.md`).
   Photo: TODO (human, #57).

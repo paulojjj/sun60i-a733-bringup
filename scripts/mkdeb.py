@@ -8,6 +8,8 @@ Usage: mkdeb.py <artifacts dir> [output dir]   (Image, dtbs/, modules.tar.gz, co
 Writes into the output dir (default: the artifacts dir):
   linux-image-<krel>_<version>_arm64.deb   kernel, DTBs, modules; hooks per Debian convention
   a733-extlinux_<version>_all.deb          boot menu hook (packaging/a733-extlinux/)
+  aic8800-usb-modules-<krel>_<version>_arm64.deb   Wi-Fi driver, only if <artifacts>/aic8800/
+                                           exists (scripts/build-aic8800.sh, #61)
 """
 import calendar
 import gzip
@@ -155,6 +157,38 @@ exit 0
         "postrm": (hooks.format(krel=krel, d="postrm",
                                 extra='[ "$1" = remove ] || [ "$1" = purge ] || exit 0'), 0o755),
     }, kdata, mtime)
+
+    # --- AIC8800 USB Wi-Fi modules (#61), when scripts/build-aic8800.sh ran --------------
+    aic = os.path.join(art, "aic8800")
+    if os.path.isdir(aic):
+        info = dict(l.split(" ", 1) for l in open(os.path.join(aic, "info.txt")).read().splitlines())
+        if info["kernelrelease"] != krel:
+            sys.exit(f"aic8800 built for {info['kernelrelease']}, kernel is {krel}")
+        a = Tar(mtime)
+        for ko in sorted(f for f in os.listdir(aic) if f.endswith(".ko")):
+            a.add_bytes(f"usr/lib/modules/{krel}/updates/aic8800/{ko}",
+                        open(os.path.join(aic, ko), "rb").read())
+        apkg = f"aic8800-usb-modules-{krel}"
+        a.add_bytes(f"usr/share/doc/{apkg}/info.txt", open(os.path.join(aic, "info.txt"), "rb").read())
+        acontrol = f"""Package: {apkg}
+Version: {version}
+Architecture: arm64
+Maintainer: {MAINTAINER}
+Section: kernel
+Priority: optional
+Depends: {pkg} (= {version}), aic8800-firmware, kmod
+Conflicts: aic8800-usb-dkms
+Description: AIC8800 USB Wi-Fi driver for Linux {krel} (prebuilt)
+ Out-of-tree vendor driver from {info['source']} tag {info['tag']}
+ (commit {info['commit'][:12]}), with the Debian and lab patches, built
+ against this kernel. Firmware: Radxa's aic8800-firmware package.
+"""
+        dep = f'#!/bin/sh\nset -e\n{{cond}} && depmod {krel}\nexit 0\n'
+        write_deb(os.path.join(out, f"{apkg}_{version}_arm64.deb"), {
+            "control": (acontrol, 0o644),
+            "postinst": (dep.format(cond='[ "$1" = configure ]'), 0o755),
+            "postrm": (dep.format(cond='{ [ "$1" = remove ] || [ "$1" = purge ]; } && [ -d /usr/lib/modules/' + krel + ' ]'), 0o755),
+        }, a.close(), mtime)
 
     # --- boot menu hook package -----------------------------------------------------------
     h = Tar(mtime)
