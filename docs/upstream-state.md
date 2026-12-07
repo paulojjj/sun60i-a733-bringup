@@ -83,6 +83,17 @@ or the multi-MSI path** besides 686b5f47f8cc (S10). Related ones, none required 
 | `patches-lab/ths/` | A733 THS (ours) on top of Mikhail Kalashnikov's A523 THS v6 | local-only, not posted | decision 0010; finding 0010 |
 | `patches-lab/aic8800/` | out-of-tree AIC8800 driver log-level patch | lab-only (out-of-tree driver) | finding 0012 |
 
+## Wi-Fi: AIC8800 (USB) has no mainline driver (#61)
+
+| Item | State (checked 2026-12-07) | What we do |
+|---|---|---|
+| Mainline driver, USB | none | prebuilt out-of-tree modules package (`scripts/build-aic8800.sh`, PR #83) |
+| RFC "wifi: aic: add AIC8800 SDIO FullMAC driver" (linux-wireless, v2, July 2026) | not merged; SDIO only; firmware licence missing | follow it; if a USB part appears, test on the board and reply with `Tested-by` (needs authorization, decision 0013) |
+| Earlier v1 (netdev, Oct 2025) | rejected; maintainers asked for a redesign | none |
+| Firmware licence | no licence file of its own; `debian/copyright` says `src/*` GPL-2 (binaries, no source) | ask Radxa/AIC: `docs/rascunhos/0002-aic8800-firmware-licence-upstream.md` (not sent) |
+
+Recheck with the researcher before freezing the release kernel and every base bump.
+
 ## Open points
 
 - DOD-UP-01 also asks the table to match the release `manifest.json`; that manifest comes from #52.
