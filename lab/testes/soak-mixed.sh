@@ -103,6 +103,7 @@ case $SRC in 0|143) r stress_ng PASS ;; *) r stress_ng FAIL "rc=$SRC" ;; esac
 [ -n "${FIO_USB_DIR:-}" ] || r fio_verify_usb FAIL "FIO_USB_DIR not set (STAB-01 needs a USB disk)"
 for tag in sd usb; do
     [ -f /tmp/mix-fio-$tag.count ] || continue
+    # shellcheck disable=SC2046
     set -- $(cat /tmp/mix-fio-$tag.count)
     [ "${2:-1}" = 0 ] && r "fio_verify_$tag" PASS "$1 loops" || r "fio_verify_$tag" FAIL "${2} of ${1} loops"
 done

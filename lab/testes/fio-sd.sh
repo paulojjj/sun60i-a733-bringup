@@ -23,11 +23,17 @@ M0=$(mmcerr); END=$(( $(cut -d. -f1 /proc/uptime) + DUR )); c=0; bad=0
 min_sw=99999; min_rw=99999; min_sr=99999; min_rr=99999
 while [ "$(cut -d. -f1 /proc/uptime)" -lt "$END" ]; do
     c=$((c + 1))
+    # job prints "<error> <read MiB/s> <write MiB/s>": split it on purpose.
+    # shellcheck disable=SC2046
     set -- $(job seq write 1M "$SIZE" --verify=crc32c --verify_fatal=1); e1=${1:-1}; sw=${3:-0}
+    # shellcheck disable=SC2046
     set -- $(job seq read 1M "$SIZE" --readonly); sr=${2:-0}
+    # shellcheck disable=SC2046
     set -- $(job rnd randwrite 4k "$RSIZE" --verify=crc32c --verify_fatal=1); e2=${1:-1}; rw=${3:-0}
+    # shellcheck disable=SC2046
     set -- $(job rnd randread 4k "$RSIZE" --readonly --runtime=60 --time_based); rr=${2:-0}
-    for v in e1 e2; do eval "x=\$$v"; [ "$x" = 0 ] || { bad=$((bad + 1)); echo "FIO_FAIL cycle $c $v=$x $(tail -n3 /tmp/fio-*.err | tr '\n' ' ')"; }; done
+    [ "$e1" = 0 ] || { bad=$((bad + 1)); echo "FIO_FAIL cycle $c seq=$e1 $(tail -n3 /tmp/fio-seq.err | tr '\n' ' ')"; }
+    [ "$e2" = 0 ] || { bad=$((bad + 1)); echo "FIO_FAIL cycle $c rnd=$e2 $(tail -n3 /tmp/fio-rnd.err | tr '\n' ' ')"; }
     [ "$sw" -lt "$min_sw" ] && min_sw=$sw; [ "$sr" -lt "$min_sr" ] && min_sr=$sr
     [ "$rw" -lt "$min_rw" ] && min_rw=$rw; [ "$rr" -lt "$min_rr" ] && min_rr=$rr
     echo "CYCLE $c up=$(cut -d' ' -f1 /proc/uptime) seq_w=$sw seq_r=$sr rand_w=$rw rand_r=$rr MiB/s err=$e1/$e2"
