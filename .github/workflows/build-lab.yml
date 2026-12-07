@@ -37,11 +37,32 @@ jobs:
           path: out/
           retention-days: 14
 
-  lab:
+  # Without the serial adapter run.sh cannot boot the test entry nor power-cycle the board safely
+  # (#10). The probe runs on the lab runner so that `lab` shows as skipped, not green (#68).
+  serial-probe:
     needs: build
     if: >
       github.event_name == 'workflow_dispatch' ||
       contains(github.event.pull_request.labels.*.name, 'teste:pedido')
+    runs-on: [self-hosted, linux, lab]
+    timeout-minutes: 5
+    outputs:
+      present: ${{ steps.probe.outputs.present }}
+    steps:
+      - id: probe
+        run: |
+          DEV=$(sed -n 's/^SERIAL_DEV=//p' "$HOME/a733-lab.conf" | tail -n1)
+          DEV=${DEV:-/dev/ttyUSB0}
+          if [ -e "$DEV" ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::serial adapter $DEV not found: lab job skipped"
+          fi
+
+  lab:
+    needs: [build, serial-probe]
+    if: needs.serial-probe.outputs.present == 'true'
     runs-on: [self-hosted, linux, lab]
     timeout-minutes: 240
     steps:
@@ -58,6 +79,10 @@ jobs:
           TESTS=$(echo '${{ toJSON(github.event.pull_request.labels.*.name) }}' \
             | grep -oE 'teste-[a-z0-9]+' | sed 's/^teste-//' | tr '\n' ' ')
           lab/run.sh out boot $TESTS | tee lab-saida.txt
+          # The job fails unless resultado.json says pass == true (#68). No jq on the VM.
+          R=$(ls -d logs/*/ | tail -n1)
+          python3 -c 'import json,sys; sys.exit(0 if json.load(open(sys.argv[1])).get("pass") is True else 1)' \
+            "$R/resultado.json" || { echo "::error::lab result: pass is not true ($R/resultado.json)"; exit 1; }
       - uses: actions/upload-artifact@v4
         if: always()
         with:
