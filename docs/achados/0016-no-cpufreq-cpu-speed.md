@@ -6,7 +6,7 @@ Compared with the Radxa BSP 5.15.147-10-a733 (safe entry), same board.
 ## Symptom
 
 `lab/testes/memtester.sh` (8 processes x ~900 MB x3, mask 0x180FF) took 822 s on the release
-kernel (`logs/20261207-145106-5a6458734bb5`) and 541 s on the BSP (`logs/20261130-110538-seguro-memtester`).
+kernel (`logs/20261207-145106-5a6458734bb5`) and 542 s on the BSP (`logs/20261130-110538-seguro-memtester`).
 0 FAILURE in both: the DRAM is fine; the run is slower.
 
 ## Cause
