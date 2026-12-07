@@ -110,6 +110,11 @@ done
 exit 0
 DISP
 chmod 755 $MNT/etc/NetworkManager/dispatcher.d/50-a733-eth-irq
+# Lab Wi-Fi profiles from the Radxa root (credentials stay on the board, never in git), so
+# wifi-link of the trixie profile can associate (#54).
+for c in /etc/NetworkManager/system-connections/*.nmconnection; do
+    [ -e "$c" ] && install -m 600 "$c" $MNT/etc/NetworkManager/system-connections/
+done
 chroot $MNT systemctl enable ssh NetworkManager systemd-timesyncd >/dev/null
 chroot $MNT apt-get clean
 sync

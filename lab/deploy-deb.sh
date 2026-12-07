@@ -10,6 +10,8 @@ set -euo pipefail
 LAB=$(cd "$(dirname "$0")" && pwd)
 # shellcheck source=lab.conf.example
 source "$LAB/lab.conf"
+# The trixie root has its own address (profile trixie), not the test entry's (#53).
+TEST_BOARD_HOST=$(LAB=$LAB; source "$LAB/profiles/trixie.conf"; echo "$TEST_BOARD_HOST")
 D=${1:?usage: deploy-deb.sh <dir with the .deb files>}
 shopt -s nullglob
 K=("$D"/linux-image-*_arm64.deb); H=("$D"/a733-extlinux_*_all.deb)
