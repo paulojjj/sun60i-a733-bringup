@@ -69,8 +69,8 @@ apt install ./linux-image-<krel>_*_arm64.deb ./a733-extlinux_*_all.deb
 The kernel package depends on `a733-extlinux`, so apt configures the hook first, and the hook also
 refreshes the menu when it is installed itself: the install order does not matter. The hook copies
 each installed kernel to `/mnt/p3/boot/trixie-pkg/<krel>/` and rewrites only its own block at the end
-of p3's `extlinux.conf`: `trixie-pkg` = the **highest kernel version** (`sort -V`, so build every
-release with a higher `KREL_SUFFIX`) and `trixie-pkg-prev` = the next one (fallback). Other entries
+of p3's `extlinux.conf`: `trixie-pkg` = the **newest build** (the package Version is the build
+time; kernels without a package fall back to `sort -V` of the release) and `trixie-pkg-prev` = the next one (fallback). Other entries
 and `default` are not touched. If p3 is not mounted on `/mnt/p3`, the hook only prints a warning
 (apt does not fail) and the menu is NOT updated: mount p3 and run `a733-extlinux-update`.
 Settings: `/etc/default/a733-extlinux`. The lab helper is `lab/deploy-deb.sh out/deb`.

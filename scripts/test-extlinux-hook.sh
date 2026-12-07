@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Offline test of packaging/a733-extlinux/a733-extlinux-update (#53), no board, no root:
 # a fake sysroot with the board's extlinux.conf (fixture copied 2026-12-07), then
-# install k1 -> install k2 -> remove k1 -> rerun (idempotent) -> version order -> no p3.
+# install k1 -> install k2 -> remove k1 -> rerun (idempotent) -> version order -> package Version order -> no p3.
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 UPD="$ROOT/packaging/a733-extlinux/a733-extlinux-update"
@@ -44,6 +44,20 @@ echo "ok 4: idempotent"
 inst "$K1"; sh "$UPD" >/dev/null   # reinstall the OLDER kernel after k2
 sed -n '/^label trixie-pkg$/,/^label/p' "$CONF" | grep -q "/$K2/Image" || fail "5: reinstalled old k1 became newest"
 echo "ok 5: newest is chosen by version (-r2 > -r1), not by install time"
+
+# 5b: package Version (build time) beats the release string. Fake dpkg-query: k2 built before k3,
+# k3's release string sorts LOWER (base change).
+K3=7.3.0-a733bringup-r1+; inst "$K3"; mkdir -p "$T/bin"
+cat > "$T/bin/dpkg-query" <<'Q'
+#!/bin/sh
+for a; do p=$a; done
+case $p in *-r2+) echo 20261207010000+gaaaaaaa ;; *7.3.0*) echo 20261207020000+gbbbbbbb ;; *) exit 1 ;; esac
+Q
+chmod +x "$T/bin/dpkg-query"; PATH="$T/bin:$PATH" sh "$UPD" >/dev/null
+sed -n '/^label trixie-pkg$/,/^label/p' "$CONF" | grep -q "/$K3/Image" || fail "5b: newer build k3 is not newest"
+sed -n '/^label trixie-pkg-prev$/,$p' "$CONF" | grep -q "/$K2/Image" || fail "5b: prev is not k2"
+rm -rf "$T/bin" "$T/boot/vmlinuz-$K3" "$T/usr/lib/linux-image-$K3"; sh "$UPD" >/dev/null
+echo "ok 5b: newest is chosen by package Version (build time) when dpkg-query knows it"
 
 mv "$T/mnt/p3/boot/extlinux" "$T/mnt/p3/boot/extlinux.away"
 out=$(sh "$UPD" 2>&1) || fail "6: must not fail without the boot partition"
