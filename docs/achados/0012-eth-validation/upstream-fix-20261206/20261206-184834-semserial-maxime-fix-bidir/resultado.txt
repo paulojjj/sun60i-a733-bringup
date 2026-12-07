@@ -1,0 +1,4 @@
+[18:49:34] running on trixie-lockup (7.4.0-rc1-a733lockup+): cat /proc/cmdline | grep -o "panic=0"; grep -E "eth0" /proc/interrupts | tr -s " " | cut -c1-80; iperf3 -c 10.1.50.102 --bidir -t 600 -f m | tail -5; grep -E "eth0" /proc/interrupts | tr -s " " | cut -c1-80; ethtool -S eth0 | grep -E "rx_buf_unav_irq|rx_process_stopped_irq|fatal_bus|normal_irq_n|tx_process_stopped"; dmesg | grep -ciE "stmmac.*(err|fail|timeout)|watchdog|soft lockup|hung"
+[18:59:36] RESULT OK after 602 s (ssh rc=0)
+default seguro
+[19:00:20] back on the safe kernel
