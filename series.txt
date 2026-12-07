@@ -56,6 +56,13 @@ cover.1792439398.git.vinicius.eduardo.pedrosa@gmail.com
 #    Kept at v6 (human decision, option C, #51): v7 (20261203-a733-cubie-a7s-dt-v7-0@gmail.com) changes PMIC regulator constraints
 #    and supplies in the A7A DTS; wait until it is applied. See docs/achados/0014-series-v7-v4.md
 
+# 10. "net: stmmac: Clear DMA errors for multi-channel interrupts" v3 (Maxime Chevallier,
+#    13/11/2026). Applied in net on 2026-11-18 as 686b5f47f8cc; not in our base (v7.4-rc1).
+#    Without it, RBU/RPS DMA interrupts storm on eth0:mac in multi-MSI mode and the board freezes
+#    under iperf3 --bidir (finding 0012). Replaces our withdrawn patches/0007 (#67). Drop this
+#    line when the base contains 686b5f47f8cc.
+20261113103236.2184751-1-maxime.chevallier@bootlin.com -v 3
+
 # Próximas (fora desta base; ver decisão 0003):
 # - PCIe/USB do Alastair D'Silva: 20261125062948.1234677-1-alastair@d-silva.org,
 #   20261127073231.1776847-1-alastair@d-silva.org, 20261127100808.2292229-1-alastair@d-silva.org

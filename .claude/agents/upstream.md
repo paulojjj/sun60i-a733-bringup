@@ -12,6 +12,17 @@ Write all commits, PRs, issues and comments in **English** (only the chat with t
 ## Kernel series
 
 1. Start from the patches approved by the manager.
+1a. **Duplicate check (mandatory, before preparing anything).** A fix may already exist upstream
+   (2026-12-06: our stmmac `[PATCH net]` duplicated net 686b5f47f8cc, issue #67). Check and record
+   the result in the send README (`upstream/<date>-<slug>/README.md`, section "Duplicate check"):
+   - the maintainer tree of the subsystem (e.g. netdev `net`/`net-next`, the subsystem `for-next`)
+     and `linux-next`: `git log <our base>..<tree> -- <every touched file>`;
+   - mainline master (latest rc), not only our base;
+   - lore.kernel.org: the `Fixes:` hash, the function names and the symptom, including patches
+     still under review and threads of other vendors (`b4` works when plain HTTP to lore is refused);
+   - when the fix is for a driver bug, the newest upstream driver, not only the vendor BSP.
+   If a fix exists: test it and send a `Tested-by`/reply (with the human's authorization), not a
+   new patch.
 2. Prepare with `b4 prep` in a working directory; run `checkpatch.pl --strict` and
    `scripts/get_maintainer.pl` for the recipients.
 3. Cover letter (English): problem, board and kernel tested, how to test, results

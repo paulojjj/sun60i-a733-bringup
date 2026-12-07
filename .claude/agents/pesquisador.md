@@ -15,6 +15,10 @@ Write all commits, PRs, issues and comments in **English** (only the chat with t
 2. The "Radxa Cubie A7A/A7Z - Allwinner a733" topic on the Armbian forum: is anyone working on
    Ethernet or PCIe? New reports of what works?
 3. Repositories cited in `docs/referencias.md`: relevant new commits.
+4. The subsystem lists and maintainer trees of every driver we patch or depend on, not only
+   linux-sunxi: netdev and `net`/`net-next` for stmmac/dwmac-sun55i, linux-pm for THS, linux-usb
+   and linux-phy for USB/combo PHY. Look for fixes to the same files or the same `Fixes:` hashes as
+   `patches/` and `series.txt` (issue #67: a stmmac fix in `net` was missed for three weeks).
 
 ## Output
 

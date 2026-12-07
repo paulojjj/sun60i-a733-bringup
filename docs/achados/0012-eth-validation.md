@@ -414,3 +414,26 @@ CHUNK=600 sh /root/a733-testes/eth-soak.sh'` (to be stopped at 6 h). Files:
 `patches/0007` was sent to netdev as `[PATCH net]` on 2026-12-06 with the human's express
 authorization (decision 0013): https://lore.kernel.org/r/20261206201447.29596-1-paulojjj@gmail.com
 (Message-ID `<20261206201447.29596-1-paulojjj@gmail.com>`).
+
+### Duplicate: the fix was already in `net` (2026-12-06)
+
+Maxime Chevallier (stmmac maintainer) answered that the same storm was fixed in `net` on 2026-11-18,
+**686b5f47f8cc** "net: stmmac: Clear DMA errors for multi-channel interrupts"
+(https://lore.kernel.org/netdev/20261113103236.2184751-1-maxime.chevallier@bootlin.com/), same
+`Fixes: 1b9707e6f1a9`. Our base (sunxi/for-next on v7.4-rc1) does not contain it, and the
+investigation compared against the BSP 5.15 only. With the human's authorization we replied asking
+to drop our patch (Message-ID `<20261206220504.26029-1-paulojjj@gmail.com>`). No further reply as of
+2026-12-07 (`b4 mbox`, 3 messages in the thread).
+
+**Lab test of the upstream fix (run N).** Kernel `out-f4f` = consolidated `694cb6900` + Maxime's
+patch instead of our 0007 (same code as 686b5f47f8cc, only line offsets differ), entry
+`trixie-lockup`, no serial: `iperf3 --bidir` 600 s **OK**, TX 906 / RX 504 Mbit/s,
+`eth0:mac` 395 = `rx_buf_unav_irq` 395, `rx_process_stopped_irq` 0, `fatal_bus_error_irq` 0.
+Log: `0012-eth-validation/upstream-fix-20261206/20261206-184834-semserial-maxime-fix-bidir/`.
+Single run; the RX figure is tracked in #60.
+
+**Now (#67):** Maxime's v3 is `series.txt` item 10 (applied with `b4 shazam`, like the other
+external series); `patches/0007` is gone. Our withdrawn patch is kept for history in
+`0012-eth-validation/upstream-fix-20261206/withdrawn-0007-service-DMA-channel-status-from-the-MAC-IRQ.patch`.
+Drop item 10 when the base contains 686b5f47f8cc. Lesson recorded in `.claude/agents/upstream.md`
+(mandatory duplicate check before any send) and `.claude/agents/pesquisador.md` (watch netdev).
