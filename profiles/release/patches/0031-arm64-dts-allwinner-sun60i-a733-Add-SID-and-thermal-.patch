@@ -1,0 +1,146 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Paulo=20Jos=C3=A9=20Rolim=20Braga=20Filho?=
+ <paulojjj@gmail.com>
+Date: Mon, 30 Nov 2026 21:25:46 -0300
+Subject: [PATCH 31/32] arm64: dts: allwinner: sun60i-a733: Add SID and thermal
+ sensor
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Add the SID/eFuse node with the THS calibration cell, the THS node and
+thermal zones for its five sensors.
+
+Address, clocks and reset come from the vendor BSP device tree. The BSP
+maps 0x500 bytes; 0x400 is used here as on the A523, since the highest
+THS register is at 0xd4 and the rest of that window is unused. The BSP
+node has no interrupt; SPI 39 was confirmed on a Radxa Cubie A7A, where
+the THS data interrupt fires every sampling period and is acknowledged
+on it, with no other SPI left pending.
+
+The zones follow the sensor mapping of the BSP driver (sensor 0: A55,
+sensor 3: A76) rather than the swapped names of the BSP zones. Only the
+critical trip points from the BSP are added for now, since there is no
+CPU frequency scaling yet to act as a cooling device.
+
+Signed-off-by: Paulo José Rolim Braga Filho <paulojjj@gmail.com>
+Assisted-by: Claude:claude-opus-5-5 [Claude Code]
+---
+ .../arm64/boot/dts/allwinner/sun60i-a733.dtsi | 96 +++++++++++++++++++
+ 1 file changed, 96 insertions(+)
+
+diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
+index f4777f89e..a53dee63d 100644
+--- a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
++++ b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
+@@ -249,6 +249,30 @@ uart0: serial@2500000 {
+ 			status = "disabled";
+ 		};
+ 
++		ths: thermal-sensor@2522000 {
++			compatible = "allwinner,sun60i-a733-ths";
++			reg = <0x2522000 0x400>;
++			interrupts = <GIC_SPI 39 IRQ_TYPE_LEVEL_HIGH 0>;
++			clocks = <&ccu CLK_BUS_THS0>, <&ccu CLK_GPADC0_24M>;
++			clock-names = "bus", "mod";
++			resets = <&ccu RST_BUS_THS0>;
++			nvmem-cells = <&ths_calibration>;
++			nvmem-cell-names = "calibration";
++			#thermal-sensor-cells = <1>;
++		};
++
++		sid: efuse@3006000 {
++			compatible = "allwinner,sun60i-a733-sid",
++				     "allwinner,sun50i-a64-sid";
++			reg = <0x3006000 0x1000>;
++			#address-cells = <1>;
++			#size-cells = <1>;
++
++			ths_calibration: ths-calibration@44 {
++				reg = <0x44 0xc>;
++			};
++		};
++
+ 		uart1: serial@2501000 {
+ 			compatible = "allwinner,sun60i-a733-uart",
+ 				     "snps,dw-apb-uart";
+@@ -963,4 +987,76 @@ pcie_intc: legacy-interrupt-controller {
+ 			#interrupt-cells = <1>;
+ 		};
+ 	};
++
++	thermal-zones {
++		cpul-thermal {
++			polling-delay-passive = <100>;
++			polling-delay = <1000>;
++			thermal-sensors = <&ths 0>;
++
++			trips {
++				cpul-crit {
++					temperature = <110000>;
++					hysteresis = <0>;
++					type = "critical";
++				};
++			};
++		};
++
++		ddr-thermal {
++			polling-delay-passive = <0>;
++			polling-delay = <0>;
++			thermal-sensors = <&ths 1>;
++
++			trips {
++				ddr-crit {
++					temperature = <110000>;
++					hysteresis = <0>;
++					type = "critical";
++				};
++			};
++		};
++
++		npu-thermal {
++			polling-delay-passive = <100>;
++			polling-delay = <1000>;
++			thermal-sensors = <&ths 2>;
++
++			trips {
++				npu-crit {
++					temperature = <110000>;
++					hysteresis = <0>;
++					type = "critical";
++				};
++			};
++		};
++
++		cpub-thermal {
++			polling-delay-passive = <100>;
++			polling-delay = <1000>;
++			thermal-sensors = <&ths 3>;
++
++			trips {
++				cpub-crit {
++					temperature = <110000>;
++					hysteresis = <0>;
++					type = "critical";
++				};
++			};
++		};
++
++		gpu-thermal {
++			polling-delay-passive = <100>;
++			polling-delay = <1000>;
++			thermal-sensors = <&ths 4>;
++
++			trips {
++				gpu-crit {
++					temperature = <110000>;
++					hysteresis = <0>;
++					type = "critical";
++				};
++			};
++		};
++	};
+ };
+-- 
+2.54.1
+
