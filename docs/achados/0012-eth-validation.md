@@ -432,8 +432,8 @@ patch instead of our 0007 (same code as 686b5f47f8cc, only line offsets differ),
 Log: `0012-eth-validation/upstream-fix-20261206/20261206-184834-semserial-maxime-fix-bidir/`.
 Single run; the RX figure is tracked in #60.
 
-**Now (#67):** `patches/0007` is the backport of 686b5f47f8cc (author kept, `cherry picked from`
-line). Our withdrawn patch is kept for history in
+**Now (#67):** Maxime's v3 is `series.txt` item 10 (applied with `b4 shazam`, like the other
+external series); `patches/0007` is gone. Our withdrawn patch is kept for history in
 `0012-eth-validation/upstream-fix-20261206/withdrawn-0007-service-DMA-channel-status-from-the-MAC-IRQ.patch`.
-Drop 0007 when the base contains 686b5f47f8cc. Lesson recorded in `.claude/agents/upstream.md`
+Drop item 10 when the base contains 686b5f47f8cc. Lesson recorded in `.claude/agents/upstream.md`
 (mandatory duplicate check before any send) and `.claude/agents/pesquisador.md` (watch netdev).

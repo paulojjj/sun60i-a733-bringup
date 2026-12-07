@@ -5,7 +5,7 @@ subject search on lore) and git.kernel.org (`torvalds/linux` and `next/linux-nex
 This is the UP-01 table that DOC-02 (known limitations) will include.
 
 Scope: every item of `series.txt` and every file of `patches/` on `main` @ `0b63a6c` (includes
-`patches/0007` from #20 / PR #63; since #67 it is the backport of net 686b5f47f8cc), on top of the base in `base.conf` (sunxi/for-next @
+`patches/0007` from #20 / PR #63; since #67 replaced by `series.txt` item 10, net 686b5f47f8cc), on top of the base in `base.conf` (sunxi/for-next @
 `abcb290978fb`). The `patches-lab/` queues are listed separately at the end, because whether they
 ship depends on the release `manifest.json` (#52).
 
@@ -32,9 +32,9 @@ approach), **local-only** (ours, not posted yet), **lab-only** (never goes upstr
 | P0004 | arm64: dts: allwinner: a733: add GMAC0 Ethernet controller | ours (from Jerome Brunet's DT example) | local | — (Alastair D'Silva's v2 6/7 adds a GMAC0 node for the Orange Pi 4 Pro) | **local-only**: depends on S7 and S9; overlaps Alastair's 6/7 | [example](https://github.com/jbrun3t/linux/commit/aa6f3a5ce4cd6e09ff9be1828915bfe8e87c57df) | Upstream (human gate, decision 0013): once S7/S9 settle, align with Alastair's node (offer `Tested-by` on Cubie A7A, or post ours). |
 | P0005 | arm64: dts: allwinner: cubie-a7a: enable GMAC0 Ethernet | ours | local | — | **local-only**: depends on P0004 and S9; Ethernet validated in finding 0012 | — | Upstream (human gate): post after P0004/S9, citing finding 0012. |
 | P0006 | LAB-ONLY: cubie-a7a: keep eldo1 at 1.075 V | ours | local | — (S9 v7 changed the ELDO1 range) | **lab-only** (decision 0004; test of 0.9 V in decision 0006) | — | Kernel-dev (#51): recheck against the v7 ELDO1 range. Never upstream. |
-| P0007 | net: stmmac: Clear DMA errors for multi-channel interrupts (backport) | Maxime Chevallier | applied in `net` 2026-11-18 as 686b5f47f8cc | — | **in net** (not in our base; due in v7.4-rc) | [lore](https://lore.kernel.org/netdev/20261113103236.2184751-1-maxime.chevallier@bootlin.com/) | Drop from `patches/` when the base contains 686b5f47f8cc. Our own `[PATCH net]` ([lore](https://lore.kernel.org/r/20261206201447.29596-1-paulojjj@gmail.com)) duplicated it and was withdrawn (reply `<20261206220504.26029-1-paulojjj@gmail.com>`), issue #67. Finding 0012. |
+| S10 | net: stmmac: Clear DMA errors for multi-channel interrupts (v3) | Maxime Chevallier | applied in `net` 2026-11-18 as 686b5f47f8cc | — | **in net** (not in our base; due in v7.4-rc) | [lore](https://lore.kernel.org/netdev/20261113103236.2184751-1-maxime.chevallier@bootlin.com/) | Carried as `series.txt` item 10 (v3 posting); drop when the base contains 686b5f47f8cc. Our own `[PATCH net]` ([lore](https://lore.kernel.org/r/20261206201447.29596-1-paulojjj@gmail.com)) duplicated it and was withdrawn (reply `<20261206220504.26029-1-paulojjj@gmail.com>`), issue #67. Finding 0012. |
 
-Not in mainline nor in `linux-next` (git.kernel.org log search, 2026-12-06): S2-S9 and P0001-P0006. P0007 is in `net` (686b5f47f8cc, 2026-11-18), not yet in mainline.
+Not in mainline nor in `linux-next` (git.kernel.org log search, 2026-12-06): S2-S9 and P0001-P0006. S10 is in `net` (686b5f47f8cc, 2026-11-18), not yet in mainline.
 Only S1 is merged.
 
 ## `patches-lab/` (outside the default build; in the release only if #52's manifest says so)
