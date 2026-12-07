@@ -37,16 +37,16 @@ is left out.
 | LAB-only change | Where | Why it is needed | Record |
 |---|---|---|---|
 | eldo1 pinned at 1.075 V | `patches/0006` | boot0 value; v6 would set 0.9 V (v7 range keeps it, #69 step 1b) | decision 0004, finding 0006, #64 |
-| Armbian Cadence combo PHY driver + `serdes@6c00000` (cldo5) | profile 0032, `CONFIG_PHY_SUNXI_CADENCE_COMBOPHY_LAB` | USB 3.0 pipe clock; without it the xHCI times out | finding 0008, finding 0011 (E-runs) — **no decision record yet** |
-| `dwc3.lab_bgr` (`USB3P1_BGR = 0x00030010`) | profile 0032, `drivers/usb/dwc3/core.c` | without it xHCI HCRST times out (-110) | finding 0008, finding 0011 — **no decision record yet** |
-| `dwc3.lab_softrst` (host-only soft reset as the BSP) | profile 0032 | DCTL soft reset does not clear | finding 0008, finding 0011 — **no decision record yet** |
+| Armbian Cadence combo PHY driver + `serdes@6c00000` (cldo5) | profile 0032, `CONFIG_PHY_SUNXI_CADENCE_COMBOPHY_LAB` | USB 3.0 pipe clock; without it the xHCI times out | finding 0008, finding 0011 (E-runs), decision 0015 |
+| `dwc3.lab_bgr` (`USB3P1_BGR = 0x00030010`) | profile 0032, `drivers/usb/dwc3/core.c` | without it xHCI HCRST times out (-110) | finding 0008, finding 0011, decision 0015 |
+| `dwc3.lab_softrst` (host-only soft reset as the BSP) | profile 0032 | DCTL soft reset does not clear | finding 0008, finding 0011, decision 0015 |
 | DWC3 in host mode | profile 0032 | hub + Wi-Fi sit behind it | finding 0011 |
 | PM0/PM1 Wi-Fi enables (`regulator-fixed`) | profile 0032 | AIC8800 power and chip enable | decision 0007 |
 | serdes label glue | profile 0019 | two series name the node differently | finding 0011 |
 | combo PHY `dev_err_probe()` | profile 0033 | quiet the probe-deferral error (dmesg criterion) | finding 0012, decision 0011 |
 | AIC8800 Wi-Fi driver (out of tree) | not in this build; `patches-lab/aic8800/` | Wi-Fi | finding 0008, #61 (DKMS) |
 
-Three rows have no decision record: they need one before DOD-KERN-02 is met (follow-up on #52).
+Every row now has a decision record (0004, 0007, 0011, 0015; the AIC8800 one is #61). DOD-KERN-02 still needs the list in DOC-02 (#57).
 
 ## Not yet validated
 
