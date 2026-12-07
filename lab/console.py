@@ -100,6 +100,21 @@ def power_cycle(con, power_cmd, conf):
 def cmd_boot(args, conf):
     con = Console(conf["SERIAL_DEV"], conf.get("SERIAL_BAUD", 115200), args.log)
     con.note(f"boot entrada={args.entry}")
+    if args.send:
+        # Warm reboot / poweroff campaign (#43): the command goes to the running shell on this same
+        # serial session, so the 5 s extlinux menu cannot be missed between two sessions.
+        con.buf = b""
+        con.send(args.send + "\r")
+        con.note(f"enviado: {args.send}")
+        if args.send_wait and not con.expect(args.send_wait, int(args.send_timeout)):
+            con.note(f"FALHA: '{args.send_wait}' não apareceu em {args.send_timeout} s")
+            print(f"FALHA: '{args.send_wait}' não apareceu depois de '{args.send}'")
+            return 5
+        if not args.power and not con.expect(r"HELLO! BOOT0", int(args.send_timeout)):
+            # Warm reboot without BOOT0 = the #10 failure mode on a reboot (counted by the caller).
+            con.note("FALHA: BOOT0 não apareceu depois do reboot")
+            print("FALHA: sem BOOT0 depois do reboot (issue #10)")
+            return 2
     if args.power:
         # Em ~1 de cada 4 partidas a placa não chega ao BOOT0 (serial muda); outro ciclo resolve.
         # Ver docs/achados/0003-m0-lab.md.
@@ -175,6 +190,9 @@ def main():
     b.add_argument("--entry", required=True)
     b.add_argument("--power")
     b.add_argument("--log", required=True)
+    b.add_argument("--send", help="command sent to the running shell first (e.g. 'systemctl reboot')")
+    b.add_argument("--send-wait", help="regex to wait for after --send (e.g. 'reboot: Power down')")
+    b.add_argument("--send-timeout", type=int, default=120)
     e = sub.add_parser("exec")
     e.add_argument("--log", required=True)
     e.add_argument("--timeout", type=int, default=120)
