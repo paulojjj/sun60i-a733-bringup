@@ -69,8 +69,8 @@ checksum. **None changes RX refill, NAPI, coalescing, IRQ affinity or page_pool 
   (`stmmac_main.c:3998-3999` RX, `4022-4023` TX; from 8deec94c6040). With one queue, `rx-0` and `tx-0`
   go to **CPU0**. `eth0:mac` stays on the default (CPU0). Run N `saida.txt`: 395 / 501596 / 232055
   interrupts, **all in the CPU0 column**.
-- CPU0 is a Cortex-A55 (cpu0-5 max 1794 MHz, cpu6-7 A76 max 2002 MHz; coordinator, BSP cpufreq).
-- BSP: `rx-0` counts are on **CPU7** (39666 vs 58 on CPU0) and `tx-0` on **CPU5** (coordinator,
+- CPU0 is a Cortex-A55 (cpu0-5 max 1794 MHz, cpu6-7 A76 max 2002 MHz; `sun60i-a733.dtsi`: cpu6/cpu7 are `arm,cortex-a76`; frequencies from BSP cpufreq, issue #60 comment of 2026-12-07).
+- BSP: `rx-0` counts are on **CPU7** (39666 vs 58 on CPU0) and `tx-0` on **CPU5** (BSP `/proc/interrupts`, issue #60 comment of 2026-12-07,
   2026-12-07). The 5.15 driver sets the same CPU0 hint, so something in userspace moved them.
   That is most likely `irqbalance` on the Radxa Debian 11 root (**not verified**). The trixie root is
   `--variant=minbase` with a fixed package list that has no irqbalance (`lab/prep-trixie.sh:18,38`).
