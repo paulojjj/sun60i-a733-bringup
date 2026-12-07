@@ -102,7 +102,9 @@ PY
         echo "==> teste $t"
         F="$OUT/teste-$t.txt"; n=2   # o mesmo teste repetido não sobrescreve o anterior
         while [ -e "$F" ]; do F="$OUT/teste-$t-$n.txt"; n=$((n + 1)); done
-        vigiado "$SER" python3 "$LAB/console.py" exec --log "$SER" --timeout 600 -- \
+        # memtester of ~7 GB x3 takes ~540 s on the BSP kernel and more on mainline: own limit.
+        TO=600; [ "$t" = memtester ] && TO=${MEMT_TIMEOUT:-1800}
+        vigiado "$SER" python3 "$LAB/console.py" exec --log "$SER" --timeout "$TO" -- \
             "(while sleep 20; do echo BATIMENTO \$(cut -d' ' -f1 /proc/uptime); done) & B=\$!; IPERF_SERVER=$IPERF_SERVER IPERF_SECONDS=$IPERF_SECONDS EXPECT_KREL=$KREL sh /root/a733-testes/$t.sh; kill \$B" \
             > "$F" 2>&1
         [ $? -eq 99 ] && { echo "RESULT placa_travou FAIL (vigia)" | tee -a "$F"; break; }
