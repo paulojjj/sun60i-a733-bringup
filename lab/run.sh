@@ -44,7 +44,9 @@ if [ "$SKIP_KERNEL_DEPLOY" = 1 ]; then
     # Kernel installed as a package (#53): copy only the test scripts, through the safe kernel.
     # shellcheck disable=SC2086
     { ssh $SSH_OPTS "$BOARD_USER@$BOARD_HOST" 'mkdir -p /root/a733-testes' &&
-      scp $SSH_OPTS "$LAB"/testes/*.sh "$BOARD_USER@$BOARD_HOST:/root/a733-testes/"; } > "$OUT/deploy.txt" 2>&1 \
+      scp $SSH_OPTS "$LAB"/testes/*.sh "$BOARD_USER@$BOARD_HOST:/root/a733-testes/" &&
+      # the next step power-cycles the board: flush, or the copy is lost (it was, 07/12)
+      ssh $SSH_OPTS "$BOARD_USER@$BOARD_HOST" sync; } > "$OUT/deploy.txt" 2>&1 \
         || { echo "FALHA ao copiar os testes (placa no kernel seguro?)"; cat "$OUT/deploy.txt"; exit 1; }
 else
     "$LAB/deploy.sh" "$ART" > "$OUT/deploy.txt" 2>&1 || { echo "FALHA no deploy (placa no kernel seguro?)"; cat "$OUT/deploy.txt"; exit 1; }
