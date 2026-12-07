@@ -1,0 +1,103 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Alastair D'Silva <alastair@d-silva.org>
+Date: Fri, 27 Nov 2026 18:32:30 +1100
+Subject: [PATCH 13/32] arm64: dts: allwinner: sun60i-a733: Add USB 3.0
+ controller and PHYs
+
+Add dwc3, u2phy, and combophy0 nodes to sun60i-a733.dtsi.
+
+Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
+---
+ .../arm64/boot/dts/allwinner/sun60i-a733.dtsi | 69 +++++++++++++++++++
+ 1 file changed, 69 insertions(+)
+
+diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
+index 95633c823..caa4b2d99 100644
+--- a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
++++ b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
+@@ -607,6 +607,66 @@ gmac0_mtl_tx_setup: tx-queues-config {
+ 			};
+ 		};
+ 
++		dwc3: usb@6a00000 {
++			compatible = "allwinner,sun60i-a733-dwc3";
++			reg = <0x06a00000 0x100000>;
++			interrupts = <GIC_SPI 155 IRQ_TYPE_LEVEL_HIGH 0>;
++			clocks = <&ccu CLK_BUS_USB2>,
++				 <&ccu CLK_USB2_MF>,
++				 <&ccu CLK_USB2_SUSPEND>,
++				 <&ccu CLK_AHB_USB_SYS>,
++				 <&ccu CLK_USB2_U3_UTMI>,
++				 <&ccu CLK_USB2_U2_PIPE>,
++				 <&ccu CLK_USB2_SYS>;
++			clock-names = "bus_early", "ref", "suspend",
++				      "ahb", "utmi", "pipe", "sys";
++			assigned-clocks = <&ccu CLK_USB2_SUSPEND>,
++					  <&ccu CLK_USB2_MF>;
++			assigned-clock-parents = <&ccu CLK_SYS_24M>,
++						 <&ccu CLK_SYS_24M>;
++			assigned-clock-rates = <24000000>, <24000000>;
++			resets = <&ccu RST_BUS_USB2>;
++			power-domains = <&pck600 PD_USB2>;
++			phys = <&u2phy>, <&combophy0 PHY_TYPE_USB3>;
++			phy-names = "usb2-phy", "usb3-phy";
++			maximum-speed = "super-speed-plus";
++			phy_type = "utmi";
++			snps,dis_enblslpm_quirk;
++			snps,dis-u1-entry-quirk;
++			snps,dis-u2-entry-quirk;
++			snps,dis_u2_susphy_quirk;
++			snps,dis_u3_susphy_quirk;
++			status = "disabled";
++		};
++
++		u2phy: phy@6b00000 {
++			compatible = "allwinner,sun60i-a733-u2phy";
++			reg = <0x06b00000 0x800>;
++			clocks = <&ccu CLK_BUS_OTG>, <&ccu CLK_AHB_USB_SYS>;
++			clock-names = "bus", "ahb";
++			resets = <&ccu RST_BUS_OTG>;
++			#phy-cells = <0>;
++			status = "disabled";
++		};
++
++		combophy0: phy@6c80000 {
++			compatible = "allwinner,sun60i-a733-combophy0";
++			reg = <0x06c80000 0x20000>;
++			clocks = <&ccu CLK_SERDES_PHY>,
++				 <&ccu CLK_AHB_SERDES>,
++				 <&ccu CLK_MBUS_SERDES>,
++				 <&rtc CLK_HOSC_SERDES0>;
++			clock-names = "serdes", "ahb", "mbus", "ref";
++			assigned-clocks = <&ccu CLK_SERDES_PHY>;
++			assigned-clock-parents = <&ccu CLK_PLL_PERIPH0_600M>;
++			assigned-clock-rates = <100000000>;
++			resets = <&ccu RST_BUS_SERDES>;
++			power-domains = <&pck600 PD_PCIE>;
++			#phy-cells = <1>;
++			allwinner,serdes-syscon = <&serdes_syscon>;
++			status = "disabled";
++		};
++
+ 		serdes: syscon@6c00000 {
+ 			compatible = "allwinner,sun60i-a733-serdes-syscon",
+ 				     "syscon";
+@@ -654,6 +714,15 @@ nmi_intc: interrupt-controller@7010320 {
+ 			#interrupt-cells = <2>;
+ 		};
+ 
++		/* LAB: nó do PCK-600 (pré-requisito não publicado da série USB3 do Alastair).
++		 * reg do DT do BSP (pck-600@7060000, 0xb000); clock: único gate PPU do r_ccu. */
++		pck600: power-controller@7060000 {
++			compatible = "allwinner,sun60i-a733-pck-600";
++			reg = <0x07060000 0xb000>;
++			clocks = <&r_ccu CLK_BUS_R_PPU>;
++			#power-domain-cells = <1>;
++		};
++
+ 		r_pio: pinctrl@7025000 {
+ 			compatible = "allwinner,sun60i-a733-r-pinctrl";
+ 			reg = <0x07025000 0x800>;
+-- 
+2.54.1
+
