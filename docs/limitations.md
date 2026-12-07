@@ -26,7 +26,7 @@ PR #77, `profiles/release/README.md` on branch `t/52-release-profile`, not merge
 | Wi-Fi country | The driver starts with permissive self-managed rules (country `00`). The country is a per-installation choice through the `country_code` module parameter, not a driver default (human decision). How to set it: `docs/user-guide.md`, "Wi-Fi". | finding 0012 ("Log fixes applied and re-validated"), DOD-WIFI-04 |
 | Ethernet, bidirectional load | `iperf3 --bidir` 600 s: TX 912 / RX 673 Mbit/s on mainline vs 931/933 on the BSP. Single-direction runs reach 938-939 Mbit/s. Under investigation. | #60, finding 0012 (run M), finding 0013 |
 | USB J4 port | An A-DATA SD600Q USB 3 SSD failed to enumerate on hub port 2 (J4) with both the BSP and mainline; the port itself works with a flash drive. Treated as a contact/cable fault of that SSD, not a kernel issue. | findings 0009, 0012 |
-| Power-on | In 5 of 13 starts the board did not reach BOOT0 (silent serial) on the first start after running Linux or a panic; the next start always worked. Cause unknown. Workaround: power-cycle again. | #10, finding 0003 |
+| Power-on after Linux has run | With the serial adapter connected, cutting the power after Linux has run leaves the board silent on the next start (no `HELLO! BOOT0`): 0/9 starts on 2026-11-29 (PD 65 W and USB-A 5 V alike; the power supply does not matter). Cutting power at the U-Boot prompt never fails. Probable cause: phantom power through the adapter's TX line (idle at 3.3 V) into the board's RX pin, so part of the board never powers down; the exact domain was not measured. Workaround: hold TX low (break) during the cut, 5/5 (and 3/3 in a later run); the lab does it in `lab/console.py` `power_cycle()`. Without a serial adapter attached the problem does not apply. | #10, finding 0003 |
 
 ## LAB-only changes in the release kernel (DOD-KERN-02)
 
@@ -36,9 +36,9 @@ from `profiles/release/README.md` (PR #77).
 | LAB-only change | Why it is needed | Record |
 |---|---|---|
 | eldo1 (LPDDR5 VDD2L) pinned at 1.075 V (`patches/0006`) | The running BSP uses 1.075 V; the schematic and the upstream DTS say 0.9 V, which would lower the DRAM voltage while in use. Why the BSP differs is still open. | decision 0004, finding 0006, #64 |
-| Armbian Cadence combo PHY driver + `serdes@6c00000` (cldo5) | USB 3.0 pipe clock; without it the xHCI times out | findings 0008, 0011; decision record TODO (#52) |
-| `dwc3.lab_bgr` (`USB3P1_BGR = 0x00030010`) | without it the xHCI HCRST times out (-110) | findings 0008, 0011; decision record TODO (#52) |
-| `dwc3.lab_softrst` (host-only soft reset as in the BSP) | the DCTL soft reset does not clear | findings 0008, 0011; decision record TODO (#52) |
+| Armbian Cadence combo PHY driver + `serdes@6c00000` (cldo5) | USB 3.0 pipe clock; without it the xHCI times out | findings 0008, 0011; decision 0015 |
+| `dwc3.lab_bgr` (`USB3P1_BGR = 0x00030010`) | without it the xHCI HCRST times out (-110) | findings 0008, 0011; decision 0015 |
+| `dwc3.lab_softrst` (host-only soft reset as in the BSP) | the DCTL soft reset does not clear | findings 0008, 0011; decision 0015 |
 | DWC3 in host mode | the USB hub and the Wi-Fi module sit behind it | finding 0011 |
 | PM0/PM1 Wi-Fi enables (`regulator-fixed`) | AIC8800 power and chip enable | decision 0007 |
 | serdes label glue (profile 0019) | two upstream series name the node differently | finding 0011 |
