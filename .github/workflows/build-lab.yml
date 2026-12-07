@@ -52,12 +52,29 @@ jobs:
           path: out
       - name: Preparar lab.conf
         run: cp "$HOME/a733-lab.conf" lab/lab.conf
+      - name: Check the serial adapter
+        id: serial
+        run: |
+          # Without the serial adapter run.sh cannot boot the test entry nor power-cycle the board
+          # safely (#10). Skip the run with a clear message instead of reporting a result (#68).
+          . lab/lab.conf
+          if [ -e "${SERIAL_DEV:-/dev/ttyUSB0}" ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::serial adapter ${SERIAL_DEV:-/dev/ttyUSB0} not found: lab run skipped"
+          fi
       - name: Rodar testes
         id: run
+        if: steps.serial.outputs.present == 'true'
         run: |
           TESTS=$(echo '${{ toJSON(github.event.pull_request.labels.*.name) }}' \
             | grep -oE 'teste-[a-z0-9]+' | sed 's/^teste-//' | tr '\n' ' ')
           lab/run.sh out boot $TESTS | tee lab-saida.txt
+          # The job fails unless resultado.json says pass == true (#68). No jq on the VM.
+          R=$(ls -d logs/*/ | tail -n1)
+          python3 -c 'import json,sys; sys.exit(0 if json.load(open(sys.argv[1])).get("pass") is True else 1)' \
+            "$R/resultado.json" || { echo "::error::lab result: pass is not true ($R/resultado.json)"; exit 1; }
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -65,7 +82,7 @@ jobs:
           path: logs/
           retention-days: 30
       - name: Comentar no PR
-        if: always() && github.event_name == 'pull_request'
+        if: always() && github.event_name == 'pull_request' && steps.serial.outputs.present == 'true'
         env:
           # Rótulos aplicados com o GITHUB_TOKEN padrão NÃO disparam outros workflows.
           # Para o gerente acordar sozinho, crie o segredo LAB_GH_TOKEN (PAT fine-grained,
