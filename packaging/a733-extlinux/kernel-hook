@@ -1,0 +1,6 @@
+#!/bin/sh
+# Debian kernel hook (/etc/kernel/postinst.d and postrm.d): refresh the Cubie A7A boot menu.
+# Arguments: <kernel version> <image path>. Only a733 kernels change the menu.
+set -e
+case "${1:-}" in *a733*) exec /usr/sbin/a733-extlinux-update ;; esac
+exit 0

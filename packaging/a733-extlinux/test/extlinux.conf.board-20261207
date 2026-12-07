@@ -1,0 +1,68 @@
+## Lab sun60i-a733-bringup (M0). Original em extlinux.conf.orig.
+## Mantido à mão: U_BOOT_UPDATE="false" em /etc/default/u-boot.
+menu title Cubie A7A
+prompt 1
+timeout 50
+default seguro
+
+label seguro
+	menu label seguro: Radxa BSP 5.15.147-10-a733
+	linux /boot/vmlinuz-5.15.147-10-a733
+	initrd /boot/initrd.img-5.15.147-10-a733
+	fdtdir /usr/lib/linux-image-5.15.147-10-a733/
+	append root=UUID=f13326f3-786f-467d-996c-e1084dde7eca console=ttyAS0,115200n8 rootwait clk_ignore_unused mac_addr=${mac} mac1_addr=${mac1} loglevel=4 rw earlycon consoleblank=0 coherent_pool=2M irqchip.gicv3_pseudo_nmi=0 cgroup_enable=cpuset cgroup_memory=1 cgroup_enable=memory swapaccount=1 kasan=off module_blacklist=aic8800_fdrv,aic_load_fw,aic_btusb panic=10
+
+label teste
+	menu label teste: kernel em /boot/teste
+	linux /boot/teste/Image
+	fdt /boot/teste/sun60i-a733-cubie-a7a.dtb
+	append root=PARTUUID=63042c4c-89ab-4bb4-8d9d-15119601e586 rootwait rw console=ttyS0,115200 earlycon panic=10
+
+label wifi
+	menu label wifi (AIC8800 liberado): Radxa BSP 5.15.147-10-a733
+	linux /boot/vmlinuz-5.15.147-10-a733
+	initrd /boot/initrd.img-5.15.147-10-a733
+	fdtdir /usr/lib/linux-image-5.15.147-10-a733/
+	append root=UUID=f13326f3-786f-467d-996c-e1084dde7eca console=ttyAS0,115200n8 rootwait clk_ignore_unused mac_addr=${mac} mac1_addr=${mac1} loglevel=4 rw earlycon consoleblank=0 coherent_pool=2M irqchip.gicv3_pseudo_nmi=0 cgroup_enable=cpuset cgroup_memory=1 cgroup_enable=memory swapaccount=1 kasan=off panic=10
+
+label teste-usbvbus
+	menu label teste [usbvbus]: kernel em /boot/teste
+	linux /boot/teste/Image
+	fdt /boot/teste/usbvbus.dtb
+	append root=PARTUUID=63042c4c-89ab-4bb4-8d9d-15119601e586 rootwait rw console=ttyS0,115200 earlycon panic=10
+
+label teste-wdt
+	menu label teste [wdt]: kernel em /boot/teste
+	linux /boot/teste/Image
+	fdt /boot/teste/wdt.dtb
+	append root=PARTUUID=63042c4c-89ab-4bb4-8d9d-15119601e586 rootwait rw console=ttyS0,115200 earlycon panic=10
+
+label teste-dwc3.labbgr
+	menu label teste dwc3.lab_bgr=0: kernel em /boot/teste
+	linux /boot/teste/Image
+	fdt /boot/teste/sun60i-a733-cubie-a7a.dtb
+	append root=PARTUUID=63042c4c-89ab-4bb4-8d9d-15119601e586 rootwait rw console=ttyS0,115200 earlycon panic=10 dwc3.lab_bgr=0
+
+label teste-dwc3.labsoftrst
+	menu label teste dwc3.lab_softrst=0: kernel em /boot/teste
+	linux /boot/teste/Image
+	fdt /boot/teste/sun60i-a733-cubie-a7a.dtb
+	append root=PARTUUID=63042c4c-89ab-4bb4-8d9d-15119601e586 rootwait rw console=ttyS0,115200 earlycon panic=10 dwc3.lab_softrst=0
+
+label teste-moduleblacklist
+	menu label teste module_blacklist=aic8800_fdrv,aic_load_fw: kernel em /boot/teste
+	linux /boot/teste/Image
+	fdt /boot/teste/sun60i-a733-cubie-a7a.dtb
+	append root=PARTUUID=63042c4c-89ab-4bb4-8d9d-15119601e586 rootwait rw console=ttyS0,115200 earlycon panic=10 module_blacklist=aic8800_fdrv,aic_load_fw
+
+label trixie
+	menu label trixie: Debian 13 on mmcblk0p4, kernel in /boot/trixie (7.4.0-rc1-a733bringup+)
+	linux /boot/trixie/Image
+	fdt /boot/trixie/sun60i-a733-cubie-a7a.dtb
+	append root=PARTUUID=18ecec53-0398-e049-a411-f8aa93d460f2 rootwait rw console=ttyS0,115200 earlycon panic=10 net.ifnames=0
+
+label trixie-lockup
+	menu label trixie-lockup: trixie + lockup detectors, kernel in /boot/lockup (7.4.0-rc1-a733lockup+)
+	linux /boot/lockup/Image
+	fdt /boot/lockup/sun60i-a733-cubie-a7a.dtb
+	append root=PARTUUID=18ecec53-0398-e049-a411-f8aa93d460f2 rootwait rw console=ttyS0,115200 earlycon net.ifnames=0 panic=0 softlockup_panic=1 hung_task_panic=1 nmi_watchdog=1 irqchip.gicv3_pseudo_nmi=1 softlockup_all_cpu_backtrace=1 hardlockup_all_cpu_backtrace=1 loglevel=8 ignore_loglevel module_blacklist=aic8800_fdrv,aic_load_fw
