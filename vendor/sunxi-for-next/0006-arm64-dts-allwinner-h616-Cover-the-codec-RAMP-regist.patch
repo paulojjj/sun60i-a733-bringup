@@ -1,0 +1,37 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Thu, 12 Nov 2026 09:22:31 +0000
+Subject: [PATCH] arm64: dts: allwinner: h616: Cover the codec RAMP register
+
+The codec node maps 0x31c bytes, but the H616 codec has its DAC
+RAMP control register at offset 0x31c (H616 user manual v1.0,
+section 8.4.6.56), and the sun4i-codec driver uses it: the H616
+regmap has max_register = SUN50I_H616_DAC_AC_RAMP_REG (0x31c). The
+access only works because ioremap() rounds the mapping up to a page.
+
+Grow the region to 0x320 bytes so that it covers the register.
+
+Fixes: 3eef85034c96 ("arm64: dts: allwinner: h616: Add audio codec node")
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+Link: https://patch.msgid.link/20261112-h616-zero2-dt-v3-1-1cd2664230c8@gmail.com
+Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
+---
+ arch/arm64/boot/dts/allwinner/sun50i-h616.dtsi | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h616.dtsi b/arch/arm64/boot/dts/allwinner/sun50i-h616.dtsi
+index e4e0b9994..68bd6137c 100644
+--- a/arch/arm64/boot/dts/allwinner/sun50i-h616.dtsi
++++ b/arch/arm64/boot/dts/allwinner/sun50i-h616.dtsi
+@@ -806,7 +806,7 @@ spdif: spdif@5093000 {
+ 		codec: codec@5096000 {
+ 			#sound-dai-cells = <0>;
+ 			compatible = "allwinner,sun50i-h616-codec";
+-			reg = <0x05096000 0x31c>;
++			reg = <0x05096000 0x320>;
+ 			interrupts = <GIC_SPI 58 IRQ_TYPE_LEVEL_HIGH>;
+ 			clocks = <&ccu CLK_BUS_AUDIO_CODEC>,
+ 				 <&ccu CLK_AUDIO_CODEC_1X>;
+-- 
+2.54.1
+

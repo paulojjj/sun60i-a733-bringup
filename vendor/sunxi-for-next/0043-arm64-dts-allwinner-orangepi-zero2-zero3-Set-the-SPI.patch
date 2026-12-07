@@ -1,0 +1,66 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Fri, 20 Nov 2026 06:30:08 +0000
+Subject: [PATCH] arm64: dts: allwinner: orangepi-zero2/zero3: Set the SPI NOR
+ supply by label
+
+Label the flash node in the shared dtsi, so each board sets its supply
+through the label. The Zero2 keeps reg_aldo1. On the Zero3 the flash VDD
+is on the 3.3V rail from the AXP313A DLDO1 pin (schematic v1.2), so it
+gets reg_dldo1.
+
+Suggested-by: Andre Przywara <andre.przywara@arm.com>
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+Reviewed-by: Andre Przywara <andre.przywara@arm.com>
+Tested-by: Andre Przywara <andre.przywara@arm.com>
+Link: https://patch.msgid.link/20261120-zero2-spi-nor-dual-read-v3-1-1cbb0caaed91@gmail.com
+Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
+---
+ .../arm64/boot/dts/allwinner/sun50i-h616-orangepi-zero.dtsi | 2 +-
+ .../arm64/boot/dts/allwinner/sun50i-h616-orangepi-zero2.dts | 6 ++----
+ .../arm64/boot/dts/allwinner/sun50i-h618-orangepi-zero3.dts | 4 ++++
+ 3 files changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h616-orangepi-zero.dtsi b/arch/arm64/boot/dts/allwinner/sun50i-h616-orangepi-zero.dtsi
+index 0d3e761f6..cd1f67ad7 100644
+--- a/arch/arm64/boot/dts/allwinner/sun50i-h616-orangepi-zero.dtsi
++++ b/arch/arm64/boot/dts/allwinner/sun50i-h616-orangepi-zero.dtsi
+@@ -104,7 +104,7 @@ &spi0 {
+ 	pinctrl-names = "default";
+ 	pinctrl-0 = <&spi0_pins>, <&spi0_cs0_pin>;
+ 
+-	flash@0 {
++	spi_flash: flash@0 {
+ 		#address-cells = <1>;
+ 		#size-cells = <1>;
+ 		compatible = "jedec,spi-nor";
+diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h616-orangepi-zero2.dts b/arch/arm64/boot/dts/allwinner/sun50i-h616-orangepi-zero2.dts
+index 90c25e12e..2f8a16d1c 100644
+--- a/arch/arm64/boot/dts/allwinner/sun50i-h616-orangepi-zero2.dts
++++ b/arch/arm64/boot/dts/allwinner/sun50i-h616-orangepi-zero2.dts
+@@ -148,8 +148,6 @@ &pio {
+ 	vcc-pi-supply = <&reg_aldo1>;
+ };
+ 
+-&spi0 {
+-	flash@0 {
+-		vcc-supply = <&reg_aldo1>;
+-	};
++&spi_flash {
++	vcc-supply = <&reg_aldo1>;
+ };
+diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h618-orangepi-zero3.dts b/arch/arm64/boot/dts/allwinner/sun50i-h618-orangepi-zero3.dts
+index c51d4d912..afa753dea 100644
+--- a/arch/arm64/boot/dts/allwinner/sun50i-h618-orangepi-zero3.dts
++++ b/arch/arm64/boot/dts/allwinner/sun50i-h618-orangepi-zero3.dts
+@@ -103,3 +103,7 @@ &pio {
+ 	vcc-ph-supply = <&reg_dldo1>;
+ 	vcc-pi-supply = <&reg_dldo1>;
+ };
++
++&spi_flash {
++	vcc-supply = <&reg_dldo1>;
++};
+-- 
+2.54.1
+
