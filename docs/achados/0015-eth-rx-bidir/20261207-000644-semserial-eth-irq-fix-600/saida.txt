@@ -1,0 +1,13 @@
+7.4.0-rc1-a733lockup+
+irq 443 aff=0-7  443: 0 0 0 0 0 0 0 0 GICv3 204 Level eth0:mac
+irq 444 aff=6  444: 7 0 0 0 0 0 86 0 GICv3 205 Level eth0:tx-0
+irq 445 aff=7  445: 1 0 0 0 0 0 0 58 GICv3 206 Level eth0:rx-0
+ rx_buf_unav_irq: 0
+ rx_process_stopped_irq: 0
+ fatal_bus_error_irq: 0
+[ 5][TX-C] 0.00-600.04 sec 63.9 GBytes 915 Mbits/sec receiver
+[ 7][RX-C] 0.00-600.04 sec 64.8 GBytes 928 Mbits/sec receiver
+ rx_buf_unav_irq: 0
+ rx_process_stopped_irq: 0
+ fatal_bus_error_irq: 0
+DONE

@@ -95,6 +95,21 @@ P3UUID=$(blkid -s UUID -o value /dev/mmcblk0p3)
 grep -q ' /mnt/p3 ' $MNT/etc/fstab 2>/dev/null || echo "UUID=$P3UUID /mnt/p3 ext4 defaults,nofail 0 2" >> $MNT/etc/fstab
 rm -rf $MNT/root/a733-testes && ln -s /mnt/p3/root/a733-testes $MNT/root/a733-testes
 
+# eth0 IRQs on the big cores (finding 0015, #60): with every eth0 IRQ on CPU0 (stmmac's default
+# hint, no irqbalance) bidirectional RX drops to ~500-750 Mbit/s; rx-0 on cpu7 gives 920. stmmac
+# requests its IRQs when the interface opens, so this runs on every "up" of eth0.
+install -d $MNT/etc/NetworkManager/dispatcher.d
+cat > $MNT/etc/NetworkManager/dispatcher.d/50-a733-eth-irq <<'DISP'
+#!/bin/sh
+# Cubie A7A: eth0 rx IRQ on cpu7, tx IRQ on cpu6 (A76 big cores). Finding 0015, issue #60.
+[ "$1" = eth0 ] && [ "$2" = up ] || exit 0
+for q in rx-0:7 tx-0:6; do
+    irq=$(awk -v n="eth0:${q%%:*}" '$NF == n {sub(":", "", $1); print $1}' /proc/interrupts)
+    [ -n "$irq" ] && echo "${q##*:}" > "/proc/irq/$irq/smp_affinity_list"
+done
+exit 0
+DISP
+chmod 755 $MNT/etc/NetworkManager/dispatcher.d/50-a733-eth-irq
 chroot $MNT systemctl enable ssh NetworkManager systemd-timesyncd >/dev/null
 chroot $MNT apt-get clean
 sync

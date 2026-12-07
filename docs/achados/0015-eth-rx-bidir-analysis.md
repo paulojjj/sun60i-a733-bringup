@@ -213,3 +213,11 @@ one boot, `irqbalance` not running. Script `0015-eth-rx-bidir/rx-affinity.sh`, l
 **Consequence:** the gap is IRQ placement, not the driver. The release image needs the eth0 rx IRQ on a
 big core (cpu6/7) from boot: a small systemd unit or udev rule in the trixie image (`prep-trixie.sh`),
 or `irqbalance`. Next: put it in the image and re-run the 600 s bidir for DOD-ETH-03.
+
+## Fix validated: NetworkManager dispatcher, 600 s (2026-12-07 00:07, DOD-ETH-03)
+
+`/etc/NetworkManager/dispatcher.d/50-a733-eth-irq` (added to `lab/prep-trixie.sh`; installed on the
+lab card's p4 from the safe kernel) puts eth0 rx-0 on cpu7 and tx-0 on cpu6 on every "up" of eth0.
+Fresh boot of `trixie-lockup` (`out-f4f`), no manual step: affinity rx-0 = 7, tx-0 = 6;
+`iperf3 --bidir -t 600`: **TX 915 / RX 928 Mbit/s**, `rx_buf_unav_irq` 0, `rx_process_stopped_irq`
+0, `fatal_bus_error_irq` 0 (BSP: 931-933). Log `0015-eth-rx-bidir/20261207-000644-semserial-eth-irq-fix-600/`.
