@@ -1,0 +1,325 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Paulo=20Jos=C3=A9=20Rolim=20Braga=20Filho?=
+ <paulojjj@gmail.com>
+Date: Mon, 7 Dec 2026 17:07:31 -0300
+Subject: [PATCH 35/36] LAB-ONLY: clk: sunxi-ng: add the A733 CPU PLL clocks
+
+The A733 has a separate unit at 0x08870000 for the PLLs of the A55
+cluster, the A76 cluster and the DSU. Mainline has no driver for it, so
+the CPUs stay at the boot loader's 1014 MHz.
+
+Register layout and programming sequence (P before/after N, the update
+bit 26, frequency slew set-up) from the Allwinner BSP driver
+ccu-sun60iw2-cpupll.c (radxa/allwinner-bsp, cubie-aiot-v1.4.8). Only the
+PLL path of the CPU mux is modelled: rate = hosc * N / 2^P.
+
+LAB-ONLY: no DT binding yet, standalone clk_ops instead of sunxi-ng
+helpers; to be reworked before any upstream submission (#89).
+
+Assisted-by: Claude:claude-opus-5-5 [Claude Code]
+---
+ drivers/clk/sunxi-ng/Kconfig                  |   8 +
+ drivers/clk/sunxi-ng/Makefile                 |   1 +
+ drivers/clk/sunxi-ng/ccu-sun60i-a733-cpupll.c | 259 ++++++++++++++++++
+ 3 files changed, 268 insertions(+)
+ create mode 100644 drivers/clk/sunxi-ng/ccu-sun60i-a733-cpupll.c
+
+diff --git a/drivers/clk/sunxi-ng/Kconfig b/drivers/clk/sunxi-ng/Kconfig
+index 567de0ce3..0a280e855 100644
+--- a/drivers/clk/sunxi-ng/Kconfig
++++ b/drivers/clk/sunxi-ng/Kconfig
+@@ -77,6 +77,14 @@ config SUN60I_A733_R_CCU
+ 	default ARCH_SUNXI
+ 	depends on ARM64 || COMPILE_TEST
+ 
++config SUN60I_A733_CPUPLL
++	tristate "Support for the Allwinner A733 CPU PLL clocks"
++	default ARCH_SUNXI
++	depends on ARM64 || COMPILE_TEST
++	help
++	  Clocks of the A55 and A76 clusters and of the DSU, needed for
++	  CPU frequency scaling on the A733.
++
+ config SUN4I_A10_CCU
+ 	tristate "Support for the Allwinner A10/A20 CCU"
+ 	default ARCH_SUNXI
+diff --git a/drivers/clk/sunxi-ng/Makefile b/drivers/clk/sunxi-ng/Makefile
+index 3a39eb928..6fb14ab12 100644
+--- a/drivers/clk/sunxi-ng/Makefile
++++ b/drivers/clk/sunxi-ng/Makefile
+@@ -38,6 +38,7 @@ obj-$(CONFIG_SUN55I_A523_MCU_CCU)	+= sun55i-a523-mcu-ccu.o
+ obj-$(CONFIG_SUN55I_A523_R_CCU)	+= sun55i-a523-r-ccu.o
+ obj-$(CONFIG_SUN60I_A733_CCU)	+= sun60i-a733-ccu.o
+ obj-$(CONFIG_SUN60I_A733_R_CCU)	+= sun60i-a733-r-ccu.o
++obj-$(CONFIG_SUN60I_A733_CPUPLL)	+= ccu-sun60i-a733-cpupll.o
+ obj-$(CONFIG_SUN4I_A10_CCU)	+= sun4i-a10-ccu.o
+ obj-$(CONFIG_SUN5I_CCU)		+= sun5i-ccu.o
+ obj-$(CONFIG_SUN6I_A31_CCU)	+= sun6i-a31-ccu.o
+diff --git a/drivers/clk/sunxi-ng/ccu-sun60i-a733-cpupll.c b/drivers/clk/sunxi-ng/ccu-sun60i-a733-cpupll.c
+new file mode 100644
+index 000000000..21b4f4f60
+--- /dev/null
++++ b/drivers/clk/sunxi-ng/ccu-sun60i-a733-cpupll.c
+@@ -0,0 +1,259 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Allwinner A733 CPU PLL clock unit (0x08870000): the clocks of the A55
++ * cluster (cpu-l), the A76 cluster (cpu-b) and the DSU.
++ *
++ * Register layout and programming sequence from the Allwinner BSP driver
++ * ccu-sun60iw2-cpupll.c (radxa/allwinner-bsp, cubie-aiot-v1.4.8):
++ *
++ *   base + 0x1000 * i   PLL (i = 1 cpu-l, 2 cpu-b, 3 dsu; 0 = pll-cpu-back)
++ *     bit 31 enable, 30 LDO enable, 29 lock enable, 28 lock, 27 output,
++ *     bit 26 "update": set to apply a new N, cleared by the hardware,
++ *     bits 15:8 N (rate = hosc * N)
++ *   base + 0x1000 * i + 0x04 / 0x08   pattern 0 / 1 (frequency slew)
++ *   base + 0x1000 * i + 0x18          LFM (linear frequency modulation)
++ *   base + 0x1000 * i + 0x1c          CPU clock: bits 26:24 mux (3 = this
++ *                                     PLL), bits 17:16 P (divide by 2^P)
++ *
++ * Only the PLL path of the mux is supported: the clock rate is
++ * hosc * N / 2^P. The VCO range is 676 MHz - 2.26 GHz (BSP).
++ */
++
++#include <linux/bitfield.h>
++#include <linux/clk.h>
++#include <linux/clk-provider.h>
++#include <linux/io.h>
++#include <linux/iopoll.h>
++#include <linux/module.h>
++#include <linux/of.h>
++#include <linux/platform_device.h>
++#include <linux/spinlock.h>
++
++#define A733_PLL_EN		BIT(31)
++#define A733_PLL_LDO_EN		BIT(30)
++#define A733_PLL_LOCK_EN	BIT(29)
++#define A733_PLL_LOCK		BIT(28)
++#define A733_PLL_OUT_EN		BIT(27)
++#define A733_PLL_UPDATE		BIT(26)
++#define A733_PLL_N		GENMASK(15, 8)
++
++#define A733_PLL_PAT0		0x04
++#define A733_PLL_PAT1		0x08
++#define A733_PLL_LFM		0x18
++#define A733_CPU_CLK		0x1c
++#define A733_CPU_MUX		GENMASK(26, 24)
++#define A733_CPU_MUX_PLL	3
++#define A733_CPU_P		GENMASK(17, 16)
++
++#define A733_VCO_MIN		676000000UL
++#define A733_VCO_MAX		2256000000UL
++
++enum { A733_CLK_CPU_L, A733_CLK_CPU_B, A733_CLK_CPU_DSU, A733_NR_CLKS };
++
++struct a733_cpu_clk {
++	struct clk_hw hw;
++	void __iomem *pll;	/* PLL register; CPU clock register at +0x1c */
++	spinlock_t *lock;
++};
++
++#define to_a733_cpu_clk(_hw) container_of(_hw, struct a733_cpu_clk, hw)
++
++static unsigned long a733_cpu_recalc_rate(struct clk_hw *hw,
++					  unsigned long parent_rate)
++{
++	struct a733_cpu_clk *c = to_a733_cpu_clk(hw);
++	u32 cpu = readl(c->pll + A733_CPU_CLK);
++	u32 n = FIELD_GET(A733_PLL_N, readl(c->pll));
++
++	if (FIELD_GET(A733_CPU_MUX, cpu) != A733_CPU_MUX_PLL)
++		return 0;
++	return (u64)parent_rate * n >> FIELD_GET(A733_CPU_P, cpu);
++}
++
++/* Best N and P for @rate: the highest rate not above it, VCO in range. */
++static unsigned long a733_cpu_find(unsigned long rate, unsigned long parent,
++				   u32 *np, u32 *pp)
++{
++	unsigned long best = 0;
++	u32 p, n;
++
++	for (p = 0; p <= 2; p++) {
++		n = min_t(u64, ((u64)rate << p) / parent, FIELD_MAX(A733_PLL_N));
++		if ((u64)parent * n > A733_VCO_MAX)
++			n = A733_VCO_MAX / parent;
++		if ((u64)parent * n < A733_VCO_MIN)
++			continue;
++		if (((u64)parent * n >> p) > best) {
++			best = (u64)parent * n >> p;
++			*np = n;
++			*pp = p;
++		}
++	}
++	return best;
++}
++
++static int a733_cpu_determine_rate(struct clk_hw *hw,
++				   struct clk_rate_request *req)
++{
++	u32 n, p;
++	unsigned long r = a733_cpu_find(req->rate, req->best_parent_rate, &n, &p);
++
++	if (!r)
++		return -EINVAL;
++	req->rate = r;
++	return 0;
++}
++
++static int a733_cpu_set_rate(struct clk_hw *hw, unsigned long rate,
++			     unsigned long parent_rate)
++{
++	struct a733_cpu_clk *c = to_a733_cpu_clk(hw);
++	unsigned long flags;
++	u32 n, p, old_p, reg;
++	int ret;
++
++	if (!a733_cpu_find(rate, parent_rate, &n, &p))
++		return -EINVAL;
++
++	spin_lock_irqsave(c->lock, flags);
++
++	reg = readl(c->pll + A733_CPU_CLK);
++	if (FIELD_GET(A733_CPU_MUX, reg) != A733_CPU_MUX_PLL) {
++		spin_unlock_irqrestore(c->lock, flags);
++		return -EBUSY;
++	}
++	old_p = FIELD_GET(A733_CPU_P, reg);
++	/* Divide more before the PLL goes up, less only after it settled. */
++	if (p > old_p)
++		writel((reg & ~A733_CPU_P) | FIELD_PREP(A733_CPU_P, p),
++		       c->pll + A733_CPU_CLK);
++
++	reg = readl(c->pll);
++	reg = (reg & ~A733_PLL_N) | FIELD_PREP(A733_PLL_N, n);
++	writel(reg, c->pll);
++	writel(reg | A733_PLL_UPDATE, c->pll);
++	ret = readl_relaxed_poll_timeout_atomic(c->pll, reg,
++						!(reg & A733_PLL_UPDATE),
++						1, 10000);
++
++	if (!ret && p < old_p) {
++		reg = readl(c->pll + A733_CPU_CLK);
++		writel((reg & ~A733_CPU_P) | FIELD_PREP(A733_CPU_P, p),
++		       c->pll + A733_CPU_CLK);
++	}
++	spin_unlock_irqrestore(c->lock, flags);
++	if (ret)
++		return ret;
++
++	return readl_relaxed_poll_timeout(c->pll, reg, reg & A733_PLL_LOCK,
++					  10, 70000);
++}
++
++static const struct clk_ops a733_cpu_ops = {
++	.recalc_rate	= a733_cpu_recalc_rate,
++	.determine_rate	= a733_cpu_determine_rate,
++	.set_rate	= a733_cpu_set_rate,
++};
++
++static const char * const a733_cpu_names[A733_NR_CLKS] = {
++	"cpu-l", "cpu-b", "cpu-dsu",
++};
++
++static int a733_cpupll_wait_update(void __iomem *pll)
++{
++	u32 reg = readl(pll);
++
++	writel(reg | A733_PLL_UPDATE, pll);
++	return readl_relaxed_poll_timeout_atomic(pll, reg,
++						 !(reg & A733_PLL_UPDATE),
++						 1, 10000);
++}
++
++static int a733_cpupll_probe(struct platform_device *pdev)
++{
++	struct device *dev = &pdev->dev;
++	struct clk_hw_onecell_data *data;
++	const char *parent;
++	void __iomem *base;
++	spinlock_t *lock;
++	struct clk *hosc;
++	int i, ret;
++
++	base = devm_platform_ioremap_resource(pdev, 0);
++	if (IS_ERR(base))
++		return PTR_ERR(base);
++
++	hosc = devm_clk_get(dev, "hosc");
++	if (IS_ERR(hosc))
++		return dev_err_probe(dev, PTR_ERR(hosc), "no hosc clock\n");
++	parent = __clk_get_name(hosc);
++
++	lock = devm_kzalloc(dev, sizeof(*lock), GFP_KERNEL);
++	data = devm_kzalloc(dev, struct_size(data, hws, A733_NR_CLKS),
++			    GFP_KERNEL);
++	if (!lock || !data)
++		return -ENOMEM;
++	spin_lock_init(lock);
++	data->num = A733_NR_CLKS;
++
++	for (i = 0; i < A733_NR_CLKS; i++) {
++		void __iomem *pll = base + 0x1000 * (i + 1);
++		struct a733_cpu_clk *c;
++		u32 val;
++
++		/*
++		 * The boot loader runs the CPUs from these PLLs. As in the BSP,
++		 * turn on the frequency slew (triangular pattern, LFM at
++		 * 1.125 MHz/us) so that rate changes glide instead of jumping.
++		 */
++		val = readl(pll + A733_PLL_PAT0);
++		writel(val | BIT(29) | BIT(30), pll + A733_PLL_PAT0);
++		val = readl(pll + A733_PLL_PAT1);
++		writel(val | BIT(31), pll + A733_PLL_PAT1);
++		val = readl(pll + A733_PLL_LFM);
++		writel((val & ~BIT(0)) | BIT(31) | BIT(8), pll + A733_PLL_LFM);
++		ret = a733_cpupll_wait_update(pll);
++		if (ret)
++			return dev_err_probe(dev, ret, "%s: update timeout\n",
++					     a733_cpu_names[i]);
++
++		if (FIELD_GET(A733_CPU_MUX, readl(pll + A733_CPU_CLK)) !=
++		    A733_CPU_MUX_PLL)
++			return dev_err_probe(dev, -ENODEV,
++					     "%s does not run from its PLL\n",
++					     a733_cpu_names[i]);
++
++		c = devm_kzalloc(dev, sizeof(*c), GFP_KERNEL);
++		if (!c)
++			return -ENOMEM;
++		c->pll = pll;
++		c->lock = lock;
++		c->hw.init = CLK_HW_INIT(a733_cpu_names[i], parent, &a733_cpu_ops,
++					 CLK_GET_RATE_NOCACHE | CLK_IS_CRITICAL);
++		ret = devm_clk_hw_register(dev, &c->hw);
++		if (ret)
++			return ret;
++		data->hws[i] = &c->hw;
++	}
++
++	return devm_of_clk_add_hw_provider(dev, of_clk_hw_onecell_get, data);
++}
++
++static const struct of_device_id a733_cpupll_ids[] = {
++	{ .compatible = "allwinner,sun60i-a733-cpupll" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, a733_cpupll_ids);
++
++static struct platform_driver a733_cpupll_driver = {
++	.probe	= a733_cpupll_probe,
++	.driver	= {
++		.name			= "sun60i-a733-cpupll",
++		.of_match_table		= a733_cpupll_ids,
++		.suppress_bind_attrs	= true,
++	},
++};
++module_platform_driver(a733_cpupll_driver);
++
++MODULE_DESCRIPTION("Allwinner A733 CPU PLL clocks");
++MODULE_LICENSE("GPL");
+-- 
+2.54.1
+
