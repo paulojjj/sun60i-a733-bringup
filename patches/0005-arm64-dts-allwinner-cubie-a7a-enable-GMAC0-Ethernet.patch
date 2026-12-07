@@ -1,7 +1,7 @@
-From 3afd879a82cd3e4feda1af5bb87ba28fbdd9eb52 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Paulo José Rolim Braga Filho <paulojjj@gmail.com>
 Date: Sun, 29 Nov 2026 19:12:39 -0300
-Subject: [PATCH 5/6] arm64: dts: allwinner: cubie-a7a: enable GMAC0 Ethernet
+Subject: [PATCH 2/3] arm64: dts: allwinner: cubie-a7a: enable GMAC0 Ethernet
 
 The Radxa Cubie A7A has a Maxio MAE0621A gigabit PHY at MDIO address 1,
 connected over RGMII to GMAC0 on port H. Its reset line is PH16, and
@@ -40,7 +40,7 @@ Assisted-by: Claude:claude-opus-5-5 [Claude Code]
  1 file changed, 41 insertions(+)
 
 diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
-index 9017cadf6..87ee3132d 100644
+index e1e1db00b..bc3da65ff 100644
 --- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
 +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
 @@ -15,6 +15,7 @@ / {
@@ -51,8 +51,8 @@ index 9017cadf6..87ee3132d 100644
  		serial0 = &uart0;
  	};
  
-@@ -128,10 +129,50 @@ &mmc0 {
- 	status = "okay";
+@@ -101,6 +102,26 @@ &cpu7 {
+ 	cpu-supply = <&reg_dcdc3>;
  };
  
 +/*
@@ -78,6 +78,9 @@ index 9017cadf6..87ee3132d 100644
  &hosc {
  	clock-frequency = <26000000>;
  };
+@@ -119,6 +140,26 @@ eeprom@50 {
+ 	};
+ };
  
 +&mdio0 {
 +	/*
@@ -99,9 +102,9 @@ index 9017cadf6..87ee3132d 100644
 +	};
 +};
 +
- &pio {
- 	vcc-pb-supply = <&reg_swout2>;	// via VCC-IO
- 	vcc-pc-supply = <&reg_cldo5>;
+ &mmc0 {
+ 	bus-width = <4>;
+ 	cap-sd-highspeed;
 -- 
 2.54.1
 
