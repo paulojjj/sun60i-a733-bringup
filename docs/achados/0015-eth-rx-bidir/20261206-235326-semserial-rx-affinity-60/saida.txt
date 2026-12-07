@@ -1,0 +1,34 @@
+== 7.4.0-rc1-a733lockup+ nproc=8 irqbalance=0
+== A: as booted
+ 443: 0 0 0 0 0 0 0 0 GICv3 204 Level eth0:mac
+ 444: 92 0 0 0 0 0 0 0 GICv3 205 Level eth0:tx-0
+ 445: 59 0 0 0 0 0 0 0 GICv3 206 Level eth0:rx-0
+rx-usecs:	205
+rx-frames:	0
+
+irq 443 0-7 eth0:mac
+irq 444 0 eth0:tx-0
+irq 445 0 eth0:rx-0
+[ 5][TX-C] 0.00-300.02 sec 27.7 GBytes 794 Mbits/sec receiver
+[ 7][RX-C] 0.00-300.02 sec 26.1 GBytes 749 Mbits/sec receiver
+netlink error: Invalid argument
+== B: rx irq 445 on cpu7, rx-usecs 1575, rx ring 512
+ 443: 337 0 0 0 0 0 0 0 GICv3 204 Level eth0:mac
+ 444: 70504 0 0 0 0 0 0 0 GICv3 205 Level eth0:tx-0
+ 445: 28652 0 0 0 0 0 0 2 GICv3 206 Level eth0:rx-0
+rx-usecs:	205
+rx-frames:	0
+
+irq 443 0-7 eth0:mac
+irq 444 0 eth0:tx-0
+irq 445 7 eth0:rx-0
+[ 5][TX-C] 0.00-300.02 sec 31.6 GBytes 904 Mbits/sec receiver
+[ 7][RX-C] 0.00-300.02 sec 32.1 GBytes 920 Mbits/sec receiver
+== B counters
+ rx_buf_unav_irq: 337
+ rx_process_stopped_irq: 0
+ fatal_bus_error_irq: 0
+ rx_normal_irq_n: 3615767
+ tx_normal_irq_n: 1917452
+ normal_irq_n: 5533219
+RX_AFFINITY_DONE

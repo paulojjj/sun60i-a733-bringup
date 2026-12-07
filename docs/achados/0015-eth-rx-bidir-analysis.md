@@ -191,3 +191,25 @@ refill directly. **Test:** `ethtool -C eth0 tx-usecs 1000`, then a 120 s bidir. 
 
 DOD-ETH-03 then needs a 600 s bidir with the chosen placement, ≥ 838/840 Mbit/s
 (90 % of 931/933).
+
+## Board result: H1 confirmed (2026-12-07 00:00, run "rx-affinity-60")
+
+Kernel `out-f4f` (`7.4.0-rc1-a733lockup+`, entry `trixie-lockup`, no serial: `lab/run-sem-serial.sh`),
+one boot, `irqbalance` not running. Script `0015-eth-rx-bidir/rx-affinity.sh`, log
+`0015-eth-rx-bidir/20261206-235326-semserial-rx-affinity-60/`. `iperf3 --bidir -t 300` to the VM.
+
+| Run | eth0 IRQ affinity | TX (Mbit/s) | RX (Mbit/s) | `rx_buf_unav_irq` added |
+|---|---|---|---|---|
+| A, as booted | mac 0-7, tx-0 **0**, rx-0 **0** | 794 | 749 | 337 |
+| B, same boot | rx-0 moved to **7** (A76) | 904 | **920** | **0** |
+
+- B only moved the rx-0 IRQ: `ethtool -C eth0 rx-usecs 1575` was refused (`netlink error: Invalid
+  argument`, rx-usecs stayed 205, which is the right value, see above) and the RX ring already was 512.
+- In A every eth0 IRQ ran on CPU0, the RX ring ran dry (RBU), and both directions were slower; in B
+  RBU stopped and RX matched the BSP (931-933).
+- A (749) is higher than run N (504): run N shared the VM with other load; the A/B comparison is on the
+  same boot and the same VM state. The VM was building a kernel at nice 19 during part of A.
+
+**Consequence:** the gap is IRQ placement, not the driver. The release image needs the eth0 rx IRQ on a
+big core (cpu6/7) from boot: a small systemd unit or udev rule in the trixie image (`prep-trixie.sh`),
+or `irqbalance`. Next: put it in the image and re-run the 600 s bidir for DOD-ETH-03.
