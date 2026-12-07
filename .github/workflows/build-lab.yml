@@ -37,11 +37,32 @@ jobs:
           path: out/
           retention-days: 14
 
-  lab:
+  # Without the serial adapter run.sh cannot boot the test entry nor power-cycle the board safely
+  # (#10). The probe runs on the lab runner so that `lab` shows as skipped, not green (#68).
+  serial-probe:
     needs: build
     if: >
       github.event_name == 'workflow_dispatch' ||
       contains(github.event.pull_request.labels.*.name, 'teste:pedido')
+    runs-on: [self-hosted, linux, lab]
+    timeout-minutes: 5
+    outputs:
+      present: ${{ steps.probe.outputs.present }}
+    steps:
+      - id: probe
+        run: |
+          DEV=$(sed -n 's/^SERIAL_DEV=//p' "$HOME/a733-lab.conf" | tail -n1)
+          DEV=${DEV:-/dev/ttyUSB0}
+          if [ -e "$DEV" ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::serial adapter $DEV not found: lab job skipped"
+          fi
+
+  lab:
+    needs: [build, serial-probe]
+    if: needs.serial-probe.outputs.present == 'true'
     runs-on: [self-hosted, linux, lab]
     timeout-minutes: 240
     steps:
@@ -52,21 +73,8 @@ jobs:
           path: out
       - name: Preparar lab.conf
         run: cp "$HOME/a733-lab.conf" lab/lab.conf
-      - name: Check the serial adapter
-        id: serial
-        run: |
-          # Without the serial adapter run.sh cannot boot the test entry nor power-cycle the board
-          # safely (#10). Skip the run with a clear message instead of reporting a result (#68).
-          . lab/lab.conf
-          if [ -e "${SERIAL_DEV:-/dev/ttyUSB0}" ]; then
-            echo "present=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "present=false" >> "$GITHUB_OUTPUT"
-            echo "::warning::serial adapter ${SERIAL_DEV:-/dev/ttyUSB0} not found: lab run skipped"
-          fi
       - name: Rodar testes
         id: run
-        if: steps.serial.outputs.present == 'true'
         run: |
           TESTS=$(echo '${{ toJSON(github.event.pull_request.labels.*.name) }}' \
             | grep -oE 'teste-[a-z0-9]+' | sed 's/^teste-//' | tr '\n' ' ')
@@ -82,7 +90,7 @@ jobs:
           path: logs/
           retention-days: 30
       - name: Comentar no PR
-        if: always() && github.event_name == 'pull_request' && steps.serial.outputs.present == 'true'
+        if: always() && github.event_name == 'pull_request'
         env:
           # Rótulos aplicados com o GITHUB_TOKEN padrão NÃO disparam outros workflows.
           # Para o gerente acordar sozinho, crie o segredo LAB_GH_TOKEN (PAT fine-grained,
