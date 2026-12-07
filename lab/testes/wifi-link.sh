@@ -9,7 +9,10 @@ i=0; while [ $i -lt "$T" ]; do iw dev "$W" link 2>/dev/null | grep -q '^Connecte
 L=$(iw dev "$W" link 2>/dev/null)
 echo "$L" | sed 's/^/IW /'
 F=$(echo "$L" | awk '/freq:/ {print int($2)}')
+# DHCP finishes after the association: wait for the address too, within the same limit.
+while [ $i -lt "$T" ]; do ip -4 -o addr show dev "$W" | grep -q inet && break; sleep 2; i=$((i + 2)); done
 IP=$(ip -4 -o addr show dev "$W" | awk '{print $4; exit}')
+echo "METRIC wifi_ready_s $i s"
 echo "METRIC wifi_freq ${F:-0} MHz"
 echo "$L" | grep -q '^Connected' && r wifi_associated PASS "$(echo "$L" | awk '/SSID:/ {print $2}')" || r wifi_associated FAIL "not associated after ${T}s"
 [ "${F:-0}" -ge 5000 ] && r wifi_5ghz PASS "$F MHz" || r wifi_5ghz FAIL "${F:-none} MHz"
