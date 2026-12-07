@@ -102,10 +102,22 @@ PY
         echo "==> teste $t"
         F="$OUT/teste-$t.txt"; n=2   # o mesmo teste repetido não sobrescreve o anterior
         while [ -e "$F" ]; do F="$OUT/teste-$t-$n.txt"; n=$((n + 1)); done
-        vigiado "$SER" python3 "$LAB/console.py" exec --log "$SER" --timeout 600 -- \
+        # memtester of ~7 GB x3 takes ~540 s on the BSP kernel and more on mainline: own limit.
+        TO=600; [ "$t" = memtester ] && TO=${MEMT_TIMEOUT:-1800}
+        POS=$(wc -c < "$SER")
+        vigiado "$SER" python3 "$LAB/console.py" exec --log "$SER" --timeout "$TO" -- \
             "(while sleep 20; do echo BATIMENTO \$(cut -d' ' -f1 /proc/uptime); done) & B=\$!; IPERF_SERVER=$IPERF_SERVER IPERF_SECONDS=$IPERF_SECONDS EXPECT_KREL=$KREL sh /root/a733-testes/$t.sh; kill \$B" \
             > "$F" 2>&1
         [ $? -eq 99 ] && { echo "RESULT placa_travou FAIL (vigia)" | tee -a "$F"; break; }
+        # console.py keeps the output only when the command ends; a test that resets the board
+        # (watchdog) ends without it: take its RESULT lines from the serial log instead.
+        if ! grep -q '^RESULT ' "$F"; then
+            tail -c +"$((POS + 1))" "$SER" | tr -d '\r' | grep -a '^RESULT ' >> "$F"
+            if [ "$t" = watchdog ]; then
+                W=$(tail -c +"$((POS + 1))" "$SER" | tr -d '\r' | awk '/WDT armado timeout=/{split($0,a,"=");T=a[2]} /^WDT sem_alimentar=/{split($0,a,"=");s=a[2]} /BOOT0 is starting/{if(s!=""){print T, s; exit}}')
+                [ -n "$W" ] && echo "RESULT watchdog_reset PASS timeout=${W% *} s, last mark ${W#* } s" >> "$F"
+            fi
+        fi
         grep -E '^(RESULT|METRIC) ' "$F" || echo "    (sem linhas RESULT)"
     done
 fi
