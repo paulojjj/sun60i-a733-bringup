@@ -1,0 +1,4 @@
+[23:54:22] running on trixie-lockup (7.4.0-rc1-a733lockup+): IPERF_SERVER=10.1.50.102 T=300 sh /root/a733-testes/rx-affinity.sh
+[00:04:34] RESULT OK after 612 s (ssh rc=0)
+default seguro
+[00:05:15] back on the safe kernel
