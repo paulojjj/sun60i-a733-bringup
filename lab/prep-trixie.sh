@@ -6,7 +6,11 @@
 # entry at the end of /boot/extlinux/extlinux.conf (backup: extlinux.conf.antes-trixie).
 # debootstrap and the archive keyring come from trixie itself (bullseye's are too old):
 #   /root/trixie-tools/root = dpkg -x of debootstrap_*.deb and debian-archive-keyring_*.deb.
-# Usage: prep-trixie.sh [--mkfs]   (--mkfs formats p4; required on the first run)
+# Usage: prep-trixie.sh [--mkfs] [--release]
+#   --mkfs     formats p4; required on the first run
+#   --release  user image: no root autologin on the serial console and no lab Wi-Fi profiles
+#              (decision of the human, 2026-12-07, #57). Without it: lab image (lab/console.py needs
+#              the autologin).
 set -euo pipefail
 DEV=/dev/mmcblk0p4
 MNT=/mnt/trixie
@@ -21,13 +25,16 @@ PKGS=systemd-sysv,udev,dbus,openssh-server,network-manager,systemd-timesyncd,sys
 KREL=$(python3 -c 'import json; print(json.load(open("/boot/teste/manifest.json"))["kernelrelease"])')
 [ -d /lib/modules/$KREL ] || { echo "ERROR: /lib/modules/$KREL missing" >&2; exit 1; }
 
-if [ "${1:-}" = "--mkfs" ]; then
+MKFS=0; RELEASE=0
+for a; do case $a in --mkfs) MKFS=1 ;; --release) RELEASE=1 ;; *) echo "ERROR: unknown option $a" >&2; exit 1 ;; esac; done
+
+if [ $MKFS = 1 ]; then
     mountpoint -q $MNT && { echo "ERROR: $MNT is mounted" >&2; exit 1; }
     mkfs.ext4 -F -L trixie $DEV
 fi
 mkdir -p $MNT
 mountpoint -q $MNT || mount $DEV $MNT
-if [ "${1:-}" != "--mkfs" ] && [ -e $MNT/etc/debian_version ]; then
+if [ $MKFS = 0 ] && [ -e $MNT/etc/debian_version ]; then
     echo "ERROR: $DEV already has a root (Debian $(cat $MNT/etc/debian_version)); use --mkfs to reinstall," >&2
     echo "       or see finding 0013 to only refresh the kernel" >&2
     umount $MNT; exit 1
@@ -60,16 +67,20 @@ Suites: $SUITE-security
 Components: main contrib non-free non-free-firmware
 Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
 EOF
-# root: SSH key only (same key as the Radxa image), plus autologin on the serial console so
-# lab/console.py exec keeps working.
+# root: SSH key only (same key as the Radxa image); root has no password, so the serial console
+# needs one set with passwd. Lab image only: autologin on the serial console so lab/console.py exec
+# keeps working.
 install -d -m 700 $MNT/root/.ssh
 install -m 600 /root/.ssh/authorized_keys $MNT/root/.ssh/authorized_keys
+rm -f $MNT/etc/systemd/system/serial-getty@ttyS0.service.d/autologin.conf
+if [ $RELEASE = 0 ]; then
 install -d $MNT/etc/systemd/system/serial-getty@ttyS0.service.d
 cat > $MNT/etc/systemd/system/serial-getty@ttyS0.service.d/autologin.conf <<'EOF'
 [Service]
 ExecStart=
 ExecStart=-/sbin/agetty --autologin root --keep-baud 115200,57600,38400,9600 - $TERM
 EOF
+fi
 # NetworkManager manages every interface (Debian default only manages those absent from
 # /etc/network/interfaces, which minbase does not ship).
 cat > $MNT/etc/NetworkManager/conf.d/10-a733-lab.conf <<'EOF'
@@ -112,7 +123,7 @@ DISP
 chmod 755 $MNT/etc/NetworkManager/dispatcher.d/50-a733-eth-irq
 # Lab Wi-Fi profiles from the Radxa root (credentials stay on the board, never in git), so
 # wifi-link of the trixie profile can associate (#54).
-for c in /etc/NetworkManager/system-connections/*.nmconnection; do
+[ $RELEASE = 1 ] || for c in /etc/NetworkManager/system-connections/*.nmconnection; do
     [ -e "$c" ] && install -m 600 "$c" $MNT/etc/NetworkManager/system-connections/
 done
 chroot $MNT systemctl enable ssh NetworkManager systemd-timesyncd >/dev/null

@@ -36,9 +36,13 @@ Debian 11 image (BSP kernel, the **safe entry**), p4 Debian 13 trixie (20 GiB).
    appends the extlinux entry `trixie` to p3's `/boot/extlinux/extlinux.conf`
    (backup: `extlinux.conf.antes-trixie`). `default` is not changed.
 
-Login: root by SSH key only (the key of the Radxa image is copied), plus root autologin on the serial
-console (`lab/prep-trixie.sh`). Hostname `a7a-trixie`. `net.ifnames=0` keeps the names `eth0` and
-`wlan0`. TODO (#57): decide whether the release keeps serial autologin.
+   For a user image add `--release`: `lab/prep-trixie.sh --mkfs --release`. Without it you get the
+   lab image, which logs root in on the serial console automatically (the lab tools need that);
+   do not use the lab image outside the lab.
+
+Login: root by SSH key only (the key of the Radxa image is copied). root has no password, so the
+serial console asks for one that does not exist yet: set it over SSH with `passwd` if you want console
+login. Hostname `a7a-trixie`. `net.ifnames=0` keeps the names `eth0` and `wlan0`.
 
 ## 4. Boot menu
 
