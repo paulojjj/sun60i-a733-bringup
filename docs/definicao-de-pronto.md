@@ -165,7 +165,7 @@ No criterion is `met` unless a manager-approved PR or result exists. Branch path
 | DOD-STOR-01 | must | partial | root on microSD boots and runs (finding 0013); no fio run | — |
 | DOD-NVME-01 | must | blocked | no NVMe adapter; PCIe driver does not build on base B (finding 0011) | — |
 | DOD-NVME-02 | must | blocked | same | — |
-| DOD-THERM-01 | must | **met** | finding 0010, PR #28 merged after manager review | #25 |
+| DOD-THERM-01 | must | partial | THS works (finding 0010, PR #28 approved by the manager 2026-12-01), but on a worktree kernel and the Radxa root, and `sensors` was never run; met after THS + `sensors` on the release kernel under trixie (#54 profile) | #25, #54 |
 | DOD-THERM-02 | nice | blocked | no A733 PWM driver, no OPPs upstream (findings 0009, 0010) | — |
 | DOD-CPU-01 | should | missing | — | — |
 | DOD-RTC-01 | should | missing | no RTC battery fitted (board photos 2026-11-30, `docs/fontes-fotos/frente.jpg`: the 2-pin `RTC` connector is empty, no coin-cell holder on either side); test the "without battery" branch | — |
@@ -183,10 +183,10 @@ No criterion is `met` unless a manager-approved PR or result exists. Branch path
 
 | Priority | met | partial | missing | blocked | total |
 |---|---|---|---|---|---|
-| must | 1 | 18 | 6 | 2 | 27 |
-| should | 1 | 2 | 13 | 0 | 16 |
+| must | 0 | 19 | 6 | 2 | 27 |
+| should | 0 | 3 | 13 | 0 | 16 |
 | nice | 0 | 0 | 2 | 1 | 3 |
-| **total** | **2** | **20** | **21** | **3** | **46** |
+| **total** | **0** | **22** | **21** | **3** | **46** |
 
 ## 5. Next steps (ordered)
 
