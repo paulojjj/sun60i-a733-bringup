@@ -26,7 +26,7 @@ if [ -n "$PROFILE" ]; then
     # shellcheck source=profiles/trixie.conf
     source "$LAB/profiles/$PROFILE.conf"
 fi
-MODE=${1:?usage: run-reboot.sh [--profile P] reboot|poweroff N <artifacts>}
+MODE=${1:?usage: run-reboot.sh [--profile P] reboot|poweroff|alternate N <artifacts>}
 N=${2:?N}
 ART=${3:?artifacts (for manifest.json)}
 case $MODE in reboot|poweroff|alternate) ;; *) echo "ERROR: mode must be reboot, poweroff or alternate" >&2; exit 1 ;; esac
