@@ -1,0 +1,40 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Paulo=20Jos=C3=A9=20Rolim=20Braga=20Filho?=
+ <paulojjj@gmail.com>
+Date: Mon, 30 Nov 2026 19:22:14 -0300
+Subject: [PATCH 21/32] dt-bindings: watchdog: sunxi: Add Allwinner A733
+ compatible
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+The watchdog of the Allwinner A733 uses the same register layout as the
+one of the A523: the vendor BSP drives both with its "wdt-v103"
+description (control at 0x0c, config at 0x10, mode at 0x14), which
+matches the sun55i-a523 register set of the mainline driver.
+
+Add an A733 compatible with the A523 one as fallback.
+
+Signed-off-by: Paulo José Rolim Braga Filho <paulojjj@gmail.com>
+Assisted-by: Claude:claude-opus-5-5 [Claude Code]
+---
+ .../devicetree/bindings/watchdog/allwinner,sun4i-a10-wdt.yaml  | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/watchdog/allwinner,sun4i-a10-wdt.yaml b/Documentation/devicetree/bindings/watchdog/allwinner,sun4i-a10-wdt.yaml
+index b35ac03d5..0744e005e 100644
+--- a/Documentation/devicetree/bindings/watchdog/allwinner,sun4i-a10-wdt.yaml
++++ b/Documentation/devicetree/bindings/watchdog/allwinner,sun4i-a10-wdt.yaml
+@@ -33,6 +33,9 @@ properties:
+           - const: allwinner,sun20i-d1-wdt-reset
+           - const: allwinner,sun20i-d1-wdt
+       - const: allwinner,sun55i-a523-wdt
++      - items:
++          - const: allwinner,sun60i-a733-wdt
++          - const: allwinner,sun55i-a523-wdt
+ 
+   reg:
+     maxItems: 1
+-- 
+2.54.1
+
