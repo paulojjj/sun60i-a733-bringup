@@ -1,6 +1,6 @@
 # Draft 0002 — AIC8800 firmware licence and mainline plan (Radxa / AIC)
 
-Status: **draft, not sent** (human gate, CLAUDE.md rule 2 and decision 0013). Issue #61.
+Status: **posted** 2026-12-07 with the human's express authorization of the exact text: https://github.com/radxa-pkg/aic8800/issues/109#issuecomment-7484853125 (issue #61). Waiting for a reply.
 
 **Existing threads (checked 2026-12-07), so we do NOT open a new issue:**
 - `radxa-pkg/aic8800#109` (open, 2026-10-21, no reply): asks the redistribution terms of the
