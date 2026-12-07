@@ -14,7 +14,7 @@ lab/deploy-deb.sh out/deb                              # board running trixie: a
 - `a733-extlinux` installs that hook. U-Boot reads `extlinux.conf` from the Radxa root (p3, mounted
   on trixie at `/mnt/p3`), so the hook copies each installed a733 kernel to
   `/mnt/p3/boot/trixie-pkg/<krel>/` and rewrites only its marked block at the end of p3's
-  `extlinux.conf`: `trixie-pkg` = most recently installed kernel, `trixie-pkg-prev` = the one before
+  `extlinux.conf`: `trixie-pkg` = highest kernel version (`sort -V`), `trixie-pkg-prev` = the next one
   (fallback). `default` and every other entry are left alone (existing entry numbers do not move).
   Settings: `/etc/default/a733-extlinux`.
 - Every build with the same `LOCALVERSION` has the same kernel release, so a new package would

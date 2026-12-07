@@ -116,6 +116,8 @@ def main():
         for m in mt.getmembers():
             if not m.name.startswith("lib/modules/"):
                 continue
+            if m.issym() and os.path.basename(m.name) in ("build", "source"):
+                continue  # point to the build VM's tree (#73 review)
             dest = "usr/" + m.name
             if m.issym():
                 data.add_symlink(dest, m.linkname)
@@ -130,8 +132,7 @@ Architecture: arm64
 Maintainer: {MAINTAINER}
 Section: kernel
 Priority: optional
-Depends: kmod
-Recommends: a733-extlinux
+Depends: kmod, a733-extlinux
 Provides: linux-image
 Description: Linux {krel} for the Radxa Cubie A7A (Allwinner A733)
  Built by sun60i-a733-bringup scripts/build.sh, repo {sha}, profile {profile}.
@@ -176,6 +177,9 @@ Description: Cubie A7A boot menu entries for packaged kernels
     write_deb(os.path.join(out, f"a733-extlinux_{version}_all.deb"), {
         "control": (hcontrol, 0o644),
         "conffiles": ("/etc/default/a733-extlinux\n", 0o644),
+        # Also refresh on install of the hook itself: if a kernel was configured first, its
+        # postinst ran before the hook existed (#73 review).
+        "postinst": ("#!/bin/sh\nset -e\n[ \"$1\" = configure ] && /usr/sbin/a733-extlinux-update\nexit 0\n", 0o755),
     }, h.close(), mtime)
 
 

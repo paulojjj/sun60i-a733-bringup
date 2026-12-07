@@ -29,16 +29,21 @@ END="## END a733-extlinux"
 
 die() { echo "a733-extlinux-update: $*" >&2; exit 1; }
 
-[ -f "$CONF" ] || die "$CONF not found (is the boot partition mounted on $BOOTPART?)"
+# Without the boot partition, warn and leave: failing here would leave apt half-way (#73 review).
+# The next install/remove (or a733-extlinux-update by hand) brings the menu up to date.
+if [ ! -f "$CONF" ]; then
+    echo "a733-extlinux-update: WARNING: $CONF not found (is $BOOTPART mounted?); menu NOT updated" >&2
+    exit 0
+fi
 if [ -z "$APPEND" ]; then
     PARTUUID=${A733_PARTUUID:-$(findmnt -no PARTUUID /)} || die "cannot read the PARTUUID of /"
     [ -n "$PARTUUID" ] || die "empty PARTUUID for /"
     APPEND="root=PARTUUID=$PARTUUID rootwait rw console=ttyS0,115200 earlycon panic=10 net.ifnames=0"
 fi
 
-# Installed a733 kernels, most recently installed first (dpkg keeps the package mtime, so use
-# the ctime, which is set when the file is written).
-KRELS=$(ls -tc "$SYSROOT"/boot/vmlinuz-*a733* 2>/dev/null | sed "s|^$SYSROOT/boot/vmlinuz-||" || true)
+# Installed a733 kernels, highest version first (sort -V: predictable, a reinstalled old kernel
+# does not become the default). Build each release with a higher KREL_SUFFIX (-r1, -r2, ...).
+KRELS=$(ls "$SYSROOT"/boot/vmlinuz-*a733* 2>/dev/null | sed "s|^$SYSROOT/boot/vmlinuz-||" | sort -rV || true)
 
 mkdir -p "$DEST"
 for k in $KRELS; do

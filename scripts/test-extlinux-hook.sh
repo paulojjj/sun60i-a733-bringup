@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Offline test of packaging/a733-extlinux/a733-extlinux-update (#53), no board, no root:
 # a fake sysroot with the board's extlinux.conf (fixture copied 2026-12-07), then
-# install k1 -> install k2 -> remove k1 -> rerun (idempotent).
+# install k1 -> install k2 -> remove k1 -> rerun (idempotent) -> version order -> no p3.
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 UPD="$ROOT/packaging/a733-extlinux/a733-extlinux-update"
@@ -13,7 +13,7 @@ cp "$FIX" "$T/mnt/p3/boot/extlinux/extlinux.conf"
 CONF="$T/mnt/p3/boot/extlinux/extlinux.conf"
 fail() { echo "FAIL: $*"; exit 1; }
 inst() { echo "img $1" > "$T/boot/vmlinuz-$1"; mkdir -p "$T/usr/lib/linux-image-$1/allwinner"
-         echo "dtb $1" > "$T/usr/lib/linux-image-$1/allwinner/sun60i-a733-cubie-a7a.dtb"; sleep 1.1; }
+         echo "dtb $1" > "$T/usr/lib/linux-image-$1/allwinner/sun60i-a733-cubie-a7a.dtb"; }
 outside() { awk '/^## BEGIN a733-extlinux/{s=1} !s{print} /^## END a733-extlinux/{s=0}' "$CONF"; }
 K1=7.4.0-rc1-a733bringup-r1+; K2=7.4.0-rc1-a733bringup-r2+
 
@@ -41,4 +41,12 @@ echo "ok 3: remove k1 -> only trixie-pkg = k2, k1 copy deleted"
 cp "$CONF" "$T/before"; sh "$UPD" >/dev/null
 cmp -s "$CONF" "$T/before" || fail "4: not idempotent"
 echo "ok 4: idempotent"
+inst "$K1"; sh "$UPD" >/dev/null   # reinstall the OLDER kernel after k2
+sed -n '/^label trixie-pkg$/,/^label/p' "$CONF" | grep -q "/$K2/Image" || fail "5: reinstalled old k1 became newest"
+echo "ok 5: newest is chosen by version (-r2 > -r1), not by install time"
+
+mv "$T/mnt/p3/boot/extlinux" "$T/mnt/p3/boot/extlinux.away"
+out=$(sh "$UPD" 2>&1) || fail "6: must not fail without the boot partition"
+echo "$out" | grep -q WARNING || fail "6: no warning"
+echo "ok 6: boot partition missing -> warning, exit 0 (apt is not broken)"
 echo "ALL OK"
