@@ -60,11 +60,16 @@ if [ -n "$TEST_ENTRY_LABEL" ]; then
     echo "==> entrada $TEST_ENTRY_LABEL = $TEST_ENTRY" | tee -a "$OUT/deploy.txt"
 fi
 
+# Build identity (#86): the same kernelrelease can be an older build (07/12: entry 9 booted the
+# kernel of 01/12). uname -v ("#N SMP PREEMPT <date>") of the artifacts' Image must match too.
+KVER=$(strings "$ART/Image" 2>/dev/null | grep -m1 -E '^#[0-9]+ SMP' || true)
+[ -n "$KVER" ] || echo "    WARNING: no '#N SMP' string in $ART/Image: build identity not checked"
 BOOT_OK=0
 for i in $(seq 1 "$BOOTS"); do
     echo "==> boot $i/$BOOTS no kernel de teste"
     if CON boot --entry "$TEST_ENTRY" --power "$LAB/power.sh cycle" --log "$SER" > "$OUT/boot-$i.txt"; then
-        if CON exec --log "$SER" -- uname -r | grep -q "$KREL"; then
+        GOT=$(CON exec --log "$SER" -- uname -rv | tr -d '\r')
+        if echo "$GOT" | grep -qF "$KREL" && { [ -z "$KVER" ] || echo "$GOT" | grep -qF "$KVER"; }; then
             BOOT_OK=$((BOOT_OK + 1)); echo "    OK"
             for t in $PER_BOOT; do
                 CON exec --log "$SER" --timeout 120 -- "EXPECT_KREL=$KREL sh /root/a733-testes/$t.sh" \
@@ -72,7 +77,7 @@ for i in $(seq 1 "$BOOTS"); do
                 grep -hE '^RESULT .* FAIL|^METRIC (dmesg_errors|link_up_s)' "$OUT/teste-$t-b$(printf %02d "$i").txt" | sed 's/^/    /'
             done
         else
-            echo "    FALHA: uname -r não é $KREL" | tee -a "$OUT/boot-$i.txt"
+            echo "    FALHA: kernel is not the artifacts' one (want $KREL $KVER, got: $(echo "$GOT" | tail -n 1))" | tee -a "$OUT/boot-$i.txt"
         fi
     else
         echo "    FALHA: $(cat "$OUT/boot-$i.txt")"
