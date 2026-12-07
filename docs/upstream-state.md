@@ -90,7 +90,7 @@ or the multi-MSI path** besides 686b5f47f8cc (S10). Related ones, none required 
 | Mainline driver, USB | none | prebuilt out-of-tree modules package (`scripts/build-aic8800.sh`, PR #83) |
 | RFC "wifi: aic: add AIC8800 SDIO FullMAC driver" (linux-wireless, v2, July 2026) | not merged; SDIO only; firmware licence missing | follow it; if a USB part appears, test on the board and reply with `Tested-by` (needs authorization, decision 0013) |
 | Earlier v1 (netdev, Oct 2025) | rejected; maintainers asked for a redesign | none |
-| Firmware licence | no licence file in `radxa-pkg/aic8800` | ask Radxa/AIC: `docs/rascunhos/0002-aic8800-firmware-licence-upstream.md` (not sent) |
+| Firmware licence | no licence file of its own; `debian/copyright` says `src/*` GPL-2 (binaries, no source) | ask Radxa/AIC: `docs/rascunhos/0002-aic8800-firmware-licence-upstream.md` (not sent) |
 
 Recheck with the researcher before freezing the release kernel and every base bump.
 

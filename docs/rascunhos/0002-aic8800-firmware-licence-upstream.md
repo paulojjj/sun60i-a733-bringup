@@ -19,8 +19,10 @@ Thank you for maintaining it.
 
 Two questions:
 
-1. **Firmware licence.** The files under `src/USB/driver_fw/fw/` have no licence file. Could AIC
-   (or Radxa on their behalf) publish a redistribution licence for them, ideally one acceptable to
+1. **Firmware licence.** The files under `src/USB/driver_fw/fw/` have no licence file of their
+   own; `debian/copyright` lists all of `src/*` as GPL-2, which would include the firmware binaries,
+   but there is no source for them. Could AIC (or Radxa on their behalf) publish an explicit
+   redistribution licence for the firmware, ideally one acceptable to
    `linux-firmware` (for example the usual "redistribution in binary form, unmodified" terms)?
    Without it, distributions cannot ship the firmware and no driver can be accepted in mainline.
    The SDIO driver RFC on linux-wireless (July 2026) lists the same missing permission as a blocker.
