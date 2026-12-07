@@ -87,8 +87,9 @@ or the multi-MSI path** besides 686b5f47f8cc (S10). Related ones, none required 
 
 - DOD-UP-01 also asks the table to match the release `manifest.json`; that manifest comes from #52.
   Recheck this table against it when it exists.
-- S9 v7 states a newer base (`e100b2aed274`, now the `sunxi/for-next` tip); adopting it touches
-  `base.conf` (human gate). Kept at v6 by the human (#51); re-evaluate when v7 is applied.
+- S9 v7 states a newer base (`e100b2aed274`, now the `sunxi/for-next` tip), but it applies on our
+  base, so adopting it does not touch `base.conf` (finding 0014). Being adopted in PR #69
+  (decision 0014); re-check when it is applied.
 - Base bump: v7.4-rc6 or later would drop S1 and S10 (and S2 once pushed). Human gate (`base.conf`).
 - Jerome Brunet's GMAC v4 (S7) is still pending; when it lands, S4/`patches/0004` move to Alastair's
   explicit MSI-Lite0 clocks.
