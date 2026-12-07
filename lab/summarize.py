@@ -42,19 +42,38 @@ if os.environ.get("PROFILE"):
     summary["profile"] = os.environ["PROFILE"]
 if os.environ.get("DURATION_S"):
     summary["duration_s"] = int(os.environ["DURATION_S"])
-# DoD view (#54): DOD_MAP is a JSON {dod_id: [test, ...]}; an id passes when all its tests ran
-# and passed, is "not_run" when one of them did not run.
+# DoD view (#54): DOD_MAP is a JSON {dod_id: rule}; see lab/profiles/trixie-dod.json.
 dod_map = os.environ.get("DOD_MAP")
 if dod_map:
     with open(dod_map, encoding="utf-8") as fh:
         mapping = {k: v for k, v in json.load(fh).items() if not k.startswith("_")}
     dod = {}
-    for dod_id, names in mapping.items():
-        ran = [n for n in names if n in tests]
-        if len(ran) < len(names):
+    for dod_id, rule in mapping.items():
+        names = rule["tests"]
+        why = []
+        if any(n not in tests for n in names):
             status = "not_run"
+            why.append("missing: " + " ".join(n for n in names if n not in tests))
+        elif not all(tests[n]["pass"] for n in names):
+            status = "fail"
         else:
-            status = "pass" if all(tests[n]["pass"] for n in names) else "fail"
-        dod[dod_id] = {"status": status, "tests": names}
+            status = "pass"
+            need = rule.get("min_boots")
+            if need:
+                per = rule.get("per_boot")
+                files = sorted(glob.glob(os.path.join(out_dir, f"teste-{per}-b[0-9][0-9].txt"))) if per else []
+                good = boots_ok
+                if per:
+                    good = sum(1 for f in files if tests.get(os.path.basename(f)[6:-4], {}).get("pass"))
+                if boots_ok < boots or good < boots:
+                    status = "fail"
+                    why.append(f"{min(boots_ok, good)}/{boots} boots good")
+                elif boots < need:
+                    status = "partial"
+                    why.append(f"{boots} boot(s) run, criterion needs {need}")
+            if status == "pass" and rule.get("partial_only"):
+                status = "partial"
+                why.append(rule["partial_only"])
+        dod[dod_id] = {"status": status, "tests": names, "why": "; ".join(why)}
     summary["dod"] = dod
 print(json.dumps(summary, indent=2, ensure_ascii=False))

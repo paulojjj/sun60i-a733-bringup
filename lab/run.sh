@@ -79,6 +79,25 @@ done
 
 if [ "$BOOT_OK" -gt 0 ]; then
     CON exec --log "$SER" --timeout 60 -- dmesg > "$OUT/dmesg.txt" || true
+    if [ "$SKIP_KERNEL_DEPLOY" = 1 ]; then
+        # Packaged kernel (#53): the manifest installed on the board must be the artifacts' one.
+        CON exec --log "$SER" --timeout 30 -- "cat /usr/share/doc/linux-image-$KREL/manifest.json" \
+            > "$OUT/manifest-board.txt" 2>&1 || true
+        python3 - "$ART/manifest.json" "$OUT/manifest-board.txt" > "$OUT/teste-manifest.txt" <<'PY'
+import json, re, sys
+want = json.load(open(sys.argv[1]))
+text = open(sys.argv[2], errors="replace").read()
+m = re.search(r"\{.*\}", text, re.S)
+try:
+    got = json.loads(m.group(0)) if m else {}
+except ValueError:
+    got = {}
+keys = ("repo_sha", "kernel_head", "kernelrelease", "built_at")
+diff = [k for k in keys if want.get(k) != got.get(k)]
+print("RESULT manifest_match %s %s" % ("FAIL" if diff else "PASS", ("differs: " + " ".join(diff)) if diff else want.get("repo_sha", "")[:12]))
+PY
+        grep '^RESULT' "$OUT/teste-manifest.txt" | sed 's/^/    /'
+    fi
     for t in "${TESTS[@]}"; do
         echo "==> teste $t"
         F="$OUT/teste-$t.txt"; n=2   # o mesmo teste repetido não sobrescreve o anterior

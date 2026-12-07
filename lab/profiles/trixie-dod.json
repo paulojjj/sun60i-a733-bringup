@@ -1,12 +1,13 @@
 {
-  "_comment": "DoD id -> tests of lab/testes/ whose RESULT lines must all PASS (docs/definicao-de-pronto.md). A DoD id whose test did not run is 'not_run'. One run checks one boot: BOOT-02/ETH-01/SER-01/WIFI-01 need the 20-boot campaign (--boots 20) for the full criterion; STAB-03 here is only its radio-off memtester part.",
-  "DOD-BOOT-02": ["boot"],
-  "DOD-SER-01": ["boot"],
-  "DOD-ETH-01": ["link"],
-  "DOD-ETH-02": ["eth"],
-  "DOD-WIFI-01": ["wifi-bsp"],
-  "DOD-USB-01": ["usb-vbus"],
-  "DOD-THERM-01": ["ths"],
-  "DOD-STAB-03": ["memtester"],
-  "DOD-STAB-06": ["watchdog"]
+  "_comment": "DoD id -> rule (docs/definicao-de-pronto.md). tests: lab/testes/ names whose RESULT lines must all PASS. min_boots: boots that must succeed (boots.ok, and every per-boot file teste-<per_boot>-bNN.txt must pass); below it the id is 'partial'. partial_only: this run covers only part of the criterion, so the best status is 'partial'. Status order: not_run (a test missing) > fail > partial > pass.",
+  "DOD-BOOT-02": {"tests": ["boot"], "min_boots": 20, "per_boot": "boot"},
+  "DOD-SER-01": {"tests": ["boot"], "min_boots": 20},
+  "DOD-ETH-01": {"tests": ["link"], "min_boots": 20, "per_boot": "link"},
+  "DOD-ETH-02": {"tests": ["eth"]},
+  "DOD-WIFI-01": {"tests": ["wifi-bsp"], "min_boots": 20},
+  "DOD-USB-01": {"tests": ["usb-vbus"]},
+  "DOD-THERM-01": {"tests": ["ths"]},
+  "DOD-STAB-03": {"tests": ["memtester"], "partial_only": "radio-off memtester only; the radio-on runs are wifi-memtester.sh (#55)"},
+  "DOD-STAB-06": {"tests": ["watchdog"]},
+  "DOD-KERN-01": {"tests": ["manifest"], "partial_only": "this run checks the installed kernel = the artifacts; the clean-runner build is CI"}
 }
