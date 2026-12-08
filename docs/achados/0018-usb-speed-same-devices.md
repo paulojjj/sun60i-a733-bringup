@@ -38,3 +38,25 @@ Copies of the test output: `docs/achados/dados-usb01-20261208/`.
 ## Limits
 
 - One run per kernel, no repetition.
+
+## Update 2026-12-08: A-DATA SSD in the USB 3 port (decision 0020)
+
+The human put the A-DATA SD600Q USB 3 SSD in the USB 3 port and moved the 15.5 GB PNY to hub port
+1-1.1 (the Kingston stick is out). Same session, same devices and ports on both kernels:
+
+| kernel | log | command |
+|---|---|---|
+| release r7 (commit 2039efc) | `logs/20261208-134201-2039efc198a2` | `lab/run.sh --profile trixie out usb-vbus` |
+| BSP | `logs/20261208-134350-seguro-usb-vbus` | `lab/run-seguro.sh usb-vbus` |
+
+| port | device (USB ID, serial suffix) | link | r7 | BSP | r7 / BSP |
+|---|---|---|---|---|---|
+| 2-1 (USB 3 port) | ADATA SD600Q 240 GB (`125f:a88a`, …HNR7) | 5000M | 207 | 165 | 125 % |
+| 1-1.1 (hub) | PNY USB 3.0 FD 15.5 GB (`154b:00ed`, …AAA07) | 480M | 37 | 34 | 109 % |
+| 1-1.2 (hub) | PNY USB 3.0 FD 62 GB (`154b:00ed`, …B5233) | 480M | 38 | 35 | 109 % |
+| 1-1.3 (hub) | Lexar 16 GB (`05dc:a81d`, …E7QB) | 480M | 32 | 28 | 114 % |
+
+- Both kernels: `usb_enumerate PASS 4 disks`, `usb3_link PASS 1 SuperSpeed`.
+- Every port reads ≥ 90 % of the BSP with the same device (the lowest is 109 %): DOD-USB-01 met
+  under decision 0020.
+- Copies: `docs/achados/dados-usb01-20261208/{r7,bsp}-ssd-teste-usb-vbus.txt`.
