@@ -99,7 +99,7 @@ Common evidence for every row: `resultado.json` and the log directory from `lab/
 | DOD-WIFI-03 | The RF-DRAM coupling is under control | must | STAB-03 in the antenna position given in DOC-02 | STAB-03 passes; DOC-02 has the antenna placement with a photo | finding 0008 |
 | DOD-WIFI-04 | Regulatory domain per installation | should | set `country_code` as documented | `iw reg get` shows the chosen country | finding 0012 (human declined a driver default) |
 | DOD-BT-01 | Bluetooth (AIC8800 combo) | should | `bluetoothctl` scan and pair a device | device found and paired; no hang | `should` per decision 0012 (D8) |
-| DOD-USB-01 | USB-A ports work | must | `lab/testes/usb-vbus.sh` on all 4 ports | each port enumerates a disk; USB 3 ≥ 137 MB/s and USB 2 ≥ 32 MB/s read (mainline baseline, finding 0011) | R17 |
+| DOD-USB-01 | USB-A ports work | must | `lab/testes/usb-vbus.sh` on all 4 ports, on mainline and on the BSP with the same devices in the same ports, same session | each port enumerates a disk; the USB 3 port links at 5000M; read ≥ 90 % of the BSP read with the same device and port (decision 0020; before it: absolute floors from finding 0011) | R17 |
 | DOD-USB-02 | USB storage under load | should | fio verify 1 h on a USB 3 disk | 0 I/O errors; dmesg rule | R10 |
 | DOD-STOR-01 | microSD root is reliable | must | fio sequential + random read/write with verify, 1 h, on the root card; also part of STAB-01 | 0 verify errors; 0 mmc errors in dmesg; throughput recorded | R10 |
 | DOD-NVME-01 | NVMe detected | must (SPEC) | `lspci`, `nvme list` on 20 boots | 20/20 | R1 |
