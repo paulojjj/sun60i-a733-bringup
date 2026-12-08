@@ -17,8 +17,7 @@ yet been validated by a run that uses only this guide (DOD-BOOT-01). Open points
 PROFILE=release scripts/build.sh          # artifacts in out/ (Image, DTB, modules, manifest.json)
 ```
 
-Profile `release` = the kernel tested on the board (`profiles/release/README.md`, PR #77, not merged
-yet). TODO (#52): tagged commit and toolchain to use for DOD-BOOT-01.
+Profile `release` = the kernel tested on the board (`profiles/release/README.md`, PR #77). TODO (#52): tagged commit and toolchain to use for DOD-BOOT-01.
 
 ## 3. Make the card and install trixie
 
@@ -61,13 +60,15 @@ Entry numbers depend on the card; check the menu on the serial console. TODO (#5
 
 ## 5. Kernel update with `.deb` packages
 
-**Draft, pending the #53 lab test** (`packaging/README.md`, merged with PR #73).
+Used by the lab for every release kernel since `-r1` (`lab/deploy-deb.sh`, `packaging/README.md`).
 
 ```sh
 KREL_SUFFIX=-r1 PROFILE=release scripts/build.sh      # new KREL_SUFFIX per build
-python3 scripts/mkdeb.py out out/deb                   # linux-image-<krel>_*.deb + a733-extlinux_*.deb
-# copy both to the board running trixie, then:
-apt install ./linux-image-<krel>_*_arm64.deb ./a733-extlinux_*_all.deb
+CROSS_COMPILE=aarch64-linux-gnu- scripts/build-aic8800.sh out   # Wi-Fi/BT modules for this kernel
+python3 scripts/mkdeb.py out out/deb                   # linux-image, a733-extlinux, aic8800-usb-modules
+# copy them and Radxa's aic8800-firmware_*.deb to the board running trixie, then:
+apt install ./linux-image-<krel>_*_arm64.deb ./a733-extlinux_*_all.deb \
+    ./aic8800-usb-modules-<krel>_*_arm64.deb ./aic8800-firmware_*_all.deb
 ```
 
 The kernel package depends on `a733-extlinux`, so apt configures the hook first, and the hook also
@@ -79,7 +80,8 @@ and `default` are not touched. If p3 is not mounted on `/mnt/p3`, the hook only 
 (apt does not fail) and the menu is NOT updated: mount p3 and run `a733-extlinux-update`.
 Settings: `/etc/default/a733-extlinux`. The lab helper is `lab/deploy-deb.sh out/deb`.
 
-Wi-Fi after a kernel update needs the AIC8800 module rebuilt for the new kernel: TODO (#61, DKMS).
+Wi-Fi and Bluetooth after a kernel update: every kernel build has its own
+`aic8800-usb-modules-<krel>` package (prebuilt, no DKMS; #61). Install it with the kernel.
 
 ## 6. Serial console
 
@@ -92,7 +94,8 @@ Wi-Fi after a kernel update needs the AIC8800 module rebuilt for the new kernel:
 
 The AIC8800 driver is not in mainline. It ships prebuilt for each kernel as
 `aic8800-usb-modules-<krel>_*.deb` (`packaging/README.md`, #61); install it together with the
-kernel `.deb` and Radxa's `aic8800-firmware` package. Draft: not yet validated on the board.
+kernel `.deb` and Radxa's `aic8800-firmware` package. Lab check: `lab/testes/wifi-link.sh` (5 GHz,
+IPv4) on every release kernel.
 
 - **Antenna:** keep it away from the DRAM and SoC (finding 0008, `docs/limitations.md`).
   Photo: TODO (human, #57).
@@ -106,7 +109,27 @@ kernel `.deb` and Radxa's `aic8800-firmware` package. Draft: not yet validated o
   ```
 - Connect: `nmcli device wifi connect <SSID> password <password>`.
 
-## 8. Recovery
+## 8. Bluetooth
+
+The same AIC8800 chip has Bluetooth, driven by `aic_btusb` from the `aic8800-usb-modules` package.
+The image ships BlueZ (#61):
+
+```sh
+bluetoothctl power on
+bluetoothctl --timeout 20 scan on
+```
+
+Lab check: `lab/testes/bt.sh` (controller, power, scan). Pairing is not tested yet (DOD-BT-01).
+
+## 9. Watchdog and clock
+
+- **Watchdog:** systemd feeds the SoC watchdog (`RuntimeWatchdogSec=15s` in
+  `/etc/systemd/system.conf.d/10-a733-watchdog.conf`, #104). If the system hangs, the board resets
+  by itself within about 15 s.
+- **Clock:** the board's external RTC (HYM8563) is `/dev/rtc0` (#106). The lab board has no RTC
+  battery, so the time comes from NTP after each power cut (`docs/limitations.md`).
+
+## 10. Recovery
 
 - If a trixie kernel does not boot: power-cycle, pick `trixie-pkg-prev` or `trixie` in the boot
   menu, or the safe entry `seguro` (BSP kernel on p3), which is the default.
