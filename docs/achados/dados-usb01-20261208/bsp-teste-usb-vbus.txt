@@ -1,4 +1,4 @@
-[1] 532
+[1] 526
 == uname
 5.15.147-10-a733
 == reguladores
@@ -8,46 +8,46 @@ usb1-vbus enabled users=1
 PINO PL2 mux=1 dado=1
 PINO PM5 mux=1 dado=1
 == dmesg usb/phy
-[    2.902527] sunxi:ohci_sunxi:[INFO]: sunxi-ohci: OHCI SUNXI driver
-[    2.903618] sunxi:sunxi_hci:[INFO]: sunxi ohci0-controller don't init wakeup source
-[    2.903635] sunxi:ohci_sunxi:[INFO]: [sunxi-ohci0]: probe, pdev->name: 4101400.ohci0-controller, sunxi_ohci: 0xffff80000928e680
-[    2.903654] sunxi:ohci_sunxi:[INFO]: [sunxi-ohci0]: Not init ohci0
-[    2.904556] sunxi:ohci_sunxi:[INFO]: [sunxi-ohci1]: probe, pdev->name: 4200400.ohci1-controller, sunxi_ohci: 0xffff80000928eab0
-[    2.904873] sunxi-ohci 4200400.ohci1-controller: supply hci not found, using dummy regulator
-[    2.905157] sunxi-ohci 4200400.ohci1-controller: OHCI Host Controller
-[    2.905196] sunxi-ohci 4200400.ohci1-controller: new USB bus registered, assigned bus number 4
-[    2.905408] sunxi-ohci 4200400.ohci1-controller: irq 438, io mem 0x04200400
-[    2.967123] usb usb4: Product: OHCI Host Controller
-[    2.967138] usb usb4: Manufacturer: Linux 5.15.147-10-a733 ohci_hcd
-[    2.967153] usb usb4: SerialNumber: sunxi-ohci
-[    3.183005] scsi host1: usb-storage 1-1.1:1.0
-[    3.183646] scsi host2: usb-storage 1-1.2:1.0
-[    3.184176] scsi host3: usb-storage 1-1.3:1.0
-[    3.362722] usb 2-1: new SuperSpeed USB device number 2 using xhci-hcd
-[    3.383727] usb 2-1: New USB device found, idVendor=154b, idProduct=00ed, bcdDevice= 1.00
-[    3.383756] usb 2-1: New USB device strings: Mfr=1, Product=2, SerialNumber=3
-[    3.383776] usb 2-1: Product: USB 3.0 FD
-[    3.383791] usb 2-1: Manufacturer: PNY
-[    3.386402] scsi host4: usb-storage 2-1:1.0
-[    4.191982] scsi 2:0:0:0: Direct-Access     PNY      USB 3.0 FD       PMAP PQ: 0 ANSI: 6
-[    4.194159] sd 2:0:0:0: [sda] 121110528 512-byte logical blocks: (62.0 GB/57.8 GiB)
-[    4.195192] sd 2:0:0:0: [sda] Write Protect is off
-[    4.195210] sd 2:0:0:0: [sda] Mode Sense: 45 00 00 00
-[    4.196069] sd 2:0:0:0: [sda] Write cache: disabled, read cache: enabled, doesn't support DPO or FUA
-[    4.244977] sd 2:0:0:0: [sda] Attached SCSI removable disk
-[    4.329664] scsi 3:0:0:0: Direct-Access     Lexar    USB Flash Drive  1100 PQ: 0 ANSI: 4
-[    4.331072] sd 3:0:0:0: [sdb] 31285248 512-byte logical blocks: (16.0 GB/14.9 GiB)
-[    4.331867] sd 3:0:0:0: [sdb] Write Protect is off
-[    4.331884] sd 3:0:0:0: [sdb] Mode Sense: 43 00 00 00
-[    4.332492] sd 3:0:0:0: [sdb] No Caching mode page found
-[    4.339271] sd 3:0:0:0: [sdb] Assuming drive cache: write through
-[    4.352328] sd 3:0:0:0: [sdb] Attached SCSI removable disk
-[    4.419048] scsi 4:0:0:0: Direct-Access     PNY      USB 3.0 FD       PMAP PQ: 0 ANSI: 6
-[    4.419741] sd 4:0:0:0: [sdc] 30310400 512-byte logical blocks: (15.5 GB/14.5 GiB)
-[    4.420530] sd 4:0:0:0: [sdc] Write Protect is off
-[    4.420541] sd 4:0:0:0: [sdc] Mode Sense: 2b 00 00 08
-[    4.421285] sd 4:0:0:0: [sdc] Write cache: disabled, read cache: enabled, doesn't support DPO or FUA
-[    4.541915] sd 4:0:0:0: [sdc] Attached SCSI removable disk
+[    2.913293] sunxi:ohci_sunxi:[INFO]: sunxi-ohci: OHCI SUNXI driver
+[    2.913763] sunxi:sunxi_hci:[INFO]: sunxi ohci0-controller don't init wakeup source
+[    2.913769] sunxi:ohci_sunxi:[INFO]: [sunxi-ohci0]: probe, pdev->name: 4101400.ohci0-controller, sunxi_ohci: 0xffff80000928e680
+[    2.913774] sunxi:ohci_sunxi:[INFO]: [sunxi-ohci0]: Not init ohci0
+[    2.914074] sunxi:ohci_sunxi:[INFO]: [sunxi-ohci1]: probe, pdev->name: 4200400.ohci1-controller, sunxi_ohci: 0xffff80000928eab0
+[    2.914171] sunxi-ohci 4200400.ohci1-controller: supply hci not found, using dummy regulator
+[    2.914271] sunxi-ohci 4200400.ohci1-controller: OHCI Host Controller
+[    2.914281] sunxi-ohci 4200400.ohci1-controller: new USB bus registered, assigned bus number 4
+[    2.914348] sunxi-ohci 4200400.ohci1-controller: irq 438, io mem 0x04200400
+[    2.974977] usb usb4: Product: OHCI Host Controller
+[    2.974985] usb usb4: Manufacturer: Linux 5.15.147-10-a733 ohci_hcd
+[    2.974992] usb usb4: SerialNumber: sunxi-ohci
+[    3.190615] scsi host1: usb-storage 1-1.1:1.0
+[    3.191437] scsi host2: usb-storage 1-1.2:1.0
+[    3.191892] scsi host3: usb-storage 1-1.3:1.0
+[    3.370605] usb 2-1: new SuperSpeed USB device number 2 using xhci-hcd
+[    3.392224] usb 2-1: New USB device found, idVendor=154b, idProduct=00ed, bcdDevice= 1.00
+[    3.392255] usb 2-1: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+[    3.392273] usb 2-1: Product: USB 3.0 FD
+[    3.392288] usb 2-1: Manufacturer: PNY
+[    3.395238] scsi host4: usb-storage 2-1:1.0
+[    4.223445] scsi 2:0:0:0: Direct-Access     PNY      USB 3.0 FD       PMAP PQ: 0 ANSI: 6
+[    4.224888] sd 2:0:0:0: [sda] 121110528 512-byte logical blocks: (62.0 GB/57.8 GiB)
+[    4.225514] sd 2:0:0:0: [sda] Write Protect is off
+[    4.225532] sd 2:0:0:0: [sda] Mode Sense: 45 00 00 00
+[    4.226169] sd 2:0:0:0: [sda] Write cache: disabled, read cache: enabled, doesn't support DPO or FUA
+[    4.276789] sd 2:0:0:0: [sda] Attached SCSI removable disk
+[    4.361622] scsi 3:0:0:0: Direct-Access     Lexar    USB Flash Drive  1100 PQ: 0 ANSI: 4
+[    4.362550] sd 3:0:0:0: [sdb] 31285248 512-byte logical blocks: (16.0 GB/14.9 GiB)
+[    4.363108] sd 3:0:0:0: [sdb] Write Protect is off
+[    4.363126] sd 3:0:0:0: [sdb] Mode Sense: 43 00 00 00
+[    4.363693] sd 3:0:0:0: [sdb] No Caching mode page found
+[    4.370449] sd 3:0:0:0: [sdb] Assuming drive cache: write through
+[    4.383294] sd 3:0:0:0: [sdb] Attached SCSI removable disk
+[    4.418924] scsi 4:0:0:0: Direct-Access     PNY      USB 3.0 FD       PMAP PQ: 0 ANSI: 6
+[    4.419727] sd 4:0:0:0: [sdc] 30310400 512-byte logical blocks: (15.5 GB/14.5 GiB)
+[    4.420560] sd 4:0:0:0: [sdc] Write Protect is off
+[    4.420570] sd 4:0:0:0: [sdc] Mode Sense: 2b 00 00 08
+[    4.421357] sd 4:0:0:0: [sdc] Write cache: disabled, read cache: enabled, doesn't support DPO or FUA
+[    4.541972] sd 4:0:0:0: [sdc] Attached SCSI removable disk
 == lsusb
 Bus 004 Device 001: ID 1d6b:0001 Linux Foundation 1.1 root hub
 Bus 003 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
@@ -78,20 +78,23 @@ mtdblock0         8M
 mmcblk0        58.3G 
 zram0           3.9G 
 -- /dev/sda (usb1/1-1)
-134217728 bytes (134 MB, 128 MiB) copied, 3.81997 s, 35.1 MB/s
-METRIC leitura_sda 35.1 MB/s
+134217728 bytes (134 MB, 128 MiB) copied, 3.96806 s, 33.8 MB/s
+METRIC leitura_sda 33.8 MB/s
+DEVICE sda port=1-1.2 id=154b:00ed serial=07009680F22B5233 size_mb=59136 model="PNY USB 3.0 FD" link=480M
 METRIC usb_link_sda 480 Mbit/s
-RESULT usb_speed_sda PASS 35 MB/s at 480M (min 32)
+RESULT usb_speed_sda PASS 33 MB/s at 480M (min 32)
 -- /dev/sdb (usb1/1-1)
-134217728 bytes (134 MB, 128 MiB) copied, 4.76271 s, 28.2 MB/s
-METRIC leitura_sdb 28.2 MB/s
+134217728 bytes (134 MB, 128 MiB) copied, 4.69734 s, 28.6 MB/s
+METRIC leitura_sdb 28.6 MB/s
+DEVICE sdb port=1-1.3 id=05dc:a81d serial=AA9US4D5QX34E7QB size_mb=15276 model="Lexar USB Flash Drive" link=480M
 METRIC usb_link_sdb 480 Mbit/s
 RESULT usb_speed_sdb FAIL 28 MB/s at 480M (min 32)
 -- /dev/sdc (usb2/2-1)
-134217728 bytes (134 MB, 128 MiB) copied, 1.34759 s, 99.6 MB/s
-METRIC leitura_sdc 99.6 MB/s
+134217728 bytes (134 MB, 128 MiB) copied, 1.38762 s, 96.7 MB/s
+METRIC leitura_sdc 96.7 MB/s
+DEVICE sdc port=2-1 id=154b:00ed serial=071997B80C2AAA07 size_mb=14800 model="PNY USB 3.0 FD" link=5000M
 METRIC usb_link_sdc 5000 Mbit/s
-RESULT usb_speed_sdc FAIL 99 MB/s at 5000M (min 137)
+RESULT usb_speed_sdc FAIL 96 MB/s at 5000M (min 137)
 METRIC discos_usb 3
 METRIC usb_superspeed_links 1
 RESULT usb_enumerate PASS 3 disks
