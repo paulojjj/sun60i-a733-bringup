@@ -100,12 +100,12 @@ IPv4) on every release kernel.
 - **Antenna:** keep it away from the DRAM and SoC (finding 0008, `docs/limitations.md`).
   Photo: TODO (human, #57).
 - **Country:** set the `country_code` module parameter of the driver for your country (finding
-  0012; the driver default is `00`). Expected form, to be confirmed on the board:
+  0012; the driver default is `00`). Checked on the board with `BR` (`lab/testes/wifi-country.sh`):
 
   ```sh
   echo 'options aic8800_fdrv country_code=XX' > /etc/modprobe.d/aic8800-country.conf
-  # reboot, then:
-  iw reg get                                  # should show country XX (DOD-WIFI-04)
+  # reboot (reloading the driver by hand is not enough), then:
+  iw reg get                                  # phy#0 shows country XX (DOD-WIFI-04)
   ```
 - Connect: `nmcli device wifi connect <SSID> password <password>`.
 

@@ -1,0 +1,28 @@
+From: Paulo José Rolim Braga Filho <paulojjj@gmail.com>
+Subject: [PATCH] aic8800_fdrv: honour the country_code module parameter
+
+LAB patch (DOD-WIFI-04, user guide "Wi-Fi"). rwnx_cfg80211_init() copied
+the build default default_ccode ("00") over the country_code module
+parameter before it registered the self-managed regulatory domain, so
+"options aic8800_fdrv country_code=XX" had no effect: iw reg get kept
+showing country 00. Use the parameter when it is set; without it the
+default stays "00" (no driver default, human decision in finding 0012).
+
+Assisted-by: Claude:claude-opus-5-5 [Claude Code]
+---
+--- a/aic8800_fdrv/rwnx_main.c
++++ b/aic8800_fdrv/rwnx_main.c
+@@ -9049,6 +9049,13 @@
+     get_random_bytes(&dflt_mac[4], 2);
+ #endif
+ //#endif
++    /*
++     * The country_code module parameter (e.g. "BR") selects the regulatory
++     * domain; without it the build default (default_ccode, "00") stays.
++     * Upstream copied default_ccode over the parameter, so it was ignored.
++     */
++    if (country_code[0] && country_code[1])
++        memcpy(default_ccode, country_code, 2);
+ #ifdef CONFIG_POWER_LIMIT
+     memcpy(country_code, default_ccode, 4);
+ #endif
