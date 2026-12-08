@@ -166,7 +166,7 @@ tests; `wifi-bsp` failed on a scan check fixed in #98); *20 boots* =
 | DOD-WIFI-03 | must | partial | cause and workaround (finding 0008); antenna photo in DOC-02 and the guide (2026-12-08); STAB-03 in that position not run | #57 |
 | DOD-WIFI-04 | should | met | LAB driver patch `patches-lab/aic8800/0002` makes `country_code` effective; `iw reg get` shows the chosen country (BR) (`logs/20261208-040119-04667ef60d33`, #141); guide updated | #57 |
 | DOD-BT-01 | should | met (waiver) | `hci0` up, scan finds 9-10 devices (`logs/20261208-001720-cd55a3940952`, `logs/20261208-005619-ee6393f031b4`, #103); pairing waived by decision 0018 and listed in DOC-02 | #61 |
-| DOD-USB-01 | must | partial | r7: 4 ports give a disk, USB 3 stick at SuperSpeed (`usb3_link PASS`); same sticks on the same ports read 11–15 % faster than on the BSP (finding 0018, matched by serial); below the absolute floors 137/32 MB/s, which came from other devices (criterion change proposed in #149) | #54 |
+| DOD-USB-01 | must | met | r7 vs BSP, same devices and ports, same session (decision 0020): 4 disks, USB 3 port at 5000M, reads 109–125 % of the BSP (SSD 207 vs 165 MB/s) (finding 0018, `logs/20261208-134201-2039efc198a2`, `logs/20261208-134350-seguro-usb-vbus`) | #54 |
 | DOD-USB-02 | should | missing | — | — |
 | DOD-STOR-01 | must | missing | `fio-sd.sh` merged (#76); no run | #55 |
 | DOD-NVME-01 | must | blocked | waived for this release (decision 0012, D2); no adapter, PCIe off | #62 |
@@ -189,10 +189,10 @@ tests; `wifi-bsp` failed on a scan check fixed in #98); *20 boots* =
 
 | Priority | met | partial | missing | blocked | total |
 |---|---|---|---|---|---|
-| must | 11 | 11 | 3 | 2 | 27 |
+| must | 12 | 10 | 3 | 2 | 27 |
 | should | 7 | 4 | 5 | 0 | 16 |
 | nice | 0 | 0 | 2 | 1 | 3 |
-| **total** | **18** | **15** | **10** | **3** | **46** |
+| **total** | **19** | **14** | **10** | **3** | **46** |
 
 Waiver convention: a `should` with an accepted waiver in `docs/decisoes/` is written `met (waiver)`
 and counted as `met` (KERN-04, BT-01: decision 0018; SAFE-01: the two voltage differences are
@@ -225,8 +225,8 @@ The trixie release is **done** when every `must` is `met` and every `should` is 
 accepted waiver in `docs/decisoes/`. Decision 0012 waives, for this release only, DOD-NVME-01,
 DOD-NVME-02 (no adapter) and DOD-UP-02 (maintainer reply); they stay project goals, and
 DOD-UP-01 (upstream state known) still gates. The product role says so on the pinned status issue (#8). Today
-(2026-12-08): **not done**. 11 of 27 `must` are `met` (BOOT-02, KERN-01, KERN-02, KERN-03,
-SAFE-01, ETH-01, ETH-02, WIFI-01, SER-01, THERM-01, UP-01) and 3 are waived (NVME-01, NVME-02, UP-02); 13 remain
+(2026-12-08): **not done**. 12 of 27 `must` are `met` (BOOT-02, KERN-01, KERN-02, KERN-03,
+SAFE-01, ETH-01, ETH-02, WIFI-01, SER-01, THERM-01, UP-01, USB-01) and 3 are waived (NVME-01, NVME-02, UP-02); 12 remain
 (section 4), all of them a board test or a human action.
 
 ## 7. Decisions of the human (first version)
