@@ -19,7 +19,7 @@ MIRROR=http://deb.debian.org/debian
 TOOLS=/root/trixie-tools/root
 KDIR=/boot/teste
 DTB=sun60i-a733-cubie-a7a.dtb
-PKGS=systemd-sysv,udev,dbus,openssh-server,network-manager,systemd-timesyncd,systemd-resolved,iproute2,iputils-ping,ethtool,iperf3,memtester,usbutils,pciutils,iw,wpasupplicant,bluez,wireless-regdb,python3,curl,ca-certificates,kmod,busybox,less,vim-tiny,locales
+PKGS=systemd-sysv,udev,dbus,openssh-server,network-manager,systemd-timesyncd,systemd-resolved,iproute2,iputils-ping,ethtool,iperf3,memtester,usbutils,pciutils,iw,wpasupplicant,bluez,lm-sensors,wireless-regdb,python3,curl,ca-certificates,kmod,busybox,less,vim-tiny,locales
 
 [ -b $DEV ] || { echo "ERROR: $DEV missing (run the resize step first)" >&2; exit 1; }
 KREL=$(python3 -c 'import json; print(json.load(open("/boot/teste/manifest.json"))["kernelrelease"])')

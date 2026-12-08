@@ -16,6 +16,23 @@ for z in /sys/class/thermal/thermal_zone*; do
 done
 echo "== hwmon"
 for h in /sys/class/hwmon/hwmon*; do echo "$(basename "$h") $(cat "$h/name") $(cat "$h"/temp1_input 2>/dev/null)"; done
+# DOD-THERM-01: the user-facing reading (lm-sensors) and consistency at idle. BSP reference at idle:
+# ~58-59 C on all five sensors, mainline ~55 C (finding 0010); the sensors share one die, so at idle
+# they must agree within a few degrees and sit in a plausible range.
+echo "== sensors"
+if command -v sensors >/dev/null; then
+	sensors 2>&1 | head -40
+	ns=$(sensors 2>/dev/null | grep -cE '^temp1: +[+-][0-9.]+')
+	[ "$ns" -ge 5 ] && echo "RESULT ths_sensors PASS ($ns readings)" || echo "RESULT ths_sensors FAIL ($ns readings)"
+else
+	echo "RESULT ths_sensors FAIL (lm-sensors not installed)"
+fi
+lo=999; hi=-999
+for z in /sys/class/thermal/thermal_zone*/temp; do c=$(( $(cat "$z") / 1000 )); [ $c -lt $lo ] && lo=$c; [ $c -gt $hi ] && hi=$c; done
+echo "METRIC ths_idle_min $lo C"; echo "METRIC ths_idle_max $hi C"
+[ $lo -ge 20 ] && [ $hi -le 75 ] && [ $((hi - lo)) -le 8 ] \
+	&& echo "RESULT ths_consistent PASS ${lo}-${hi} C at idle (BSP idle ~58-59 C, finding 0010)" \
+	|| echo "RESULT ths_consistent FAIL ${lo}-${hi} C at idle (want 20-75 C, spread <= 8 C)"
 echo "== dmesg"
 dmesg | grep -i -E 'ths|thermal|sid|efuse|2522000|3006000' | grep -v -i 'firmware'
 echo "== interrupts"
