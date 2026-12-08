@@ -145,10 +145,10 @@ tests; `wifi-bsp` failed on a scan check fixed in #98); *20 boots* =
 | DOD-BOOT-03 | must | missing | runner merged (#75); the 2026-12-08 run (`logs/20261208-001419-reboot-alternate`) was stopped with no result | #43 |
 | DOD-BOOT-04 | should | missing | runner merged (#75); no result | #43 |
 | DOD-BOOT-05 | should | missing | — | #59 |
-| DOD-KERN-01 | must | partial | `profiles/release` + `manifest.json` (#77, #87); `run.sh` checks the booted build identity (#90); a CI clean build of r6 is running, and its manifest has not yet been compared with the board manifest | #52 |
-| DOD-KERN-02 | must | partial | patch table 0034-0037 in `profiles/release/README.md` (#119); limitations r6 (#122); no one-to-one check yet against the r6 `manifest.json` | #56 |
+| DOD-KERN-01 | must | met | CI clean release build, run 47995245991: base, 121 patch subjects, config hash and tree hash `d73d7293` identical to the r6 board manifest; the lab job of the same run passed (#130, #131) | #52 |
+| DOD-KERN-02 | must | met | every one of the 121 r6 patches (56 vendor + 22 series + 6 `patches/` + 37 profile) matches a row in `profiles/release/README.md`/`docs/limitations.md` with its decision or finding ([#56 check](https://github.com/paulojjj/sun60i-a733-bringup/issues/56#issuecomment-7507633973); #119, #122) | #56 |
 | DOD-KERN-03 | must | met | `.deb` + extlinux hook (#73); on r6 `kern_entries`, `apt remove` and fallback boot PASS (`logs/20261208-022532-04667ef60d33`, `logs/20261208-022718-fallback`, PR #121) | #53 |
-| DOD-KERN-04 | should | met | waiver decision 0018: the prebuilt `aic8800-usb-modules` package per kernel replaces DKMS (#83, guide §5 #110); installed with r4, r5, r6 and `wifi-link` PASS on each | #61 |
+| DOD-KERN-04 | should | met (waiver) | waiver decision 0018: the prebuilt `aic8800-usb-modules` package per kernel replaces DKMS (#83, guide §5 #110); installed with r4, r5, r6 and `wifi-link` PASS on each | #61 |
 | DOD-KERN-05 | should | partial | static checks for 9 commits (finding 0012); not on the final queue | #20 |
 | DOD-STAB-01 | must | missing | runner merged (#76); no run (human decision) | #55 |
 | DOD-STAB-02 | must | partial | 600 s bidir and 6 h soak on earlier kernels (finding 0012); 24 h belongs to the #55 run | #55 |
@@ -165,7 +165,7 @@ tests; `wifi-bsp` failed on a scan check fixed in #98); *20 boots* =
 | DOD-WIFI-02 | must | partial | `wifi-bsp` scan fixed (#98); the 1 h run is not done | #55 |
 | DOD-WIFI-03 | must | partial | cause and workaround (finding 0008); antenna photo missing in DOC-02 | #57 |
 | DOD-WIFI-04 | should | partial | `country_code` documented in the guide ("Wi-Fi"); `iw reg get` not checked | #57 |
-| DOD-BT-01 | should | met | `hci0` up, scan finds 9-10 devices (`logs/20261208-001720-cd55a3940952`, `logs/20261208-005619-ee6393f031b4`, #103); pairing waived by decision 0018 and listed in DOC-02 | #61 |
+| DOD-BT-01 | should | met (waiver) | `hci0` up, scan finds 9-10 devices (`logs/20261208-001720-cd55a3940952`, `logs/20261208-005619-ee6393f031b4`, #103); pairing waived by decision 0018 and listed in DOC-02 | #61 |
 | DOD-USB-01 | must | partial | speed check merged (#116); no device has reached SuperSpeed: the USB 3 sticks sit behind the on-board USB 2-only hub. Human: move one USB 3 stick to the USB 3 port | #54 |
 | DOD-USB-02 | should | missing | — | — |
 | DOD-STOR-01 | must | missing | `fio-sd.sh` merged (#76); no run | #55 |
@@ -178,9 +178,9 @@ tests; `wifi-bsp` failed on a scan check fixed in #98); *20 boots* =
 | DOD-SER-01 | must | met | *20 boots*: `DOD-SER-01 pass` (lab image); the user image has no autologin (#91) | #54 |
 | DOD-GPIO-01 | nice | missing | — | — |
 | DOD-REG-01 | must | partial | `--profile trixie` keyed by DoD id (#74); *battery* covers the list but not in one all-PASS run with duration recorded | #54 |
-| DOD-REG-02 | should | partial | CI lab job fails on `pass != true` (#71); build identity check (#90); not yet required on every kernel PR | #68 |
+| DOD-REG-02 | should | partial | CI lab job fails on `pass != true` (#71); build identity check (#90); kernel-input PRs need label `teste:pedido` (#132, #133), but the PR lab job runs boot + labels, not the full REG-01 battery, and branch protection does not yet require the check (human) | #68 |
 | DOD-REG-03 | nice | missing | — | — |
-| DOD-UP-01 | must | partial | `docs/upstream-state.md` (#65, #79, #96, #119); no one-to-one check yet against the r6 `manifest.json` | #56 |
+| DOD-UP-01 | must | met | `docs/upstream-state.md` matches the r6 `manifest.json` one to one: 121 patches, each merged/sent/local-only ([#56 check](https://github.com/paulojjj/sun60i-a733-bringup/issues/56#issuecomment-7507633973); #65, #79, #96, #119) | #56 |
 | DOD-UP-02 | must | partial | waived for this release (D3); stmmac patch withdrawn as a duplicate of net 686b5f47f8cc | #67 |
 | DOD-UP-03 | should | partial | `[PATCH net]` sent and withdrawn (duplicate); `series.txt` item 10 is the upstream fix | #67 |
 | DOD-DOC-01 | must | partial | `docs/user-guide.md` merged (#78, #81, #110); BOOT-01 run with the guide alone not done | #57 |
@@ -189,10 +189,14 @@ tests; `wifi-bsp` failed on a scan check fixed in #98); *20 boots* =
 
 | Priority | met | partial | missing | blocked | total |
 |---|---|---|---|---|---|
-| must | 7 | 15 | 3 | 2 | 27 |
+| must | 10 | 12 | 3 | 2 | 27 |
 | should | 4 | 6 | 6 | 0 | 16 |
 | nice | 0 | 0 | 2 | 1 | 3 |
-| **total** | **11** | **21** | **11** | **3** | **46** |
+| **total** | **14** | **18** | **11** | **3** | **46** |
+
+Waiver convention: a `should` with an accepted waiver in `docs/decisoes/` is written `met (waiver)`
+and counted as `met` (KERN-04, BT-01: decision 0018). The release waivers of decision 0012 keep the
+row's measured status and say "waived" in the evidence (NVME-01, NVME-02 `blocked`; UP-02 `partial`).
 
 ## 5. Next steps (ordered)
 
@@ -202,19 +206,18 @@ first, test later"); steps marked *test* wait for the human to allow tests again
 
 | # | Step | Role | Milestone | Moves |
 |---|---|---|---|---|
-| 1 | Compare the CI clean-build manifest of r6 with the board manifest; CI goes red on a mismatch | `papel:kernel-dev` | M2 | KERN-01 |
-| 2 | One-to-one check of `profiles/release/README.md`, `docs/upstream-state.md` and `docs/limitations.md` against the r6 `manifest.json` | `papel:upstream` | M4 | UP-01, KERN-02 |
-| 3 | DOC-02: add the antenna photo when the human provides it | `papel:upstream` | M4 | DOC-02, WIFI-03 |
-| 4 | Make REG-01 required on kernel PRs (base/series/patches/profiles) | `papel:coordenador` | M2 | REG-02 |
-| 5 | Human: move a USB 3 stick to the USB 3 port; antenna photo | human | M2 | USB-01, WIFI-03, DOC-02 |
-| 6 | *test* REG-01 once on the release tag, unattended, duration recorded | `papel:lab` | M2 | REG-01, re-confirms every `met` |
-| 7 | *test* 24 h mixed soak with `wifi-memtester` and `fio-sd` (#55) | `papel:lab` | M2 | STAB-01..04, WIFI-02, STOR-01 |
-| 8 | *test* 20 warm reboots + 5 power-offs, with `mac.sh` on each boot | `papel:lab` | M2 | BOOT-03, BOOT-04, ETH-04 |
-| 9 | *test* BOOT-01 following only the guide, on the test card | `papel:lab` | M4 | BOOT-01, DOC-01 |
-| 10 | *test* `retrato.sh` on r6 | `papel:lab` | M2 | SAFE-01 |
-| 11 | *test* small checks: `iw reg get`, NTP after cold boot | `papel:lab` | M2 | WIFI-04, RTC-01 |
-| 12 | Bidir RX gap fix | `papel:kernel-dev` | M3 | ETH-03 |
-| 13 | NVMe (deferred by the human) | human, then `papel:kernel-dev` | M5 | NVME-01, NVME-02 |
+| 1 | `checkpatch.pl --strict` and `make dtbs_check` on every upstream-bound patch of the r6 queue; record the result per patch | `papel:kernel-dev` | M4 | KERN-05 |
+| 2 | PR lab job: run the REG-01 battery (`--profile trixie`) on kernel-input PRs, not only boot + labels | `papel:lab` | M2 | REG-02, REG-01 |
+| 3 | Human: require the lab check in branch protection; move a USB 3 stick to the USB 3 port; antenna photo | human | M2 | REG-02, USB-01, WIFI-03, DOC-02 |
+| 4 | DOC-02: add the antenna photo when the human provides it | `papel:upstream` | M4 | DOC-02, WIFI-03 |
+| 5 | *test* REG-01 once on the release tag, unattended, duration recorded | `papel:lab` | M2 | REG-01, re-confirms every `met` |
+| 6 | *test* 24 h mixed soak with `wifi-memtester` and `fio-sd` (#55) | `papel:lab` | M2 | STAB-01..04, WIFI-02, STOR-01 |
+| 7 | *test* 20 warm reboots + 5 power-offs, with `mac.sh` on each boot | `papel:lab` | M2 | BOOT-03, BOOT-04, ETH-04 |
+| 8 | *test* BOOT-01 following only the guide, on the test card | `papel:lab` | M4 | BOOT-01, DOC-01 |
+| 9 | *test* `retrato.sh` on r6 | `papel:lab` | M2 | SAFE-01 |
+| 10 | *test* small checks: `iw reg get`, NTP after cold boot | `papel:lab` | M2 | WIFI-04, RTC-01 |
+| 11 | Bidir RX gap fix | `papel:kernel-dev` | M3 | ETH-03 |
+| 12 | NVMe (deferred by the human) | human, then `papel:kernel-dev` | M5 | NVME-01, NVME-02 |
 
 ## 6. Release decision
 
@@ -222,8 +225,8 @@ The trixie release is **done** when every `must` is `met` and every `should` is 
 accepted waiver in `docs/decisoes/`. Decision 0012 waives, for this release only, DOD-NVME-01,
 DOD-NVME-02 (no adapter) and DOD-UP-02 (maintainer reply); they stay project goals, and
 DOD-UP-01 (upstream state known) still gates. The product role says so on the pinned status issue (#8). Today
-(2026-12-08): **not done**. 7 of 27 `must` are `met` (BOOT-02, KERN-03, ETH-01, ETH-02, WIFI-01, SER-01, THERM-01) and 2 are waived; 18 remain
-(section 4).
+(2026-12-08): **not done**. 10 of 27 `must` are `met` (BOOT-02, KERN-01, KERN-02, KERN-03, ETH-01, ETH-02, WIFI-01, SER-01,
+THERM-01, UP-01) and 3 are waived (NVME-01, NVME-02, UP-02); 14 remain (section 4).
 
 ## 7. Decisions of the human (first version)
 
