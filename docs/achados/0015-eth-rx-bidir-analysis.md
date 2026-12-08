@@ -221,3 +221,11 @@ lab card's p4 from the safe kernel) puts eth0 rx-0 on cpu7 and tx-0 on cpu6 on e
 Fresh boot of `trixie-lockup` (`out-f4f`), no manual step: affinity rx-0 = 7, tx-0 = 6;
 `iperf3 --bidir -t 600`: **TX 915 / RX 928 Mbit/s**, `rx_buf_unav_irq` 0, `rx_process_stopped_irq`
 0, `fatal_bus_error_irq` 0 (BSP: 931-933). Log `0015-eth-rx-bidir/20261207-000644-semserial-eth-irq-fix-600/`.
+
+## Update 2026-12-08: DOD-ETH-03 on the release kernel r6
+
+`lab/testes/eth-soak.sh` with `SOAK_SECONDS=600 CHUNK=600` (one 600 s `iperf3 --bidir` against the VM),
+`TEST_TIMEOUT=900 lab/run.sh --profile trixie out eth-soak`, kernel `7.4.0-rc6-a733bringup-r6+` with
+the eth0 IRQ dispatcher of the trixie image: `logs/20261208-033102-04667ef60d33`:
+**TX 915 / RX 912 Mbit/s**, error counters, link and dmesg PASS, max 76 °C. Against the BSP
+baseline 931/933 that is 98 % / 98 %, above the 90 % of DOD-ETH-03.
