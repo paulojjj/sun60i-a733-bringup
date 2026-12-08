@@ -109,6 +109,9 @@ rm -rf "$STAGE"
 
 KREL=$(make -s -C "$SRC" O="$BLD" kernelrelease)
 REPO_SHA=$(git -C "$ROOT" rev-parse HEAD 2>/dev/null || echo "desconhecido")
+# kernel_tree (the source tree hash) and config_sha256 (the config without LOCALVERSION, which
+# carries KREL_SUFFIX) do not depend on commit dates or the build name: two builds of the same
+# inputs give the same values (DOD-KERN-01, scripts/compare-manifest.py).
 cat > "$OUT/manifest.json" <<EOF
 {
   "repo_sha": "$REPO_SHA",
@@ -117,6 +120,8 @@ cat > "$OUT/manifest.json" <<EOF
   "base_sha": "$BASE_SHA",
   "kernelrelease": "$KREL",
   "kernel_head": "$(git -C "$SRC" rev-parse HEAD)",
+  "kernel_tree": "$(git -C "$SRC" rev-parse 'HEAD^{tree}')",
+  "config_sha256": "$(grep -v '^CONFIG_LOCALVERSION=' "$BLD/.config" | sha256sum | cut -d' ' -f1)",
   "profile": "${PROFILE:-none}",
   "patch_count": $(wc -l < "$OUT/patches.txt"),
   "built_at": "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
