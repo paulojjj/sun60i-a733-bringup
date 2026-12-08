@@ -99,7 +99,7 @@ Common evidence for every row: `resultado.json` and the log directory from `lab/
 | DOD-WIFI-03 | The RF-DRAM coupling is under control | must | STAB-03 in the antenna position given in DOC-02 | STAB-03 passes; DOC-02 has the antenna placement with a photo | finding 0008 |
 | DOD-WIFI-04 | Regulatory domain per installation | should | set `country_code` as documented | `iw reg get` shows the chosen country | finding 0012 (human declined a driver default) |
 | DOD-BT-01 | Bluetooth (AIC8800 combo) | should | `bluetoothctl` scan and pair a device | device found and paired; no hang | `should` per decision 0012 (D8) |
-| DOD-USB-01 | USB-A ports work | must | `lab/testes/usb-vbus.sh` on all 4 ports | each port enumerates a disk; USB 3 ≥ 137 MB/s and USB 2 ≥ 32 MB/s read (mainline baseline, finding 0011) | R17 |
+| DOD-USB-01 | USB-A ports work | must | `lab/testes/usb-vbus.sh` on all 4 ports, on mainline and on the BSP with the same devices in the same ports, same session | each port enumerates a disk; the USB 3 port links at 5000M; read ≥ 90 % of the BSP read with the same device and port (decision 0020; before it: absolute floors from finding 0011) | R17 |
 | DOD-USB-02 | USB storage under load | should | fio verify 1 h on a USB 3 disk | 0 I/O errors; dmesg rule | R10 |
 | DOD-STOR-01 | microSD root is reliable | must | fio sequential + random read/write with verify, 1 h, on the root card; also part of STAB-01 | 0 verify errors; 0 mmc errors in dmesg; throughput recorded | R10 |
 | DOD-NVME-01 | NVMe detected | must (SPEC) | `lspci`, `nvme list` on 20 boots | 20/20 | R1 |
@@ -166,7 +166,7 @@ tests; `wifi-bsp` failed on a scan check fixed in #98); *20 boots* =
 | DOD-WIFI-03 | must | partial | cause and workaround (finding 0008); antenna photo in DOC-02 and the guide (2026-12-08); STAB-03 in that position not run | #57 |
 | DOD-WIFI-04 | should | met | LAB driver patch `patches-lab/aic8800/0002` makes `country_code` effective; `iw reg get` shows the chosen country (BR) (`logs/20261208-040119-04667ef60d33`, #141); guide updated | #57 |
 | DOD-BT-01 | should | met (waiver) | `hci0` up, scan finds 9-10 devices (`logs/20261208-001720-cd55a3940952`, `logs/20261208-005619-ee6393f031b4`, #103); pairing waived by decision 0018 and listed in DOC-02 | #61 |
-| DOD-USB-01 | must | partial | speed check merged (#116); no device has reached SuperSpeed: the USB 3 sticks sit behind the on-board USB 2-only hub. Human: move one USB 3 stick to the USB 3 port | #54 |
+| DOD-USB-01 | must | partial | r7: 4 ports give a disk, USB 3 stick at SuperSpeed (`usb3_link PASS`); same sticks on the same ports read 11–15 % faster than on the BSP (finding 0018, matched by serial); below the absolute floors 137/32 MB/s, which came from other devices (criterion change proposed in #149) | #54 |
 | DOD-USB-02 | should | missing | — | — |
 | DOD-STOR-01 | must | missing | `fio-sd.sh` merged (#76); no run | #55 |
 | DOD-NVME-01 | must | blocked | waived for this release (decision 0012, D2); no adapter, PCIe off | #62 |

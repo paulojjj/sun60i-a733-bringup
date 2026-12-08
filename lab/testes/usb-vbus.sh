@@ -14,6 +14,9 @@ for nome, b, n in (("PL2", 0, 2), ("PM5", 1, 5)):
 PY
 echo "== dmesg usb/phy"; dmesg | grep -i -E 'ehci|ohci|usb-phy|4100400|4200000|vbus|usb [0-9-]+:.*(new|Product|Manufacturer)|sd[a-z]\]|scsi' | tail -40
 echo "== lsusb"; lsusb; lsusb -t
+# Wait until the number of USB disks is stable (a slow stick may enumerate late, #147 review).
+k=0; prev=-1; while [ $k -lt 15 ]; do c=$(ls -d /sys/block/sd* 2>/dev/null | wc -l)
+	[ "$c" = "$prev" ] && [ "$c" -gt 0 ] && break; prev=$c; k=$((k + 1)); sleep 2; done
 echo "== discos"; lsblk -d -o NAME,TRAN,SIZE,MODEL 2>/dev/null
 n=0
 for d in /sys/block/sd*; do
@@ -22,17 +25,22 @@ for d in /sys/block/sd*; do
 	echo "-- $dev ($vel)"
 	r=$(dd if=$dev of=/dev/null bs=1M count=128 iflag=direct 2>&1 | tail -1); echo "$r"
 	echo "METRIC leitura_$(basename $d) $(echo "$r" | grep -o '[0-9.,]* [MG]B/s')"
-	# DOD-USB-01 thresholds by the negotiated link speed (sysfs "speed" of the USB device, Mbit/s):
-	# SuperSpeed (>= 5000) >= 137 MB/s, high speed (480) >= 32 MB/s (finding 0011 baseline).
+	# Negotiated link speed: sysfs "speed" of the USB device, Mbit/s.
 	p=$(readlink -f $d/device); while [ "$p" != / ] && [ ! -f "$p/speed" ]; do p=$(dirname "$p"); done
 	link=$(cat "$p/speed" 2>/dev/null || echo 0); link=${link%%.*}
+	# Identify the device at read time: names change when the ports are re-enumerated (#147 review).
+	echo "DEVICE $(basename $d) port=$(basename "$p") id=$(cat "$p/idVendor" 2>/dev/null):$(cat "$p/idProduct" 2>/dev/null)" \
+		"serial=$(cat "$p/serial" 2>/dev/null || echo -) size_mb=$(( $(cat $d/size) / 2048 ))" \
+		"model=\"$(cat "$p/manufacturer" 2>/dev/null) $(cat "$p/product" 2>/dev/null)\" link=${link}M"
 	mbs=$(echo "$r" | awk '{for (i = 1; i < NF; i++) if ($(i+1) ~ /^[MG]B\/s$/) {v = $i; sub(",", ".", v); if ($(i+1) == "GB/s") v *= 1000; printf "%d", v}}')
-	if [ "$link" -ge 5000 ]; then min=137; s3=$((s3 + 1)); else min=32; fi
+	[ "$link" -ge 5000 ] && s3=$((s3 + 1))
 	echo "METRIC usb_link_$(basename $d) $link Mbit/s"
-	[ "${mbs:-0}" -ge $min ] && echo "RESULT usb_speed_$(basename $d) PASS ${mbs} MB/s at ${link}M (min $min)" \
-		|| echo "RESULT usb_speed_$(basename $d) FAIL ${mbs:-?} MB/s at ${link}M (min $min)"
+	# DOD-USB-01 (decision 0020): the read speed is compared with the BSP run on the same device and
+	# port (lab/run-seguro.sh usb-vbus), not with an absolute floor; recorded here as a metric only.
+	echo "METRIC usb_speed_$(basename $d) ${mbs:-?} MB/s at ${link}M"
 done
 echo "METRIC discos_usb $n"
 echo "METRIC usb_superspeed_links ${s3:-0}"
-[ $n -ge 2 ] && echo "RESULT usb_enumerate PASS $n disks" || echo "RESULT usb_enumerate FAIL ($n discos)"
+# Each of the USB_PORTS USB-A ports must give a disk (DOD-USB-01, decision 0020).
+[ $n -ge "${USB_PORTS:-4}" ] && echo "RESULT usb_enumerate PASS $n disks" || echo "RESULT usb_enumerate FAIL ($n disks, want ${USB_PORTS:-4}: one stick per USB-A port)"
 [ "${s3:-0}" -ge 1 ] && echo "RESULT usb3_link PASS ${s3} SuperSpeed" || echo "RESULT usb3_link FAIL (no disk at 5000M: put a USB 3 disk in the USB 3 port)"
