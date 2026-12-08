@@ -90,6 +90,10 @@ plugins=keyfile
 managed=true
 EOF
 echo 'LANG=C.UTF-8' > $MNT/etc/default/locale
+# systemd feeds the SoC watchdog (DOD-STAB-06): a hung board resets by itself. 15 s because the
+# sunxi watchdog cannot count past 16 s (drivers/watchdog/sunxi_wdt.c, WDT_MAX_TIMEOUT).
+install -d $MNT/etc/systemd/system.conf.d
+printf '[Manager]\nRuntimeWatchdogSec=15s\n' > $MNT/etc/systemd/system.conf.d/10-a733-watchdog.conf
 ln -sf /usr/share/zoneinfo/America/Sao_Paulo $MNT/etc/localtime
 echo America/Sao_Paulo > $MNT/etc/timezone
 
