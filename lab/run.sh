@@ -36,6 +36,8 @@ SHA=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["repo_sha"
 KREL=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["kernelrelease"])' "$ART/manifest.json")
 OUT="$LAB/../logs/$(date +%Y%m%d-%H%M%S)-$SHA"
 mkdir -p "$OUT"; cp "$ART/manifest.json" "$OUT/"
+# The lab scripts' own commit (the kernel's is in manifest.json): tests can change without a new kernel.
+{ git -C "$LAB/.." rev-parse HEAD; git -C "$LAB/.." status --porcelain -- lab | sed 's/^/dirty: /'; } > "$OUT/lab-sha.txt" 2>&1
 SER="$OUT/serial.log"
 CON() { python3 "$LAB/console.py" "$@"; }
 
@@ -90,6 +92,9 @@ if [ "$BOOT_OK" -gt 0 ]; then
         # Packaged kernel (#53): the manifest installed on the board must be the artifacts' one.
         CON exec --log "$SER" --timeout 30 -- "cat /usr/share/doc/linux-image-$KREL/manifest.json" \
             > "$OUT/manifest-board.txt" 2>&1 || true
+        # The Wi-Fi/BT module package installed with it (patches-lab level, #141 review).
+        CON exec --log "$SER" --timeout 30 -- "cat /usr/share/doc/aic8800-usb-modules-$KREL/info.txt" \
+            > "$OUT/aic8800-board.txt" 2>&1 || true
         python3 - "$ART/manifest.json" "$OUT/manifest-board.txt" > "$OUT/teste-manifest.txt" <<'PY'
 import json, re, sys
 want = json.load(open(sys.argv[1]))
