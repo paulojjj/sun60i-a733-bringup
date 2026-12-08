@@ -149,7 +149,7 @@ tests; `wifi-bsp` failed on a scan check fixed in #98); *20 boots* =
 | DOD-KERN-02 | must | met | every one of the 121 r6 patches (56 vendor + 22 series + 6 `patches/` + 37 profile) matches a row in `profiles/release/README.md`/`docs/limitations.md` with its decision or finding ([#56 check](https://github.com/paulojjj/sun60i-a733-bringup/issues/56#issuecomment-7507633973); #119, #122) | #56 |
 | DOD-KERN-03 | must | met | `.deb` + extlinux hook (#73); on r6 `kern_entries`, `apt remove` and fallback boot PASS (`logs/20261208-022532-04667ef60d33`, `logs/20261208-022718-fallback`, PR #121) | #53 |
 | DOD-KERN-04 | should | met (waiver) | waiver decision 0018: the prebuilt `aic8800-usb-modules` package per kernel replaces DKMS (#83, guide §5 #110); installed with r4, r5, r6 and `wifi-link` PASS on each | #61 |
-| DOD-KERN-05 | should | partial | static checks for 9 commits (finding 0012); not on the final queue | #20 |
+| DOD-KERN-05 | should | met | `checkpatch.pl --strict` on the 12 upstream-bound patches: clean except `BAD_SIGN_OFF` on `Assisted-by` (expected, decision 0009; 0002 is Andre's code); `dtbs_check`: no warning from upstream-bound patches (`docs/achados/dados-kern05-20261208/`, #136, #137) | #20 |
 | DOD-STAB-01 | must | missing | runner merged (#76); no run (human decision) | #55 |
 | DOD-STAB-02 | must | partial | 600 s bidir and 6 h soak on earlier kernels (finding 0012); 24 h belongs to the #55 run | #55 |
 | DOD-STAB-03 | must | partial | radio-off memtester PASS (*battery*); radio-on runs (`wifi-memtester.sh`) not done on the release kernel | #55 |
@@ -159,12 +159,12 @@ tests; `wifi-bsp` failed on a scan check fixed in #98); *20 boots* =
 | DOD-SAFE-01 | must | met | r7 (2039efc) eldo1 back to the factory 1.075 V (decision 0019): `eldo1_read PASS 1075 mV`, every AXP318W voltage = BSP, differences on/off only and explained (finding 0009, `logs/20261208-100221-2039efc198a2`); CPU rail follows the LAB DVFS (decision 0016) | #58 |
 | DOD-ETH-01 | must | met | *20 boots*: `DOD-ETH-01 pass` | #54 |
 | DOD-ETH-02 | must | met | *battery*: `eth` PASS, `DOD-ETH-02 pass` | #54 |
-| DOD-ETH-03 | should | missing | bidir RX 673 vs BSP 933 Mbit/s (finding 0012); analysis finding 0015 (#80); no passing result | #60 |
+| DOD-ETH-03 | should | met | 600 s `iperf3 --bidir` on r6: TX 915 / RX 912 Mbit/s = 98 %/98 % of the BSP 931/933 (`logs/20261208-033102-04667ef60d33`, #140) | #60 |
 | DOD-ETH-04 | should | partial | `mac.sh`: persistent MAC (udev), same on 2 boots (#124); 20 boots wait for the next campaign | #59 |
 | DOD-WIFI-01 | must | met | *20 boots*: `DOD-WIFI-01 pass`; firmware from the packaged Radxa source (#83); licence question open upstream (radxa-pkg/aic8800#109) | #54, #61 |
 | DOD-WIFI-02 | must | partial | `wifi-bsp` scan fixed (#98); the 1 h run is not done | #55 |
 | DOD-WIFI-03 | must | partial | cause and workaround (finding 0008); antenna photo missing in DOC-02 | #57 |
-| DOD-WIFI-04 | should | partial | `country_code` documented in the guide ("Wi-Fi"); `iw reg get` not checked | #57 |
+| DOD-WIFI-04 | should | met | LAB driver patch `patches-lab/aic8800/0002` makes `country_code` effective; `iw reg get` shows the chosen country (BR) (`logs/20261208-040119-04667ef60d33`, #141); guide updated | #57 |
 | DOD-BT-01 | should | met (waiver) | `hci0` up, scan finds 9-10 devices (`logs/20261208-001720-cd55a3940952`, `logs/20261208-005619-ee6393f031b4`, #103); pairing waived by decision 0018 and listed in DOC-02 | #61 |
 | DOD-USB-01 | must | partial | speed check merged (#116); no device has reached SuperSpeed: the USB 3 sticks sit behind the on-board USB 2-only hub. Human: move one USB 3 stick to the USB 3 port | #54 |
 | DOD-USB-02 | should | missing | — | — |
@@ -190,12 +190,13 @@ tests; `wifi-bsp` failed on a scan check fixed in #98); *20 boots* =
 | Priority | met | partial | missing | blocked | total |
 |---|---|---|---|---|---|
 | must | 11 | 11 | 3 | 2 | 27 |
-| should | 4 | 6 | 6 | 0 | 16 |
+| should | 7 | 4 | 5 | 0 | 16 |
 | nice | 0 | 0 | 2 | 1 | 3 |
-| **total** | **15** | **17** | **11** | **3** | **46** |
+| **total** | **18** | **15** | **10** | **3** | **46** |
 
 Waiver convention: a `should` with an accepted waiver in `docs/decisoes/` is written `met (waiver)`
-and counted as `met` (KERN-04, BT-01: decision 0018). The release waivers of decision 0012 keep the
+and counted as `met` (KERN-04, BT-01: decision 0018; SAFE-01: the two voltage differences are
+human decisions 0016 and 0018). The release waivers of decision 0012 keep the
 row's measured status and say "waived" in the evidence (NVME-01, NVME-02 `blocked`; UP-02 `partial`).
 
 ## 5. Next steps (ordered)
@@ -206,18 +207,17 @@ first, test later"); steps marked *test* wait for the human to allow tests again
 
 | # | Step | Role | Milestone | Moves |
 |---|---|---|---|---|
-| 1 | `checkpatch.pl --strict` and `make dtbs_check` on every upstream-bound patch of the r6 queue; record the result per patch | `papel:kernel-dev` | M4 | KERN-05 |
-| 2 | PR lab job: run the REG-01 battery (`--profile trixie`) on kernel-input PRs, not only boot + labels | `papel:lab` | M2 | REG-02, REG-01 |
-| 3 | Human: require the lab check in branch protection; move a USB 3 stick to the USB 3 port; antenna photo | human | M2 | REG-02, USB-01, WIFI-03, DOC-02 |
-| 4 | DOC-02: add the antenna photo when the human provides it | `papel:upstream` | M4 | DOC-02, WIFI-03 |
-| 5 | *test* REG-01 once on the release tag, unattended, duration recorded | `papel:lab` | M2 | REG-01, re-confirms every `met` |
-| 6 | *test* 24 h mixed soak with `wifi-memtester` and `fio-sd` (#55) | `papel:lab` | M2 | STAB-01..04, WIFI-02, STOR-01 |
-| 7 | *test* 20 warm reboots + 5 power-offs, with `mac.sh` on each boot | `papel:lab` | M2 | BOOT-03, BOOT-04, ETH-04 |
-| 8 | *test* BOOT-01 following only the guide, on the test card | `papel:lab` | M4 | BOOT-01, DOC-01 |
-| 9 | *test* `retrato.sh` on r6 | `papel:lab` | M2 | SAFE-01 |
-| 10 | *test* small checks: `iw reg get`, NTP after cold boot | `papel:lab` | M2 | WIFI-04, RTC-01 |
-| 11 | Bidir RX gap fix | `papel:kernel-dev` | M3 | ETH-03 |
-| 12 | NVMe (deferred by the human) | human, then `papel:kernel-dev` | M5 | NVME-01, NVME-02 |
+| 1 | PR lab job: run the REG-01 battery (`--profile trixie`) on kernel-input PRs, not only boot + labels | `papel:lab` | M2 | REG-02, REG-01 |
+| 2 | Human: require the lab check in branch protection; move a USB 3 stick to the USB 3 port; antenna photo | human | M2 | REG-02, USB-01, WIFI-03, DOC-02 |
+| 3 | DOC-02: add the antenna photo when the human provides it | `papel:upstream` | M4 | DOC-02, WIFI-03 |
+| 4 | *test* REG-01 once on the release tag, unattended, duration recorded | `papel:lab` | M2 | REG-01, re-confirms every `met` |
+| 5 | *test* 24 h mixed soak with `wifi-memtester` and `fio-sd` (#55) | `papel:lab` | M2 | STAB-01..04, WIFI-02, STOR-01 |
+| 6 | *test* 20 warm reboots + 5 power-offs, with `mac.sh` on each boot | `papel:lab` | M2 | BOOT-03, BOOT-04, ETH-04 |
+| 7 | *test* BOOT-01 following only the guide, on the test card | `papel:lab` | M4 | BOOT-01, DOC-01 |
+| 8 | *test* NTP sets the time after a cold boot without battery | `papel:lab` | M2 | RTC-01 |
+| 9 | *test* 1 h fio verify on a USB 3 disk; 20 power cuts during writes; 100-cycle reboot campaign | `papel:lab` | M2 | USB-02, BOOT-05, STAB-05 |
+| 10 | Human: post the community report drafted by upstream | human | M4 | DOC-03 |
+| 11 | NVMe (deferred by the human) | human, then `papel:kernel-dev` | M5 | NVME-01, NVME-02 |
 
 ## 6. Release decision
 
@@ -225,8 +225,9 @@ The trixie release is **done** when every `must` is `met` and every `should` is 
 accepted waiver in `docs/decisoes/`. Decision 0012 waives, for this release only, DOD-NVME-01,
 DOD-NVME-02 (no adapter) and DOD-UP-02 (maintainer reply); they stay project goals, and
 DOD-UP-01 (upstream state known) still gates. The product role says so on the pinned status issue (#8). Today
-(2026-12-08): **not done**. 10 of 27 `must` are `met` (BOOT-02, KERN-01, KERN-02, KERN-03, ETH-01, ETH-02, WIFI-01, SER-01,
-THERM-01, UP-01) and 3 are waived (NVME-01, NVME-02, UP-02); 14 remain (section 4).
+(2026-12-08): **not done**. 10 of 27 `must` are `met` (BOOT-02, KERN-01, KERN-02, KERN-03,
+ETH-01, ETH-02, WIFI-01, SER-01, THERM-01, UP-01) and 3 are waived (NVME-01, NVME-02, UP-02); 14 remain
+(section 4), all of them a board test or a human action (SAFE-01: a human waiver for eldo1 0.9 V).
 
 ## 7. Decisions of the human (first version)
 
