@@ -22,6 +22,17 @@ for d in /sys/block/sd*; do
 	echo "-- $dev ($vel)"
 	r=$(dd if=$dev of=/dev/null bs=1M count=128 iflag=direct 2>&1 | tail -1); echo "$r"
 	echo "METRIC leitura_$(basename $d) $(echo "$r" | grep -o '[0-9.,]* [MG]B/s')"
+	# DOD-USB-01 thresholds by the negotiated link speed (sysfs "speed" of the USB device, Mbit/s):
+	# SuperSpeed (>= 5000) >= 137 MB/s, high speed (480) >= 32 MB/s (finding 0011 baseline).
+	p=$(readlink -f $d/device); while [ "$p" != / ] && [ ! -f "$p/speed" ]; do p=$(dirname "$p"); done
+	link=$(cat "$p/speed" 2>/dev/null || echo 0); link=${link%%.*}
+	mbs=$(echo "$r" | awk '{for (i = 1; i < NF; i++) if ($(i+1) ~ /^[MG]B\/s$/) {v = $i; sub(",", ".", v); if ($(i+1) == "GB/s") v *= 1000; printf "%d", v}}')
+	if [ "$link" -ge 5000 ]; then min=137; s3=$((s3 + 1)); else min=32; fi
+	echo "METRIC usb_link_$(basename $d) $link Mbit/s"
+	[ "${mbs:-0}" -ge $min ] && echo "RESULT usb_speed_$(basename $d) PASS ${mbs} MB/s at ${link}M (min $min)" \
+		|| echo "RESULT usb_speed_$(basename $d) FAIL ${mbs:-?} MB/s at ${link}M (min $min)"
 done
 echo "METRIC discos_usb $n"
+echo "METRIC usb_superspeed_links ${s3:-0}"
 [ $n -ge 2 ] && echo "RESULT usb_vbus PASS" || echo "RESULT usb_vbus FAIL ($n discos)"
+[ "${s3:-0}" -ge 1 ] && echo "RESULT usb3_link PASS ${s3} SuperSpeed" || echo "RESULT usb3_link FAIL (no disk at 5000M: put a USB 3 disk in the USB 3 port)"
