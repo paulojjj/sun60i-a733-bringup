@@ -39,3 +39,12 @@ CPU DVFS needs the CPU PLL/mux clocks in the A733 CCU, an OPP table and the regu
 the CPU rails. That touches voltages (human gate) and is upstream work: before anything, search
 linux-sunxi/lore and linux-next for A733 (sun60i) CPU clock/cpufreq series (global rule: search for
 an existing fix first). Tracked in #89.
+
+## Update 2026-12-07: fixed in the LAB release kernel (#89, PRs #94, #95)
+
+LAB-only CPU PLL driver + OPP tables + power_allocator thermal (decision 0016). Kernel
+`7.4.0-rc6-a733bringup-r4+`, `logs/20261207-202842-cd55a3940952`: every OPP follows with the
+expected voltage (A76 2002 MHz at 1.05 V: md5 of 256 MiB in 710 ms). Under the 120 s stress on all
+8 cores the clusters throttle to about 1.4-1.5 GHz and stay at most 86 C. memtester passes.
+Before the power_allocator, on `-r3`, memtester hit the 110 C critical trip
+(`logs/20261207-185617-f2f48f2f166b`).
