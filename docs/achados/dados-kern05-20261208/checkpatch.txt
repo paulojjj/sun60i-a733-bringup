@@ -1,0 +1,397 @@
+# checkpatch.pl --no-tree --strict --show-types, run outside the repo (scratch dir), tree work/linux @ cd47674e597fff0d50b2083927d5d2ae7d3bd0c6 (r6, v7.4-rc6 + queue), 2026-12-08T06:24:11Z
+=== 0001-pinctrl-sunxi-dt-number-the-IRQ-banks-from-the-first.patch
+WARNING:BAD_SIGN_OFF: Non-standard signature: Assisted-by:
+#38: 
+Assisted-by: Claude:claude-opus-5-5 [Claude Code]
+
+ERROR:BAD_SIGN_OFF: Unrecognized email address: 'Claude:claude-opus-5-5 [Claude Code]'
+#38: 
+Assisted-by: Claude:claude-opus-5-5 [Claude Code]
+
+total: 1 errors, 1 warnings, 0 checks, 51 lines checked
+
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
+
+0001-pinctrl-sunxi-dt-number-the-IRQ-banks-from-the-first.patch has style problems, please review.
+
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.
+=== 0002-regulator-axp20x-add-support-for-the-AXP318W.patch
+WARNING:BAD_SIGN_OFF: Non-standard signature: Assisted-by:
+#29: 
+Assisted-by: Claude:claude-opus-5-5 [Claude Code]
+
+ERROR:BAD_SIGN_OFF: Unrecognized email address: 'Claude:claude-opus-5-5 [Claude Code]'
+#29: 
+Assisted-by: Claude:claude-opus-5-5 [Claude Code]
+
+WARNING:MACRO_ARG_UNUSED: Argument '_min' is not used in function-like macro
+#74: FILE: drivers/regulator/axp20x-regulator.c:397:
++#define AXP_DESC_EXT(_family, _id, _match, _supply, _min, _max, _step, _vreg,	\
++		     _vmask, _ereg, _emask, _ops, _bpreg, _bpmask, _dropout)	\
+ 	[_family##_##_id] = {							\
+ 		.name		= (_match),					\
+ 		.supply_name	= (_supply),					\
+
+WARNING:MACRO_ARG_UNUSED: Argument '_max' is not used in function-like macro
+#74: FILE: drivers/regulator/axp20x-regulator.c:397:
++#define AXP_DESC_EXT(_family, _id, _match, _supply, _min, _max, _step, _vreg,	\
++		     _vmask, _ereg, _emask, _ops, _bpreg, _bpmask, _dropout)	\
+ 	[_family##_##_id] = {							\
+ 		.name		= (_match),					\
+ 		.supply_name	= (_supply),					\
+
+WARNING:MACRO_ARG_UNUSED: Argument '_step' is not used in function-like macro
+#74: FILE: drivers/regulator/axp20x-regulator.c:397:
++#define AXP_DESC_EXT(_family, _id, _match, _supply, _min, _max, _step, _vreg,	\
++		     _vmask, _ereg, _emask, _ops, _bpreg, _bpmask, _dropout)	\
+ 	[_family##_##_id] = {							\
+ 		.name		= (_match),					\
+ 		.supply_name	= (_supply),					\
+
+WARNING:MACRO_ARG_UNUSED: Argument '_vreg' is not used in function-like macro
+#74: FILE: drivers/regulator/axp20x-regulator.c:397:
++#define AXP_DESC_EXT(_family, _id, _match, _supply, _min, _max, _step, _vreg,	\
++		     _vmask, _ereg, _emask, _ops, _bpreg, _bpmask, _dropout)	\
+ 	[_family##_##_id] = {							\
+ 		.name		= (_match),					\
+ 		.supply_name	= (_supply),					\
+
+WARNING:MACRO_ARG_UNUSED: Argument '_vmask' is not used in function-like macro
+#74: FILE: drivers/regulator/axp20x-regulator.c:397:
++#define AXP_DESC_EXT(_family, _id, _match, _supply, _min, _max, _step, _vreg,	\
++		     _vmask, _ereg, _emask, _ops, _bpreg, _bpmask, _dropout)	\
+ 	[_family##_##_id] = {							\
+ 		.name		= (_match),					\
+ 		.supply_name	= (_supply),					\
+
+WARNING:MACRO_ARG_UNUSED: Argument '_ereg' is not used in function-like macro
+#74: FILE: drivers/regulator/axp20x-regulator.c:397:
++#define AXP_DESC_EXT(_family, _id, _match, _supply, _min, _max, _step, _vreg,	\
++		     _vmask, _ereg, _emask, _ops, _bpreg, _bpmask, _dropout)	\
+ 	[_family##_##_id] = {							\
+ 		.name		= (_match),					\
+ 		.supply_name	= (_supply),					\
+
+WARNING:MACRO_ARG_UNUSED: Argument '_emask' is not used in function-like macro
+#74: FILE: drivers/regulator/axp20x-regulator.c:397:
++#define AXP_DESC_EXT(_family, _id, _match, _supply, _min, _max, _step, _vreg,	\
++		     _vmask, _ereg, _emask, _ops, _bpreg, _bpmask, _dropout)	\
+ 	[_family##_##_id] = {							\
+ 		.name		= (_match),					\
+ 		.supply_name	= (_supply),					\
+
+WARNING:MACRO_ARG_UNUSED: Argument '_ops' is not used in function-like macro
+#74: FILE: drivers/regulator/axp20x-regulator.c:397:
++#define AXP_DESC_EXT(_family, _id, _match, _supply, _min, _max, _step, _vreg,	\
++		     _vmask, _ereg, _emask, _ops, _bpreg, _bpmask, _dropout)	\
+ 	[_family##_##_id] = {							\
+ 		.name		= (_match),					\
+ 		.supply_name	= (_supply),					\
+
+WARNING:MACRO_ARG_UNUSED: Argument '_bpreg' is not used in function-like macro
+#74: FILE: drivers/regulator/axp20x-regulator.c:397:
++#define AXP_DESC_EXT(_family, _id, _match, _supply, _min, _max, _step, _vreg,	\
++		     _vmask, _ereg, _emask, _ops, _bpreg, _bpmask, _dropout)	\
+ 	[_family##_##_id] = {							\
+ 		.name		= (_match),					\
+ 		.supply_name	= (_supply),					\
+
+WARNING:MACRO_ARG_UNUSED: Argument '_bpmask' is not used in function-like macro
+#74: FILE: drivers/regulator/axp20x-regulator.c:397:
++#define AXP_DESC_EXT(_family, _id, _match, _supply, _min, _max, _step, _vreg,	\
++		     _vmask, _ereg, _emask, _ops, _bpreg, _bpmask, _dropout)	\
+ 	[_family##_##_id] = {							\
+ 		.name		= (_match),					\
+ 		.supply_name	= (_supply),					\
+
+WARNING:MACRO_ARG_UNUSED: Argument '_dropout' is not used in function-like macro
+#74: FILE: drivers/regulator/axp20x-regulator.c:397:
++#define AXP_DESC_EXT(_family, _id, _match, _supply, _min, _max, _step, _vreg,	\
++		     _vmask, _ereg, _emask, _ops, _bpreg, _bpmask, _dropout)	\
+ 	[_family##_##_id] = {							\
+ 		.name		= (_match),					\
+ 		.supply_name	= (_supply),					\
+
+WARNING:MACRO_ARG_UNUSED: Argument '_ranges' is not used in function-like macro
+#119: FILE: drivers/regulator/axp20x-regulator.c:464:
++#define AXP_DESC_RANGES_DELAY_OPS(_family, _id, _match, _supply, _ranges,	\
++				  _n_voltages, _vreg, _vmask, _ereg, _emask,	\
++				  _ramp_delay, _ops)				\
+ 	[_family##_##_id] = {							\
+ 		.name		= (_match),					\
+ 		.supply_name	= (_supply),					\
+
+WARNING:MACRO_ARG_UNUSED: Argument '_n_voltages' is not used in function-like macro
+#119: FILE: drivers/regulator/axp20x-regulator.c:464:
++#define AXP_DESC_RANGES_DELAY_OPS(_family, _id, _match, _supply, _ranges,	\
++				  _n_voltages, _vreg, _vmask, _ereg, _emask,	\
++				  _ramp_delay, _ops)				\
+ 	[_family##_##_id] = {							\
+ 		.name		= (_match),					\
+ 		.supply_name	= (_supply),					\
+
+WARNING:MACRO_ARG_UNUSED: Argument '_vreg' is not used in function-like macro
+#119: FILE: drivers/regulator/axp20x-regulator.c:464:
++#define AXP_DESC_RANGES_DELAY_OPS(_family, _id, _match, _supply, _ranges,	\
++				  _n_voltages, _vreg, _vmask, _ereg, _emask,	\
++				  _ramp_delay, _ops)				\
+ 	[_family##_##_id] = {							\
+ 		.name		= (_match),					\
+ 		.supply_name	= (_supply),					\
+
+WARNING:MACRO_ARG_UNUSED: Argument '_vmask' is not used in function-like macro
+#119: FILE: drivers/regulator/axp20x-regulator.c:464:
++#define AXP_DESC_RANGES_DELAY_OPS(_family, _id, _match, _supply, _ranges,	\
++				  _n_voltages, _vreg, _vmask, _ereg, _emask,	\
++				  _ramp_delay, _ops)				\
+ 	[_family##_##_id] = {							\
+ 		.name		= (_match),					\
+ 		.supply_name	= (_supply),					\
+
+WARNING:MACRO_ARG_UNUSED: Argument '_ereg' is not used in function-like macro
+#119: FILE: drivers/regulator/axp20x-regulator.c:464:
++#define AXP_DESC_RANGES_DELAY_OPS(_family, _id, _match, _supply, _ranges,	\
++				  _n_voltages, _vreg, _vmask, _ereg, _emask,	\
++				  _ramp_delay, _ops)				\
+ 	[_family##_##_id] = {							\
+ 		.name		= (_match),					\
+ 		.supply_name	= (_supply),					\
+
+WARNING:MACRO_ARG_UNUSED: Argument '_emask' is not used in function-like macro
+#119: FILE: drivers/regulator/axp20x-regulator.c:464:
++#define AXP_DESC_RANGES_DELAY_OPS(_family, _id, _match, _supply, _ranges,	\
++				  _n_voltages, _vreg, _vmask, _ereg, _emask,	\
++				  _ramp_delay, _ops)				\
+ 	[_family##_##_id] = {							\
+ 		.name		= (_match),					\
+ 		.supply_name	= (_supply),					\
+
+WARNING:MACRO_ARG_UNUSED: Argument '_ramp_delay' is not used in function-like macro
+#119: FILE: drivers/regulator/axp20x-regulator.c:464:
++#define AXP_DESC_RANGES_DELAY_OPS(_family, _id, _match, _supply, _ranges,	\
++				  _n_voltages, _vreg, _vmask, _ereg, _emask,	\
++				  _ramp_delay, _ops)				\
+ 	[_family##_##_id] = {							\
+ 		.name		= (_match),					\
+ 		.supply_name	= (_supply),					\
+
+WARNING:MACRO_ARG_UNUSED: Argument '_ops' is not used in function-like macro
+#119: FILE: drivers/regulator/axp20x-regulator.c:464:
++#define AXP_DESC_RANGES_DELAY_OPS(_family, _id, _match, _supply, _ranges,	\
++				  _n_voltages, _vreg, _vmask, _ereg, _emask,	\
++				  _ramp_delay, _ops)				\
+ 	[_family##_##_id] = {							\
+ 		.name		= (_match),					\
+ 		.supply_name	= (_supply),					\
+
+CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis
+#285: FILE: drivers/regulator/axp20x-regulator.c:933:
++	AXP_DESC_RANGES_THRESHOLD(AXP318, DCDC6, "dcdc6", "vin678",
++			axp318_dcdc6_ranges, 128,
+
+CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis
+#289: FILE: drivers/regulator/axp20x-regulator.c:937:
++	AXP_DESC_RANGES_THRESHOLD(AXP318, DCDC7, "dcdc7", "vin678",
++			axp318_dcdc7_ranges, 103,
+
+CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis
+#293: FILE: drivers/regulator/axp20x-regulator.c:941:
++	AXP_DESC_RANGES_THRESHOLD(AXP318, DCDC8, "dcdc8", "vin678",
++			axp318_dcdc8_ranges, 119,
+
+CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis
+#297: FILE: drivers/regulator/axp20x-regulator.c:945:
++	AXP_DESC_RANGES_THRESHOLD(AXP318, DCDC9, "dcdc9", "vin19",
++			axp318_dcdc8_ranges, 119,
+
+total: 1 errors, 20 warnings, 4 checks, 417 lines checked
+
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
+
+0002-regulator-axp20x-add-support-for-the-AXP318W.patch has style problems, please review.
+
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.
+=== 0003-dt-bindings-net-sun8i-emac-Add-A733-GMAC210-compatib.patch
+WARNING:BAD_SIGN_OFF: Non-standard signature: Assisted-by:
+#28: 
+Assisted-by: Claude:claude-opus-5-5 [Claude Code]
+
+ERROR:BAD_SIGN_OFF: Unrecognized email address: 'Claude:claude-opus-5-5 [Claude Code]'
+#28: 
+Assisted-by: Claude:claude-opus-5-5 [Claude Code]
+
+total: 1 errors, 1 warnings, 0 checks, 212 lines checked
+
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
+
+0003-dt-bindings-net-sun8i-emac-Add-A733-GMAC210-compatib.patch has style problems, please review.
+
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.
+=== 0004-arm64-dts-allwinner-a733-add-GMAC0-Ethernet-controll.patch
+WARNING:BAD_SIGN_OFF: Non-standard signature: Assisted-by:
+#22: 
+Assisted-by: Claude:claude-opus-5-5 [Claude Code]
+
+ERROR:BAD_SIGN_OFF: Unrecognized email address: 'Claude:claude-opus-5-5 [Claude Code]'
+#22: 
+Assisted-by: Claude:claude-opus-5-5 [Claude Code]
+
+total: 1 errors, 1 warnings, 0 checks, 71 lines checked
+
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
+
+0004-arm64-dts-allwinner-a733-add-GMAC0-Ethernet-controll.patch has style problems, please review.
+
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.
+=== 0005-arm64-dts-allwinner-cubie-a7a-enable-GMAC0-Ethernet.patch
+WARNING:BAD_SIGN_OFF: Non-standard signature: Assisted-by:
+#37: 
+Assisted-by: Claude:claude-opus-5-5 [Claude Code]
+
+ERROR:BAD_SIGN_OFF: Unrecognized email address: 'Claude:claude-opus-5-5 [Claude Code]'
+#37: 
+Assisted-by: Claude:claude-opus-5-5 [Claude Code]
+
+total: 1 errors, 1 warnings, 0 checks, 59 lines checked
+
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
+
+0005-arm64-dts-allwinner-cubie-a7a-enable-GMAC0-Ethernet.patch has style problems, please review.
+
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.
+=== 0020-arm64-dts-allwinner-sun60i-a733-cubie-a7a-enable-USB.patch
+WARNING:BAD_SIGN_OFF: Non-standard signature: Assisted-by:
+#38: 
+Assisted-by: Claude:claude-opus-5-5 [Claude Code]
+
+ERROR:BAD_SIGN_OFF: Unrecognized email address: 'Claude:claude-opus-5-5 [Claude Code]'
+#38: 
+Assisted-by: Claude:claude-opus-5-5 [Claude Code]
+
+total: 1 errors, 1 warnings, 0 checks, 58 lines checked
+
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
+
+0020-arm64-dts-allwinner-sun60i-a733-cubie-a7a-enable-USB.patch has style problems, please review.
+
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.
+=== 0021-dt-bindings-watchdog-sunxi-Add-Allwinner-A733-compat.patch
+WARNING:BAD_SIGN_OFF: Non-standard signature: Assisted-by:
+#19: 
+Assisted-by: Claude:claude-opus-5-5 [Claude Code]
+
+ERROR:BAD_SIGN_OFF: Unrecognized email address: 'Claude:claude-opus-5-5 [Claude Code]'
+#19: 
+Assisted-by: Claude:claude-opus-5-5 [Claude Code]
+
+total: 1 errors, 1 warnings, 0 checks, 9 lines checked
+
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
+
+0021-dt-bindings-watchdog-sunxi-Add-Allwinner-A733-compat.patch has style problems, please review.
+
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.
+=== 0022-arm64-dts-allwinner-sun60i-a733-Add-watchdog-node.patch
+WARNING:BAD_SIGN_OFF: Non-standard signature: Assisted-by:
+#19: 
+Assisted-by: Claude:claude-opus-5-5 [Claude Code]
+
+ERROR:BAD_SIGN_OFF: Unrecognized email address: 'Claude:claude-opus-5-5 [Claude Code]'
+#19: 
+Assisted-by: Claude:claude-opus-5-5 [Claude Code]
+
+total: 1 errors, 1 warnings, 0 checks, 15 lines checked
+
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
+
+0022-arm64-dts-allwinner-sun60i-a733-Add-watchdog-node.patch has style problems, please review.
+
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.
+=== 0028-dt-bindings-nvmem-sunxi-sid-Add-Allwinner-A733-compa.patch
+WARNING:BAD_SIGN_OFF: Non-standard signature: Assisted-by:
+#17: 
+Assisted-by: Claude:claude-opus-5-5 [Claude Code]
+
+ERROR:BAD_SIGN_OFF: Unrecognized email address: 'Claude:claude-opus-5-5 [Claude Code]'
+#17: 
+Assisted-by: Claude:claude-opus-5-5 [Claude Code]
+
+total: 1 errors, 1 warnings, 0 checks, 7 lines checked
+
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
+
+0028-dt-bindings-nvmem-sunxi-sid-Add-Allwinner-A733-compa.patch has style problems, please review.
+
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.
+=== 0029-dt-bindings-thermal-sun8i-Add-Allwinner-A733-THS.patch
+WARNING:BAD_SIGN_OFF: Non-standard signature: Assisted-by:
+#15: 
+Assisted-by: Claude:claude-opus-5-5 [Claude Code]
+
+ERROR:BAD_SIGN_OFF: Unrecognized email address: 'Claude:claude-opus-5-5 [Claude Code]'
+#15: 
+Assisted-by: Claude:claude-opus-5-5 [Claude Code]
+
+total: 1 errors, 1 warnings, 0 checks, 7 lines checked
+
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
+
+0029-dt-bindings-thermal-sun8i-Add-Allwinner-A733-THS.patch has style problems, please review.
+
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.
+=== 0030-thermal-drivers-sun8i-Add-support-for-the-A733-THS.patch
+WARNING:BAD_SIGN_OFF: Non-standard signature: Assisted-by:
+#40: 
+Assisted-by: Claude:claude-opus-5-5 [Claude Code]
+
+ERROR:BAD_SIGN_OFF: Unrecognized email address: 'Claude:claude-opus-5-5 [Claude Code]'
+#40: 
+Assisted-by: Claude:claude-opus-5-5 [Claude Code]
+
+total: 1 errors, 1 warnings, 0 checks, 117 lines checked
+
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
+
+0030-thermal-drivers-sun8i-Add-support-for-the-A733-THS.patch has style problems, please review.
+
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.
+=== 0031-arm64-dts-allwinner-sun60i-a733-Add-SID-and-thermal-.patch
+WARNING:BAD_SIGN_OFF: Non-standard signature: Assisted-by:
+#27: 
+Assisted-by: Claude:claude-opus-5-5 [Claude Code]
+
+ERROR:BAD_SIGN_OFF: Unrecognized email address: 'Claude:claude-opus-5-5 [Claude Code]'
+#27: 
+Assisted-by: Claude:claude-opus-5-5 [Claude Code]
+
+total: 1 errors, 1 warnings, 0 checks, 106 lines checked
+
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
+
+0031-arm64-dts-allwinner-sun60i-a733-Add-SID-and-thermal-.patch has style problems, please review.
+
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.
