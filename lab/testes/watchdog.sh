@@ -16,6 +16,8 @@ echo "RESULT watchdog_probe PASS"
 # O systemd do Debian usa o watchdog sozinho (RuntimeWatchdogSec): isso já prova que ele é
 # alimentado. Para medir o reset, pede ao systemd que o solte (só até o próximo boot).
 echo "systemd: $(systemctl show -p RuntimeWatchdogUSec 2>/dev/null)"
+rw=$(systemctl show -p RuntimeWatchdogUSec --value 2>/dev/null)
+case $rw in ""|0|infinity) echo "RESULT watchdog_systemd FAIL RuntimeWatchdogUSec=${rw:-?}" ;; *) echo "RESULT watchdog_systemd PASS RuntimeWatchdogUSec=$rw" ;; esac
 # drop-in em /run (tmpfs): some no próximo boot, não altera o cartão
 mkdir -p /run/systemd/system.conf.d
 printf '[Manager]\nRuntimeWatchdogSec=0\n' > /run/systemd/system.conf.d/zz-lab-wdt.conf
