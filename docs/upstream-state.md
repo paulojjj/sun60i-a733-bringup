@@ -50,8 +50,28 @@ not in the base.
 
 **CPU DVFS (#89, decision 0016, LAB-only):** `0035` A733 CPU PLL clock driver (port of the BSP
 `ccu-sun60iw2-cpupll.c`) and `0036` DT (cpupll node, OPP tables with this board's BSP voltages,
-power_allocator CPU cooling). No upstream A733 CPU clock/cpufreq series known as of 2026-12-07.
-Upstream path: DT binding, speed bins from the eFuse via nvmem, review; sending is a human gate.
+power_allocator CPU cooling).
+
+Search for existing upstream work (global rule), 2026-12-08, via web search of LKML mirrors
+(lkml.iu.edu, lists.infradead.org, ratatoskr.run, lwn.net/ml; lore.kernel.org is not reachable from
+the lab VM): terms "A733"/"sun60i" with "cpufreq", "cpu pll", "cpupll", "CPU clocks".
+- No A733 CPU clock or cpufreq posting found. Junhui Liu's A733 CCU/PRCM series (RFC 2026-03 to v6
+  2026-10-09; in our vendor queue) covers the main and PRCM CCUs only.
+- **Model to follow:** Andre Przywara, "[PATCH v3 0/4] arm64: allwinner: a523: Enable CPU clocks"
+  (2026-09-26, `<20260925225112.14081-1-andre.przywara@arm.com>`,
+  https://lwn.net/ml/all/20260925225112.14081-1-andre.przywara@arm.com/), still under review (open
+  binding-header naming comment from Krzysztof Kozlowski, 2026-10-06). A separate CPU CCU
+  (`allwinner,sun55i-a523-cpu-ccu`, `ccu-sun55i-a523-cpu.c`) in sunxi-ng: PLLs with update bit 26
+  and lock bit 28, P divider and cluster mux in a second register, and a `ccu_mux_notifier` that
+  parks each cluster on `pll-periph0-600m` while its PLL changes (the manual's recommendation).
+  No OPP/cpufreq in that series.
+- Our LAB driver (0035) follows the BSP instead: it changes N live with the PLL's hardware slew
+  (PAT0/PAT1/LFM), no reparenting.
+
+Upstream plan (after Andre's series is applied, so the A733 can reuse its update-bit and
+safe-start helpers): `allwinner,sun60i-a733-cpu-ccu` in sunxi-ng on the same model (the A733 unit
+at 0x08870000 has one 0x1000 page per PLL, `docs` in 0035), then OPP tables with speed bins from
+the eFuse via `sun50i-cpufreq-nvmem`. Voltages = regulator gate; sending = rule 4.
 
 Matched by `git patch-id --stable` of every profile patch against every posted revision (#72). The
 profile is built from the **v1** postings of Alastair D'Silva's three series (the README on
