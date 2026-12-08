@@ -23,7 +23,10 @@ for k in $NEW $PREV; do [ -f "$P3/boot/trixie-pkg/$k/Image" ] || { ok=0; echo " 
 OLD=$(pkgs | sed 's/^linux-image-//' | while read -r k v; do [ "$k" = "$NEW" ] || [ "$k" = "$PREV" ] || [ "$k" = "$RUN" ] || echo "$v $k"; done | sort -V | head -1 | cut -d' ' -f2)
 [ -n "$OLD" ] || { r kern_remove FAIL "no third kernel to remove"; exit 0; }
 echo "== apt remove linux-image-$OLD"
-DEBIAN_FRONTEND=noninteractive apt-get remove -y -q "linux-image-$OLD" "aic8800-usb-modules-$OLD" 2>&1 | tail -5
+RM="linux-image-$OLD"
+dpkg-query -W -f '${Status}\n' "aic8800-usb-modules-$OLD" 2>/dev/null | grep -q ' installed' && RM="$RM aic8800-usb-modules-$OLD"
+# shellcheck disable=SC2086
+DEBIAN_FRONTEND=noninteractive apt-get remove -y -q $RM 2>&1 | tail -5
 gone=1
 dpkg-query -W -f '${Status}\n' "linux-image-$OLD" 2>/dev/null | grep -q ' installed' && { gone=0; echo "  package still installed"; }
 [ -e "$P3/boot/trixie-pkg/$OLD" ] && { gone=0; echo "  $P3/boot/trixie-pkg/$OLD still there"; }
