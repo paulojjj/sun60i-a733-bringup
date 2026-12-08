@@ -1,9 +1,10 @@
 # 0020 — DOD-USB-01: read speed relative to the BSP with the same device
 
 - **Date:** 2026-12-08
-- **Decided by:** the product role (threshold refinement, `docs/definicao-de-pronto.md` §1). The
-  capability and the `must` priority do not change. The human can overrule this decision; the
-  alternative is option (a) below.
+- **Decided by:** the human, 2026-12-08, in the chat: option "2" of "1) relative to the BSP with the
+  current sticks; 2) relative to the BSP plus the A-DATA SD600Q SSD in the USB 3 port as extra
+  evidence; 3) keep the absolute floors". Proposed by the product role; escalated by the manager
+  because it lowers a `must` (#149).
 
 ## Context
 
@@ -20,7 +21,9 @@ Options:
 
 ## Decision
 
-Option (b). DOD-USB-01 passes when:
+Option (b), with the A-DATA SD600Q USB 3 SSD in the USB 3 port as extra evidence (it read
+163 MB/s there in finding 0009; its earlier failures were on the J4 hub ports, a contact fault).
+DOD-USB-01 passes when:
 1. each of the 4 USB-A ports enumerates a disk;
 2. the USB 3 port links at 5000M (`lsusb -t` / sysfs `speed`);
 3. sequential read on each port is ≥ 90 % of the BSP read with the **same device on the same port**,
