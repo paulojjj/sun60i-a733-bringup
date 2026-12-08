@@ -64,7 +64,7 @@ Used by the lab for every release kernel since `-r1` (`lab/deploy-deb.sh`, `pack
 
 ```sh
 KREL_SUFFIX=-r1 PROFILE=release scripts/build.sh      # new KREL_SUFFIX per build
-CROSS_COMPILE=aarch64-linux-gnu- scripts/build-aic8800.sh out   # Wi-Fi/BT modules for this kernel
+CROSS_COMPILE=aarch64-linux-gnu- scripts/build-aic8800.sh out   # Wi-Fi/BT modules; same compiler as build.sh
 python3 scripts/mkdeb.py out out/deb                   # linux-image, a733-extlinux, aic8800-usb-modules
 # copy them and Radxa's aic8800-firmware_*.deb to the board running trixie, then:
 apt install ./linux-image-<krel>_*_arm64.deb ./a733-extlinux_*_all.deb \
