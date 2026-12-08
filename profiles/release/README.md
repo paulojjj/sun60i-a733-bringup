@@ -30,6 +30,10 @@ is left out.
 | 0028–0031 | A733 SID + THS | ours, decision 0010, finding 0010 | candidate for upstream |
 | 0032 | **LAB-ONLY** DWC3 host, PM0/PM1 Wi-Fi enables, Armbian combo PHY driver, `dwc3.lab_bgr` / `dwc3.lab_softrst` | ours + Armbian 0050, findings 0008/0011 | LAB-only |
 | 0033 | **LAB-ONLY** combo PHY: `dev_err_probe()` on probe deferral | ours, finding 0012 | LAB-only (log level only) |
+| 0034 | **LAB-ONLY** cubie-a7a: restore the `reg_dcdc1` label (v7 dropped it; vin-supply of the Wi-Fi enables) | ours, decision 0007 | LAB-only (no electrical change) |
+| 0035 | **LAB-ONLY** A733 CPU PLL clock driver (`ccu-sun60i-a733-cpupll.c`, port of the BSP driver) | ours, decision 0016, #89 | LAB-only; upstream plan in `docs/upstream-state.md` (follow the A523 CPU CCU series) |
+| 0036 | **LAB-ONLY** CPU clocks, OPP tables (this board's BSP voltages), CPU cooling / power_allocator | ours, decision 0016, #89 | LAB-only |
+| 0037 | **LAB-ONLY** cubie-a7a: HYM8563 as `rtc0` (aliases) | ours, #106 | LAB-only (alias choice) |
 
 ## LAB-only changes in the release kernel (DOD-KERN-02)
 
