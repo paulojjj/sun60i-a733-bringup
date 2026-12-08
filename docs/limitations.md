@@ -5,27 +5,27 @@ record it comes from; nothing here goes beyond what those records say. Open poin
 `TODO (#N)`.
 
 Scope: the trixie release kernel built with `PROFILE=release scripts/build.sh` (profile `release`,
-PR #77, `profiles/release/README.md` on branch `t/52-release-profile`, not merged yet).
+PR #77, `profiles/release/README.md`). Checked against the release kernel `7.4.0-rc6-a733bringup-r6+`.
 
 ## Does not work
 
 | Item | State | Source |
 |---|---|---|
 | PCIe / NVMe | Off: `CONFIG_PCIE_SUNXI` is disabled because the PCIe driver does not build on this base. Waived for the first release (D2), stays a project goal (M5). No NVMe adapter in the lab yet. | #62, decision 0012, finding 0011, `profiles/release/README.md` |
-| CPU frequency scaling | No cpufreq/OPPs for the A733 in mainline: the cores stay at the frequency the bootloader left them at. No passive thermal trips either (they need cpufreq); only the BSP critical trips (110 °C) are in the DT. Mainline/BSP CPU speed ratio: TODO (DOD-CPU-01). | findings 0006, 0007, 0010 |
-| Fan | No fan control: the fan (PL9, `S_PWM0_7`) needs a PWM driver and cpufreq. | findings 0009, 0010 |
+| Fan | No fan control: the fan header (`S_PWM0_7_FAN`) needs an A733 PWM driver; the upstream candidate (sun20i/sun8i PWM, v13) is not merged. | #111, findings 0009, 0010 |
 | RTC across power loss | No RTC battery is fitted on the lab board (the 2-pin `RTC` connector is empty, no coin-cell holder); the clock is set by NTP (`systemd-timesyncd`), and at boot the kernel logs `rtc-hym8563 ...: hctosys: unable to read the hardware clock`. The external HYM8563 is `rtc0` (#106), so with a battery on the `RTC` connector the kernel restores the time at boot and saves NTP time to it every 11 minutes (not tested: no battery). Behaviour without network: TODO (DOD-RTC-01). | decision 0012, `docs/definicao-de-pronto.md` (RTC-01), `docs/fontes-fotos/frente.jpg` |
-| Bluetooth | Untested: `aic_btusb` has been blacklisted in every lab run so far. | #61 (DOD-BT-01), decision 0012 (D8) |
 
 ## Works, with care
 
 | Item | What to know | Source |
 |---|---|---|
-| Wi-Fi (AIC8800D80, USB) | The driver is **out of tree**: it is not in the release kernel build (`patches-lab/aic8800/`). DKMS packaging, so that Wi-Fi survives a kernel update, is not done yet: TODO (#61). | finding 0008, #61, `profiles/release/README.md` |
+| CPU frequency scaling | **LAB-only** CPU PLL driver and OPP tables (A55 up to 1794 MHz, A76 up to 2002 MHz) with **this board's** BSP voltages (eFuse speed bin); another board may need other voltages. Thermal control as in the BSP (power_allocator, trips 70/90 °C): under 120 s of load on all 8 cores the clusters throttle to about 1.4-1.5 GHz and stay at most 86 °C. Speed vs the BSP kernel (md5 of 1 GiB, top OPP): A55 0.96x, A76 0.76x the BSP time. | decision 0016, finding 0016, #89, `logs/20261207-202842-cd55a3940952`, `logs/20261208-024100-04667ef60d33` |
+| Wi-Fi and Bluetooth (AIC8800D80, USB) | The driver is **out of tree** (`patches-lab/aic8800/`). Every kernel build ships its own prebuilt `aic8800-usb-modules-<krel>` package, installed with the kernel (no DKMS; decision 0018). Bluetooth: controller, power and scan work; **pairing is not tested** (decision 0018). | finding 0008, #61, #103, decision 0018, `docs/user-guide.md` §5, §8 |
 | Wi-Fi and DRAM: antenna placement | With the radio transmitting, the DRAM lost bits on lines DQ16/DQ18 (byte 2) with the antenna in its original position; a small displacement was enough to stay clean (near-field RF coupling, hardware, not the driver nor the kernel). Recommendation: fix the antenna away from the DRAM and SoC region, or use an external antenna with a longer cable outside the enclosure. Photo of the safe position: TODO (human, #57, DOD-WIFI-03). | finding 0008 ("Antenna and serial adapter", "The TTL adapter is not the cause; the exact antenna position is") |
 | Wi-Fi country | The driver starts with permissive self-managed rules (country `00`). The country is a per-installation choice through the `country_code` module parameter, not a driver default (human decision). How to set it: `docs/user-guide.md`, "Wi-Fi". | finding 0012 ("Log fixes applied and re-validated"), DOD-WIFI-04 |
-| Ethernet, bidirectional load | `iperf3 --bidir` 600 s: TX 912 / RX 673 Mbit/s on mainline vs 931/933 on the BSP. Single-direction runs reach 938-939 Mbit/s. Under investigation. | #60, finding 0012 (run M), finding 0013 |
+| Ethernet, bidirectional load | With every eth0 interrupt on CPU0, `iperf3 --bidir` RX dropped to 500-750 Mbit/s. The image moves the eth0 RX/TX interrupts to the A76 cores (NetworkManager dispatcher): 600 s bidir TX 915 / RX 928 Mbit/s (BSP 931/933). Not yet re-run on the release kernel (DOD-ETH-03). | #60, finding 0015, `lab/prep-trixie.sh` |
 | USB J4 port | An A-DATA SD600Q USB 3 SSD failed to enumerate on hub port 2 (J4) with both the BSP and mainline; the port itself works with a flash drive. Treated as a contact/cable fault of that SSD, not a kernel issue. | findings 0009, 0012 |
+| USB 3 | Only the USB 3 port can run at USB 3 speed (xHCI SuperSpeed root; its USB 2 lines go to the EHCI). The other three USB-A ports and the Wi-Fi module sit behind an on-board USB 2.0-only hub (`1a40:0101`), so USB 3 disks there run at 480 Mbit/s (~38 MB/s read). SuperSpeed throughput on the USB 3 port is not measured yet. | #115, `logs/20261208-020908-04667ef60d33` |
 | Power-on after Linux has run | With the serial adapter connected, cutting the power after Linux has run leaves the board silent on the next start (no `HELLO! BOOT0`): 0/9 starts on 2026-11-29 (PD 65 W and USB-A 5 V alike; the power supply does not matter). Cutting power at the U-Boot prompt never fails. Probable cause: phantom power through the adapter's TX line (idle at 3.3 V) into the board's RX pin, so part of the board never powers down; the exact domain was not measured. Workaround: hold TX low (break) during the cut, 5/5 (and 3/3 in a later run); the lab does it in `lab/console.py` `power_cycle()`. It was only measured with the adapter attached; whether it also happens without one was not tested. | #10, finding 0003 |
 
 ## LAB-only changes in the release kernel (DOD-KERN-02)
@@ -43,11 +43,13 @@ from `profiles/release/README.md` (PR #77).
 | PM0/PM1 Wi-Fi enables (`regulator-fixed`) | AIC8800 power and chip enable | decision 0007 |
 | serdes label glue (profile 0019) | two upstream series name the node differently | finding 0011 |
 | combo PHY `dev_err_probe()` (profile 0033) | quiets the probe-deferral error | finding 0012, decision 0011 |
+| `reg_dcdc1` label (profile 0034) | the v7 DTS dropped it; vin-supply of the Wi-Fi enables | decision 0007 |
+| HYM8563 as `rtc0` (profile 0037) | the kernel reads and saves the time on the external RTC | #106 |
+| A733 CPU PLL clock driver (profile 0035) and CPU OPPs / cooling (profile 0036) | CPU frequency scaling with this board's BSP voltages | decision 0016, #89 |
 | AIC8800 Wi-Fi driver (out of tree) | Wi-Fi | finding 0008, #61 |
 
 ## Upstream state of the release kernel (DOD-UP-01)
 
-TODO (#52, #57): table of every patch as merged / sent (lore link) / local-only, matching
-`manifest.json`. Starting point: the patch table in `profiles/release/README.md` and
-`docs/upstream-state.md`.
-| Bluetooth pairing | Not tested: the lab checks controller, power and scan only (`lab/testes/bt.sh`). | decision 0018, DOD-BT-01 |
+Every patch of the release kernel, with its source and state: `profiles/release/README.md`
+(profile patches 0001-0037) and `docs/upstream-state.md` (base, vendor queue, `series.txt`,
+`patches/`).

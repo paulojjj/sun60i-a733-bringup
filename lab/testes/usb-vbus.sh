@@ -34,5 +34,5 @@ for d in /sys/block/sd*; do
 done
 echo "METRIC discos_usb $n"
 echo "METRIC usb_superspeed_links ${s3:-0}"
-[ $n -ge 2 ] && echo "RESULT usb_vbus PASS" || echo "RESULT usb_vbus FAIL ($n discos)"
+[ $n -ge 2 ] && echo "RESULT usb_enumerate PASS $n disks" || echo "RESULT usb_enumerate FAIL ($n discos)"
 [ "${s3:-0}" -ge 1 ] && echo "RESULT usb3_link PASS ${s3} SuperSpeed" || echo "RESULT usb3_link FAIL (no disk at 5000M: put a USB 3 disk in the USB 3 port)"
