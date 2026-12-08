@@ -97,8 +97,10 @@ The AIC8800 driver is not in mainline. It ships prebuilt for each kernel as
 kernel `.deb` and Radxa's `aic8800-firmware` package. Lab check: `lab/testes/wifi-link.sh` (5 GHz,
 IPv4) on every release kernel.
 
-- **Antenna:** keep it away from the DRAM and SoC (finding 0008, `docs/limitations.md`).
-  Photo: TODO (human, #57).
+- **Antenna:** keep it away from the DRAM and SoC (finding 0008, `docs/limitations.md`). The lab
+  position, photographed 2026-12-08: the flexible adhesive antenna hangs on its cable off the board
+  edge, past the USB-C power connector, and is not stuck to the board
+  ([photo 1](fontes-fotos/antena-1.jpg), [photo 2](fontes-fotos/antena-2.jpg)).
 - **Country:** set the `country_code` module parameter of the driver for your country (finding
   0012; the driver default is `00`). Checked on the board with `BR` (`lab/testes/wifi-country.sh`):
 

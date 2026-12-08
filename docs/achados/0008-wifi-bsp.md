@@ -530,6 +530,11 @@ Same test in the rounds below: `wifi-memtester`, active scans, NM stopped, mainl
   power-cycles via the outlet, runs the test over SSH and sets `default` back to `seguro`. It worked in both
   rounds.
 
+Photo of the lab antenna position, taken by the human on 2026-12-08 (the position used by the
+lab runs since this round): `docs/fontes-fotos/antena-1.jpg`, `docs/fontes-fotos/antena-2.jpg`.
+The flexible adhesive antenna hangs on its cable off the board edge, past the USB-C power
+connector, and is not stuck to the board.
+
 ## Full Wi-Fi with 8 GB, without the adapter and with the antenna moved (2026-11-30, 16:03–16:20)
 
 `ENTRY_LABEL=teste lab/run-sem-serial.sh wifi-bsp 1800` (mainline KASAN, 8 GB, NM on,

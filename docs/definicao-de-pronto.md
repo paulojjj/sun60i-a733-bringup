@@ -163,7 +163,7 @@ tests; `wifi-bsp` failed on a scan check fixed in #98); *20 boots* =
 | DOD-ETH-04 | should | partial | `mac.sh`: persistent MAC (udev), same on 2 boots (#124); 20 boots wait for the next campaign | #59 |
 | DOD-WIFI-01 | must | met | *20 boots*: `DOD-WIFI-01 pass`; firmware from the packaged Radxa source (#83); licence question open upstream (radxa-pkg/aic8800#109) | #54, #61 |
 | DOD-WIFI-02 | must | partial | `wifi-bsp` scan fixed (#98); the 1 h run is not done | #55 |
-| DOD-WIFI-03 | must | partial | cause and workaround (finding 0008); antenna photo missing in DOC-02 | #57 |
+| DOD-WIFI-03 | must | partial | cause and workaround (finding 0008); antenna photo in DOC-02 and the guide (2026-12-08); STAB-03 in that position not run | #57 |
 | DOD-WIFI-04 | should | met | LAB driver patch `patches-lab/aic8800/0002` makes `country_code` effective; `iw reg get` shows the chosen country (BR) (`logs/20261208-040119-04667ef60d33`, #141); guide updated | #57 |
 | DOD-BT-01 | should | met (waiver) | `hci0` up, scan finds 9-10 devices (`logs/20261208-001720-cd55a3940952`, `logs/20261208-005619-ee6393f031b4`, #103); pairing waived by decision 0018 and listed in DOC-02 | #61 |
 | DOD-USB-01 | must | partial | speed check merged (#116); no device has reached SuperSpeed: the USB 3 sticks sit behind the on-board USB 2-only hub. Human: move one USB 3 stick to the USB 3 port | #54 |
@@ -184,7 +184,7 @@ tests; `wifi-bsp` failed on a scan check fixed in #98); *20 boots* =
 | DOD-UP-02 | must | partial | waived for this release (D3); stmmac patch withdrawn as a duplicate of net 686b5f47f8cc | #67 |
 | DOD-UP-03 | should | partial | `[PATCH net]` sent and withdrawn (duplicate); `series.txt` item 10 is the upstream fix | #67 |
 | DOD-DOC-01 | must | partial | `docs/user-guide.md` merged (#78, #81, #110); BOOT-01 run with the guide alone not done | #57 |
-| DOD-DOC-02 | must | partial | `docs/limitations.md` for r6, manager-approved (#122, #126), lists the CPU-01 ratio and the decision 0018 items; antenna photo TODO | #57 |
+| DOD-DOC-02 | must | partial | `docs/limitations.md` for r6, manager-approved (#122, #126), lists the CPU-01 ratio and the decision 0018 items; antenna photo added (2026-12-08) | #57 |
 | DOD-DOC-03 | should | missing | — | — |
 
 | Priority | met | partial | missing | blocked | total |
