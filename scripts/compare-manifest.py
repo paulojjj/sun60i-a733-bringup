@@ -20,16 +20,19 @@ def load(d):
 
 (a, sa), (b, sb) = load(sys.argv[1]), load(sys.argv[2])
 bad = 0
+compared = set()
 for k in ("base_sha", "profile", "patch_count", "config_sha256", "kernel_tree"):
     if k not in a or k not in b:
         print(f"SKIP {k}: missing in {'a' if k not in a else 'b'}")
         continue
     ok = a[k] == b[k]
+    compared.add(k)
     bad += not ok
     print(f"{'SAME' if ok else 'DIFF'} {k}: {a[k]}" + ("" if ok else f" != {b[k]}"))
 if sa is None or sb is None:
     print("SKIP patches: patches.txt missing")
 elif sa == sb:
+    compared.add("patches")
     print(f"SAME patches: {len(sa)} subjects in the same order")
 else:
     bad += 1
@@ -39,5 +42,9 @@ else:
             break
     else:
         print(f"DIFF patches: {len(sa)} vs {len(sb)} subjects")
+# Base and profile alone do not identify a kernel: the config and the sources must be compared too.
+if not bad and not ("config_sha256" in compared and compared & {"patches", "kernel_tree"}):
+    print("RESULT kern01_same_kernel FAIL not enough to compare (need the config and the patch list or tree)")
+    sys.exit(1)
 print("RESULT kern01_same_kernel", "PASS" if not bad else f"FAIL {bad} difference(s)")
 sys.exit(1 if bad else 0)
