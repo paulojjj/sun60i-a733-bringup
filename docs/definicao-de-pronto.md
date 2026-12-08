@@ -225,9 +225,9 @@ The trixie release is **done** when every `must` is `met` and every `should` is 
 accepted waiver in `docs/decisoes/`. Decision 0012 waives, for this release only, DOD-NVME-01,
 DOD-NVME-02 (no adapter) and DOD-UP-02 (maintainer reply); they stay project goals, and
 DOD-UP-01 (upstream state known) still gates. The product role says so on the pinned status issue (#8). Today
-(2026-12-08): **not done**. 10 of 27 `must` are `met` (BOOT-02, KERN-01, KERN-02, KERN-03,
-ETH-01, ETH-02, WIFI-01, SER-01, THERM-01, UP-01) and 3 are waived (NVME-01, NVME-02, UP-02); 14 remain
-(section 4), all of them a board test or a human action (SAFE-01: a human waiver for eldo1 0.9 V).
+(2026-12-08): **not done**. 11 of 27 `must` are `met` (BOOT-02, KERN-01, KERN-02, KERN-03,
+SAFE-01, ETH-01, ETH-02, WIFI-01, SER-01, THERM-01, UP-01) and 3 are waived (NVME-01, NVME-02, UP-02); 13 remain
+(section 4), all of them a board test or a human action.
 
 ## 7. Decisions of the human (first version)
 
