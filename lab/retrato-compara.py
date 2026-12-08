@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Compara dois retratos (lab/testes/retrato.sh) — plano 0001, Fase 0.
+"""Compares two hardware snapshots (lab/testes/retrato.sh), plan 0001 phase 0.
 
-Uso: retrato-compara.py <retrato_A.txt[.gz]> <retrato_B.txt[.gz]> <saida_dir> [--nomes BSP,mainline]
+Usage: retrato-compara.py <retrato_A.txt[.gz]> <retrato_B.txt[.gz]> <saida_dir> [--nomes BSP,mainline]
 
 Gera em <saida_dir>: A.dts e B.dts (decompilados, ordenados) e compara.md com:
 nós por endereço (só em um lado / status diferente / compatible diferente), reguladores,
@@ -77,13 +77,13 @@ def resumo_nos(na, nb, nomes):
     so_b = sorted(set(ib) - set(ia), key=lambda k: int(k[1], 16) if re.fullmatch("[0-9a-f]+", k[1]) else 0)
     st = lambda n: n.get("status", '"okay"').strip('"')
     for nome, so, idx, outro in ((nomes[0], so_a, ia, na), (nomes[1], so_b, ib, nb)):
-        out.append(f"\n### Nós (por endereço, filhos de / e /soc) só no {nome}: {len(so)}\n")
-        out.append("| endereço | nó | compatible | status |\n|---|---|---|---|")
+        out.append(f"\n### Nodes (by address, children of / and /soc) only in {nome}: {len(so)}\n")
+        out.append("| address | node | compatible | status |\n|---|---|---|---|")
         for k in so:
             p = idx[k]; n = outro[p]
             out.append(f"| {k[1]} | `{p}` | {n.get('compatible','')[:70]} | {st(n)} |")
-    out.append(f"\n### Nós nos dois lados com status ou compatible diferentes\n")
-    out.append(f"| endereço | {nomes[0]} | {nomes[1]} |\n|---|---|---|")
+    out.append(f"\n### Nodes on both sides with a different status or compatible\n")
+    out.append(f"| address | {nomes[0]} | {nomes[1]} |\n|---|---|---|")
     for k in sorted(set(ia) & set(ib), key=lambda k: k[1].zfill(16)):
         a, b = na[ia[k]], nb[ib[k]]
         if st(a) != st(b) or a.get("compatible") != b.get("compatible"):
@@ -137,14 +137,14 @@ def main():
     os.makedirs(saida, exist_ok=True)
     sa, sb = secoes(a_f), secoes(b_f)
     na, nb = nos(dts_de(sa, f"{saida}/{nomes[0]}.dts")), nos(dts_de(sb, f"{saida}/{nomes[1]}.dts"))
-    o = [f"# Retrato {nomes[0]} × {nomes[1]}\n", f"- {nomes[0]}: `{a_f}`", f"- {nomes[1]}: `{b_f}`"]
+    o = [f"# Snapshot {nomes[0]} vs {nomes[1]}\n", f"- {nomes[0]}: `{a_f}`", f"- {nomes[1]}: `{b_f}`"]
     for nome, s in zip(nomes, (sa, sb)):
         o.append(f"- {nome}: `{(s.get('info') or ['?'])[0][:110]}`")
-    o.append(f"\nNós no DT: {nomes[0]} {len(na)}, {nomes[1]} {len(nb)}.")
+    o.append(f"\nDT nodes: {nomes[0]} {len(na)}, {nomes[1]} {len(nb)}.")
     o += resumo_nos(na, nb, nomes)
 
     ra, rb = reguladores(sa, na), reguladores(sb, nb)
-    o.append(f"\n## Reguladores (sysfs)\n\n| nome | {nomes[0]} µV / estado | {nomes[1]} µV / estado |\n|---|---|---|")
+    o.append(f"\n## Regulators (sysfs)\n\n| name | {nomes[0]} µV / state | {nomes[1]} µV / state |\n|---|---|---|")
     for n in sorted(set(ra) | set(rb)):
         f = lambda r: f"{r[n].get('microvolts','')} {r[n].get('state','')}" if n in r else "—"
         g = lambda r: f"{f(r)} `{r[n]['nome']}`" if n in r and r[n]['nome'] != n else f(r)
@@ -152,24 +152,24 @@ def main():
         o.append(f"| {n}{marca} | {g(ra)} | {g(rb)} |")
 
     ca, cb = clocks(sa), clocks(sb)
-    o.append(f"\n## Clocks com mesmo nome e taxa ou ativação diferentes\n\n"
-             f"(só em {nomes[0]}: {len(set(ca)-set(cb))}, só em {nomes[1]}: {len(set(cb)-set(ca))}, "
-             f"em comum: {len(set(ca)&set(cb))})\n\n| clock | {nomes[0]} Hz (en) | {nomes[1]} Hz (en) |\n|---|---|---|")
+    o.append(f"\n## Clocks with the same name and a different rate or enable state\n\n"
+             f"(only in {nomes[0]}: {len(set(ca)-set(cb))}, only in {nomes[1]}: {len(set(cb)-set(ca))}, "
+             f"in both: {len(set(ca)&set(cb))})\n\n| clock | {nomes[0]} Hz (en) | {nomes[1]} Hz (en) |\n|---|---|---|")
     for n in sorted(set(ca) & set(cb)):
         if ca[n][1] != cb[n][1] or bool(ca[n][0]) != bool(cb[n][0]):
             o.append(f"| {n} | {ca[n][1]} ({ca[n][0]}) | {cb[n][1]} ({cb[n][0]}) |")
 
     pa, pb = pinos(sa), pinos(sb)
-    o.append(f"\n## Pinos com uso diferente (vazio = livre)\n\n| pino | {nomes[0]} | {nomes[1]} |\n|---|---|---|")
+    o.append(f"\n## Pins used differently (empty = free)\n\n| pin | {nomes[0]} | {nomes[1]} |\n|---|---|---|")
     for p in sorted(set(pa) | set(pb), key=lambda x: (x[:2], int(re.sub(r"\D", "", x) or 0))):
         if pa.get(p, "?") != pb.get(p, "?") and (pa.get(p) or pb.get(p)):
             o.append(f"| {p} | {pa.get(p, '?')} | {pb.get(p, '?')} |")
 
     for nome, s in zip(nomes, (sa, sb)):
-        o.append(f"\n## {nome}: dispositivos de plataforma sem driver\n")
-        o.append(", ".join(f"`{d}`" for d in sem_driver(s)) or "(nenhum)")
+        o.append(f"\n## {nome}: platform devices without a driver\n")
+        o.append(", ".join(f"`{d}`" for d in sem_driver(s)) or "(none)")
         dd = [l for l in s.get("devices_deferred", []) if l.strip() and not l.startswith("(ausente")]
-        o.append(f"\nAdiados (deferred): " + ("; ".join(dd) if dd else "nenhum"))
+        o.append(f"\nDeferred probes: " + ("; ".join(dd) if dd else "none"))
         o.append(f"\nUSB:\n```\n" + "\n".join(s.get("lsusb", [])) + "\n```")
     open(f"{saida}/compara.md", "w").write("\n".join(o) + "\n")
     print(f"{saida}/compara.md")

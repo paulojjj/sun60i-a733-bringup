@@ -300,3 +300,5 @@ USB 3 series, or on M3 (PCIe).
   bldo5 (1.8 V, `VCC-PG`, schematic V1.10 p. 4) is not in the A7A DT, so mainline leaves it as the
   boot loader set it (on), while the BSP turns it off as unused.
 - Every other rail: same voltage and state.
+- Rows that differ only by name: the BSP's `dc1sw1`/`dc1sw2` are mainline's `swout1`/`swout2`; the
+  BSP's `usb0-vbus`/`usb1-vbus` and `eeprom_wp` are fixed regulators outside the PMIC.
