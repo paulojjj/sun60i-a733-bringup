@@ -14,6 +14,9 @@ for nome, b, n in (("PL2", 0, 2), ("PM5", 1, 5)):
 PY
 echo "== dmesg usb/phy"; dmesg | grep -i -E 'ehci|ohci|usb-phy|4100400|4200000|vbus|usb [0-9-]+:.*(new|Product|Manufacturer)|sd[a-z]\]|scsi' | tail -40
 echo "== lsusb"; lsusb; lsusb -t
+# Wait until the number of USB disks is stable (a slow stick may enumerate late, #147 review).
+k=0; prev=-1; while [ $k -lt 15 ]; do c=$(ls -d /sys/block/sd* 2>/dev/null | wc -l)
+	[ "$c" = "$prev" ] && [ "$c" -gt 0 ] && break; prev=$c; k=$((k + 1)); sleep 2; done
 echo "== discos"; lsblk -d -o NAME,TRAN,SIZE,MODEL 2>/dev/null
 n=0
 for d in /sys/block/sd*; do
@@ -26,6 +29,10 @@ for d in /sys/block/sd*; do
 	# SuperSpeed (>= 5000) >= 137 MB/s, high speed (480) >= 32 MB/s (finding 0011 baseline).
 	p=$(readlink -f $d/device); while [ "$p" != / ] && [ ! -f "$p/speed" ]; do p=$(dirname "$p"); done
 	link=$(cat "$p/speed" 2>/dev/null || echo 0); link=${link%%.*}
+	# Identify the device at read time: names change when the ports are re-enumerated (#147 review).
+	echo "DEVICE $(basename $d) port=$(basename "$p") id=$(cat "$p/idVendor" 2>/dev/null):$(cat "$p/idProduct" 2>/dev/null)" \
+		"serial=$(cat "$p/serial" 2>/dev/null || echo -) size_mb=$(( $(cat $d/size) / 2048 ))" \
+		"model=\"$(cat "$p/manufacturer" 2>/dev/null) $(cat "$p/product" 2>/dev/null)\" link=${link}M"
 	mbs=$(echo "$r" | awk '{for (i = 1; i < NF; i++) if ($(i+1) ~ /^[MG]B\/s$/) {v = $i; sub(",", ".", v); if ($(i+1) == "GB/s") v *= 1000; printf "%d", v}}')
 	if [ "$link" -ge 5000 ]; then min=137; s3=$((s3 + 1)); else min=32; fi
 	echo "METRIC usb_link_$(basename $d) $link Mbit/s"

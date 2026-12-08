@@ -166,7 +166,7 @@ tests; `wifi-bsp` failed on a scan check fixed in #98); *20 boots* =
 | DOD-WIFI-03 | must | partial | cause and workaround (finding 0008); antenna photo in DOC-02 and the guide (2026-12-08); STAB-03 in that position not run | #57 |
 | DOD-WIFI-04 | should | met | LAB driver patch `patches-lab/aic8800/0002` makes `country_code` effective; `iw reg get` shows the chosen country (BR) (`logs/20261208-040119-04667ef60d33`, #141); guide updated | #57 |
 | DOD-BT-01 | should | met (waiver) | `hci0` up, scan finds 9-10 devices (`logs/20261208-001720-cd55a3940952`, `logs/20261208-005619-ee6393f031b4`, #103); pairing waived by decision 0018 and listed in DOC-02 | #61 |
-| DOD-USB-01 | must | partial | speed check merged (#116); no device has reached SuperSpeed: the USB 3 sticks sit behind the on-board USB 2-only hub. Human: move one USB 3 stick to the USB 3 port | #54 |
+| DOD-USB-01 | must | partial | r7: 4 ports give a disk, USB 3 stick at SuperSpeed (`usb3_link PASS`); same sticks on the same ports read 11–15 % faster than on the BSP (finding 0018, matched by serial); below the absolute floors 137/32 MB/s, which came from other devices (criterion change proposed in #149) | #54 |
 | DOD-USB-02 | should | missing | — | — |
 | DOD-STOR-01 | must | missing | `fio-sd.sh` merged (#76); no run | #55 |
 | DOD-NVME-01 | must | blocked | waived for this release (decision 0012, D2); no adapter, PCIe off | #62 |
