@@ -136,7 +136,7 @@ Recheck with the researcher before freezing the release kernel and every base bu
 
 ## Static checks of the upstream-bound patches (DOD-KERN-05), 2026-12-08
 
-r6 queue (`7.4.0-rc6-a733bringup-r6+`), `scripts/checkpatch.pl --no-tree --strict` from the r6 tree
+Raw output: `docs/achados/dados-kern05-20261208/`. r6 queue (`7.4.0-rc6-a733bringup-r6+`), `scripts/checkpatch.pl --no-tree --strict` from the r6 tree
 (v7.4-rc6) on every patch meant for upstream, and `make CHECK_DTBS=y
 allwinner/sun60i-a733-cubie-a7a.dtb` (dtschema in `~/venv-dt`):
 
