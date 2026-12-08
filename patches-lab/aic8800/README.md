@@ -17,3 +17,7 @@ aarch64-none-elf-strip --strip-debug <module>.ko   # otherwise modules.tar.gz gr
     `wiphy_err`. It is printed when the regdomain was set **successfully**.
 
 The BSP kernel uses Radxa's `aic8800-usb-dkms` package and is not affected.
+- `0002-honour-country-code-parameter.patch` (DOD-WIFI-04). The driver copied its build default
+  (`"00"`) over the `country_code` module parameter, so `options aic8800_fdrv country_code=XX` did
+  nothing. With the patch the parameter selects the regulatory domain; without it the default stays
+  `"00"` (no driver default, finding 0012).
