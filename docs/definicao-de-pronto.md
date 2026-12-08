@@ -156,7 +156,7 @@ tests; `wifi-bsp` failed on a scan check fixed in #98); *20 boots* =
 | DOD-STAB-04 | must | partial | CPU DVFS + `power_allocator` as in the BSP (#94, #95, finding 0016); no 24 h thermal log | #55 |
 | DOD-STAB-05 | should | missing | runner merged (#75); no result | #43 |
 | DOD-STAB-06 | should | met | `watchdog` reset PASS (*battery*); `RuntimeWatchdogSec=15s` in the image, `watchdog_systemd` PASS (`logs/20261208-002725-cd55a3940952`, PR #105) | #104 |
-| DOD-SAFE-01 | must | partial | eldo1 0.9 V in the release (decision 0018, #114, r6); 37 rails = BSP only on an earlier kernel (finding 0009); `retrato.sh` not rerun on r6; CPU rail driven by the LAB DVFS (decision 0016) | #58 |
+| DOD-SAFE-01 | must | met | r7 (2039efc) eldo1 back to the factory 1.075 V (decision 0019): `eldo1_read PASS 1075 mV`, every AXP318W voltage = BSP, differences on/off only and explained (finding 0009, `logs/20261208-100221-2039efc198a2`); CPU rail follows the LAB DVFS (decision 0016) | #58 |
 | DOD-ETH-01 | must | met | *20 boots*: `DOD-ETH-01 pass` | #54 |
 | DOD-ETH-02 | must | met | *battery*: `eth` PASS, `DOD-ETH-02 pass` | #54 |
 | DOD-ETH-03 | should | missing | bidir RX 673 vs BSP 933 Mbit/s (finding 0012); analysis finding 0015 (#80); no passing result | #60 |
@@ -189,10 +189,10 @@ tests; `wifi-bsp` failed on a scan check fixed in #98); *20 boots* =
 
 | Priority | met | partial | missing | blocked | total |
 |---|---|---|---|---|---|
-| must | 10 | 12 | 3 | 2 | 27 |
+| must | 11 | 11 | 3 | 2 | 27 |
 | should | 4 | 6 | 6 | 0 | 16 |
 | nice | 0 | 0 | 2 | 1 | 3 |
-| **total** | **14** | **18** | **11** | **3** | **46** |
+| **total** | **15** | **17** | **11** | **3** | **46** |
 
 Waiver convention: a `should` with an accepted waiver in `docs/decisoes/` is written `met (waiver)`
 and counted as `met` (KERN-04, BT-01: decision 0018). The release waivers of decision 0012 keep the
