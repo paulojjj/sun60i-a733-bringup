@@ -1,10 +1,11 @@
 #!/bin/sh
 # Runs ON THE BOARD (trixie). Bluetooth of the AIC8800 combo (DOD-BT-01, #61): the vendor
 # aic_btusb driver (aic8800-usb-modules package) must register an HCI controller that BlueZ can
-# power on and scan with. Pairing is not tested here.
+# power on and scan with. Pairing is not tested here. BlueZ comes with the image (prep-trixie);
+# BT_INSTALL=1 installs it on an older lab card instead of failing.
 r() { echo "RESULT $1 $2 ${3:-}"; }
 D0=$(dmesg | wc -l)
-command -v bluetoothctl >/dev/null || { [ "${BT_INSTALL:-1}" = 1 ] && DEBIAN_FRONTEND=noninteractive apt-get install -y -q bluez >/dev/null 2>&1; }
+command -v bluetoothctl >/dev/null || { [ "${BT_INSTALL:-0}" = 1 ] && DEBIAN_FRONTEND=noninteractive apt-get install -y -q bluez >/dev/null 2>&1; }
 command -v bluetoothctl >/dev/null && r bluez PASS "$(bluetoothctl --version)" || { r bluez FAIL "bluetoothctl missing"; exit 0; }
 lsmod | grep -E '^(aic_btusb|btusb|bluetooth) ' || true
 lsmod | grep -q '^aic_btusb ' || modprobe aic_btusb 2>&1
