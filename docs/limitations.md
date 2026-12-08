@@ -45,7 +45,7 @@ from `profiles/release/README.md` (PR #77).
 | serdes label glue (profile 0019) | two upstream series name the node differently | finding 0011 |
 | combo PHY `dev_err_probe()` (profile 0033) | quiets the probe-deferral error | finding 0012, decision 0011 |
 | `reg_dcdc1` label (profile 0034) | the v7 DTS dropped it; vin-supply of the Wi-Fi enables | decision 0007 |
-| HYM8563 as `rtc0` (profile 0037) | the kernel reads and saves the time on the external RTC | #106 |
+| HYM8563 as `rtc0` (profile 0037) | the kernel reads and saves the time on the external RTC | finding 0017, #106 |
 | A733 CPU PLL clock driver (profile 0035) and CPU OPPs / cooling (profile 0036) | CPU frequency scaling with this board's BSP voltages | decision 0016, #89 |
 | AIC8800 Wi-Fi driver (out of tree) | Wi-Fi | finding 0008, #61 |
 
