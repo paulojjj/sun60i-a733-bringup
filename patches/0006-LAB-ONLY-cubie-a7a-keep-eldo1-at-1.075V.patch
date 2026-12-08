@@ -1,17 +1,17 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: paulojjj <paulojjj@users.noreply.github.com>
-Date: Tue, 8 Dec 2026 02:00:00 -0300
-Subject: [PATCH 3/3] LAB-ONLY: arm64: dts: allwinner: cubie-a7a: pin eldo1 at
- 0.9 V
+Date: Tue, 8 Dec 2026 05:00:00 -0300
+Subject: [PATCH 3/3] LAB-ONLY: arm64: dts: allwinner: cubie-a7a: keep eldo1 at
+ 1.075 V
 
 NOT FOR UPSTREAM. Series 9 v7 gives eldo1 (LPDDR5 VDD2L) a 0.87-1.12 V
-range, so the kernel keeps the 1.075 V that boot0 programs (BSP
-read-out: register 0x3a = 0x17). The schematic (V1.10 p. 4,
-VCC09-VDD2L) and Radxa's forum answer give 0.9 V as the nominal value.
-The human chose 0.9 V for the release (decision 0018, #64): pin it.
+range. boot0 programs 1.075 V (BSP read-out: register 0x3a = 0x17), the
+factory value. DOD-SAFE-01 asks for factory voltages only, and the human
+chose to follow it (decision 0019, superseding the eldo1 part of 0018):
+pin eldo1 at 1.075 V so that VDD2L cannot change while DRAM is in use.
 
-Lab evidence at 0.9 V: logs/20261207-224339-cd55a3940952 (memtester,
-CPU stress) and logs/20261207-225707-cd55a3940952 (20/20 boots).
+Source: docs/achados/0004-bsp/45-regulator_summary.txt (eldo1 1075 mV),
+logs/20261207-223424-seguro-eldo1-read (0x3a = 0x17).
 
 Assisted-by: Claude:claude-opus-5-5 [Claude Code]
 ---
@@ -26,12 +26,12 @@ index bc3da65ff..0499a0cb0 100644
  			};
  
  			eldo1 {
-+				/* LAB-ONLY: schematic 0.9 V, pinned (decision 0018, #64) */
++				/* LAB-ONLY: factory value 1.075 V (BSP, boot0), decision 0019 */
  				regulator-name = "vcc09-lpddr5";
 -				regulator-min-microvolt = <870000>;
 -				regulator-max-microvolt = <1120000>;
-+				regulator-min-microvolt = <900000>;
-+				regulator-max-microvolt = <900000>;
++				regulator-min-microvolt = <1075000>;
++				regulator-max-microvolt = <1075000>;
  				regulator-always-on;
  			};
  
