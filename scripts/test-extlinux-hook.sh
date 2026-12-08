@@ -56,7 +56,7 @@ Q
 chmod +x "$T/bin/dpkg-query"; PATH="$T/bin:$PATH" sh "$UPD" >/dev/null
 sed -n '/^label trixie-pkg$/,/^label/p' "$CONF" | grep -q "/$K3/Image" || fail "5b: newer build k3 is not newest"
 sed -n '/^label trixie-pkg-prev$/,$p' "$CONF" | grep -q "/$K2/Image" || fail "5b: prev is not k2"
-rm -rf "$T/bin" "$T/boot/vmlinuz-$K3" "$T/usr/lib/linux-image-$K3"; sh "$UPD" >/dev/null
+rm -rf "${T:?}/bin" "$T/boot/vmlinuz-$K3" "$T/usr/lib/linux-image-$K3"; sh "$UPD" >/dev/null
 echo "ok 5b: newest is chosen by package Version (build time) when dpkg-query knows it"
 
 mv "$T/mnt/p3/boot/extlinux" "$T/mnt/p3/boot/extlinux.away"
