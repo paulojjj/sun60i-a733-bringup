@@ -36,7 +36,7 @@ from `profiles/release/README.md` (PR #77).
 
 | LAB-only change | Why it is needed | Record |
 |---|---|---|
-| eldo1 (LPDDR5 VDD2L) pinned at 0.9 V (`patches/0006`) | boot0 programs 1.075 V; the schematic, Radxa's forum answer and the upstream DTS say 0.9 V nominal. Short lab tests passed at 0.9 V; no 24 h soak yet. If memory errors appear, go back to 1.075 V. | decision 0018, finding 0006, #64 |
+| eldo1 (LPDDR5 VDD2L) pinned at 1.075 V (`patches/0006`) | The factory value: boot0 programs 1.075 V and the BSP keeps it. The schematic and the upstream DTS say 0.9 V nominal; 0.9 V passed short lab tests but the release keeps factory voltages only (DOD-SAFE-01). | decision 0019, finding 0006, #64 |
 | Armbian Cadence combo PHY driver + `serdes@6c00000` (cldo5) | USB 3.0 pipe clock; without it the xHCI times out | findings 0008, 0011; decision 0015 |
 | `dwc3.lab_bgr` (`USB3P1_BGR = 0x00030010`) | without it the xHCI HCRST times out (-110) | findings 0008, 0011; decision 0015 |
 | `dwc3.lab_softrst` (host-only soft reset as in the BSP) | the DCTL soft reset does not clear | findings 0008, 0011; decision 0015 |

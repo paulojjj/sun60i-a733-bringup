@@ -39,7 +39,7 @@ is left out.
 
 | LAB-only change | Where | Why it is needed | Record |
 |---|---|---|---|
-| eldo1 pinned at 0.9 V | `patches/0006` | schematic value; the v7 range would keep boot0's 1.075 V | decision 0018, finding 0006, #64 |
+| eldo1 pinned at 1.075 V | `patches/0006` | factory (boot0/BSP) value; SAFE-01 | decision 0019, finding 0006, #64 |
 | Armbian Cadence combo PHY driver + `serdes@6c00000` (cldo5) | profile 0032, `CONFIG_PHY_SUNXI_CADENCE_COMBOPHY_LAB` | USB 3.0 pipe clock; without it the xHCI times out | finding 0008, finding 0011 (E-runs), decision 0015 |
 | `dwc3.lab_bgr` (`USB3P1_BGR = 0x00030010`) | profile 0032, `drivers/usb/dwc3/core.c` | without it xHCI HCRST times out (-110) | finding 0008, finding 0011, decision 0015 |
 | `dwc3.lab_softrst` (host-only soft reset as the BSP) | profile 0032 | DCTL soft reset does not clear | finding 0008, finding 0011, decision 0015 |
