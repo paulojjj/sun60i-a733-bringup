@@ -1,0 +1,45 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Yang Siyuan <hsyysy@163.com>
+Date: Tue, 17 Nov 2026 17:45:51 +0800
+Subject: [PATCH] arm64: dts: allwinner: rg35xx: keep RTL8821CS powered during
+ suspend
+
+The RTL8821CS SDIO WiFi on the RG35XX Plus/SP is soldered and powered by
+CLDO4.  rtw88's SDIO suspend callback asks the MMC host to keep power
+during system suspend:
+
+    rtw88_8821cs mmc1:0001:1: Failed to host PM flag MMC_PM_KEEP_POWER
+
+sdio_set_host_pm_flags() only accepts MMC_PM_KEEP_POWER when the host's
+pm_caps contains it, and mmc_of_parse() sets that flag from the
+"keep-power-in-suspend" DT property.  Without it, the first s2idle
+suspend aborts with -EINVAL before the system can enter suspend.
+
+Add keep-power-in-suspend to &mmc1 so the WiFi stays powered and s2idle
+works.  Tested on an Anbernic RG35XX-SP: the board suspends and resumes
+from the lid switch, and the WiFi reconnects after resume.
+
+Fixes: 398e5fdf60ed ("arm64: dts: allwinner: h700: Add RG35XX-Plus DTS")
+Signed-off-by: Yang Siyuan <hsyysy@163.com>
+Link: https://patch.msgid.link/20261117094551.13555-1-hsyysy@163.com
+[wens@kernel.org: dropped comment]
+Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
+---
+ .../boot/dts/allwinner/sun50i-h700-anbernic-rg35xx-plus.dts      | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h700-anbernic-rg35xx-plus.dts b/arch/arm64/boot/dts/allwinner/sun50i-h700-anbernic-rg35xx-plus.dts
+index 60a8e4922..d5e4bc143 100644
+--- a/arch/arm64/boot/dts/allwinner/sun50i-h700-anbernic-rg35xx-plus.dts
++++ b/arch/arm64/boot/dts/allwinner/sun50i-h700-anbernic-rg35xx-plus.dts
+@@ -27,6 +27,7 @@ &mmc1 {
+ 	mmc-pwrseq = <&wifi_pwrseq>;
+ 	bus-width = <4>;
+ 	non-removable;
++	keep-power-in-suspend;
+ 	status = "okay";
+ 
+ 	sdio_wifi: wifi@1 {
+-- 
+2.54.1
+

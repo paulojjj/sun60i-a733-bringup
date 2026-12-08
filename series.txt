@@ -12,7 +12,8 @@
 #    Sem ele, a interrupção do card-detect (PF6) para de funcionar depois da primeira leitura.
 #    Já está em pinctrl fixes (a256b8c8083e, segundo a capa da v6 do Enzo), mas ainda não no sunxi/for-next.
 #    In mainline since v7.4-rc6 (a256b8c8083e; checked 2026-12-06, #72). Drop when the base is >= v7.4-rc6.
-20261110130157.112155-1-vinicius.eduardo.pedrosa@gmail.com
+# in v7.4-rc6 (pinctrl a733 irq_read_needs_mux already dropped), #93:
+# 20261110130157.112155-1-vinicius.eduardo.pedrosa@gmail.com
 
 # 2. "pinctrl: sunxi: use automatic voltage detection on A733" v4 (Enzo Adriano, 26/11/2026).
 #    O A733 tem campos de 2 bits em POW_MOD_SEL; sem a correção, o banco H (RGMII) pode ficar em
@@ -64,7 +65,8 @@ cover.1792439398.git.vinicius.eduardo.pedrosa@gmail.com
 #    Without it, RBU/RPS DMA interrupts storm on eth0:mac in multi-MSI mode and the board freezes
 #    under iperf3 --bidir (finding 0012). Replaces our withdrawn patches/0007 (#67). Drop this
 #    line when the base contains 686b5f47f8cc (in mainline since v7.4-rc4, checked 2026-12-06, #72).
-20261113103236.2184751-1-maxime.chevallier@bootlin.com -v 3
+# in v7.4-rc6 (686b5f47f8cc net: stmmac: Clear DMA errors for multi-channel interrupts), #93:
+# 20261113103236.2184751-1-maxime.chevallier@bootlin.com -v 3
 
 # Próximas (fora desta base; ver decisão 0003):
 # - PCIe/USB do Alastair D'Silva: 20261125062948.1234677-1-alastair@d-silva.org,

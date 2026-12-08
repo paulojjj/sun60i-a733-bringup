@@ -1,0 +1,40 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Jernej Skrabec <jernej.skrabec@gmail.com>
+Date: Sun, 15 Nov 2026 18:03:28 +0100
+Subject: [PATCH] arm64: dts: allwinner: h6: orangepi: Raise CPU regulator max
+ voltage
+
+The vdd-cpu regulator on the Orange Pi One Plus and Lite2 is limited to
+1.08 V, so the OPP core drops all CPU OPPs that need more. Depending on
+the speed bin, that caps the CPU at 1488 or 1704 MHz instead of
+1800 MHz.
+
+The limit dates back to the initial board support and isn't a hardware
+constraint. Raise it to 1.16 V, the highest voltage in the H6 CPU OPP
+table, as was done on the Orange Pi 3 and Pine H64 when they gained
+CPU DVFS. The actual voltage still comes from the OPP for the chip's
+speed bin.
+
+Signed-off-by: Jernej Skrabec <jernej.skrabec@gmail.com>
+Link: https://patch.msgid.link/20261115170328.34338-1-jernej.skrabec@gmail.com
+Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
+---
+ arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
+index a2a2e4cb0..57b137755 100644
+--- a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
++++ b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
+@@ -207,7 +207,7 @@ reg_cldo3: cldo3 {
+ 			reg_dcdca: dcdca {
+ 				regulator-always-on;
+ 				regulator-min-microvolt = <810000>;
+-				regulator-max-microvolt = <1080000>;
++				regulator-max-microvolt = <1160000>;
+ 				regulator-ramp-delay = <2500>;
+ 				regulator-name = "vdd-cpu";
+ 			};
+-- 
+2.54.1
+

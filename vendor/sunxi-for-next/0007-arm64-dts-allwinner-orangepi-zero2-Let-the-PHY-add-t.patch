@@ -1,0 +1,53 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Thu, 12 Nov 2026 09:22:32 +0000
+Subject: [PATCH] arm64: dts: allwinner: orangepi-zero2: Let the PHY add the RX
+ delay
+
+The Orange Pi Zero2 describes its RTL8211F link as "rgmii", with the
+whole RX clock delay (3100 ps, the maximum the H616 EMAC syscon can
+add) inserted by the MAC. With "rgmii" the Realtek PHY driver also
+clears the PHY's own RX delay bit, so RX sampling relies on the MAC
+delay alone and sits at the edge of the window.
+
+On the board this shows up as intermittent boots with a dead receive
+path, after cold and warm resets alike: the link comes up at
+1000/full and frames are transmitted and seen by the peer, but nothing
+is ever received and the EMAC raises no RX interrupt. All EMAC clock,
+pinmux, drive strength and syscon registers are the same on good and
+bad boots. On a bad boot, setting the PHY RX delay bit and clearing
+the syscon RX delay restores reception at once, without a link reset.
+
+Use "rgmii-rxid" (RX delay in the PHY, none in the MAC), as the Orange
+Pi Zero3 and vendor BSP do. The Orange Pi Zero3 has a different PHY but
+similar bootstrapping settings. The 700 ps MAC TX delay is kept. With
+this change 10 of 10 cold boots had a working receive path.
+
+Fixes: 5a378f9f2b15 ("arm64: dts: allwinner: h616: Add OrangePi Zero 2 board support")
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+Link: https://patch.msgid.link/20261112-h616-zero2-dt-v3-2-1cd2664230c8@gmail.com
+[wens@kernel.org: Corrected PHY and Zero3 details in commit message]
+Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
+---
+ arch/arm64/boot/dts/allwinner/sun50i-h616-orangepi-zero2.dts | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h616-orangepi-zero2.dts b/arch/arm64/boot/dts/allwinner/sun50i-h616-orangepi-zero2.dts
+index f2e3300e0..1fdf2d3c1 100644
+--- a/arch/arm64/boot/dts/allwinner/sun50i-h616-orangepi-zero2.dts
++++ b/arch/arm64/boot/dts/allwinner/sun50i-h616-orangepi-zero2.dts
+@@ -18,9 +18,9 @@ &cpu0 {
+ };
+ 
+ &emac0 {
+-	allwinner,rx-delay-ps = <3100>;
+ 	allwinner,tx-delay-ps = <700>;
+-	phy-mode = "rgmii";
++	/* RX delay is added by the PHY, TX delay by the EMAC */
++	phy-mode = "rgmii-rxid";
+ 	phy-supply = <&reg_dcdce>;
+ };
+ 
+-- 
+2.54.1
+

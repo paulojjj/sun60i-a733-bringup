@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Andre Przywara <andre.przywara@arm.com>
 Date: Fri, 27 Nov 2026 11:37:39 +0100
-Subject: [PATCH 2/5] regulator: axp20x: add support for the AXP318W
+Subject: [PATCH] regulator: axp20x: add support for the AXP318W
 
 The X-Powers AXP318W is a typical PMIC from X-Powers, featuring nine
 DC/DC converters and 28 LDOs, on the regulator side.
@@ -32,7 +32,7 @@ Assisted-by: Claude:claude-opus-5-5 [Claude Code]
  1 file changed, 310 insertions(+), 9 deletions(-)
 
 diff --git a/drivers/regulator/axp20x-regulator.c b/drivers/regulator/axp20x-regulator.c
-index ec6ec071f..47677824d 100644
+index 53b1e0499..c291d76df 100644
 --- a/drivers/regulator/axp20x-regulator.c
 +++ b/drivers/regulator/axp20x-regulator.c
 @@ -138,6 +138,29 @@
@@ -454,10 +454,10 @@ index ec6ec071f..47677824d 100644
 +		    (regulators == axp15060_regulators && i == AXP15060_SW) ||
 +		    (regulators == axp318_regulators && i == AXP318_SWOUT1) ||
 +		    (regulators == axp318_regulators && i == AXP318_SWOUT2)) {
- 			new_desc = devm_kzalloc(&pdev->dev, sizeof(*new_desc),
- 						GFP_KERNEL);
+ 			new_desc = devm_kzalloc_obj(&pdev->dev, *new_desc);
  			if (!new_desc)
-@@ -1709,7 +2009,8 @@ static int axp20x_regulator_probe(struct platform_device *pdev)
+ 				return -ENOMEM;
+@@ -1706,7 +2006,8 @@ static int axp20x_regulator_probe(struct platform_device *pdev)
  		 */
  		if ((regulators == axp22x_regulators && i == AXP22X_DCDC1) ||
  		    (regulators == axp809_regulators && i == AXP809_DCDC1) ||
@@ -467,3 +467,6 @@ index ec6ec071f..47677824d 100644
  			of_property_read_string(rdev->dev.of_node,
  						"regulator-name",
  						&dcdc1_name);
+-- 
+2.54.1
+
