@@ -1,20 +1,19 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: paulojjj <paulojjj@users.noreply.github.com>
-Date: Sun, 29 Nov 2026 21:00:00 -0300
-Subject: [PATCH 3/3] LAB-ONLY: arm64: dts: allwinner: cubie-a7a: keep eldo1 at
- 1.075 V
+Date: Tue, 8 Dec 2026 02:00:00 -0300
+Subject: [PATCH 3/3] LAB-ONLY: arm64: dts: allwinner: cubie-a7a: pin eldo1 at
+ 0.9 V
 
 NOT FOR UPSTREAM. Series 9 v7 gives eldo1 (LPDDR5 VDD2L) a 0.87-1.12 V
-range, and boot0 leaves it at 1.075 V (measured on the vendor BSP
-kernel, regulator_summary). The range should keep the boot0 value, but
-until that is verified on the board (decision 0014, step 1b), pin eldo1
-at 1.075 V so that VDD2L cannot change while DRAM is in use. The right
-voltage is tracked in #64.
+range, so the kernel keeps the 1.075 V that boot0 programs (BSP
+read-out: register 0x3a = 0x17). The schematic (V1.10 p. 4,
+VCC09-VDD2L) and Radxa's forum answer give 0.9 V as the nominal value.
+The human chose 0.9 V for the release (decision 0018, #64): pin it.
 
-Source: docs/achados/0004-bsp/45-regulator_summary.txt (eldo1 1075 mV),
-docs/achados/0006-base-b.md. Human gate approved on 2026-11-29.
+Lab evidence at 0.9 V: logs/20261207-224339-cd55a3940952 (memtester,
+CPU stress) and logs/20261207-225707-cd55a3940952 (20/20 boots).
 
-Assisted-by: Claude:claude-opus-5-5 [bash]
+Assisted-by: Claude:claude-opus-5-5 [Claude Code]
 ---
  arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts | 5 +++--
  1 file changed, 3 insertions(+), 2 deletions(-)
@@ -27,12 +26,12 @@ index bc3da65ff..0499a0cb0 100644
  			};
  
  			eldo1 {
-+				/* LAB-ONLY: keep boot0 1.075 V (BSP measurement) */
++				/* LAB-ONLY: schematic 0.9 V, pinned (decision 0018, #64) */
  				regulator-name = "vcc09-lpddr5";
 -				regulator-min-microvolt = <870000>;
 -				regulator-max-microvolt = <1120000>;
-+				regulator-min-microvolt = <1075000>;
-+				regulator-max-microvolt = <1075000>;
++				regulator-min-microvolt = <900000>;
++				regulator-max-microvolt = <900000>;
  				regulator-always-on;
  			};
  
