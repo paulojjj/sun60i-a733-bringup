@@ -28,7 +28,11 @@ else
 	echo "RESULT ths_sensors FAIL (lm-sensors not installed)"
 fi
 lo=999; hi=-999
-for z in /sys/class/thermal/thermal_zone*/temp; do c=$(( $(cat "$z") / 1000 )); [ $c -lt $lo ] && lo=$c; [ $c -gt $hi ] && hi=$c; done
+# THS zones only: the BSP adds a board "skin_zone" (another sensor, ~33 C) next to its THS zones.
+for z in /sys/class/thermal/thermal_zone*; do
+	case $(cat "$z/type") in *thermal*) ;; *) continue ;; esac
+	c=$(( $(cat "$z/temp") / 1000 )); [ $c -lt $lo ] && lo=$c; [ $c -gt $hi ] && hi=$c
+done
 echo "METRIC ths_idle_min $lo C"; echo "METRIC ths_idle_max $hi C"
 [ $lo -ge 20 ] && [ $hi -le 75 ] && [ $((hi - lo)) -le 8 ] \
 	&& echo "RESULT ths_consistent PASS ${lo}-${hi} C at idle (BSP idle ~58-59 C, finding 0010)" \
