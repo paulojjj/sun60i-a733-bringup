@@ -302,3 +302,19 @@ USB 3 series, or on M3 (PCIe).
 - Every other rail: same voltage and state.
 - Rows that differ only by name: the BSP's `dc1sw1`/`dc1sw2` are mainline's `swout1`/`swout2`; the
   BSP's `usb0-vbus`/`usb1-vbus` and `eeprom_wp` are fixed regulators outside the PMIC.
+
+## Update 2026-12-08: release kernel r7 (eldo1 back to 1.075 V, decision 0019)
+
+`7.4.0-rc6-a733bringup-r7+` (commit 2039efc, `logs/20261208-100221-2039efc198a2`), installed as the
+trixie package and checked with `lab/run.sh --profile trixie out eldo1-read retrato`:
+
+- `RESULT eldo1_read PASS 1075 mV (reg 0x3a = 0x17)`: the PMIC register itself holds the factory value.
+- Comparison with the BSP snapshot: `docs/achados/dados-safe01-20261208/compara-r7.md`. This run's
+  sysfs rows carry the mainline `regulator-name`s, so the rails are matched by name:
+  `vcc09-lpddr5` (eldo1) 1075000 = BSP eldo1; `vcc-dram` (dcdc7) 1080000, `vcc-draml-vddq` (dcdc6)
+  560000, `eldo-input` (dcdc9) 1240000, eldo2 800000 and the disabled aldo/bldo/cldo/dldo/eldo rails
+  equal the BSP. `vdd-cpul` (dcdc5) 0.80 vs 0.84 V follows the A55 OPP (decision 0016), as on r6.
+  bldo5 on/off is unchanged from r6 (explained above).
+- The r7 snapshot has no DT node list (`DT nodes: r7 0`); the DT comparison of the r6 run above
+  still applies, since r7 changes only the eldo1 limits.
+- Result: every AXP318W voltage matches the BSP; differences are on/off only, all explained.

@@ -156,7 +156,7 @@ tests; `wifi-bsp` failed on a scan check fixed in #98); *20 boots* =
 | DOD-STAB-04 | must | partial | CPU DVFS + `power_allocator` as in the BSP (#94, #95, finding 0016); no 24 h thermal log | #55 |
 | DOD-STAB-05 | should | missing | runner merged (#75); no result | #43 |
 | DOD-STAB-06 | should | met | `watchdog` reset PASS (*battery*); `RuntimeWatchdogSec=15s` in the image, `watchdog_systemd` PASS (`logs/20261208-002725-cd55a3940952`, PR #105) | #104 |
-| DOD-SAFE-01 | must | partial | `retrato.sh` BSP vs r6 (#138, #139, finding 0009): every rail at the BSP voltage except eldo1, 0.9 V vs the BSP's 1.075 V by human decision 0018, which does not waive SAFE-01: needs an explicit human waiver or amendment. dcdc5 (vdd-cpul) follows the same OPP table as the BSP (decision 0016), sampled at a different load: not a voltage difference. Other differences on/off only | #58 |
+| DOD-SAFE-01 | must | met | r7 (2039efc) eldo1 back to the factory 1.075 V (decision 0019): `eldo1_read PASS 1075 mV`, every AXP318W voltage = BSP, differences on/off only and explained (finding 0009, `logs/20261208-100221-2039efc198a2`); CPU rail follows the LAB DVFS (decision 0016) | #58 |
 | DOD-ETH-01 | must | met | *20 boots*: `DOD-ETH-01 pass` | #54 |
 | DOD-ETH-02 | must | met | *battery*: `eth` PASS, `DOD-ETH-02 pass` | #54 |
 | DOD-ETH-03 | should | met | 600 s `iperf3 --bidir` on r6: TX 915 / RX 912 Mbit/s = 98 %/98 % of the BSP 931/933 (`logs/20261208-033102-04667ef60d33`, #140) | #60 |
@@ -189,10 +189,10 @@ tests; `wifi-bsp` failed on a scan check fixed in #98); *20 boots* =
 
 | Priority | met | partial | missing | blocked | total |
 |---|---|---|---|---|---|
-| must | 10 | 12 | 3 | 2 | 27 |
+| must | 11 | 11 | 3 | 2 | 27 |
 | should | 7 | 4 | 5 | 0 | 16 |
 | nice | 0 | 0 | 2 | 1 | 3 |
-| **total** | **17** | **16** | **10** | **3** | **46** |
+| **total** | **18** | **15** | **10** | **3** | **46** |
 
 Waiver convention: a `should` with an accepted waiver in `docs/decisoes/` is written `met (waiver)`
 and counted as `met` (KERN-04, BT-01: decision 0018; SAFE-01: the two voltage differences are
@@ -225,9 +225,9 @@ The trixie release is **done** when every `must` is `met` and every `should` is 
 accepted waiver in `docs/decisoes/`. Decision 0012 waives, for this release only, DOD-NVME-01,
 DOD-NVME-02 (no adapter) and DOD-UP-02 (maintainer reply); they stay project goals, and
 DOD-UP-01 (upstream state known) still gates. The product role says so on the pinned status issue (#8). Today
-(2026-12-08): **not done**. 10 of 27 `must` are `met` (BOOT-02, KERN-01, KERN-02, KERN-03,
-ETH-01, ETH-02, WIFI-01, SER-01, THERM-01, UP-01) and 3 are waived (NVME-01, NVME-02, UP-02); 14 remain
-(section 4), all of them a board test or a human action (SAFE-01: a human waiver for eldo1 0.9 V).
+(2026-12-08): **not done**. 11 of 27 `must` are `met` (BOOT-02, KERN-01, KERN-02, KERN-03,
+SAFE-01, ETH-01, ETH-02, WIFI-01, SER-01, THERM-01, UP-01) and 3 are waived (NVME-01, NVME-02, UP-02); 13 remain
+(section 4), all of them a board test or a human action.
 
 ## 7. Decisions of the human (first version)
 
