@@ -28,6 +28,6 @@ W=(); for f in "$D"/aic8800-usb-modules-*_arm64.deb "$D"/aic8800-firmware_*.deb;
 # shellcheck disable=SC2086
 scp $SSH_OPTS "${H[0]}" "${K[0]}" "${W[@]}" "$T:/root/a733-debs/"
 SSH "cp /mnt/p3/boot/extlinux/extlinux.conf /root/a733-debs/extlinux.conf.before"
-SSH "apt-get install -y /root/a733-debs/*.deb"
+SSH "apt-get install -y --allow-downgrades /root/a733-debs/*.deb"
 SSH "diff -u /root/a733-debs/extlinux.conf.before /mnt/p3/boot/extlinux/extlinux.conf || true; sync"
 echo "==> Installed. Entries: trixie-pkg (new) and trixie-pkg-prev (previous, if any)."

@@ -65,6 +65,6 @@ jobs:
           CH=$(git diff --name-only "$BASE"..."$HEAD" -- base.conf series.txt patches vendor profiles patches-lab packaging scripts/build.sh scripts/apply-series.sh scripts/build-aic8800.sh scripts/mkdeb.py ':(exclude)*.md')
           if [ -z "$CH" ]; then echo "no kernel input changed"; exit 0; fi
           echo "kernel inputs changed:"; echo "$CH"
-          if echo "$LABELS" | grep -q '"teste:pedido"'; then echo "label teste:pedido present: the lab job validates this PR"; exit 0; fi
+          if echo "$LABELS" | grep -qE '"teste:(pedido|bateria)"'; then echo "label teste:pedido present: the lab job validates this PR"; exit 0; fi
           echo "::error::this PR changes the kernel: add the label teste:pedido so the lab battery (REG-01) runs (DOD-REG-02)"
           exit 1

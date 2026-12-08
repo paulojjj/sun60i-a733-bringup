@@ -27,7 +27,7 @@ jobs:
     if: >
       github.event_name == 'workflow_dispatch' ||
       (github.event.pull_request.head.repo.full_name == github.repository &&
-       (github.event.action != 'labeled' || github.event.label.name == 'teste:pedido'))
+       (github.event.action != 'labeled' || github.event.label.name == 'teste:pedido' || github.event.label.name == 'teste:bateria'))
     runs-on: [self-hosted, linux, build]
     timeout-minutes: 120
     steps:
@@ -35,7 +35,8 @@ jobs:
       - name: Compilar
         env:
           WORK: ${{ runner.temp }}/../a733-work   # persiste entre execuções (cache da árvore)
-          PROFILE: ${{ inputs.profile }}
+          # `teste:bateria` (DOD-REG-02): build the release profile so the lab job can run REG-01.
+          PROFILE: ${{ inputs.profile || (contains(github.event.pull_request.labels.*.name, 'teste:bateria') && 'release') || '' }}
         run: scripts/build.sh
       - uses: actions/upload-artifact@v4
         with:
@@ -49,7 +50,7 @@ jobs:
     needs: build
     if: >
       github.event_name == 'workflow_dispatch' ||
-      contains(github.event.pull_request.labels.*.name, 'teste:pedido')
+      (contains(github.event.pull_request.labels.*.name, 'teste:pedido') || contains(github.event.pull_request.labels.*.name, 'teste:bateria'))
     runs-on: [self-hosted, linux, lab]
     timeout-minutes: 5
     outputs:
@@ -84,7 +85,12 @@ jobs:
         run: |
           TESTS=$(echo '${{ toJSON(github.event.pull_request.labels.*.name) }}' \
             | grep -oE 'teste-[a-z0-9]+' | sed 's/^teste-//' | tr '\n' ' ')
-          lab/run.sh out boot $TESTS | tee lab-saida.txt
+          if echo '${{ toJSON(github.event.pull_request.labels.*.name) }}' | grep -q '"teste:bateria"'; then
+            # REG-01 on this PR's release build: packages, .deb install on trixie, full battery.
+            WORK="${{ runner.temp }}/../a733-work" lab/run-release.sh out | tee lab-saida.txt
+          else
+            lab/run.sh out boot $TESTS | tee lab-saida.txt
+          fi
           # The job fails unless resultado.json says pass == true (#68). No jq on the VM.
           R=$(ls -d logs/*/ | tail -n1)
           python3 -c 'import json,sys; sys.exit(0 if json.load(open(sys.argv[1])).get("pass") is True else 1)' \
@@ -113,4 +119,5 @@ jobs:
             echo "Logs completos: artefato \`logs-${GITHUB_SHA}\` em ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           } > comentario.md
           gh pr comment ${{ github.event.pull_request.number }} --body-file comentario.md
-          gh pr edit ${{ github.event.pull_request.number }} --remove-label teste:pedido --add-label status:em-revisao
+          gh pr edit ${{ github.event.pull_request.number }} --remove-label teste:pedido --add-label status:em-revisao || true
+          gh pr edit ${{ github.event.pull_request.number }} --remove-label teste:bateria 2>/dev/null || true
