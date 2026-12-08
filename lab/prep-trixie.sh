@@ -131,6 +131,9 @@ chmod 755 $MNT/etc/NetworkManager/dispatcher.d/50-a733-eth-irq
     [ -e "$c" ] && install -m 600 "$c" $MNT/etc/NetworkManager/system-connections/
 done
 chroot $MNT systemctl enable ssh NetworkManager systemd-timesyncd >/dev/null
+# User image: no machine-id, so systemd makes a new one on the first boot. eth0's MAC is derived from
+# it (udev MACAddressPolicy=persistent, #59): a copied card must not clone another board's MAC.
+[ $RELEASE = 1 ] && { : > $MNT/etc/machine-id; rm -f $MNT/var/lib/dbus/machine-id; }
 chroot $MNT apt-get clean
 sync
 
