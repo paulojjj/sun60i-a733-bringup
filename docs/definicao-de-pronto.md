@@ -106,7 +106,7 @@ Common evidence for every row: `resultado.json` and the log directory from `lab/
 | DOD-NVME-02 | NVMe under load | must (SPEC) | `fio` sequential read/write 24 h | 0 errors in `dmesg` and fio | R1 |
 | DOD-THERM-01 | Temperatures readable | must | `lab/testes/ths.sh`; `sensors` | 5 zones, values consistent with the BSP | finding 0010 |
 | DOD-THERM-02 | Active cooling / throttling | nice | fan on PL9 PWM, cpufreq passive trips | fan follows the trip points | finding 0009 (no PWM driver, no OPPs upstream) |
-| DOD-CPU-01 | All cores online, speed known | should | `nproc`; `/sys/devices/system/cpu`; a short `stress-ng --cpu` bogo-ops run on BSP and mainline | 8 cores online; mainline/BSP ratio recorded in DOC-02 (no cpufreq yet) | R8, R17 |
+| DOD-CPU-01 | All cores online, speed known | should | `nproc`; `/sys/devices/system/cpu`; `lab/testes/cpu-ratio.sh` (md5 of 1 GiB, single core and all cores) on BSP and mainline. Product decision 2026-12-08: md5 replaces `stress-ng --cpu` bogo-ops, because a fixed workload timed in seconds gives a ratio that can be compared across kernels, and it was measured on both kernels (#125) | 8 cores online; mainline/BSP ratio recorded in DOC-02 (no cpufreq yet) | R8, R17 |
 | DOD-RTC-01 | Clock across power loss | should | `hwclock -r`; power off 10 min; boot without network | with a battery: time kept (drift recorded); without: documented, and NTP sets the time | BSP DT has `haoyu,hym8563` (finding 0009 data) |
 | DOD-SER-01 | Serial console | must | login on ttyS0 115200 on the trixie entry | login works on every BOOT-02 boot | finding 0013 |
 | DOD-GPIO-01 | 40-pin header GPIO | nice | `gpioinfo`; toggle one pin with a loopback | line toggles and reads back | project choice |
@@ -130,9 +130,8 @@ Counts: **27 must, 16 should, 3 nice** (46 criteria).
 ## 4. Gap matrix (2026-12-08)
 
 No criterion is `met` unless a manager-approved PR or result exists. Logs are `logs/<dir>` in this
-repository. Results below were taken on the release kernel `7.4.0-rc6-a733bringup-r4+`
-(repo `cd55a39`); the current release kernel is `-r5+` (repo `ee6393f`, adds the HYM8563 RTC,
-patch 0037). Note: the release patch with the human's SoB is 0020 (USB-A DT); the CPU PLL driver is 0035 (LAB-only, decision 0016). Before the release, REG-01 is rerun once on the release tag (REG-02); a `met` that
+repository. Results were taken on the release kernels `7.4.0-rc6-a733bringup-r4+` (repo `cd55a39`) and
+`-r6+` (repo `04667ef`, eldo1 0.9 V per decision 0018, HYM8563 RTC patch 0037). Note: the release patch with the human's SoB is 0020 (USB-A DT); the CPU PLL driver is 0035 (LAB-only, decision 0016). Before the release, REG-01 is rerun once on the release tag (REG-02); a `met` that
 fails there goes back to `partial`.
 
 Short names: *battery* = `logs/20261207-202842-cd55a3940952` (`--profile trixie`, one boot, all
@@ -146,9 +145,9 @@ tests; `wifi-bsp` failed on a scan check fixed in #98); *20 boots* =
 | DOD-BOOT-03 | must | missing | runner merged (#75); the 2026-12-08 run (`logs/20261208-001419-reboot-alternate`) was stopped with no result | #43 |
 | DOD-BOOT-04 | should | missing | runner merged (#75); no result | #43 |
 | DOD-BOOT-05 | should | missing | — | #59 |
-| DOD-KERN-01 | must | partial | `profiles/release` + `manifest.json` (#77, #87); `run.sh` checks the booted build identity (#90); no CI clean-runner manifest compared with the board manifest yet | #52 |
-| DOD-KERN-02 | must | partial | list in `profiles/release/README.md` and `docs/limitations.md` (draft, not reviewed) | #57 |
-| DOD-KERN-03 | must | partial | kernel `.deb` + extlinux fallback hook (#73); r4 → r5 installed as `.deb` (`logs/20261208-005619-ee6393f031b4/deploy.txt`, PR #109); fallback entry boot and `apt remove` of the new kernel not shown | #53 |
+| DOD-KERN-01 | must | partial | `profiles/release` + `manifest.json` (#77, #87); `run.sh` checks the booted build identity (#90); a CI clean build of r6 is running, and its manifest has not yet been compared with the board manifest | #52 |
+| DOD-KERN-02 | must | partial | patch table 0034-0037 in `profiles/release/README.md` (#119); limitations r6 (#122); no one-to-one check yet against the r6 `manifest.json` | #56 |
+| DOD-KERN-03 | must | met | `.deb` + extlinux hook (#73); on r6 `kern_entries`, `apt remove` and fallback boot PASS (`logs/20261208-022532-04667ef60d33`, `logs/20261208-022718-fallback`, PR #121) | #53 |
 | DOD-KERN-04 | should | partial | prebuilt `aic8800-usb-modules` package per kernel (#83), guide §5 (#110); human accepted on 2026-12-08 that it replaces DKMS: waiver decision 0018 (PR pending) in `docs/decisoes/` | #61 |
 | DOD-KERN-05 | should | partial | static checks for 9 commits (finding 0012); not on the final queue | #20 |
 | DOD-STAB-01 | must | missing | runner merged (#76); no run (human decision) | #55 |
@@ -157,43 +156,43 @@ tests; `wifi-bsp` failed on a scan check fixed in #98); *20 boots* =
 | DOD-STAB-04 | must | partial | CPU DVFS + `power_allocator` as in the BSP (#94, #95, finding 0016); no 24 h thermal log | #55 |
 | DOD-STAB-05 | should | missing | runner merged (#75); no result | #43 |
 | DOD-STAB-06 | should | met | `watchdog` reset PASS (*battery*); `RuntimeWatchdogSec=15s` in the image, `watchdog_systemd` PASS (`logs/20261208-002725-cd55a3940952`, PR #105) | #104 |
-| DOD-SAFE-01 | must | partial | 37 rails = BSP on an earlier kernel (finding 0009); human chose eldo1 0.9 V (schematic/upstream) for the release on 2026-12-08: LAB `patches/0006` now pins 0.9 V (decision 0018, PR pending); re-measure with `retrato.sh`; CPU rail driven by the LAB DVFS (decision 0016) | #58, #64 |
+| DOD-SAFE-01 | must | partial | eldo1 0.9 V in the release (decision 0018, #114, r6); 37 rails = BSP only on an earlier kernel (finding 0009); `retrato.sh` not rerun on r6; CPU rail driven by the LAB DVFS (decision 0016) | #58 |
 | DOD-ETH-01 | must | met | *20 boots*: `DOD-ETH-01 pass` | #54 |
 | DOD-ETH-02 | must | met | *battery*: `eth` PASS, `DOD-ETH-02 pass` | #54 |
 | DOD-ETH-03 | should | missing | bidir RX 673 vs BSP 933 Mbit/s (finding 0012); analysis finding 0015 (#80); no passing result | #60 |
-| DOD-ETH-04 | should | missing | — | #59 |
+| DOD-ETH-04 | should | partial | `mac.sh`: persistent MAC (udev), same on 2 boots (#124); 20 boots wait for the next campaign | #59 |
 | DOD-WIFI-01 | must | met | *20 boots*: `DOD-WIFI-01 pass`; firmware from the packaged Radxa source (#83); licence question open upstream (radxa-pkg/aic8800#109) | #54, #61 |
 | DOD-WIFI-02 | must | partial | `wifi-bsp` scan fixed (#98); the 1 h run is not done | #55 |
 | DOD-WIFI-03 | must | partial | cause and workaround (finding 0008); antenna photo missing in DOC-02 | #57 |
 | DOD-WIFI-04 | should | partial | `country_code` documented in the guide ("Wi-Fi"); `iw reg get` not checked | #57 |
 | DOD-BT-01 | should | partial | `hci0` up, scan finds 9-10 devices (`logs/20261208-001720-cd55a3940952`, `logs/20261208-005619-ee6393f031b4`, PR #103); human waived pairing on 2026-12-08 (scan-only counts, pairing goes to DOC-02): decision 0018 (PR pending) | #61 |
-| DOD-USB-01 | must | partial | *battery*: `usb-vbus` enumerates on the ports, but read speeds 11.3/41.0/41.4/32.2 MB/s miss USB 3 ≥ 137 MB/s (LAB USB workarounds, decision 0015) | #54 |
+| DOD-USB-01 | must | partial | speed check merged (#116); no device has reached SuperSpeed: the USB 3 sticks sit behind the on-board USB 2-only hub. Human: move one USB 3 stick to the USB 3 port | #54 |
 | DOD-USB-02 | should | missing | — | — |
 | DOD-STOR-01 | must | missing | `fio-sd.sh` merged (#76); no run | #55 |
 | DOD-NVME-01 | must | blocked | waived for this release (decision 0012, D2); no adapter, PCIe off | #62 |
 | DOD-NVME-02 | must | blocked | same | #62 |
-| DOD-THERM-01 | must | partial | *battery*: `ths` PASS (5 zones); `sensors` not run and no comparison with the BSP values | #54 |
+| DOD-THERM-01 | must | partial | 5 zones + `sensors`, idle 44-45 °C on r6 (#118); threshold "consistent with the BSP" still needs a BSP idle reading from the same session (one BSP boot) | #54 |
 | DOD-THERM-02 | nice | blocked | needs an A733 PWM driver: the sun20i/sun8i PWM series (v13) is not merged; a BSP port is a human gate | #111 |
-| DOD-CPU-01 | should | partial | 8 cores (*battery*); CPU DVFS present (finding 0016); mainline/BSP ratio not in DOC-02 | #89 |
+| DOD-CPU-01 | should | partial | 8 cores; md5 1 GiB BSP 5.08/3.64 s vs r6 4.86/2.78 s (#125, method per section 3); the ratio is not yet in DOC-02 | #59 |
 | DOD-RTC-01 | should | partial | HYM8563 is `rtc0`, `rtc_rw` PASS on r5 (PR #109); no battery fitted, behaviour documented (guide §9, #110); NTP setting the time after a cold boot not checked | #106 |
 | DOD-SER-01 | must | met | *20 boots*: `DOD-SER-01 pass` (lab image); the user image has no autologin (#91) | #54 |
 | DOD-GPIO-01 | nice | missing | — | — |
 | DOD-REG-01 | must | partial | `--profile trixie` keyed by DoD id (#74); *battery* covers the list but not in one all-PASS run with duration recorded | #54 |
 | DOD-REG-02 | should | partial | CI lab job fails on `pass != true` (#71); build identity check (#90); not yet required on every kernel PR | #68 |
 | DOD-REG-03 | nice | missing | — | — |
-| DOD-UP-01 | must | partial | `docs/upstream-state.md` (#65, #79, #96); does not list r5 patch 0037 (HYM8563) | #56 |
+| DOD-UP-01 | must | partial | `docs/upstream-state.md` (#65, #79, #96, #119); no one-to-one check yet against the r6 `manifest.json` | #56 |
 | DOD-UP-02 | must | partial | waived for this release (D3); stmmac patch withdrawn as a duplicate of net 686b5f47f8cc | #67 |
 | DOD-UP-03 | should | partial | `[PATCH net]` sent and withdrawn (duplicate); `series.txt` item 10 is the upstream fix | #67 |
 | DOD-DOC-01 | must | partial | `docs/user-guide.md` merged (#78, #81, #110); BOOT-01 run with the guide alone not done | #57 |
-| DOD-DOC-02 | must | partial | `docs/limitations.md` draft; antenna photo and manager review missing | #57 |
+| DOD-DOC-02 | must | partial | `docs/limitations.md` for r6 (#122, #126); antenna photo TODO; CPU-01 ratio and the KERN-04/BT-01 waivers not yet listed | #57 |
 | DOD-DOC-03 | should | missing | — | — |
 
 | Priority | met | partial | missing | blocked | total |
 |---|---|---|---|---|---|
-| must | 5 | 17 | 3 | 2 | 27 |
-| should | 1 | 8 | 7 | 0 | 16 |
+| must | 6 | 16 | 3 | 2 | 27 |
+| should | 1 | 9 | 6 | 0 | 16 |
 | nice | 0 | 0 | 2 | 1 | 3 |
-| **total** | **6** | **25** | **12** | **3** | **46** |
+| **total** | **7** | **25** | **11** | **3** | **46** |
 
 ## 5. Next steps (ordered)
 
@@ -203,18 +202,18 @@ first, test later"); steps marked *test* wait for the human to allow tests again
 
 | # | Step | Role | Milestone | Moves |
 |---|---|---|---|---|
-| 1 | Add patch 0037 (HYM8563) to `docs/upstream-state.md`; reconcile the table with the r5 `manifest.json` | `papel:upstream` | M4 | UP-01, KERN-02 |
-| 2 | CI: publish the clean-runner `manifest.json` and compare it with the board manifest | `papel:kernel-dev` | M2 | KERN-01, REG-02 |
-| 3 | Make REG-01 required on kernel PRs (base/series/patches) | `papel:coordenador` | M2 | REG-02 |
-| 4 | *test* REG-01 once on the release tag, unattended, duration recorded | `papel:lab` | M2 | REG-01, re-confirms every `met` |
-| 5 | *test* 24 h mixed soak with `wifi-memtester` and `fio-sd` (human decision #55, eldo1 #64 first) | `papel:lab` | M2 | STAB-01..04, WIFI-02, STOR-01 |
-| 6 | *test* 20 warm reboots + 5 power-offs | `papel:lab` | M2 | BOOT-03, BOOT-04 |
-| 7 | *test* BOOT-01 following only the guide, on the test card | `papel:lab` | M4 | BOOT-01, DOC-01 |
-| 8 | DOC-02 final (antenna photo from the human, eldo1 outcome), manager review | `papel:upstream` | M4 | DOC-02, WIFI-03, KERN-02 |
-| 9 | *test* `retrato.sh` on the release kernel | `papel:lab` | M2 | SAFE-01 |
-| 10 | *test* small checks: MAC, `iw reg get`, NTP after cold boot, CPU ratio, `sensors` vs BSP, extlinux fallback + `apt remove`, USB 3 speed | `papel:lab` | M2 | ETH-04, WIFI-04, RTC-01, CPU-01, THERM-01, KERN-03, USB-01 |
-| 11 | Bidir RX gap fix | `papel:kernel-dev` | M3 | ETH-03 |
-| 12 | Decision files for the 2026-12-08 answers (KERN-04 prebuilt package, BT-01 scan-only, eldo1 0.9 V) and drop `patches/0006` | human, `papel:kernel-dev` | M2 | KERN-04, BT-01, SAFE-01, KERN-02 |
+| 1 | Compare the CI clean-build manifest of r6 with the board manifest; CI goes red on a mismatch | `papel:kernel-dev` | M2 | KERN-01 |
+| 2 | One-to-one check of `profiles/release/README.md`, `docs/upstream-state.md` and `docs/limitations.md` against the r6 `manifest.json` | `papel:upstream` | M4 | UP-01, KERN-02 |
+| 3 | DOC-02: add the CPU-01 ratio, the KERN-04 (prebuilt package) and BT-01 (no pairing) waivers once the human's decision files exist | `papel:upstream` | M4 | DOC-02, CPU-01 |
+| 4 | Make REG-01 required on kernel PRs (base/series/patches/profiles) | `papel:coordenador` | M2 | REG-02 |
+| 5 | Human: move a USB 3 stick to the USB 3 port; antenna photo; KERN-04 and BT-01 decision files | human | M2 | USB-01, WIFI-03, DOC-02, KERN-04, BT-01 |
+| 6 | *test* REG-01 once on the release tag, unattended, duration recorded; include one BSP idle `ths` reading in the same session | `papel:lab` | M2 | REG-01, THERM-01, re-confirms every `met` |
+| 7 | *test* 24 h mixed soak with `wifi-memtester` and `fio-sd` (#55) | `papel:lab` | M2 | STAB-01..04, WIFI-02, STOR-01 |
+| 8 | *test* 20 warm reboots + 5 power-offs, with `mac.sh` on each boot | `papel:lab` | M2 | BOOT-03, BOOT-04, ETH-04 |
+| 9 | *test* BOOT-01 following only the guide, on the test card | `papel:lab` | M4 | BOOT-01, DOC-01 |
+| 10 | *test* `retrato.sh` on r6 | `papel:lab` | M2 | SAFE-01 |
+| 11 | *test* small checks: `iw reg get`, NTP after cold boot | `papel:lab` | M2 | WIFI-04, RTC-01 |
+| 12 | Bidir RX gap fix | `papel:kernel-dev` | M3 | ETH-03 |
 | 13 | NVMe (deferred by the human) | human, then `papel:kernel-dev` | M5 | NVME-01, NVME-02 |
 
 ## 6. Release decision
@@ -223,7 +222,8 @@ The trixie release is **done** when every `must` is `met` and every `should` is 
 accepted waiver in `docs/decisoes/`. Decision 0012 waives, for this release only, DOD-NVME-01,
 DOD-NVME-02 (no adapter) and DOD-UP-02 (maintainer reply); they stay project goals, and
 DOD-UP-01 (upstream state known) still gates. The product role says so on the pinned status issue (#8). Today
-(2026-12-08): **not done**. 5 of 27 `must` are `met` and 2 are waived; 20 remain (section 4).
+(2026-12-08): **not done**. 6 of 27 `must` are `met` (BOOT-02, KERN-03, ETH-01, ETH-02, WIFI-01, SER-01) and 2 are waived; 19 remain
+(section 4).
 
 ## 7. Decisions of the human (first version)
 
