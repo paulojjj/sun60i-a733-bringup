@@ -20,3 +20,7 @@
 ## What was not approved
 
 Changing the voltage permanently, touching boot0 or other rails, and reporting publicly.
+
+## Update 2026-12-07
+
+The human authorized the 0.9 V lab test again in the chat on 2026-12-07 ("Testar 0,9 V no lab"). Run on the rc6 release kernel `-r4` with a 0.9 V DTB on the test entry. Results in finding 0006 (PR #100). The release kernel stays at 1.075 V.
