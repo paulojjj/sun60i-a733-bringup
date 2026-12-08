@@ -40,9 +40,18 @@ approach), **local-only** (ours, not posted yet), **lab-only** (never goes upstr
 
 Not in mainline nor in any maintainer tree (git.kernel.org log search, 2026-12-06): S3-S9 and P0001-P0006.
 Mainline: S1 (v7.4-rc6) and S10 (v7.4-rc4). S2 announced as applied for pinctrl fixes (2026-12-05), not pushed yet.
-Our base (`abcb290978fb`) predates all three; a base bump to v7.4-rc6 or later would drop S1, S10 and (once pushed) S2.
+**Update 2026-12-07 (#93, decision 0017):** the base is now v7.4-rc6 (292ac9b693fa) plus
+`vendor/sunxi-for-next` (sunxi/for-next 4ea3d6cc, 56 commits after v7.4-rc1). S1 and S10 are dropped
+from `series.txt` (in rc6). P0002 got a context refresh (rc6 `devm_kzalloc_obj`); code lines and the
+human's Signed-off-by are unchanged, but the human must re-check it before any resend. S2 is still
+not in the base.
 
 ## Release profile `profiles/release/patches/` (#52, branch `t/52-release-profile`)
+
+**CPU DVFS (#89, decision 0016, LAB-only):** `0035` A733 CPU PLL clock driver (port of the BSP
+`ccu-sun60iw2-cpupll.c`) and `0036` DT (cpupll node, OPP tables with this board's BSP voltages,
+power_allocator CPU cooling). No upstream A733 CPU clock/cpufreq series known as of 2026-12-07.
+Upstream path: DT binding, speed bins from the eFuse via nvmem, review; sending is a human gate.
 
 Matched by `git patch-id --stable` of every profile patch against every posted revision (#72). The
 profile is built from the **v1** postings of Alastair D'Silva's three series (the README on
