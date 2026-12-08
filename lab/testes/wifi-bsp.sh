@@ -83,7 +83,12 @@ etapa 4 scan
 for _ in 1 2 3; do iw dev "$W" scan > /tmp/scan.$$ 2>&1 && break; sleep 3; done
 echo "redes vistas: $(grep -c '^BSS' /tmp/scan.$$)"
 grep -E '^BSS|SSID:|signal:|freq:' /tmp/scan.$$ | head -60
-grep -q "SSID: ${WIFI_SSID:-@@}$" /tmp/scan.$$ && echo "RESULT scan PASS" || echo "RESULT scan FAIL (rede ${WIFI_SSID:-?} não vista)"
+nb=$(grep -c '^BSS' /tmp/scan.$$)
+if [ -n "${WIFI_SSID:-}" ]; then
+    grep -q "SSID: $WIFI_SSID$" /tmp/scan.$$ && echo "RESULT scan PASS" || echo "RESULT scan FAIL (rede $WIFI_SSID não vista)"
+else  # no credentials (e.g. trixie profile): the scan only has to see some network
+    [ "$nb" -gt 0 ] && echo "RESULT scan PASS $nb networks (no WIFI_SSID)" || echo "RESULT scan FAIL (no network seen)"
+fi
 novo scan || exit 0
 
 [ -n "${WIFI_SSID:-}" ] || { echo "sem credenciais: parando no scan"; exit 0; }
