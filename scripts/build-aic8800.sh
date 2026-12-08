@@ -63,6 +63,6 @@ done
     echo "source $AIC_URL"
     echo "tag $AIC_TAG"
     echo "commit $COMMIT"
-    echo "lab_patches $(cd "$ROOT/patches-lab/aic8800" && ls ./*.patch | xargs -n1 basename | tr '\n' ' ')"
+    printf 'lab_patches '; for p in "$ROOT"/patches-lab/aic8800/*.patch; do printf '%s ' "${p##*/}"; done; echo
 } > "$OUTD/info.txt"
 ls -l "$OUTD" | tail -n +2
