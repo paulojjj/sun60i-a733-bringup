@@ -64,5 +64,11 @@
       "bt"
     ],
     "partial_only": "bt.sh checks controller, power and scan; pairing a device is not automated"
+  },
+  "DOD-ETH-04": {
+    "tests": [
+      "mac"
+    ],
+    "partial_only": "mac.sh shows eth0 has the udev persistent MAC (not the random probe MAC); identity on 20/20 boots needs the boot campaign"
   }
 }
