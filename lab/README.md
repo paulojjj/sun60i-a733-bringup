@@ -67,6 +67,14 @@ lab/run.sh --boots 20 out boot           # campaign of 20 boots (M2 gate)
 lab/run.sh out boot eth                  # + Ethernet test (M3)
 ```
 
+Kernel updates on trixie (DOD-KERN-03, #120), not part of the battery because step 2 removes a
+kernel package:
+
+```
+lab/run.sh --profile trixie out kern-update  # menu entries + apt remove of the oldest kernel
+lab/run-fallback.sh                          # boots trixie-pkg-prev once, checks uname -r
+```
+
 Logs end up in `logs/<date>-<sha>/` (not versioned; the workflow attaches them as an artifact).
 
 ## Lab Wi-Fi profile (board only, not in git)
