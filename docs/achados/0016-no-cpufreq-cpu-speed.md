@@ -48,3 +48,17 @@ expected voltage (A76 2002 MHz at 1.05 V: md5 of 256 MiB in 710 ms). Under the 1
 8 cores the clusters throttle to about 1.4-1.5 GHz and stay at most 86 C. memtester passes.
 Before the power_allocator, on `-r3`, memtester hit the 110 C critical trip
 (`logs/20261207-185617-f2f48f2f166b`).
+
+## Update 2026-12-08: mainline/BSP CPU ratio after the fix (DOD-CPU-01)
+
+`lab/testes/cpu-ratio.sh`, governor `performance` on both kernels (both at 1794 / 2002 MHz),
+`head -c 1G /dev/zero | taskset -c N md5sum`:
+
+| core | BSP 5.15 (`logs/20261208-023928-seguro-cpu-ratio`) | mainline -r6 (`logs/20261208-024100-04667ef60d33`) | mainline/BSP time |
+|---|---|---|---|
+| cpu0 (A55) | 5.08 s | 4.86 s | 0.96 |
+| cpu7 (A76) | 3.64 s | 2.78 s | 0.76 |
+
+Mainline is no longer slower. The userspace differs (the BSP runs on the Radxa Debian 11 root, mainline
+on trixie, with a newer coreutils `md5sum`), so part of the A76 gain is likely userspace, not the
+kernel. 8 cores online on both.
