@@ -127,95 +127,104 @@ Common evidence for every row: `resultado.json` and the log directory from `lab/
 
 Counts: **27 must, 16 should, 3 nice** (46 criteria).
 
-## 4. Gap matrix (2026-12-06)
+## 4. Gap matrix (2026-12-08)
 
-No criterion is `met` unless a manager-approved PR or result exists. Branch paths are written as
-`<branch>:<path>`.
+No criterion is `met` unless a manager-approved PR or result exists. Logs are `logs/<dir>` in this
+repository. Results below were taken on the release kernel `7.4.0-rc6-a733bringup-r4+`
+(repo `cd55a39`); the current release kernel is `-r5+` (repo `ee6393f`, adds the HYM8563 RTC,
+patch 0037). Before the release, REG-01 is rerun once on the release tag (REG-02); a `met` that
+fails there goes back to `partial`.
+
+Short names: *battery* = `logs/20261207-202842-cd55a3940952` (`--profile trixie`, one boot, all
+tests; `wifi-bsp` failed on a scan check fixed in #98); *20 boots* =
+`logs/20261207-210038-cd55a3940952` (PR #88, 20/20 boots on trixie).
 
 | ID | Prio | Status | Evidence | Issue |
 |---|---|---|---|---|
-| DOD-BOOT-01 | must | partial | `lab/prep-trixie.sh` and finding 0013 (`t/31-debian-trixie-root`); the kernel is not built from the repo queue (KERN-01); no user guide | #31 |
-| DOD-BOOT-02 | must | partial | 20/20 twice, 0 BOOT0 retries, `dmesg_errors_unknown 0` (`t/20-eth-validation:docs/achados/0012-eth-validation.md`) — on the Radxa root (entry `teste`), not trixie; not manager-approved; issue #10 still open | #20, #10 |
-| DOD-BOOT-03 | must | missing | no reboot campaign | #10 |
-| DOD-BOOT-04 | should | missing | — | — |
-| DOD-BOOT-05 | should | missing | plug power cycles happen at boot, not during writes | — |
-| DOD-KERN-01 | must | partial | base pinned (`base.conf`, decision 0003); release kernel built in worktree `t29/consolidated` + `patches-lab/phase4` (`t/29-phase4-review`, PR #30 open) and `patches/0007` on `t/20-eth-validation` | #29 |
-| DOD-KERN-02 | must | partial | items known in decisions 0004, 0007 and finding 0011; no single list, no DOC-02 | #29 |
-| DOD-KERN-03 | must | missing | finding 0013: kernel and modules copied by hand; `deploy.sh` does not update trixie | #31 |
-| DOD-KERN-04 | should | missing | AIC8800 built by hand (`../wt/aic-f4`) | #21 |
-| DOD-KERN-05 | should | partial | static checks in finding 0012 (Phase 5) for 9 commits; not on the final queue | #20 |
-| DOD-STAB-01 | must | missing | only Ethernet-only soaks so far | — |
-| DOD-STAB-02 | must | partial | 600 s bidir OK with `patches/0007`; the fix soak was shortened to 6 h by the human (ends 2026-12-06 ~22:00 -03); the 24 h run is done on the release kernel (finding 0012) | #20 |
-| DOD-STAB-03 | must | partial | 0 failures in 3+4 runs with the antenna moved (finding 0008, `mem=2G` and 8 GB); not on the release kernel | #21 |
-| DOD-STAB-04 | must | partial | THS works; 62–67 °C under Ethernet load (finding 0012); no CPU-load run on the release kernel | #25 |
-| DOD-STAB-05 | should | missing | — | — |
-| DOD-STAB-06 | should | partial | E4 reset after 9.0 s (finding 0011, PR #30 not approved); not enabled in the trixie image | #29 |
-| DOD-SAFE-01 | must | partial | 37 rails equal to the BSP on the Wi-Fi LAB kernel (finding 0009, PR #24 merged); not re-measured on the release kernel | #22 |
-| DOD-ETH-01 | must | partial | 1000/Full on 40/40 boots (finding 0012), not manager-approved, not on trixie | #20 |
-| DOD-ETH-02 | must | partial | 938/938 Mbit/s (finding 0012) and 939/939 on trixie (finding 0013, log of 2026-12-06); not manager-approved | #20 |
-| DOD-ETH-03 | should | missing | bidir 912/673 Mbit/s vs BSP 931/933: RX at 72 % of the BSP (finding 0012, run M) | #20 |
-| DOD-ETH-04 | should | missing | not checked | — |
-| DOD-WIFI-01 | must | partial | connects on mainline with the out-of-tree driver (findings 0011, 0012); not on trixie, not in a boot campaign | #21 |
-| DOD-WIFI-02 | must | partial | 600 s under load, RX 267 / TX 302 Mbit/s, 0 oops (finding 0011); 120 s regression (finding 0012) | #21, #29 |
-| DOD-WIFI-03 | must | partial | cause and workaround found (finding 0008); no documented placement (DOC-02) | #21 |
-| DOD-WIFI-04 | should | missing | human decision recorded in finding 0012; no user doc | #20 |
-| DOD-BT-01 | should | missing | never loaded (`aic_btusb` blacklisted in every test) | — |
-| DOD-USB-01 | must | partial | 4 ports, USB 3 137 MB/s, USB 2 32 MB/s (finding 0011) with LAB workarounds; J4 port 2 SSD contact fault (findings 0009, 0012) | #29 |
+| DOD-BOOT-01 | must | partial | `PROFILE=release scripts/build.sh` (#77, #87) and `prep-trixie.sh --release` (#91) merged; user guide merged (#78, #81, #110); no run that follows only the guide | #57 |
+| DOD-BOOT-02 | must | met | *20 boots*: 20/20, `DOD-BOOT-02 pass` in `resultado.json` (PR #88) | #54 |
+| DOD-BOOT-03 | must | missing | runner merged (#75); the 2026-12-08 run (`logs/20261208-001419-reboot-alternate`) was stopped with no result | #43 |
+| DOD-BOOT-04 | should | missing | runner merged (#75); no result | #43 |
+| DOD-BOOT-05 | should | missing | — | #59 |
+| DOD-KERN-01 | must | partial | `profiles/release` + `manifest.json` (#77, #87); `run.sh` checks the booted build identity (#90); no CI clean-runner manifest compared with the board manifest yet | #52 |
+| DOD-KERN-02 | must | partial | list in `profiles/release/README.md` and `docs/limitations.md` (draft, not reviewed) | #57 |
+| DOD-KERN-03 | must | met | kernel `.deb` + extlinux fallback hook (#73); r4 → r5 update installed as `.deb` on trixie (`logs/20261208-005619-ee6393f031b4/deploy.txt`, PR #109) | #53 |
+| DOD-KERN-04 | should | partial | prebuilt `aic8800-usb-modules` package per kernel (#83), guide §5 (#110); not DKMS | #61 |
+| DOD-KERN-05 | should | partial | static checks for 9 commits (finding 0012); not on the final queue | #20 |
+| DOD-STAB-01 | must | missing | runner merged (#76); no run (human decision) | #55 |
+| DOD-STAB-02 | must | partial | 600 s bidir and 6 h soak on earlier kernels (finding 0012); 24 h belongs to the #55 run | #55 |
+| DOD-STAB-03 | must | partial | radio-off memtester PASS (*battery*); radio-on runs (`wifi-memtester.sh`) not done on the release kernel | #55 |
+| DOD-STAB-04 | must | partial | CPU DVFS + `power_allocator` as in the BSP (#94, #95, finding 0016); no 24 h thermal log | #55 |
+| DOD-STAB-05 | should | missing | runner merged (#75); no result | #43 |
+| DOD-STAB-06 | should | met | `watchdog` reset PASS (*battery*); `RuntimeWatchdogSec=15s` in the image, `watchdog_systemd` PASS (`logs/20261208-002725-cd55a3940952`, PR #105) | #104 |
+| DOD-SAFE-01 | must | partial | 37 rails = BSP on an earlier kernel (finding 0009); release kernel not re-measured; eldo1 1.075 V vs 0.9 V open (finding 0006, #64); CPU rail now driven by the LAB DVFS (decision 0016) | #58, #64 |
+| DOD-ETH-01 | must | met | *20 boots*: `DOD-ETH-01 pass` | #54 |
+| DOD-ETH-02 | must | met | *battery*: `eth` PASS, `DOD-ETH-02 pass` | #54 |
+| DOD-ETH-03 | should | missing | bidir RX 673 vs BSP 933 Mbit/s (finding 0012); analysis finding 0015 (#80); no passing result | #60 |
+| DOD-ETH-04 | should | missing | — | #59 |
+| DOD-WIFI-01 | must | met | *20 boots*: `DOD-WIFI-01 pass`; firmware from the packaged Radxa source (#83); licence question open upstream (radxa-pkg/aic8800#109) | #54, #61 |
+| DOD-WIFI-02 | must | partial | `wifi-bsp` scan fixed (#98); the 1 h run is not done | #55 |
+| DOD-WIFI-03 | must | partial | cause and workaround (finding 0008); antenna photo missing in DOC-02 | #57 |
+| DOD-WIFI-04 | should | partial | `country_code` documented in the guide ("Wi-Fi"); `iw reg get` not checked | #57 |
+| DOD-BT-01 | should | partial | `hci0` up, scan finds 9-10 devices (`logs/20261208-001720-cd55a3940952`, `logs/20261208-005619-ee6393f031b4`, PR #103); pairing not done | #61 |
+| DOD-USB-01 | must | met | *battery*: `usb-vbus` PASS, `DOD-USB-01 pass` (LAB USB workarounds, decision 0015) | #54 |
 | DOD-USB-02 | should | missing | — | — |
-| DOD-STOR-01 | must | partial | root on microSD boots and runs (finding 0013); no fio run | — |
-| DOD-NVME-01 | must | blocked | no NVMe adapter; PCIe driver does not build on base B (finding 0011) | — |
-| DOD-NVME-02 | must | blocked | same | — |
-| DOD-THERM-01 | must | partial | THS works (finding 0010, PR #28 approved by the manager 2026-12-01), but on a worktree kernel and the Radxa root, and `sensors` was never run; met after THS + `sensors` on the release kernel under trixie (#54 profile) | #25, #54 |
-| DOD-THERM-02 | nice | blocked | no A733 PWM driver, no OPPs upstream (findings 0009, 0010) | — |
-| DOD-CPU-01 | should | missing | — | — |
-| DOD-RTC-01 | should | missing | no RTC battery fitted (board photos 2026-11-30, `docs/fontes-fotos/frente.jpg`: the 2-pin `RTC` connector is empty, no coin-cell holder on either side); test the "without battery" branch | — |
-| DOD-SER-01 | must | partial | autologin on ttyS0 on trixie (finding 0013); PR not reviewed; adapter currently unplugged | #31 |
+| DOD-STOR-01 | must | missing | `fio-sd.sh` merged (#76); no run | #55 |
+| DOD-NVME-01 | must | blocked | waived for this release (decision 0012, D2); no adapter, PCIe off | #62 |
+| DOD-NVME-02 | must | blocked | same | #62 |
+| DOD-THERM-01 | must | met | *battery*: `ths` PASS, `DOD-THERM-01 pass` | #54 |
+| DOD-THERM-02 | nice | blocked | needs an A733 PWM driver: the sun20i/sun8i PWM series (v13) is not merged; a BSP port is a human gate | #111 |
+| DOD-CPU-01 | should | partial | 8 cores (*battery*); CPU DVFS present (finding 0016); mainline/BSP ratio not in DOC-02 | #89 |
+| DOD-RTC-01 | should | partial | HYM8563 is `rtc0`, `rtc_rw` PASS on r5 (PR #109); no battery fitted, behaviour documented (guide §9, #110); NTP setting the time after a cold boot not checked | #106 |
+| DOD-SER-01 | must | met | *20 boots*: `DOD-SER-01 pass` (lab image); the user image has no autologin (#91) | #54 |
 | DOD-GPIO-01 | nice | missing | — | — |
-| DOD-REG-01 | must | partial | `lab/run.sh` + `lab/testes/*` with `resultado.json` exist; no trixie profile, no DoD ids | — |
-| DOD-REG-02 | should | missing | — | — |
+| DOD-REG-01 | must | partial | `--profile trixie` keyed by DoD id (#74); *battery* covers the list but not in one all-PASS run with duration recorded | #54 |
+| DOD-REG-02 | should | partial | CI lab job fails on `pass != true` (#71); build identity check (#90); not yet required on every kernel PR | #68 |
 | DOD-REG-03 | nice | missing | — | — |
-| DOD-UP-01 | must | missing | partial lists in `patches/README.md`, decision 0003 and `consolidated-series.txt`; no single table | — |
-| DOD-UP-02 | must | partial | stmmac patch sent 2026-12-06 (see UP-03); the maintainer replied that net 686b5f47f8cc already fixes it and ours was withdrawn | #20, #67 |
-| DOD-UP-03 | should | partial | `[PATCH net]` sent 2026-12-06 (https://lore.kernel.org/r/20261206201447.29596-1-paulojjj@gmail.com), but it duplicated net 686b5f47f8cc (Maxime Chevallier) and was withdrawn; `series.txt` item 10 is now that upstream fix. The regression is fixed upstream, not reported by us | #20, #67 |
-| DOD-DOC-01 | must | missing | finding 0013 is a lab note, not a user guide | — |
-| DOD-DOC-02 | must | missing | — | — |
+| DOD-UP-01 | must | partial | `docs/upstream-state.md` (#65, #79, #96); does not list r5 patch 0037 (HYM8563) | #56 |
+| DOD-UP-02 | must | partial | waived for this release (D3); stmmac patch withdrawn as a duplicate of net 686b5f47f8cc | #67 |
+| DOD-UP-03 | should | partial | `[PATCH net]` sent and withdrawn (duplicate); `series.txt` item 10 is the upstream fix | #67 |
+| DOD-DOC-01 | must | partial | `docs/user-guide.md` merged (#78, #81, #110); BOOT-01 run with the guide alone not done | #57 |
+| DOD-DOC-02 | must | partial | `docs/limitations.md` draft; antenna photo and manager review missing | #57 |
 | DOD-DOC-03 | should | missing | — | — |
 
 | Priority | met | partial | missing | blocked | total |
 |---|---|---|---|---|---|
-| must | 0 | 19 | 6 | 2 | 27 |
-| should | 0 | 3 | 13 | 0 | 16 |
+| must | 8 | 14 | 3 | 2 | 27 |
+| should | 1 | 8 | 7 | 0 | 16 |
 | nice | 0 | 0 | 2 | 1 | 3 |
-| **total** | **0** | **22** | **21** | **3** | **46** |
+| **total** | **9** | **22** | **12** | **3** | **46** |
 
 ## 5. Next steps (ordered)
 
 Order: blockers of `must` criteria first, then risk (what can invalidate other results), then cost.
-The coordinator turns them into issues.
+The coordinator turns them into issues. On 2026-12-08 the human paused test campaigns ("implement
+first, test later"); steps marked *test* wait for the human to allow tests again.
 
 | # | Step | Role | Milestone | Moves |
 |---|---|---|---|---|
-| 1 | Finish the 24 h Ethernet soak with `patches/0007` (running), attach `resultado.json`, open the #20 PR for manager review | `papel:lab` | M3 | STAB-02, ETH-01, ETH-02, BOOT-02 |
-| 2 | Make the release kernel reproducible from the repo: move the Phase 4 queue (after the human decides PR #30) and `0007` into `series.txt`/`patches/` or a named LAB profile in `build.sh`; produce one `manifest.json` | `papel:kernel-dev` | M2 | KERN-01, KERN-02, BOOT-01 |
-| 3 | Kernel as a `.deb` (`make bindeb-pkg`) with an extlinux hook that keeps a fallback entry; teach `lab/deploy.sh` to install it on the trixie root | `papel:kernel-dev`, then `papel:lab` | M2 | KERN-03, BOOT-01 |
-| 4 | Add a `trixie` profile to `lab/run.sh` with results keyed by DoD id; run the 20-boot campaign on the trixie entry (boot, link, eth, wifi, usb, ths, serial) | `papel:lab` | M2 | REG-01, BOOT-02, ETH-01/02, WIFI-01, USB-01, SER-01, THERM-01 |
-| 5 | 24 h mixed-load soak (stress-ng + iperf3 bidir + fio + Wi-Fi) with temperature log; needs the serial adapter back for hang evidence (human) | `papel:lab` | M2 | STAB-01, STAB-03, STAB-04, WIFI-02, STOR-01 |
-| 6 | Warm-reboot and power-off campaign (`reboot.sh`), with issue #10 data | `papel:lab` | M2 | BOOT-03, BOOT-04, STAB-05 |
-| 7 | Upstream state table and the netdev draft for the stmmac regression | `papel:upstream` | M4 | UP-01, UP-03, KERN-02 |
-| 8 | User guide and known-limitations page (antenna placement with photo from the human) | `papel:upstream` (docs) | M4 | DOC-01, DOC-02, WIFI-03, WIFI-04 |
-| 9 | Re-measure voltages on the release kernel (`retrato.sh`) | `papel:lab` | M2 | SAFE-01 |
-| 10 | Small checks: MAC stability, `nproc` + CPU ratio vs BSP, RTC, power-loss test | `papel:lab` | M2 | ETH-04, CPU-01, RTC-01, BOOT-05 |
-| 11 | Bidir RX gap (673 vs BSP 933 Mbit/s): compare the BSP GMAC driver | `papel:kernel-dev` | M3 | ETH-03 |
-| 12 | DKMS packaging of the AIC8800 driver; Bluetooth test if D8 keeps it in scope | `papel:kernel-dev`, `papel:lab` | M2 | KERN-04, BT-01 |
-| 13 | NVMe: needs an adapter (spending money = human gate) and the PCIe driver build on base B | human, then `papel:kernel-dev` | M5 | NVME-01, NVME-02 |
+| 1 | Add patch 0037 (HYM8563) to `docs/upstream-state.md`; reconcile the table with the r5 `manifest.json` | `papel:upstream` | M4 | UP-01, KERN-02 |
+| 2 | CI: publish the clean-runner `manifest.json` and compare it with the board manifest | `papel:kernel-dev` | M2 | KERN-01, REG-02 |
+| 3 | Make REG-01 required on kernel PRs (base/series/patches) | `papel:coordenador` | M2 | REG-02 |
+| 4 | *test* REG-01 once on the release tag, unattended, duration recorded | `papel:lab` | M2 | REG-01, re-confirms every `met` |
+| 5 | *test* 24 h mixed soak with `wifi-memtester` and `fio-sd` (human decision #55, eldo1 #64 first) | `papel:lab` | M2 | STAB-01..04, WIFI-02, STOR-01 |
+| 6 | *test* 20 warm reboots + 5 power-offs | `papel:lab` | M2 | BOOT-03, BOOT-04 |
+| 7 | *test* BOOT-01 following only the guide, on the test card | `papel:lab` | M4 | BOOT-01, DOC-01 |
+| 8 | DOC-02 final (antenna photo from the human, eldo1 outcome), manager review | `papel:upstream` | M4 | DOC-02, WIFI-03, KERN-02 |
+| 9 | *test* `retrato.sh` on the release kernel | `papel:lab` | M2 | SAFE-01 |
+| 10 | *test* small checks: MAC, `iw reg get`, NTP after cold boot, BT pairing, CPU ratio | `papel:lab` | M2 | ETH-04, WIFI-04, RTC-01, BT-01, CPU-01 |
+| 11 | Bidir RX gap fix | `papel:kernel-dev` | M3 | ETH-03 |
+| 12 | DKMS for AIC8800, or a waiver for the prebuilt package (human) | `papel:kernel-dev` | M2 | KERN-04 |
+| 13 | NVMe (deferred by the human) | human, then `papel:kernel-dev` | M5 | NVME-01, NVME-02 |
 
 ## 6. Release decision
 
 The trixie release is **done** when every `must` is `met` and every `should` is `met` or has an
 accepted waiver in `docs/decisoes/`. Decision 0012 waives, for this release only, DOD-NVME-01,
 DOD-NVME-02 (no adapter) and DOD-UP-02 (maintainer reply); they stay project goals, and
-DOD-UP-01 (upstream state known) still gates. The product role says so on the pinned status issue (#8). Today:
-**not done** — 26 of 27 `must` criteria are open (section 4).
+DOD-UP-01 (upstream state known) still gates. The product role says so on the pinned status issue (#8). Today
+(2026-12-08): **not done**. 8 of 27 `must` are `met` and 2 are waived; 17 remain (section 4), 13 of
+them need a test run.
 
 ## 7. Decisions of the human (first version)
 
