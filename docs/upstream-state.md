@@ -133,3 +133,28 @@ Recheck with the researcher before freezing the release kernel and every base bu
 - Base bump: v7.4-rc6 or later would drop S1 and S10 (and S2 once pushed). Human gate (`base.conf`).
 - Jerome Brunet's GMAC v4 (S7) is still pending; when it lands, S4/`patches/0004` move to Alastair's
   explicit MSI-Lite0 clocks.
+
+## Static checks of the upstream-bound patches (DOD-KERN-05), 2026-12-08
+
+r6 queue (`7.4.0-rc6-a733bringup-r6+`), `scripts/checkpatch.pl --no-tree --strict` from the r6 tree
+(v7.4-rc6) on every patch meant for upstream, and `make CHECK_DTBS=y
+allwinner/sun60i-a733-cubie-a7a.dtb` (dtschema in `~/venv-dt`):
+
+| Patch | Ours? | checkpatch --strict |
+|---|---|---|
+| `patches/0001` pinctrl IRQ banks (S8 1/3 rebased) | rebased | only BAD_SIGN_OFF on `Assisted-by` |
+| `patches/0002` AXP318W regulator (S5 5/5) | no (Andre Przywara) | BAD_SIGN_OFF on `Assisted-by`; 19 MACRO_ARG_UNUSED + 4 PARENTHESIS_ALIGNMENT in the author's code |
+| `patches/0003` GMAC210 binding (S7 1/5) | rebased | only BAD_SIGN_OFF on `Assisted-by` |
+| `patches/0004` A733 GMAC0 node | rebased | only BAD_SIGN_OFF on `Assisted-by` |
+| `patches/0005` A7A GMAC0 enable | yes | only BAD_SIGN_OFF on `Assisted-by` |
+| profile 0020 A7A USB-A VBUS + EHCI1 | yes | only BAD_SIGN_OFF on `Assisted-by` |
+| profile 0021, 0022 A733 watchdog binding + node | yes | only BAD_SIGN_OFF on `Assisted-by` |
+| profile 0028-0031 A733 SID + THS (binding, driver, DT) | yes | only BAD_SIGN_OFF on `Assisted-by` |
+
+- BAD_SIGN_OFF: this checkpatch does not know the `Assisted-by:` tag of
+  `Documentation/process/coding-assistants.rst` (CI ignores it the same way, decision 0009).
+  Otherwise 0 errors, 0 warnings, 0 checks on our own patches.
+- dtbs_check: 10 warnings, none from an upstream-bound patch. They come from LAB-only nodes (DWC3 host
+  clocks and the Armbian combo PHY of profile 0032, the serdes glue 0019, `allwinner,sun60i-a733-cpupll`
+  of 0035, which has no binding) and from `allwinner,sun60i-a733-combophy0` of Alastair D'Silva's PCIe
+  v1 (binding not in the tree).
