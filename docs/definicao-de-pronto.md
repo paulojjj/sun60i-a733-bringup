@@ -70,8 +70,8 @@ Common evidence for every row: `resultado.json` and the log directory from `lab/
 |---|---|---|---|---|---|
 | DOD-KERN-01 | The shipped kernel is reproducible from the repo | must | `scripts/build.sh` on a clean runner from `base.conf` + `series.txt` + `patches/` (+ a named LAB profile, if approved) | same `manifest.json` patch list and config as the tested kernel; no worktree-only commits | `CLAUDE.md` conventions, R5 |
 | DOD-KERN-02 | Every LAB-only change is known and justified | must | list of LAB-only patches in the release kernel (eldo1 1.075 V, Armbian combo PHY, DWC3 `lab_bgr`/`lab_softrst`, PM0/PM1, AIC8800 out-of-tree), each with its decision/finding | list complete, each item in DOC-02, each with a decision record | decisions 0004, 0007; finding 0011 |
-| DOD-KERN-03 | Kernel updates inside trixie | must | kernel delivered as `linux-image-*.deb` (`make bindeb-pkg`); install with `apt install ./…deb`; `extlinux.conf` regenerated (`u-boot-menu` or our hook) with the previous kernel kept as a fallback entry; then boot | new kernel boots; fallback entry boots; `apt remove` of the old kernel leaves a bootable system | R4, R12, R13; finding 0013 ("kernel copied by hand") |
-| DOD-KERN-04 | Out-of-tree Wi-Fi survives kernel updates | should | AIC8800 driver packaged with DKMS; install a new kernel `.deb` | module rebuilt and loaded on the next boot; `wlan0` present | R14 |
+| DOD-KERN-03 | must | partial | kernel `.deb` + extlinux fallback hook (#73); r4 → r5 installed as `.deb` (`logs/20261208-005619-ee6393f031b4/deploy.txt`, PR #109); fallback entry boot and `apt remove` of the new kernel not shown | #53 |
+| DOD-KERN-04 | should | partial | prebuilt `aic8800-usb-modules` package per kernel (#83), guide §5 (#110); human accepted on 2026-12-08 that it replaces DKMS: waiver pending its decision file in `docs/decisoes/` | #61 |
 | DOD-KERN-05 | Upstream-bound patches are clean | should | `checkpatch.pl --strict`, `make dtbs_check` | 0 checkpatch errors/warnings on upstream-bound patches; no new dtbs_check warning from our patches | `CLAUDE.md`, R16 |
 
 ### 3.3 Stability and safety
@@ -84,7 +84,7 @@ Common evidence for every row: `resultado.json` and the log directory from `lab/
 | DOD-STAB-04 | Temperature stays safe without cpufreq | must | THS zones logged during STAB-01 | no critical-trip shutdown; peak ≤ the BSP peak under CPU load (83.8 °C, finding 0010) | R17 (finding 0010) |
 | DOD-STAB-05 | Long reboot campaign | should | 100 cycles, alternating cold power cycle and `systemctl reboot` | 100/100 reach login with the BOOT-02 checks | project choice (5 × the SPEC sample) |
 | DOD-STAB-06 | A hung board recovers by itself | should | `RuntimeWatchdogSec` enabled in the trixie image; `lab/testes/watchdog.sh` | reset within 2 × the timeout and the board boots back to login | R15; finding 0011 (E4: reset 9.0 s after feeding stopped) |
-| DOD-SAFE-01 | Only factory voltages | must | `lab/testes/retrato.sh` on the release kernel vs the BSP (`lab/retrato-compara.py`) | every AXP318W rail at the BSP voltage; differences only on/off and explained | SPEC section 1 (out of scope: non-factory voltages); finding 0009 |
+| DOD-SAFE-01 | must | partial | 37 rails = BSP on an earlier kernel (finding 0009); human chose eldo1 0.9 V (schematic/upstream) for the release on 2026-12-08: drop LAB `patches/0006` and record the decision, then re-measure with `retrato.sh`; CPU rail driven by the LAB DVFS (decision 0016) | #58, #64 |
 
 ### 3.4 Peripherals
 
@@ -98,13 +98,13 @@ Common evidence for every row: `resultado.json` and the log directory from `lab/
 | DOD-WIFI-02 | Wi-Fi under load | must | `lab/testes/wifi-bsp.sh` with iperf3 both directions, 1 h on its own (decision 0012, D7), plus the Wi-Fi share of STAB-01 | no hang/oops; throughput recorded against the mainline baseline (RX 267 / TX 302 Mbit/s, finding 0011) | R17 |
 | DOD-WIFI-03 | The RF-DRAM coupling is under control | must | STAB-03 in the antenna position given in DOC-02 | STAB-03 passes; DOC-02 has the antenna placement with a photo | finding 0008 |
 | DOD-WIFI-04 | Regulatory domain per installation | should | set `country_code` as documented | `iw reg get` shows the chosen country | finding 0012 (human declined a driver default) |
-| DOD-BT-01 | Bluetooth (AIC8800 combo) | should | `bluetoothctl` scan and pair a device | device found and paired; no hang | `should` per decision 0012 (D8) |
-| DOD-USB-01 | USB-A ports work | must | `lab/testes/usb-vbus.sh` on all 4 ports | each port enumerates a disk; USB 3 ≥ 137 MB/s and USB 2 ≥ 32 MB/s read (mainline baseline, finding 0011) | R17 |
+| DOD-BT-01 | should | partial | `hci0` up, scan finds 9-10 devices (`logs/20261208-001720-cd55a3940952`, `logs/20261208-005619-ee6393f031b4`, PR #103); human waived pairing on 2026-12-08 (scan-only counts, pairing goes to DOC-02): pending its decision file | #61 |
+| DOD-USB-01 | must | partial | *battery*: `usb-vbus` enumerates on the ports, but read speeds 11.3/41.0/41.4/32.2 MB/s miss USB 3 ≥ 137 MB/s (LAB USB workarounds, decision 0015) | #54 |
 | DOD-USB-02 | USB storage under load | should | fio verify 1 h on a USB 3 disk | 0 I/O errors; dmesg rule | R10 |
 | DOD-STOR-01 | microSD root is reliable | must | fio sequential + random read/write with verify, 1 h, on the root card; also part of STAB-01 | 0 verify errors; 0 mmc errors in dmesg; throughput recorded | R10 |
 | DOD-NVME-01 | NVMe detected | must (SPEC) | `lspci`, `nvme list` on 20 boots | 20/20 | R1 |
 | DOD-NVME-02 | NVMe under load | must (SPEC) | `fio` sequential read/write 24 h | 0 errors in `dmesg` and fio | R1 |
-| DOD-THERM-01 | Temperatures readable | must | `lab/testes/ths.sh`; `sensors` | 5 zones, values consistent with the BSP | finding 0010 |
+| DOD-THERM-01 | must | partial | *battery*: `ths` PASS (5 zones); `sensors` not run and no comparison with the BSP values | #54 |
 | DOD-THERM-02 | Active cooling / throttling | nice | fan on PL9 PWM, cpufreq passive trips | fan follows the trip points | finding 0009 (no PWM driver, no OPPs upstream) |
 | DOD-CPU-01 | All cores online, speed known | should | `nproc`; `/sys/devices/system/cpu`; a short `stress-ng --cpu` bogo-ops run on BSP and mainline | 8 cores online; mainline/BSP ratio recorded in DOC-02 (no cpufreq yet) | R8, R17 |
 | DOD-RTC-01 | Clock across power loss | should | `hwclock -r`; power off 10 min; boot without network | with a battery: time kept (drift recorded); without: documented, and NTP sets the time | BSP DT has `haoyu,hym8563` (finding 0009 data) |
@@ -132,7 +132,7 @@ Counts: **27 must, 16 should, 3 nice** (46 criteria).
 No criterion is `met` unless a manager-approved PR or result exists. Logs are `logs/<dir>` in this
 repository. Results below were taken on the release kernel `7.4.0-rc6-a733bringup-r4+`
 (repo `cd55a39`); the current release kernel is `-r5+` (repo `ee6393f`, adds the HYM8563 RTC,
-patch 0037). Before the release, REG-01 is rerun once on the release tag (REG-02); a `met` that
+patch 0037). Note: the release patch with the human's SoB is 0020 (USB-A DT); the CPU PLL driver is 0035 (LAB-only, decision 0016). Before the release, REG-01 is rerun once on the release tag (REG-02); a `met` that
 fails there goes back to `partial`.
 
 Short names: *battery* = `logs/20261207-202842-cd55a3940952` (`--profile trixie`, one boot, all
@@ -190,10 +190,10 @@ tests; `wifi-bsp` failed on a scan check fixed in #98); *20 boots* =
 
 | Priority | met | partial | missing | blocked | total |
 |---|---|---|---|---|---|
-| must | 8 | 14 | 3 | 2 | 27 |
+| must | 5 | 17 | 3 | 2 | 27 |
 | should | 1 | 8 | 7 | 0 | 16 |
 | nice | 0 | 0 | 2 | 1 | 3 |
-| **total** | **9** | **22** | **12** | **3** | **46** |
+| **total** | **6** | **25** | **12** | **3** | **46** |
 
 ## 5. Next steps (ordered)
 
@@ -212,9 +212,9 @@ first, test later"); steps marked *test* wait for the human to allow tests again
 | 7 | *test* BOOT-01 following only the guide, on the test card | `papel:lab` | M4 | BOOT-01, DOC-01 |
 | 8 | DOC-02 final (antenna photo from the human, eldo1 outcome), manager review | `papel:upstream` | M4 | DOC-02, WIFI-03, KERN-02 |
 | 9 | *test* `retrato.sh` on the release kernel | `papel:lab` | M2 | SAFE-01 |
-| 10 | *test* small checks: MAC, `iw reg get`, NTP after cold boot, BT pairing, CPU ratio | `papel:lab` | M2 | ETH-04, WIFI-04, RTC-01, BT-01, CPU-01 |
+| 10 | *test* small checks: MAC, `iw reg get`, NTP after cold boot, CPU ratio, `sensors` vs BSP, extlinux fallback + `apt remove`, USB 3 speed | `papel:lab` | M2 | ETH-04, WIFI-04, RTC-01, CPU-01, THERM-01, KERN-03, USB-01 |
 | 11 | Bidir RX gap fix | `papel:kernel-dev` | M3 | ETH-03 |
-| 12 | DKMS for AIC8800, or a waiver for the prebuilt package (human) | `papel:kernel-dev` | M2 | KERN-04 |
+| 12 | Decision files for the 2026-12-08 answers (KERN-04 prebuilt package, BT-01 scan-only, eldo1 0.9 V) and drop `patches/0006` | human, `papel:kernel-dev` | M2 | KERN-04, BT-01, SAFE-01, KERN-02 |
 | 13 | NVMe (deferred by the human) | human, then `papel:kernel-dev` | M5 | NVME-01, NVME-02 |
 
 ## 6. Release decision
@@ -223,8 +223,7 @@ The trixie release is **done** when every `must` is `met` and every `should` is 
 accepted waiver in `docs/decisoes/`. Decision 0012 waives, for this release only, DOD-NVME-01,
 DOD-NVME-02 (no adapter) and DOD-UP-02 (maintainer reply); they stay project goals, and
 DOD-UP-01 (upstream state known) still gates. The product role says so on the pinned status issue (#8). Today
-(2026-12-08): **not done**. 8 of 27 `must` are `met` and 2 are waived; 17 remain (section 4), 13 of
-them need a test run.
+(2026-12-08): **not done**. 5 of 27 `must` are `met` and 2 are waived; 20 remain (section 4).
 
 ## 7. Decisions of the human (first version)
 
