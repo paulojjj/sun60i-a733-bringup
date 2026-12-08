@@ -32,10 +32,14 @@ E=$(ssh ${SSH_OPTS:-} "$BOARD_USER@$BOARD_HOST" "awk '/^label /{n++} \$0==\"labe
     || { echo "ERROR: board not on the safe kernel" >&2; exit 1; }
 CON boot --entry "$E" --power "$LAB/power.sh cycle" --log "$LOG/serial-install.log" > /dev/null || { echo "ERROR: trixie did not boot" >&2; exit 1; }
 wait_ssh "$TRIXIE_HOST" || { echo "ERROR: no SSH on $TRIXIE_HOST" >&2; exit 1; }
+back_to_safe() {
+    step "back to the safe kernel"
+    CON boot --entry "$SAFE_ENTRY" --power "$LAB/power.sh cycle" --log "$LOG/serial-safe.log" > /dev/null
+    wait_ssh "$BOARD_HOST" || { echo "ERROR: safe kernel not reachable" >&2; exit 1; }
+}
 step "install the packages"
-"$LAB/deploy-deb.sh" "$ART/deb" || exit 1
-step "back to the safe kernel"
-CON boot --entry "$SAFE_ENTRY" --power "$LAB/power.sh cycle" --log "$LOG/serial-safe.log" > /dev/null
-wait_ssh "$BOARD_HOST" || { echo "ERROR: safe kernel not reachable" >&2; exit 1; }
+# On failure, leave the board on the safe kernel (the next run expects it there).
+"$LAB/deploy-deb.sh" "$ART/deb" || { back_to_safe; exit 1; }
+back_to_safe
 step "trixie battery"
 "$LAB/run.sh" --profile trixie "$ART" "$@"
