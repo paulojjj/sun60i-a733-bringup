@@ -284,3 +284,19 @@ USB 3 series, or on M3 (PCIe).
   nodes are LAB.
 - A snapshot of one instant: on/off states may change with use.
 - Tools: `lab/testes/retrato.sh`, `lab/retrato-compara.py` (commit 9c37b68 and later).
+
+## Update 2026-12-08: release kernel r6 vs the BSP (DOD-SAFE-01)
+
+`lab/testes/retrato.sh` on the BSP (`logs/20261208-032441-seguro-retrato`) and on
+`7.4.0-rc6-a733bringup-r6+` (`logs/20261208-032713-04667ef60d33`), compared with
+`lab/retrato-compara.py` (`docs/achados/dados-safe01-20261208/compara.md`). AXP318W rails:
+
+- **Voltage differences, both explained:** eldo1 1.075 V (BSP) vs 0.9 V (r6): the human's choice of
+  the schematic value, decision 0018. dcdc5 (vdd-cpul) 0.84 vs 0.80 V: the A55 rail follows the
+  current OPP on both kernels (CPU DVFS, decision 0016); at the time of each snapshot the A55 ran at
+  different OPPs.
+- **On/off only (same voltage):** r6 disables rails with no consumer in the mainline DT: aldo5
+  (codec), bldo1 (pe-pk-mcsi), bldo4 (codec), cldo2 (HDMI), dcdc4 (GPU), dcdc8 and dldo6 (UFS).
+  bldo5 (1.8 V, `VCC-PG`, schematic V1.10 p. 4) is not in the A7A DT, so mainline leaves it as the
+  boot loader set it (on), while the BSP turns it off as unused.
+- Every other rail: same voltage and state.
