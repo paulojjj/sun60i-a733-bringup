@@ -93,3 +93,19 @@ Options that were presented:
 - There is no `reserved-memory` for BL31: check that the ATF memory is kept outside Linux.
 - Without OPP/cpufreq, the CPUs stay at the frequency the bootloader left them at.
 - `EEPROM_AT24=y` in the fragment: the board's EEPROM is in the DTS (`vcc-supply = aldo1`).
+
+## Update 2026-12-07: ELDO1 at 0.9 V tested (#64, human-authorized lab test)
+
+- BSP 5.15 read-out: ELDO1 register 0x3a = 0x17 = 1.075 V. The BSP kernel declares 500-1500 mV
+  and does not set it, so this is the value boot0 programs (`logs/20261207-223424-seguro-eldo1-read`).
+- Radxa forum (https://forum.radxa.com/t/31924, post 2, not Radxa staff): 0.9 V is the nominal
+  VDD2L value; the real DDR voltage depends on the DRAM parameters. Follow-up (post 3) unanswered.
+- Lab test: release kernel `7.4.0-rc6-a733bringup-r4+` on the test entry, DTB with eldo1
+  min = max = 0.9 V (only the DTB differs from the release artifacts):
+  - `logs/20261207-224339-cd55a3940952`: eldo1 read-back 900 mV (reg 0x10), memtester PASS
+    (903 MB x 8 processes x 3 loops, ~7.2 of 8 GB), cpufreq stress 120 s PASS (max 77 C), no
+    oops or memory corruption in dmesg/serial.
+  - `logs/20261207-225707-cd55a3940952`: 20/20 boots, eldo1 900 mV, no oops/corruption in the
+    serial log (only journald "uncleanly shut down" after the power cuts).
+- Reading: 0.9 V is stable in these short tests. The release kernel keeps 1.075 V (patch 0006)
+  until a 24 h soak at 0.9 V passes and the human decides (regulator gate).
