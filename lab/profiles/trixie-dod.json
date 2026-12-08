@@ -64,5 +64,11 @@
       "bt"
     ],
     "partial_only": "bt.sh checks controller, power and scan; pairing a device is not automated"
+  },
+  "DOD-CPU-01": {
+    "tests": [
+      "cpu-ratio"
+    ],
+    "partial_only": "the BSP side of the ratio is a separate run (lab/run-seguro.sh cpu-ratio); ratio recorded in finding 0016 and DOC-02"
   }
 }
