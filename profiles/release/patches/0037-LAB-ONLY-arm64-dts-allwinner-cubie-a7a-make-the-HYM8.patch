@@ -1,0 +1,44 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Paulo=20Jos=C3=A9=20Rolim=20Braga=20Filho?=
+ <paulojjj@gmail.com>
+Date: Tue, 8 Dec 2026 00:43:26 -0300
+Subject: [PATCH] LAB-ONLY: arm64: dts: allwinner: cubie-a7a: make the HYM8563
+ rtc0
+
+The board has an external HYM8563 RTC on i2c (rtc@51, schematic V1.10
+page 19, VCC_RTC from the coin-cell connector). The SoC RTC probes
+first and becomes rtc0, so the kernel's hctosys/systohc (rtc0) never
+use the HYM8563: with a battery fitted, the time would still be lost
+on power loss. Alias rtc0 to the HYM8563 and rtc1 to the SoC RTC, as
+some other boards with this chip do (e.g. rk3568-lincstation-e1).
+
+Assisted-by: Claude:claude-opus-5-5 [Claude Code]
+---
+ arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
+index 59df3339f..eeedc4092 100644
+--- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
++++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
+@@ -16,6 +16,8 @@ / {
+ 
+ 	aliases {
+ 		ethernet0 = &gmac0;
++		rtc0 = &hym8563;
++		rtc1 = &rtc;
+ 		serial0 = &uart0;
+ 	};
+ 
+@@ -565,7 +567,7 @@ &r_i2c1 {
+ 	pinctrl-0 = <&r_i2c1_pl_pins>;
+ 	status = "okay";
+ 
+-	rtc@51 {
++	hym8563: rtc@51 {
+ 		compatible = "haoyu,hym8563";
+ 		reg = <0x51>;
+ 		#clock-cells = <0>;
+-- 
+2.54.1
+
