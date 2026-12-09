@@ -1,0 +1,139 @@
+RESULT bluez PASS bluetoothctl: 5.82
+RESULT bt_module PASS aic_btusb
+RESULT hci0 PASS 
+RESULT bt_power PASS 
+METRIC bt_scan_devices 8
+RESULT bt_scan PASS 8 devices in 20 s
+RESULT bt_dmesg PASS 
+METRIC link_up_s 3 s
+RESULT link_1000_full PASS 
+METRIC eth_dmesg_errors 0
+RESULT eth_dmesg_clean PASS 
+RESULT cpufreq_policies PASS cpufreq-dt
+METRIC opp policy0 416000 kHz cur=416000 uV=800000 md5_256M=5050ms
+METRIC opp policy0 780000 kHz cur=780000 uV=800000 md5_256M=2710ms
+METRIC opp policy0 1014000 kHz cur=1014000 uV=800000 md5_256M=2100ms
+METRIC opp policy0 1196000 kHz cur=1196000 uV=800000 md5_256M=1789ms
+METRIC opp policy0 1404000 kHz cur=1404000 uV=840000 md5_256M=1530ms
+METRIC opp policy0 1508000 kHz cur=1508000 uV=880000 md5_256M=1429ms
+METRIC opp policy0 1612000 kHz cur=1612000 uV=920000 md5_256M=1350ms
+METRIC opp policy0 1716000 kHz cur=1716000 uV=960000 md5_256M=1270ms
+METRIC opp policy0 1794000 kHz cur=1794000 uV=1000000 md5_256M=1220ms
+METRIC opp policy6 416000 kHz cur=416000 uV=800000 md5_256M=3170ms
+METRIC opp policy6 780000 kHz cur=780000 uV=800000 md5_256M=1709ms
+METRIC opp policy6 1014000 kHz cur=1014000 uV=800000 md5_256M=1319ms
+METRIC opp policy6 1196000 kHz cur=1196000 uV=800000 md5_256M=1140ms
+METRIC opp policy6 1404000 kHz cur=1404000 uV=800000 md5_256M=970ms
+METRIC opp policy6 1508000 kHz cur=1508000 uV=820000 md5_256M=909ms
+METRIC opp policy6 1612000 kHz cur=1612000 uV=840000 md5_256M=870ms
+METRIC opp policy6 1716000 kHz cur=1716000 uV=870000 md5_256M=810ms
+METRIC opp policy6 1794000 kHz cur=1794000 uV=920000 md5_256M=769ms
+METRIC opp policy6 1898000 kHz cur=1898000 uV=970000 md5_256M=740ms
+METRIC opp policy6 1950000 kHz cur=1950000 uV=1000000 md5_256M=720ms
+METRIC opp policy6 2002000 kHz cur=2002000 uV=1050000 md5_256M=709ms
+RESULT cpufreq_opps PASS 
+METRIC stress_tmax_c 86 C
+RESULT cpufreq_stress PASS 120s, max 86 C
+RESULT cpufreq_dmesg PASS 
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 50 C
+METRIC temp_thermal_zone1 51 C
+METRIC temp_thermal_zone2 49 C
+METRIC temp_thermal_zone3 50 C
+METRIC temp_thermal_zone4 50 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT iface PASS eth0
+RESULT carrier PASS 
+METRIC link_speed 1000 Mb/s
+RESULT link_1000_full PASS 
+RESULT ipv4 PASS 10.1.50.116/24
+METRIC ping_loss 0 %
+RESULT ping PASS 
+METRIC iperf_tx 938 Mbit/s
+METRIC iperf_rx 938 Mbit/s
+RESULT iperf_tx_900 PASS 938
+RESULT iperf_rx_900 PASS 938
+METRIC if_errors 0
+RESULT if_errors PASS 
+METRIC nproc 8
+RESULT cpus_online PASS 8
+METRIC md5_1g_cpu0 4.89 s
+METRIC md5_1g_cpu7 2.81 s
+RESULT cpu_ratio_run PASS 
+METRIC link_up_s 0 s
+RESULT link_1000_full PASS 
+METRIC eth_dmesg_errors 0
+RESULT eth_dmesg_clean PASS 
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 50 C
+METRIC temp_thermal_zone1 51 C
+METRIC temp_thermal_zone2 49 C
+METRIC temp_thermal_zone3 51 C
+METRIC temp_thermal_zone4 50 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT load_fw PASS
+RESULT wlan_iface PASS wlan0
+RESULT scan PASS 16 networks (no WIFI_SSID)
+METRIC wifi_present_s 0 s
+RESULT wifi_present PASS 
+METRIC wifi_ready_s 0 s
+METRIC wifi_freq 5745 MHz
+RESULT wifi_associated PASS casa
+RESULT wifi_5ghz PASS 5745 MHz
+RESULT wifi_ipv4 PASS 10.1.91.100/24
+METRIC leitura_sda 38.0 MB/s
+RESULT usb_read_sda PASS
+METRIC usb_link_sda 480 Mbit/s
+METRIC usb_speed_sda 38 MB/s at 480M
+METRIC leitura_sdb 38.5 MB/s
+RESULT usb_read_sdb PASS
+METRIC usb_link_sdb 480 Mbit/s
+METRIC usb_speed_sdb 38 MB/s at 480M
+METRIC leitura_sdc 32.2 MB/s
+RESULT usb_read_sdc PASS
+METRIC usb_link_sdc 480 Mbit/s
+METRIC usb_speed_sdc 32 MB/s at 480M
+METRIC leitura_sdd 198 MB/s
+RESULT usb_read_sdd PASS
+METRIC usb_link_sdd 5000 Mbit/s
+METRIC usb_speed_sdd 198 MB/s at 5000M
+METRIC discos_usb 4
+METRIC usb_superspeed_links 1
+RESULT usb_enumerate PASS 4 disks
+RESULT usb3_link PASS 1 SuperSpeed
+METRIC wifi_present_s 0 s
+RESULT wifi_present PASS 
+METRIC wifi_ready_s 0 s
+METRIC wifi_freq 5745 MHz
+RESULT wifi_associated PASS casa
+RESULT wifi_5ghz PASS 5745 MHz
+RESULT wifi_ipv4 PASS 10.1.91.100/24
+RESULT watchdog_probe PASS
+RESULT watchdog_systemd PASS RuntimeWatchdogUSec=15s
+RESULT watchdog_keepalive PASS
+RESULT watchdog_reset PASS timeout=10 s, last mark 9.0 s
+RESULT manifest_match PASS 6a329e39a779
+RESULT ths_sensors PASS (5 readings)
+METRIC ths_idle_min 54 C
+METRIC ths_idle_max 56 C
+RESULT ths_consistent PASS 54-56 C at idle (BSP idle ~58-59 C, finding 0010)
+RESULT ths_zones PASS (5 zones)
+RESULT rtc0_hym8563 PASS rtc-hym8563 1-0051
+RESULT rtc_rw PASS write+read within 3 s
+METRIC eth0_mac b6:9f:3e:9c:0c:51
+RESULT eth_mac_stable PASS b6:9f:3e:9c:0c:51 (type 3)
+RESULT memtester PASS 900M x3

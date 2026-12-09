@@ -1,0 +1,74 @@
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 50 C
+METRIC temp_thermal_zone1 49 C
+METRIC temp_thermal_zone2 47 C
+METRIC temp_thermal_zone3 50 C
+METRIC temp_thermal_zone4 49 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 51 C
+METRIC temp_thermal_zone1 50 C
+METRIC temp_thermal_zone2 49 C
+METRIC temp_thermal_zone3 50 C
+METRIC temp_thermal_zone4 49 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 51 C
+METRIC temp_thermal_zone1 48 C
+METRIC temp_thermal_zone2 48 C
+METRIC temp_thermal_zone3 51 C
+METRIC temp_thermal_zone4 49 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+RESULT poweroff_ok PASS 5/5
+METRIC no_boot0 0
+METRIC boot0_retries 0
+RESULT boot0_first_try PASS no_boot0=0 retries=0
+METRIC other_failures 0
+METRIC reboot_not_run 0
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 49 C
+METRIC temp_thermal_zone1 49 C
+METRIC temp_thermal_zone2 48 C
+METRIC temp_thermal_zone3 50 C
+METRIC temp_thermal_zone4 50 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
