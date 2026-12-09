@@ -1,21 +1,30 @@
 # User guide: Debian 13 (trixie) on the Radxa Cubie A7A (mainline kernel)
 
 **Status: skeleton / draft** (issue #57, DOD-DOC-01). It follows what the lab does today; it has not
-yet been validated by a run that uses only this guide (DOD-BOOT-01). Open points are marked
+yet been validated by a run that uses only this guide (DOD-BOOT-01; the lab script for that run is
+`lab/boot01-from-guide.sh`). Open points are marked
 `TODO (#N)`. Read `docs/limitations.md` first.
 
 ## 1. What you need
 
 - Radxa Cubie A7A, microSD card (the lab uses a 64 GB card, finding 0013).
 - USB-UART adapter at **3.3 V**, TX/RX crossed, 115200 baud (`lab/README.md`, `lab/lab.conf.example`).
-- A Linux machine to build the kernel (cross toolchain, see `lab/README.md`).
+- A Linux machine to build the kernel, with an aarch64 cross compiler (see `lab/README.md`). The
+  scripts take its prefix from `CROSS_COMPILE`: `scripts/build.sh` defaults to
+  `aarch64-linux-gnu-` (Debian/Ubuntu `gcc-aarch64-linux-gnu`), `scripts/build-aic8800.sh` to
+  `aarch64-none-elf-` (the lab VM, Alpine, has only that one). Export the same prefix for both.
 - Ethernet with DHCP (trixie uses NetworkManager).
 
 ## 2. Build the kernel
 
 ```sh
-PROFILE=release scripts/build.sh          # artifacts in out/ (Image, DTB, modules, manifest.json)
+export CROSS_COMPILE=aarch64-linux-gnu-   # or aarch64-none-elf- (lab VM); see section 1
+PROFILE=release scripts/build.sh          # artifacts in out/ (Image, dtbs/, modules.tar.gz, config, manifest.json)
 ```
+
+`scripts/build.sh` clones the base of `base.conf` into `work/linux`, applies `series.txt`,
+`patches/` and the profile's patches, and **deletes and re-creates `out/`** (`OUT=<dir>` picks
+another directory). `KREL_SUFFIX=-rN` appends `-rN` to the kernel release (section 5).
 
 Profile `release` = the kernel tested on the board (`profiles/release/README.md`, PR #77). TODO (#52): tagged commit and toolchain to use for DOD-BOOT-01.
 
@@ -24,22 +33,47 @@ Profile `release` = the kernel tested on the board (`profiles/release/README.md`
 Card layout used by the lab (finding 0013): p1 Radxa `/config`, p2 ESP, p3 the official Radxa
 Debian 11 image (BSP kernel, the **safe entry**), p4 Debian 13 trixie (20 GiB).
 
-1. Write the official Radxa A733 image to the microSD and boot it (safe kernel, `lab/README.md`
-   step 1).
-2. Shrink p3 and create p4: `lab/resize-initrd.sh` on the board, then boot its `resize` entry once
-   (it reboots by itself on success). See finding 0013, "How".
-3. Copy the mainline kernel to `/boot/teste` (the lab does it with `lab/deploy.sh`).
+1. Write the official Radxa A733 image to the microSD and boot it (the safe kernel), and make U-Boot
+   show the boot menu with the original entry as `seguro` and `default seguro` (`lab/README.md`,
+   section 1, steps 1-2). The image needs SSH access as root (key in `/root/.ssh/authorized_keys`: it is copied
+   to trixie, step 5), `python3`, and for step 3 `busybox-static`, `e2fsprogs` and `fdisk`.
+2. Copy the mainline kernel to the board: `Image`, the DTB and `manifest.json` to `/boot/teste/`,
+   the modules (`modules.tar.gz`) to `/lib/modules/<krel>/`. The lab does it from the build machine
+   with `lab/deploy.sh out` (needs `lab/lab.conf`, see `lab/lab.conf.example`).
    TODO (#57): a user-facing step that does not need the lab scripts.
-4. On the board, booted on the safe kernel: `lab/prep-trixie.sh --mkfs`. It formats p4, installs
-   trixie with debootstrap (debootstrap and keyring taken from trixie, bullseye's are too old) and
-   appends the extlinux entry `trixie` to p3's `/boot/extlinux/extlinux.conf`
-   (backup: `extlinux.conf.antes-trixie`). `default` is not changed.
+3. Shrink p3 to 10 GiB and create p4 (20 GiB; `P3_MIB`/`P4_MIB` change the sizes):
+   `lab/resize-initrd.sh` on the board builds `/boot/resize/initrd.gz`. Then add this entry by hand
+   to the end of p3's `/boot/extlinux/extlinux.conf` and boot it once from the menu (finding 0013,
+   `0013-trixie-root/resize-serial.log`); it prints `RESIZE: DONE` and reboots by itself:
 
-   For a user image add `--release`: `lab/prep-trixie.sh --mkfs --release`. Without it you get the
-   lab image, which logs root in on the serial console automatically (the lab tools need that);
-   do not use the lab image outside the lab.
+   ```
+   label resize
+   	menu label resize: shrink p3 to 10G, create p4 (one-shot, mainline + /boot/resize/initrd.gz)
+   	linux /boot/teste/Image
+   	fdt /boot/teste/sun60i-a733-cubie-a7a.dtb
+   	initrd /boot/resize/initrd.gz
+   	append rdinit=/init console=ttyS0,115200 earlycon panic=10
+   ```
 
-Login: root by SSH key only (the key of the Radxa image is copied). root has no password, so the
+   Remove the `resize` entry afterwards (its init refuses to run when p4 exists, but do not leave it
+   in the menu). On any error it stops at a shell on the serial console without touching the table.
+4. Get debootstrap and the archive keyring from trixie (bullseye's are too old): download
+   `debootstrap_*_all.deb` and `debian-archive-keyring_*_all.deb` from the trixie archive and
+   unpack both with `dpkg -x <file> /root/trixie-tools/root` on the board (finding 0013, "How").
+5. On the board, booted on the safe kernel: `lab/prep-trixie.sh --mkfs --release`. It formats p4,
+   installs trixie with debootstrap (the kernel modules come from `/lib/modules/<krel>` of step 2),
+   copies `/boot/teste` to `/boot/trixie` and appends the extlinux entry `trixie` to p3's
+   `/boot/extlinux/extlinux.conf` (backup: `extlinux.conf.antes-trixie`). `default` is not changed.
+   It also adds p3 to trixie's `/etc/fstab` at `/mnt/p3` (needed by section 5) and sets the time
+   zone to `America/Sao_Paulo` (change it with `timedatectl set-timezone`).
+
+   `--release` makes the user image. Without it you get the lab image, which logs root in on the
+   serial console automatically and copies the lab's Wi-Fi profiles (the lab tools need that); do
+   not use the lab image outside the lab. Other options (the lab uses them for the DOD-BOOT-01 run,
+   `lab/boot01-from-guide.sh`): `--dev /dev/mmcblk0pN` installs on another partition and `--label
+   NAME` names the entry and its kernel directory `/boot/NAME`.
+
+Login: root by SSH key only (root's `/root/.ssh/authorized_keys` of the Radxa image is copied). root has no password, so the
 serial console asks for one that does not exist yet: set it over SSH with `passwd` if you want console
 login. Hostname `a7a-trixie`. `net.ifnames=0` keeps the names `eth0` and `wlan0`.
 
@@ -51,8 +85,8 @@ number at `Enter choice:` on the serial console (`lab/README.md`).
 | Entry | What |
 |---|---|
 | `seguro` (default) | Radxa BSP kernel `5.15.147-10-a733`, Debian 11 on p3: the safe entry |
-| `trixie` | Debian 13 on p4, kernel in `/boot/trixie` (installed by `prep-trixie.sh`) |
-| `trixie-pkg` | most recently installed kernel `.deb` (section 5, draft) |
+| `trixie` | Debian 13 on p4, kernel in `/boot/trixie` (installed by `prep-trixie.sh`); the copy is not updated by later kernels |
+| `trixie-pkg` | most recently installed kernel `.deb` (section 5) |
 | `trixie-pkg-prev` | the previous kernel `.deb` (fallback) |
 
 Entry numbers depend on the card; check the menu on the serial console. TODO (#57): make `trixie`
@@ -63,13 +97,19 @@ Entry numbers depend on the card; check the menu on the serial console. TODO (#5
 Used by the lab for every release kernel since `-r1` (`lab/deploy-deb.sh`, `packaging/README.md`).
 
 ```sh
+export CROSS_COMPILE=aarch64-linux-gnu-               # the same prefix for both builds (section 1)
 KREL_SUFFIX=-r1 PROFILE=release scripts/build.sh      # new KREL_SUFFIX per build
-CROSS_COMPILE=aarch64-linux-gnu- scripts/build-aic8800.sh out   # Wi-Fi/BT modules; same compiler as build.sh
+scripts/build-aic8800.sh out                          # Wi-Fi/BT modules into out/aic8800/ (needs work/ of that build)
 python3 scripts/mkdeb.py out out/deb                   # linux-image, a733-extlinux, aic8800-usb-modules
 # copy them and Radxa's aic8800-firmware_*.deb to the board running trixie, then:
 apt install ./linux-image-<krel>_*_arm64.deb ./a733-extlinux_*_all.deb \
     ./aic8800-usb-modules-<krel>_*_arm64.deb ./aic8800-firmware_*_all.deb
 ```
+
+`build-aic8800.sh` refuses to run if `work/` holds another kernel release than `out/manifest.json`,
+so run it right after `build.sh`. `mkdeb.py` makes the `aic8800-usb-modules` package only when
+`out/aic8800/` exists. If apt says a package would be downgraded (e.g. reinstalling an older
+`a733-extlinux` or `aic8800-firmware`), add `--allow-downgrades`; `lab/deploy-deb.sh` always does.
 
 The kernel package depends on `a733-extlinux`, so apt configures the hook first, and the hook also
 refreshes the menu when it is installed itself: the install order does not matter. The hook copies
@@ -78,7 +118,10 @@ of p3's `extlinux.conf`: `trixie-pkg` = the **newest build** (the package Versio
 time; kernels without a package fall back to `sort -V` of the release) and `trixie-pkg-prev` = the next one (fallback). Other entries
 and `default` are not touched. If p3 is not mounted on `/mnt/p3`, the hook only prints a warning
 (apt does not fail) and the menu is NOT updated: mount p3 and run `a733-extlinux-update`.
-Settings: `/etc/default/a733-extlinux`. The lab helper is `lab/deploy-deb.sh out/deb`.
+Settings: `/etc/default/a733-extlinux`. The lab helper is `lab/deploy-deb.sh out/deb`: over SSH to
+the trixie address of `lab/profiles/trixie.conf`, it checks that the board runs trixie with p3 on
+`/mnt/p3`, copies the `.deb` files to `/root/a733-debs/`, runs
+`apt-get install -y --allow-downgrades` and shows the diff of `extlinux.conf`.
 
 Wi-Fi and Bluetooth after a kernel update: every kernel build has its own
 `aic8800-usb-modules-<krel>` package (prebuilt, no DKMS; #61). Install it with the kernel.
@@ -136,6 +179,7 @@ Lab check: `lab/testes/bt.sh` (controller, power, scan). Pairing is not tested y
 - If a trixie kernel does not boot: power-cycle, pick `trixie-pkg-prev` or `trixie` in the boot
   menu, or the safe entry `seguro` (BSP kernel on p3), which is the default.
 - From `seguro`, p4 can be mounted and fixed (`mount /dev/mmcblk0p4 /mnt/trixie`), and p3's
-  `extlinux.conf` edited (backup `extlinux.conf.antes-trixie` from the install).
+  `extlinux.conf` edited (backups: `extlinux.conf.antes-trixie` from the install,
+  `extlinux.conf.a733-extlinux.bak` from the last menu update).
 - If the serial stays silent at power-on (no BOOT0), power-cycle again (#10).
-- A hung system: TODO (DOD-STAB-06) systemd `RuntimeWatchdogSec` in the release image.
+- A hung system resets by itself through the watchdog (section 9).
