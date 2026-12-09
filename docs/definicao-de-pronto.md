@@ -155,7 +155,7 @@ tests; `wifi-bsp` failed on a scan check fixed in #98); *20 boots* =
 |---|---|---|---|---|
 | DOD-BOOT-01 | must | partial | `PROFILE=release scripts/build.sh` (#77, #87) and `prep-trixie.sh --release` (#91) merged; user guide merged (#78, #81, #110); no run that follows only the guide | #57 |
 | DOD-BOOT-02 | must | met | *20 boots*: 20/20, `DOD-BOOT-02 pass` in `resultado.json` (PR #88) | #54 |
-| DOD-BOOT-03 | must | partial | r7: 17/20 (`logs/20261208-183421-reboot-reboot`); the 3 failures are attributed to the harness and media (garbled serial command, slow U-Boot USB scan, SSD UAS errors) but are not yet a clean 20/20; 10/10 at max CPU frequency (`logs/20261209-074729-reboot-reboot`); min-frequency run in progress | #43 |
+| DOD-BOOT-03 | must | partial | r7: 17/20 (`logs/20261208-183421-reboot-reboot`); the 3 failures are attributed to the harness and media (garbled serial command, slow U-Boot USB scan, SSD UAS errors) but are not yet a clean 20/20; 10/10 at max CPU frequency (`logs/20261209-074729-reboot-reboot`); 10/10 at 416 MHz (`logs/20261209-075423-reboot-reboot`); finding 0019 | #43 |
 | DOD-BOOT-04 | should | partial | r7: 5/5 power-off and power-on (`logs/20261208-193543-reboot-poweroff`, campaign PASS); boot checks after power-on failed on r03 (`failed_units`) and r04/r05 did not pass; root fsck clean not shown | #43 |
 | DOD-BOOT-05 | should | missing | — | #59 |
 | DOD-KERN-01 | must | met | CI clean release build, run 47995245991: base, 121 patch subjects, config hash and tree hash `d73d7293` identical to the r6 board manifest; the lab job of the same run passed (#130, #131) | #52 |
