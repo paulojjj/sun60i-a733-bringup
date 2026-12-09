@@ -23,9 +23,11 @@ one-client iperf3 server was still closing the previous test); `run-seguro.sh` n
 between directions.
 
 - Link: 5745 MHz, 80 MHz, HE-MCS 8 (432 Mbit/s) at -55 dBm, stable through all rounds.
-- CPU: at most ~13 % busy on one core, soft-IRQ ≤ 7 %; not CPU-bound. The CPU frequency, power save,
-  Bluetooth and the IRQ affinity make no consistent difference (the 194-197 dip with power save off
-  is within the round-to-round spread).
+- CPU: at most ~13 % busy on one core, soft-IRQ ≤ 7 %; the CPU is not the limit, and the
+  `performance` governor gives the same numbers as the booted `ondemand`.
+- Each setting was measured once, so there is no spread estimate. The round with power save off read
+  16-21 % lower (194/197); that is a single-round observation, not shown to be caused by the
+  setting. Bluetooth off and the IRQ on an A76 did not raise RX above the booted value.
 
 ## Reading against the earlier numbers
 
@@ -33,8 +35,8 @@ between directions.
   direction, AP on 5680/5700 MHz, signal -61 dBm at connect, TX MCS 7.
 - Baseline (finding 0011, rc1, Radxa root, CPU fixed at 1014 MHz): RX 267 / TX 302, 30 s, -46 dBm.
 - r10 here: RX ~230 (86 % of the baseline RX), TX ~250 (83 %), on another channel. The r7 → r10 rise
-  and the gap to the baseline follow the radio conditions (AP channel, signal), not a kernel
-  setting: no knob on the board moves the number.
+  and the gap to the baseline match the change in radio conditions (AP channel, signal); none of the
+  tested settings raised the number, and the CPU is not the limit.
 
 ## Consequences
 
