@@ -1,0 +1,36 @@
+From 07150538b12e3dc21ab81fc43f8eac21986e15ff Mon Sep 17 00:00:00 2001
+From: paulojjj <paulojjj@users.noreply.github.com>
+Date: Wed, 9 Dec 2026 08:27:03 -0300
+Subject: [PATCH] LAB-ONLY: phy: sunxi-cadence-combophy: USB3 SerDes clock at
+ 100 MHz as in the BSP
+
+combo0_usb_phy_init() set the SerDes PHY clock to 50 MHz. The vendor BSP
+(radxa/allwinner-bsp, drivers/phy/sunxi-cadence-combophy.c,
+combo0_usb_phy_init()) sets 100 MHz, and the running BSP reports
+serdes-phy-cfg at 100000000 (docs/achados/0004-bsp/10-clk_summary.txt).
+Lab test for the intermittent xhci HCRST timeout (#155).
+
+Assisted-by: Claude:claude-opus-5-5 [Claude Code]
+---
+ drivers/phy/allwinner/sunxi-cadence-combophy.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/phy/allwinner/sunxi-cadence-combophy.c b/drivers/phy/allwinner/sunxi-cadence-combophy.c
+index fd1246d0f..8ba240aea 100644
+--- a/drivers/phy/allwinner/sunxi-cadence-combophy.c
++++ b/drivers/phy/allwinner/sunxi-cadence-combophy.c
+@@ -3113,9 +3113,9 @@ static int combo0_usb_phy_init(struct sunxi_cadence_combophy *combo0)
+ 	combo_usb2_clk_set(sunxi_cphy, true);
+ 
+ 	if (sunxi_cphy->serdes_clk) {
+-		ret = clk_set_rate(sunxi_cphy->serdes_clk, 50000000);
++		ret = clk_set_rate(sunxi_cphy->serdes_clk, 100000000);
+ 		if (ret) {
+-			dev_err(sunxi_cphy->dev, "set serdes_clk rate 50MHz err, return %d\n", ret);
++			dev_err(sunxi_cphy->dev, "set serdes_clk rate 100MHz err, return %d\n", ret);
+ 			return ret;
+ 		}
+ 
+-- 
+2.54.1
+
