@@ -159,17 +159,17 @@ else
 fi
 S=$(tail -c +"$((POS + 1))" "$SER" | tr -d '\r')
 retries=$(echo "$S" | grep -c 'BOOT0 não apareceu' || true)
-if [ "$BOOTED" = 1 ] && echo "$S" | grep -q 'login:'; then
+if [ "$BOOTED" = 1 ] && grep -q 'login:' <<< "$S"; then
     result boot01_login PASS "entry $ENTRY, BOOT0 retries $retries"
 else
     result boot01_login FAIL "$(tr -d '\r' < "$OUT/boot-1.txt" | tail -n 1)"
 fi
-echo "$S" | grep -q "Linux version $KREL " && result boot01_kernel PASS "$KREL" \
+grep -q "Linux version $KREL " <<< "$S" && result boot01_kernel PASS "$KREL" \
     || result boot01_kernel FAIL "no 'Linux version $KREL' on the serial"
-echo "$S" | grep -q "root=PARTUUID=$PARTUUID" && result boot01_root PASS "$TGT $PARTUUID" \
+grep -q "root=PARTUUID=$PARTUUID" <<< "$S" && result boot01_root PASS "$TGT $PARTUUID" \
     || result boot01_root FAIL "kernel command line without root=PARTUUID=$PARTUUID"
 # Release image: no autologin on the serial (prep-trixie.sh --release).
-echo "$S" | grep -q 'a7a-trixie login:' && result boot01_release_login PASS "login prompt, no autologin" \
+grep -q 'a7a-trixie login:' <<< "$S" && result boot01_release_login PASS "login prompt, no autologin" \
     || result boot01_release_login FAIL "no 'a7a-trixie login:' prompt"
 
 say "==> back to the safe entry"
