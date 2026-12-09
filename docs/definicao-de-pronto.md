@@ -153,7 +153,7 @@ tests; `wifi-bsp` failed on a scan check fixed in #98); *20 boots* =
 
 | ID | Prio | Status | Evidence | Issue |
 |---|---|---|---|---|
-| DOD-BOOT-01 | must | partial | r10 on a new partition p5 with `lab/boot01-from-guide.sh` following the guide literally (deploy, `prep-trixie.sh --mkfs --release`): first boot reached login, 0 BOOT0 retries, no autologin, kernel r10, root p5 (`docs/achados/dados-boot01-20261209/` (#163)). Missing: the build was the existing `out-r10`, not a clean checkout at a tagged commit. To close: tag the release commit and show that its CI clean-build manifest equals `out-r10/manifest.json` (KERN-01 method), no board needed | #52, #163 |
+| DOD-BOOT-01 | must | met | r10 on a new partition p5 with `lab/boot01-from-guide.sh` following the guide literally (deploy, `prep-trixie.sh --mkfs --release`): first boot reached login, 0 BOOT0 retries, no autologin, kernel r10, root p5 (`docs/achados/dados-boot01-20261209/`, #163). Build: tag `trixie-rc1` (main 8815f98) built clean in CI (run 48373283802, `PROFILE=release`); `compare-manifest` against the installed `out-r10` = `kern01_same_kernel PASS` (same base, config sha256, kernel tree f9eae4b, 125 patches) (`docs/achados/dados-boot01-20261209/``BUILD-STEP.md`, `kern01-trixie-rc1-vs-r10.txt`) | #52, #163 |
 | DOD-BOOT-02 | must | met | *20 boots*: 20/20, `DOD-BOOT-02 pass` in `resultado.json` (PR #88) | #54 |
 | DOD-BOOT-03 | must | met | r10: 20/20 warm reboots with the BOOT-02 checks, `boot0_first_try` PASS (`logs/20261209-140124-reboot-reboot`, copy in `docs/achados/dados-rc-r10/`; harness finding 0019). The run's `resultado.json` says `pass: false` only because reboot 14's `kernel` check failed while naming the right kernel (`-r10+`): the expected-kernel variable was lost on the serial command; every other check of that reboot PASS | #43, #160 |
 | DOD-BOOT-04 | should | met | r10: 5/5 power-off then plug power-on, `poweroff_ok` PASS, per-boot checks (`root_fs_clean`, `failed_units`, `system_running`) PASS on power-ons 2-5; on power-on 1 the check command lost a character on the serial line (`/root/733-testes/boot-check.sh`) and did not run, but `serial.log` shows no `EXT4-fs (mmcblk0p4): recovery complete` after any of the 5 power-downs (the only one is on the initial power cycle, after the previous run's power cut) (`logs/20261209-141258-reboot-poweroff`, `docs/achados/dados-rc-r10/`) | #43, #160 |
@@ -175,7 +175,7 @@ tests; `wifi-bsp` failed on a scan check fixed in #98); *20 boots* =
 | DOD-ETH-03 | should | met | 600 s `iperf3 --bidir` on r6: TX 915 / RX 912 Mbit/s = 98 %/98 % of the BSP 931/933 (`logs/20261208-033102-04667ef60d33`, #140) | #60 |
 | DOD-ETH-04 | should | met | r10: same MAC on 56/56 boots of the 60-boot campaign (`docs/achados/dados-0021/` (r10 runs `20261209-1206*`..`1333*`, finding 0021)); r7 19/20 with one unreadable boot (`logs/20261208-185841-2039efc198a2`) | #59 |
 | DOD-WIFI-01 | must | met | r10 (LAB 0041, #155 fixed): 60-boot campaign, `wlan0` present, associated on 5 GHz with IPv4 on 56/56 boots read; HCRST 0.2 ms on 55/55, 0 × -110; 4 boots lost to the harness (#159, fixed), so the sample is 56 ≥ 20 (`docs/achados/dados-0021/` (r10 runs `20261209-1206*`..`1333*`, finding 0021)) | #54, #155, #160 |
-| DOD-WIFI-02 | must | partial | 1 h on its own on r7 (trixie entry): connect PASS, iperf3 1800 s each way RX 161 / TX 276 Mbit/s (baseline 267/302: RX is 40 % lower, to be explained), 600 s stability PASS, no hang/oops (`logs/20261208-151230-seguro-wifi-bsp`); the STAB-01 share is not done | #55 |
+| DOD-WIFI-02 | must | partial | 1 h on its own on r7: no hang/oops, RX 161 / TX 276 Mbit/s (`logs/20261208-151230-seguro-wifi-bsp`); r10: RX ~230 / TX ~250 Mbit/s, CPU not the limit (finding 0022, #165; single-round observations), baseline 267/302 recorded. Missing: the Wi-Fi share of STAB-01 | #55 |
 | DOD-WIFI-03 | must | met | STAB-03 passed on r7 with the antenna in the position photographed in DOC-02 and the guide (#146) | #57 |
 | DOD-WIFI-04 | should | met | LAB driver patch `patches-lab/aic8800/0002` makes `country_code` effective; `iw reg get` shows the chosen country (BR) (`logs/20261208-040119-04667ef60d33`, #141); guide updated | #57 |
 | DOD-BT-01 | should | met (waiver) | `hci0` up, scan finds 9-10 devices (`logs/20261208-001720-cd55a3940952`, `logs/20261208-005619-ee6393f031b4`, #103); pairing waived by decision 0018 and listed in DOC-02 | #61 |
@@ -196,7 +196,7 @@ tests; `wifi-bsp` failed on a scan check fixed in #98); *20 boots* =
 | DOD-UP-01 | must | met | `docs/upstream-state.md` matches the r6 `manifest.json` one to one: 121 patches, each merged/sent/local-only ([#56 check](https://github.com/paulojjj/sun60i-a733-bringup/issues/56#issuecomment-7507633973); #65, #79, #96, #119) | #56 |
 | DOD-UP-02 | must | partial | waived for this release (D3); stmmac patch withdrawn as a duplicate of net 686b5f47f8cc | #67 |
 | DOD-UP-03 | should | partial | `[PATCH net]` sent and withdrawn (duplicate); `series.txt` item 10 is the upstream fix | #67 |
-| DOD-DOC-01 | must | partial | the guide alone was enough for the BOOT-01 run (`docs/achados/dados-boot01-20261209/` (#163), guide `d8faddf`); `met` together with BOOT-01 | #57, #163 |
+| DOD-DOC-01 | must | met | BOOT-01 passed with the guide alone (guide `d8faddf`, `docs/achados/dados-boot01-20261209/`) | #57, #163 |
 | DOD-DOC-02 | must | met | `docs/limitations.md`, manager-approved with #160: every item of the criterion plus LAB 0038-0041 (#155 fix), the xhci timeout, the Wi-Fi RX gap and finding 0019; UP-01 table referenced | #57, #160 |
 | DOD-DOC-03 | should | missing | — | — |
 | DOD-ARM-01 | must (M6) | missing | — | — |
@@ -205,10 +205,10 @@ tests; `wifi-bsp` failed on a scan check fixed in #98); *20 boots* =
 
 | Priority | met | partial | missing | blocked | total |
 |---|---|---|---|---|---|
-| must | 18 | 6 | 1 | 2 | 27 |
+| must | 20 | 4 | 1 | 2 | 27 |
 | should | 9 | 3 | 4 | 0 | 16 |
 | nice | 0 | 0 | 2 | 1 | 3 |
-| **total** | **27** | **9** | **7** | **3** | **46** |
+| **total** | **29** | **7** | **7** | **3** | **46** |
 | M6 (must 2, should 1) | 0 | 0 | 3 | 0 | 3 |
 
 Waiver convention: a `should` with an accepted waiver in `docs/decisoes/` is written `met (waiver)`
@@ -224,7 +224,6 @@ first, test later"); steps marked *test* wait for the human to allow tests again
 
 | # | Step | Role | Milestone | Moves |
 |---|---|---|---|---|
-| 1 | Tag the release commit (r10); CI clean build of the tag; compare its `manifest.json` with `out-r10/manifest.json` | `papel:kernel-dev` | M4 | BOOT-01, DOC-01, KERN-01 (re-confirm on r10) |
 | 2 | Explain the Wi-Fi RX drop (161 vs 267 Mbit/s): desk comparison r4 vs r10 (config, driver params, power save, band/width, country), then one 10 min run on r10 | `papel:kernel-dev`, `papel:lab` | M2 | WIFI-02 |
 | 3 | M6: build the Armbian edge image (no board); boot its kernel + rootfs from a p6 extlinux entry under our U-Boot and run REG-01 (tests the Armbian kernel and rootfs, not their U-Boot/TF-A) | `papel:lab` | M6 | ARM-01 (partial) |
 | 4 | [H] 24 h mixed soak on r10 (human: "not yet") | `papel:lab` | M2 | STAB-01, STAB-02, STAB-04, WIFI-02 |
@@ -240,9 +239,9 @@ The trixie release is **done** when every `must` is `met` and every `should` is 
 accepted waiver in `docs/decisoes/`. Decision 0012 waives, for this release only, DOD-NVME-01,
 DOD-NVME-02 (no adapter) and DOD-UP-02 (maintainer reply); they stay project goals, and
 DOD-UP-01 (upstream state known) still gates. The product role says so on the pinned status issue (#8). Today
-(2026-12-09, release candidate r10): **not done**. 18 of 27 `must` are `met` and 3 are waived
-(NVME-01, NVME-02, UP-02); 6 remain: BOOT-01, STAB-01, STAB-02, STAB-04, WIFI-02, DOC-01. M6 (DOD-ARM-*) is tracked separately
-and does not gate this release.
+(2026-12-09, tag `trixie-rc1` = r10): **not done**. 20 of 27 `must` are `met` and 3 are waived
+(NVME-01, NVME-02, UP-02); 4 remain: STAB-01, STAB-02, STAB-04, WIFI-02, all closed by the 24 h mixed soak (STAB-01, which
+also carries the Wi-Fi share of WIFI-02). M6 (DOD-ARM-*) is tracked separately and does not gate this release.
 
 ## 7. Decisions of the human (first version)
 
