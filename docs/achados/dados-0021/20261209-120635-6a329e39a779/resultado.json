@@ -1,0 +1,7730 @@
+{
+  "manifest": {
+    "repo_sha": "6a329e39a7793cb88d5829c01ea68ddd63cb4815",
+    "base_repo": "https://github.com/torvalds/linux.git",
+    "base_ref": "v7.4-rc6",
+    "base_sha": "292ac9b693fa0ccb541abb54c60a8507507ce364",
+    "kernelrelease": "7.4.0-rc6-a733bringup-r10+",
+    "kernel_head": "ff59c0bf3ac779d7682dbbf79b7e2bfb57033a1c",
+    "kernel_tree": "f9eae4ba0a524f9f66868b0506eaeca2d3c727a0",
+    "config_sha256": "bfd0fdddba4fb61899d165571ee7224fceafdf80c64e673d0b188a369e97c492",
+    "profile": "release",
+    "patch_count": 125,
+    "built_at": "2026-12-09T14:56:26Z"
+  },
+  "logdir": "20261209-120635-6a329e39a779",
+  "boots": {
+    "requested": 60,
+    "ok": 56
+  },
+  "returned_to_safe": true,
+  "tests": {
+    "boot-b01": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "52",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        }
+      ]
+    },
+    "boot-b02": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "49",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        }
+      ]
+    },
+    "boot-b03": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "47",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "49",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        }
+      ]
+    },
+    "boot-b04": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "49",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "48",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "49",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        }
+      ]
+    },
+    "boot-b05": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "49",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "48",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "49",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        }
+      ]
+    },
+    "boot-b06": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "49",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "49",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "48",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "49",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        }
+      ]
+    },
+    "boot-b07": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "48",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "47",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "48",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        }
+      ]
+    },
+    "boot-b09": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "53",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "52",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "53",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        }
+      ]
+    },
+    "boot-b10": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "52",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "49",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "53",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        }
+      ]
+    },
+    "boot-b11": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "49",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        }
+      ]
+    },
+    "boot-b12": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "49",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        }
+      ]
+    },
+    "boot-b13": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "49",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "48",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        }
+      ]
+    },
+    "boot-b14": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "49",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        }
+      ]
+    },
+    "boot-b15": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "49",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        }
+      ]
+    },
+    "boot-b16": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "49",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        }
+      ]
+    },
+    "boot-b17": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "49",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        }
+      ]
+    },
+    "boot-b18": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "49",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "49",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "49",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        }
+      ]
+    },
+    "boot-b19": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "49",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        }
+      ]
+    },
+    "boot-b20": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "49",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "49",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "49",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        }
+      ]
+    },
+    "boot-b21": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "49",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "49",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "47",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "52",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "49",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        }
+      ]
+    },
+    "boot-b22": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "49",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        }
+      ]
+    },
+    "boot-b23": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "49",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "49",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "49",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        }
+      ]
+    },
+    "boot-b24": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "48",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "49",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        }
+      ]
+    },
+    "boot-b25": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "49",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "48",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "49",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        }
+      ]
+    },
+    "boot-b26": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "49",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "48",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "49",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "49",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        }
+      ]
+    },
+    "boot-b27": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "49",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "49",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "48",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "49",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "48",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        }
+      ]
+    },
+    "boot-b28": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "49",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "49",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "48",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "48",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        }
+      ]
+    },
+    "boot-b29": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "49",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "49",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "48",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        }
+      ]
+    },
+    "boot-b30": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "49",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "49",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "48",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "49",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "48",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        }
+      ]
+    },
+    "boot-b31": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "49",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "48",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "49",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        }
+      ]
+    },
+    "boot-b32": {
+      "pass": false,
+      "results": [],
+      "metrics": []
+    },
+    "boot-b33": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "52",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "52",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "53",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        }
+      ]
+    },
+    "boot-b34": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "52",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "52",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        }
+      ]
+    },
+    "boot-b35": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        }
+      ]
+    },
+    "boot-b36": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "49",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "48",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "47",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "48",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        }
+      ]
+    },
+    "boot-b37": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "48",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "48",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "46",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "48",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "47",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        }
+      ]
+    },
+    "boot-b38": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "48",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "47",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "46",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "48",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "48",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        }
+      ]
+    },
+    "boot-b39": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "48",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "47",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "46",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "48",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "47",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        }
+      ]
+    },
+    "boot-b40": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "48",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "48",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "47",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "48",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "48",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        }
+      ]
+    },
+    "boot-b41": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "49",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "49",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "48",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "48",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        }
+      ]
+    },
+    "boot-b42": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "49",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "48",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "48",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "49",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "48",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        }
+      ]
+    },
+    "boot-b44": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "52",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "52",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        }
+      ]
+    },
+    "boot-b45": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "49",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        }
+      ]
+    },
+    "boot-b46": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "49",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "49",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "49",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        }
+      ]
+    },
+    "boot-b47": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "48",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        }
+      ]
+    },
+    "boot-b48": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "49",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        }
+      ]
+    },
+    "boot-b49": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "49",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        }
+      ]
+    },
+    "boot-b50": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        }
+      ]
+    },
+    "boot-b51": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "52",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "49",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        }
+      ]
+    },
+    "boot-b52": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "49",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        }
+      ]
+    },
+    "boot-b53": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "49",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        }
+      ]
+    },
+    "boot-b54": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "52",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "53",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        }
+      ]
+    },
+    "boot-b56": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "53",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "53",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "52",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "54",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "52",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        }
+      ]
+    },
+    "boot-b57": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "52",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "52",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "53",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        }
+      ]
+    },
+    "boot-b58": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "48",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "52",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        }
+      ]
+    },
+    "boot-b60": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "53",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "53",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "53",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "52",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        }
+      ]
+    },
+    "mac-b01": {
+      "pass": true,
+      "results": [
+        {
+          "check": "eth_mac_stable",
+          "status": "PASS",
+          "detail": "b6:9f:3e:9c:0c:51 (type 3)"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "eth0_mac",
+          "value": "b6:9f:3e:9c:0c:51",
+          "unit": ""
+        }
+      ]
+    },
+    "mac-b02": {
+      "pass": true,
+      "results": [
+        {
+          "check": "eth_mac_stable",
+          "status": "PASS",
+          "detail": "b6:9f:3e:9c:0c:51 (type 3)"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "eth0_mac",
+          "value": "b6:9f:3e:9c:0c:51",
+          "unit": ""
+        }
+      ]
+    },
+    "mac-b03": {
+      "pass": true,
+      "results": [
+        {
+          "check": "eth_mac_stable",
+          "status": "PASS",
+          "detail": "b6:9f:3e:9c:0c:51 (type 3)"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "eth0_mac",
+          "value": "b6:9f:3e:9c:0c:51",
+          "unit": ""
+        }
+      ]
+    },
+    "mac-b04": {
+      "pass": true,
+      "results": [
+        {
+          "check": "eth_mac_stable",
+          "status": "PASS",
+          "detail": "b6:9f:3e:9c:0c:51 (type 3)"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "eth0_mac",
+          "value": "b6:9f:3e:9c:0c:51",
+          "unit": ""
+        }
+      ]
+    },
+    "mac-b05": {
+      "pass": true,
+      "results": [
+        {
+          "check": "eth_mac_stable",
+          "status": "PASS",
+          "detail": "b6:9f:3e:9c:0c:51 (type 3)"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "eth0_mac",
+          "value": "b6:9f:3e:9c:0c:51",
+          "unit": ""
+        }
+      ]
+    },
+    "mac-b06": {
+      "pass": true,
+      "results": [
+        {
+          "check": "eth_mac_stable",
+          "status": "PASS",
+          "detail": "b6:9f:3e:9c:0c:51 (type 3)"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "eth0_mac",
+          "value": "b6:9f:3e:9c:0c:51",
+          "unit": ""
+        }
+      ]
+    },
+    "mac-b07": {
+      "pass": true,
+      "results": [
+        {
+          "check": "eth_mac_stable",
+          "status": "PASS",
+          "detail": "b6:9f:3e:9c:0c:51 (type 3)"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "eth0_mac",
+          "value": "b6:9f:3e:9c:0c:51",
+          "unit": ""
+        }
+      ]
+    },
+    "mac-b09": {
+      "pass": true,
+      "results": [
+        {
+          "check": "eth_mac_stable",
+          "status": "PASS",
+          "detail": "b6:9f:3e:9c:0c:51 (type 3)"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "eth0_mac",
+          "value": "b6:9f:3e:9c:0c:51",
+          "unit": ""
+        }
+      ]
+    },
+    "mac-b10": {
+      "pass": true,
+      "results": [
+        {
+          "check": "eth_mac_stable",
+          "status": "PASS",
+          "detail": "b6:9f:3e:9c:0c:51 (type 3)"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "eth0_mac",
+          "value": "b6:9f:3e:9c:0c:51",
+          "unit": ""
+        }
+      ]
+    },
+    "mac-b11": {
+      "pass": true,
+      "results": [
+        {
+          "check": "eth_mac_stable",
+          "status": "PASS",
+          "detail": "b6:9f:3e:9c:0c:51 (type 3)"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "eth0_mac",
+          "value": "b6:9f:3e:9c:0c:51",
+          "unit": ""
+        }
+      ]
+    },
+    "mac-b12": {
+      "pass": true,
+      "results": [
+        {
+          "check": "eth_mac_stable",
+          "status": "PASS",
+          "detail": "b6:9f:3e:9c:0c:51 (type 3)"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "eth0_mac",
+          "value": "b6:9f:3e:9c:0c:51",
+          "unit": ""
+        }
+      ]
+    },
+    "mac-b13": {
+      "pass": true,
+      "results": [
+        {
+          "check": "eth_mac_stable",
+          "status": "PASS",
+          "detail": "b6:9f:3e:9c:0c:51 (type 3)"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "eth0_mac",
+          "value": "b6:9f:3e:9c:0c:51",
+          "unit": ""
+        }
+      ]
+    },
+    "mac-b14": {
+      "pass": true,
+      "results": [
+        {
+          "check": "eth_mac_stable",
+          "status": "PASS",
+          "detail": "b6:9f:3e:9c:0c:51 (type 3)"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "eth0_mac",
+          "value": "b6:9f:3e:9c:0c:51",
+          "unit": ""
+        }
+      ]
+    },
+    "mac-b15": {
+      "pass": true,
+      "results": [
+        {
+          "check": "eth_mac_stable",
+          "status": "PASS",
+          "detail": "b6:9f:3e:9c:0c:51 (type 3)"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "eth0_mac",
+          "value": "b6:9f:3e:9c:0c:51",
+          "unit": ""
+        }
+      ]
+    },
+    "mac-b16": {
+      "pass": true,
+      "results": [
+        {
+          "check": "eth_mac_stable",
+          "status": "PASS",
+          "detail": "b6:9f:3e:9c:0c:51 (type 3)"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "eth0_mac",
+          "value": "b6:9f:3e:9c:0c:51",
+          "unit": ""
+        }
+      ]
+    },
+    "mac-b17": {
+      "pass": true,
+      "results": [
+        {
+          "check": "eth_mac_stable",
+          "status": "PASS",
+          "detail": "b6:9f:3e:9c:0c:51 (type 3)"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "eth0_mac",
+          "value": "b6:9f:3e:9c:0c:51",
+          "unit": ""
+        }
+      ]
+    },
+    "mac-b18": {
+      "pass": true,
+      "results": [
+        {
+          "check": "eth_mac_stable",
+          "status": "PASS",
+          "detail": "b6:9f:3e:9c:0c:51 (type 3)"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "eth0_mac",
+          "value": "b6:9f:3e:9c:0c:51",
+          "unit": ""
+        }
+      ]
+    },
+    "mac-b19": {
+      "pass": true,
+      "results": [
+        {
+          "check": "eth_mac_stable",
+          "status": "PASS",
+          "detail": "b6:9f:3e:9c:0c:51 (type 3)"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "eth0_mac",
+          "value": "b6:9f:3e:9c:0c:51",
+          "unit": ""
+        }
+      ]
+    },
+    "mac-b20": {
+      "pass": true,
+      "results": [
+        {
+          "check": "eth_mac_stable",
+          "status": "PASS",
+          "detail": "b6:9f:3e:9c:0c:51 (type 3)"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "eth0_mac",
+          "value": "b6:9f:3e:9c:0c:51",
+          "unit": ""
+        }
+      ]
+    },
+    "mac-b21": {
+      "pass": true,
+      "results": [
+        {
+          "check": "eth_mac_stable",
+          "status": "PASS",
+          "detail": "b6:9f:3e:9c:0c:51 (type 3)"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "eth0_mac",
+          "value": "b6:9f:3e:9c:0c:51",
+          "unit": ""
+        }
+      ]
+    },
+    "mac-b22": {
+      "pass": true,
+      "results": [
+        {
+          "check": "eth_mac_stable",
+          "status": "PASS",
+          "detail": "b6:9f:3e:9c:0c:51 (type 3)"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "eth0_mac",
+          "value": "b6:9f:3e:9c:0c:51",
+          "unit": ""
+        }
+      ]
+    },
+    "mac-b23": {
+      "pass": true,
+      "results": [
+        {
+          "check": "eth_mac_stable",
+          "status": "PASS",
+          "detail": "b6:9f:3e:9c:0c:51 (type 3)"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "eth0_mac",
+          "value": "b6:9f:3e:9c:0c:51",
+          "unit": ""
+        }
+      ]
+    },
+    "mac-b24": {
+      "pass": true,
+      "results": [
+        {
+          "check": "eth_mac_stable",
+          "status": "PASS",
+          "detail": "b6:9f:3e:9c:0c:51 (type 3)"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "eth0_mac",
+          "value": "b6:9f:3e:9c:0c:51",
+          "unit": ""
+        }
+      ]
+    },
+    "mac-b25": {
+      "pass": true,
+      "results": [
+        {
+          "check": "eth_mac_stable",
+          "status": "PASS",
+          "detail": "b6:9f:3e:9c:0c:51 (type 3)"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "eth0_mac",
+          "value": "b6:9f:3e:9c:0c:51",
+          "unit": ""
+        }
+      ]
+    },
+    "mac-b26": {
+      "pass": true,
+      "results": [
+        {
+          "check": "eth_mac_stable",
+          "status": "PASS",
+          "detail": "b6:9f:3e:9c:0c:51 (type 3)"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "eth0_mac",
+          "value": "b6:9f:3e:9c:0c:51",
+          "unit": ""
+        }
+      ]
+    },
+    "mac-b27": {
+      "pass": true,
+      "results": [
+        {
+          "check": "eth_mac_stable",
+          "status": "PASS",
+          "detail": "b6:9f:3e:9c:0c:51 (type 3)"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "eth0_mac",
+          "value": "b6:9f:3e:9c:0c:51",
+          "unit": ""
+        }
+      ]
+    },
+    "mac-b28": {
+      "pass": true,
+      "results": [
+        {
+          "check": "eth_mac_stable",
+          "status": "PASS",
+          "detail": "b6:9f:3e:9c:0c:51 (type 3)"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "eth0_mac",
+          "value": "b6:9f:3e:9c:0c:51",
+          "unit": ""
+        }
+      ]
+    },
+    "mac-b29": {
+      "pass": true,
+      "results": [
+        {
+          "check": "eth_mac_stable",
+          "status": "PASS",
+          "detail": "b6:9f:3e:9c:0c:51 (type 3)"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "eth0_mac",
+          "value": "b6:9f:3e:9c:0c:51",
+          "unit": ""
+        }
+      ]
+    },
+    "mac-b30": {
+      "pass": true,
+      "results": [
+        {
+          "check": "eth_mac_stable",
+          "status": "PASS",
+          "detail": "b6:9f:3e:9c:0c:51 (type 3)"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "eth0_mac",
+          "value": "b6:9f:3e:9c:0c:51",
+          "unit": ""
+        }
+      ]
+    },
+    "mac-b31": {
+      "pass": true,
+      "results": [
+        {
+          "check": "eth_mac_stable",
+          "status": "PASS",
+          "detail": "b6:9f:3e:9c:0c:51 (type 3)"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "eth0_mac",
+          "value": "b6:9f:3e:9c:0c:51",
+          "unit": ""
+        }
+      ]
+    },
+    "mac-b32": {
+      "pass": true,
+      "results": [
+        {
+          "check": "eth_mac_stable",
+          "status": "PASS",
+          "detail": "b6:9f:3e:9c:0c:51 (type 3)"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "eth0_mac",
+          "value": "b6:9f:3e:9c:0c:51",
+          "unit": ""
+        }
+      ]
+    },
+    "mac-b33": {
+      "pass": true,
+      "results": [
+        {
+          "check": "eth_mac_stable",
+          "status": "PASS",
+          "detail": "b6:9f:3e:9c:0c:51 (type 3)"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "eth0_mac",
+          "value": "b6:9f:3e:9c:0c:51",
+          "unit": ""
+        }
+      ]
+    },
+    "mac-b34": {
+      "pass": true,
+      "results": [
+        {
+          "check": "eth_mac_stable",
+          "status": "PASS",
+          "detail": "b6:9f:3e:9c:0c:51 (type 3)"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "eth0_mac",
+          "value": "b6:9f:3e:9c:0c:51",
+          "unit": ""
+        }
+      ]
+    },
+    "mac-b35": {
+      "pass": true,
+      "results": [
+        {
+          "check": "eth_mac_stable",
+          "status": "PASS",
+          "detail": "b6:9f:3e:9c:0c:51 (type 3)"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "eth0_mac",
+          "value": "b6:9f:3e:9c:0c:51",
+          "unit": ""
+        }
+      ]
+    },
+    "mac-b36": {
+      "pass": true,
+      "results": [
+        {
+          "check": "eth_mac_stable",
+          "status": "PASS",
+          "detail": "b6:9f:3e:9c:0c:51 (type 3)"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "eth0_mac",
+          "value": "b6:9f:3e:9c:0c:51",
+          "unit": ""
+        }
+      ]
+    },
+    "mac-b37": {
+      "pass": true,
+      "results": [
+        {
+          "check": "eth_mac_stable",
+          "status": "PASS",
+          "detail": "b6:9f:3e:9c:0c:51 (type 3)"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "eth0_mac",
+          "value": "b6:9f:3e:9c:0c:51",
+          "unit": ""
+        }
+      ]
+    },
+    "mac-b38": {
+      "pass": true,
+      "results": [
+        {
+          "check": "eth_mac_stable",
+          "status": "PASS",
+          "detail": "b6:9f:3e:9c:0c:51 (type 3)"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "eth0_mac",
+          "value": "b6:9f:3e:9c:0c:51",
+          "unit": ""
+        }
+      ]
+    },
+    "mac-b39": {
+      "pass": true,
+      "results": [
+        {
+          "check": "eth_mac_stable",
+          "status": "PASS",
+          "detail": "b6:9f:3e:9c:0c:51 (type 3)"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "eth0_mac",
+          "value": "b6:9f:3e:9c:0c:51",
+          "unit": ""
+        }
+      ]
+    },
+    "mac-b40": {
+      "pass": true,
+      "results": [
+        {
+          "check": "eth_mac_stable",
+          "status": "PASS",
+          "detail": "b6:9f:3e:9c:0c:51 (type 3)"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "eth0_mac",
+          "value": "b6:9f:3e:9c:0c:51",
+          "unit": ""
+        }
+      ]
+    },
+    "mac-b41": {
+      "pass": true,
+      "results": [
+        {
+          "check": "eth_mac_stable",
+          "status": "PASS",
+          "detail": "b6:9f:3e:9c:0c:51 (type 3)"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "eth0_mac",
+          "value": "b6:9f:3e:9c:0c:51",
+          "unit": ""
+        }
+      ]
+    },
+    "mac-b42": {
+      "pass": true,
+      "results": [
+        {
+          "check": "eth_mac_stable",
+          "status": "PASS",
+          "detail": "b6:9f:3e:9c:0c:51 (type 3)"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "eth0_mac",
+          "value": "b6:9f:3e:9c:0c:51",
+          "unit": ""
+        }
+      ]
+    },
+    "mac-b44": {
+      "pass": true,
+      "results": [
+        {
+          "check": "eth_mac_stable",
+          "status": "PASS",
+          "detail": "b6:9f:3e:9c:0c:51 (type 3)"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "eth0_mac",
+          "value": "b6:9f:3e:9c:0c:51",
+          "unit": ""
+        }
+      ]
+    },
+    "mac-b45": {
+      "pass": true,
+      "results": [
+        {
+          "check": "eth_mac_stable",
+          "status": "PASS",
+          "detail": "b6:9f:3e:9c:0c:51 (type 3)"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "eth0_mac",
+          "value": "b6:9f:3e:9c:0c:51",
+          "unit": ""
+        }
+      ]
+    },
+    "mac-b46": {
+      "pass": true,
+      "results": [
+        {
+          "check": "eth_mac_stable",
+          "status": "PASS",
+          "detail": "b6:9f:3e:9c:0c:51 (type 3)"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "eth0_mac",
+          "value": "b6:9f:3e:9c:0c:51",
+          "unit": ""
+        }
+      ]
+    },
+    "mac-b47": {
+      "pass": true,
+      "results": [
+        {
+          "check": "eth_mac_stable",
+          "status": "PASS",
+          "detail": "b6:9f:3e:9c:0c:51 (type 3)"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "eth0_mac",
+          "value": "b6:9f:3e:9c:0c:51",
+          "unit": ""
+        }
+      ]
+    },
+    "mac-b48": {
+      "pass": true,
+      "results": [
+        {
+          "check": "eth_mac_stable",
+          "status": "PASS",
+          "detail": "b6:9f:3e:9c:0c:51 (type 3)"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "eth0_mac",
+          "value": "b6:9f:3e:9c:0c:51",
+          "unit": ""
+        }
+      ]
+    },
+    "mac-b49": {
+      "pass": true,
+      "results": [
+        {
+          "check": "eth_mac_stable",
+          "status": "PASS",
+          "detail": "b6:9f:3e:9c:0c:51 (type 3)"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "eth0_mac",
+          "value": "b6:9f:3e:9c:0c:51",
+          "unit": ""
+        }
+      ]
+    },
+    "mac-b50": {
+      "pass": true,
+      "results": [
+        {
+          "check": "eth_mac_stable",
+          "status": "PASS",
+          "detail": "b6:9f:3e:9c:0c:51 (type 3)"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "eth0_mac",
+          "value": "b6:9f:3e:9c:0c:51",
+          "unit": ""
+        }
+      ]
+    },
+    "mac-b51": {
+      "pass": true,
+      "results": [
+        {
+          "check": "eth_mac_stable",
+          "status": "PASS",
+          "detail": "b6:9f:3e:9c:0c:51 (type 3)"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "eth0_mac",
+          "value": "b6:9f:3e:9c:0c:51",
+          "unit": ""
+        }
+      ]
+    },
+    "mac-b52": {
+      "pass": true,
+      "results": [
+        {
+          "check": "eth_mac_stable",
+          "status": "PASS",
+          "detail": "b6:9f:3e:9c:0c:51 (type 3)"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "eth0_mac",
+          "value": "b6:9f:3e:9c:0c:51",
+          "unit": ""
+        }
+      ]
+    },
+    "mac-b53": {
+      "pass": true,
+      "results": [
+        {
+          "check": "eth_mac_stable",
+          "status": "PASS",
+          "detail": "b6:9f:3e:9c:0c:51 (type 3)"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "eth0_mac",
+          "value": "b6:9f:3e:9c:0c:51",
+          "unit": ""
+        }
+      ]
+    },
+    "mac-b54": {
+      "pass": true,
+      "results": [
+        {
+          "check": "eth_mac_stable",
+          "status": "PASS",
+          "detail": "b6:9f:3e:9c:0c:51 (type 3)"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "eth0_mac",
+          "value": "b6:9f:3e:9c:0c:51",
+          "unit": ""
+        }
+      ]
+    },
+    "mac-b56": {
+      "pass": true,
+      "results": [
+        {
+          "check": "eth_mac_stable",
+          "status": "PASS",
+          "detail": "b6:9f:3e:9c:0c:51 (type 3)"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "eth0_mac",
+          "value": "b6:9f:3e:9c:0c:51",
+          "unit": ""
+        }
+      ]
+    },
+    "mac-b57": {
+      "pass": true,
+      "results": [
+        {
+          "check": "eth_mac_stable",
+          "status": "PASS",
+          "detail": "b6:9f:3e:9c:0c:51 (type 3)"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "eth0_mac",
+          "value": "b6:9f:3e:9c:0c:51",
+          "unit": ""
+        }
+      ]
+    },
+    "mac-b58": {
+      "pass": true,
+      "results": [
+        {
+          "check": "eth_mac_stable",
+          "status": "PASS",
+          "detail": "b6:9f:3e:9c:0c:51 (type 3)"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "eth0_mac",
+          "value": "b6:9f:3e:9c:0c:51",
+          "unit": ""
+        }
+      ]
+    },
+    "mac-b60": {
+      "pass": true,
+      "results": [
+        {
+          "check": "eth_mac_stable",
+          "status": "PASS",
+          "detail": "b6:9f:3e:9c:0c:51 (type 3)"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "eth0_mac",
+          "value": "b6:9f:3e:9c:0c:51",
+          "unit": ""
+        }
+      ]
+    },
+    "manifest": {
+      "pass": true,
+      "results": [
+        {
+          "check": "manifest_match",
+          "status": "PASS",
+          "detail": "6a329e39a779"
+        }
+      ],
+      "metrics": []
+    },
+    "usb-vbus": {
+      "pass": false,
+      "results": [],
+      "metrics": [
+        {
+          "name": "leitura_sda",
+          "value": "38.3",
+          "unit": "MB/s"
+        },
+        {
+          "name": "usb_link_sda",
+          "value": "480",
+          "unit": "Mbit/s"
+        },
+        {
+          "name": "usb_speed_sda",
+          "value": "38",
+          "unit": "MB/s at 480M"
+        },
+        {
+          "name": "leitura_sdb",
+          "value": "38.2",
+          "unit": "MB/s"
+        },
+        {
+          "name": "usb_link_sdb",
+          "value": "480",
+          "unit": "Mbit/s"
+        },
+        {
+          "name": "usb_speed_sdb",
+          "value": "38",
+          "unit": "MB/s at 480M"
+        },
+        {
+          "name": "leitura_sdc",
+          "value": "31.8",
+          "unit": "MB/s"
+        },
+        {
+          "name": "usb_link_sdc",
+          "value": "480",
+          "unit": "Mbit/s"
+        },
+        {
+          "name": "usb_speed_sdc",
+          "value": "31",
+          "unit": "MB/s at 480M"
+        },
+        {
+          "name": "leituI/O",
+          "value": "error,",
+          "unit": "dev sdd, sector 1024 op 0x0:(READ) flags 0x800 phys_seg 128 prio class 2"
+        }
+      ]
+    },
+    "wifi-link-b01": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.100/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_present_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_ready_s",
+          "value": "4",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b02": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.100/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_present_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_ready_s",
+          "value": "4",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b03": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.100/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_present_s",
+          "value": "3",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_ready_s",
+          "value": "4",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b04": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.100/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_present_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_ready_s",
+          "value": "4",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b05": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.100/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_present_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_ready_s",
+          "value": "4",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b06": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.100/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_present_s",
+          "value": "2",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_ready_s",
+          "value": "4",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b07": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.100/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_present_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_ready_s",
+          "value": "4",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b09": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.100/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_present_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_ready_s",
+          "value": "4",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b10": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.100/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_present_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_ready_s",
+          "value": "4",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b11": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.100/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_present_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_ready_s",
+          "value": "4",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b12": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.100/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_present_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_ready_s",
+          "value": "4",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b13": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.100/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_present_s",
+          "value": "2",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_ready_s",
+          "value": "6",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b14": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.100/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_present_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_ready_s",
+          "value": "6",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b15": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.100/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_present_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_ready_s",
+          "value": "18",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b16": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.100/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_present_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_ready_s",
+          "value": "4",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b17": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.100/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_present_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_ready_s",
+          "value": "6",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b18": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.100/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_present_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_ready_s",
+          "value": "8",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b19": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.100/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_present_s",
+          "value": "2",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_ready_s",
+          "value": "4",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b20": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.100/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_present_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_ready_s",
+          "value": "4",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b21": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.100/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_present_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_ready_s",
+          "value": "4",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b22": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.100/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_present_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_ready_s",
+          "value": "2",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b23": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.100/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_present_s",
+          "value": "2",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_ready_s",
+          "value": "6",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b24": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.100/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_present_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_ready_s",
+          "value": "4",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b25": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.100/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_present_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_ready_s",
+          "value": "4",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b26": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.100/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_present_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_ready_s",
+          "value": "4",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b27": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.100/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_present_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_ready_s",
+          "value": "4",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b28": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.100/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_present_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_ready_s",
+          "value": "4",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b29": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.100/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_present_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_ready_s",
+          "value": "4",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b30": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.100/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_present_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_ready_s",
+          "value": "2",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b31": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.100/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_present_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_ready_s",
+          "value": "4",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b32": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.100/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_present_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_ready_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b33": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.100/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_present_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_ready_s",
+          "value": "18",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b34": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.100/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_present_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_ready_s",
+          "value": "18",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b35": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.100/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_present_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_ready_s",
+          "value": "4",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b36": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.100/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_present_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_ready_s",
+          "value": "4",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b37": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.100/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_present_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_ready_s",
+          "value": "4",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b38": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.100/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_present_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_ready_s",
+          "value": "4",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b39": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.100/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_present_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_ready_s",
+          "value": "4",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b40": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.100/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_present_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_ready_s",
+          "value": "2",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b41": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.100/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_present_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_ready_s",
+          "value": "4",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b42": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.100/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_present_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_ready_s",
+          "value": "6",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b44": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.100/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_present_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_ready_s",
+          "value": "4",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b45": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.100/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_present_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_ready_s",
+          "value": "4",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b46": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.100/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_present_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_ready_s",
+          "value": "4",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b47": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.100/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_present_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_ready_s",
+          "value": "4",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b48": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.100/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_present_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_ready_s",
+          "value": "4",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b49": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.100/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_present_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_ready_s",
+          "value": "4",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b50": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.100/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_present_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_ready_s",
+          "value": "4",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b51": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.100/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_present_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_ready_s",
+          "value": "4",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b52": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.100/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_present_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_ready_s",
+          "value": "4",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b53": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.100/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_present_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_ready_s",
+          "value": "4",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b54": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.100/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_present_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_ready_s",
+          "value": "6",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b56": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.100/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_present_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_ready_s",
+          "value": "4",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b57": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.100/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_present_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_ready_s",
+          "value": "4",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b58": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.100/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_present_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_ready_s",
+          "value": "4",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b60": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.100/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_present_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_ready_s",
+          "value": "2",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    }
+  },
+  "pass": false,
+  "profile": "trixie",
+  "duration_s": 3166,
+  "dod": {
+    "DOD-BOOT-02": {
+      "status": "not_run",
+      "tests": [
+        "boot"
+      ],
+      "why": "missing: boot"
+    },
+    "DOD-SER-01": {
+      "status": "not_run",
+      "tests": [
+        "boot"
+      ],
+      "why": "missing: boot"
+    },
+    "DOD-ETH-01": {
+      "status": "not_run",
+      "tests": [
+        "link"
+      ],
+      "why": "missing: link"
+    },
+    "DOD-ETH-02": {
+      "status": "not_run",
+      "tests": [
+        "eth"
+      ],
+      "why": "missing: eth"
+    },
+    "DOD-WIFI-01": {
+      "status": "not_run",
+      "tests": [
+        "wifi-link"
+      ],
+      "why": "missing: wifi-link"
+    },
+    "DOD-USB-01": {
+      "status": "fail",
+      "tests": [
+        "usb-vbus"
+      ],
+      "why": ""
+    },
+    "DOD-THERM-01": {
+      "status": "not_run",
+      "tests": [
+        "ths"
+      ],
+      "why": "missing: ths"
+    },
+    "DOD-STAB-03": {
+      "status": "not_run",
+      "tests": [
+        "memtester"
+      ],
+      "why": "missing: memtester"
+    },
+    "DOD-STAB-06": {
+      "status": "not_run",
+      "tests": [
+        "watchdog"
+      ],
+      "why": "missing: watchdog"
+    },
+    "DOD-KERN-01": {
+      "status": "partial",
+      "tests": [
+        "manifest"
+      ],
+      "why": "this run checks the installed kernel = the artifacts; the clean-runner build is CI"
+    },
+    "DOD-BT-01": {
+      "status": "not_run",
+      "tests": [
+        "bt"
+      ],
+      "why": "missing: bt"
+    },
+    "DOD-ETH-04": {
+      "status": "not_run",
+      "tests": [
+        "mac"
+      ],
+      "why": "missing: mac"
+    },
+    "DOD-CPU-01": {
+      "status": "not_run",
+      "tests": [
+        "cpu-ratio"
+      ],
+      "why": "missing: cpu-ratio"
+    }
+  }
+}

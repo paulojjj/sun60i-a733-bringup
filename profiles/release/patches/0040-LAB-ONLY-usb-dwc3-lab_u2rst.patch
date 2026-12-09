@@ -1,0 +1,44 @@
+From d173cc430952df0ad4092763629dfcfbfb53aa5a Mon Sep 17 00:00:00 2001
+From: paulojjj <paulojjj@users.noreply.github.com>
+Date: Wed, 9 Dec 2026 10:25:33 -0300
+Subject: [PATCH 2/2] LAB-ONLY: usb: dwc3: lab_u2rst= keeps the U2P0 PHY in
+ reset while SIDDQ is cleared
+
+With dwc3.lab_u2rst=1, lab_bgr leaves USB3P1_USB2P0_PHY_RSTN low, as
+Armbian sun60iw2-7.3 0213 does. Default off (unchanged). Diagnostic for #155.
+
+Assisted-by: Claude:claude-opus-5-5 [Claude Code]
+---
+ drivers/usb/dwc3/core.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/usb/dwc3/core.c b/drivers/usb/dwc3/core.c
+index 88a322e8c8..cbe706cf48 100644
+--- a/drivers/usb/dwc3/core.c
++++ b/drivers/usb/dwc3/core.c
+@@ -54,6 +54,13 @@ static bool lab_bgr = true;
+ module_param(lab_bgr, bool, 0444);
+ static bool lab_softrst = true;
+ module_param(lab_softrst, bool, 0444);
++/*
++ * LAB-ONLY (#155): with lab_bgr, leave USB3P1_USB2P0_PHY_RSTN (bit 4) low so the U2P0 PHY
++ * leaves SIDDQ while still in reset (Armbian sun60iw2-7.3 0213). combo0_usb_phy_init()
++ * releases it (combo_usb2_clk_set()) after the USB2 PHY's phy_init().
++ */
++static bool lab_u2rst;
++module_param(lab_u2rst, bool, 0444);
+ 
+ #define DWC3_DEFAULT_AUTOSUSPEND_DELAY	5000 /* ms */
+ 
+@@ -1036,7 +1043,7 @@ static bool dwc3_core_is_valid(struct dwc3 *dwc)
+ 		if (sub) {
+ 			u32 before = readl(sub + 0x8);
+ 
+-			writel(0x00030010, sub + 0x8);
++			writel(lab_u2rst ? 0x00030000 : 0x00030010, sub + 0x8);
+ 			udelay(50);
+ 			dev_info(dwc->dev, "LAB: USB3P1_BGR %08x -> %08x\n", before, readl(sub + 0x8));
+ 			iounmap(sub);
+-- 
+2.54.1
+
