@@ -28,8 +28,13 @@ FW=$(echo "$KO" | grep aic_load_fw); FD=$(echo "$KO" | grep aic8800_fdrv)
 [ -n "$FW" ] && [ -n "$FD" ] || { echo "RESULT modulos_presentes FAIL"; exit 0; }
 # sem perfil salvo de rodadas anteriores: o NetworkManager se conectaria sozinho (corrida) e a senha
 # ficaria gravada na placa
-limpa_perfil() { command -v nmcli >/dev/null && nmcli -t -f NAME con show 2>/dev/null | grep -qx "${WIFI_SSID:-@@}" && nmcli con delete id "$WIFI_SSID" >/dev/null 2>&1; }
-limpa_perfil
+# A NetworkManager profile named like the SSID that exists BEFORE the test belongs to the image (the
+# trixie root keeps its Wi-Fi profile, wifi-link.sh depends on it): never delete it. Only a profile
+# this test created is removed (the 2026-12-08 campaign lost the trixie profile here).
+PERFIL_DA_IMAGEM=0
+command -v nmcli >/dev/null && nmcli -t -f NAME con show 2>/dev/null | grep -qx "${WIFI_SSID:-@@}" && PERFIL_DA_IMAGEM=1
+limpa_perfil() { [ "$PERFIL_DA_IMAGEM" = 1 ] && return 0
+    command -v nmcli >/dev/null && nmcli -t -f NAME con show 2>/dev/null | grep -qx "${WIFI_SSID:-@@}" && nmcli con delete id "$WIFI_SSID" >/dev/null 2>&1; }
 novo inicial
 
 for b in wpa_supplicant dhclient udhcpc iw nmcli; do printf '%s=%s ' $b "$(command -v $b || echo -)"; done; echo
