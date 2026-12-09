@@ -1,0 +1,13 @@
+{
+  "repo_sha": "8815f98a2387968399f32e6f9cef6b0b184b03e9",
+  "base_repo": "https://github.com/torvalds/linux.git",
+  "base_ref": "v7.4-rc6",
+  "base_sha": "292ac9b693fa0ccb541abb54c60a8507507ce364",
+  "kernelrelease": "7.4.0-rc6-a733bringup+",
+  "kernel_head": "4f0fd5b05ed0dddd6395715034094e96a18ac9ef",
+  "kernel_tree": "f9eae4ba0a524f9f66868b0506eaeca2d3c727a0",
+  "config_sha256": "bfd0fdddba4fb61899d165571ee7224fceafdf80c64e673d0b188a369e97c492",
+  "profile": "release",
+  "patch_count": 125,
+  "built_at": "2026-12-09T20:47:55Z"
+}
