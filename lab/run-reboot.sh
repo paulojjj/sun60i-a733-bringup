@@ -46,37 +46,33 @@ if [ -n "$TEST_ENTRY_LABEL" ]; then
 fi
 # The tests run from /root/a733-testes (p3; trixie sees it through its symlink).
 # shellcheck disable=SC2086
-scp $SSH_OPTS "$LAB"/testes/boot.sh "$LAB"/testes/boot-check.sh "$LAB"/testes/reboot-at.sh \
-    "$BOARD_USER@$BOARD_HOST:/root/a733-testes/" > /dev/null && SSH_SAFE sync || {
+scp $SSH_OPTS "$LAB"/testes/boot.sh "$BOARD_USER@$BOARD_HOST:/root/a733-testes/" > /dev/null || {
     echo "ERROR: cannot copy the tests (board on the safe kernel?)" >&2; exit 1; }
-# (sync: the first boot power-cycles the board; without it the copy was lost, 2026-12-09)
 echo "==> logs in $OUT (entry $TEST_ENTRY, mode $MODE, N=$N)"
 
 check_boot() {  # $1 = run number; writes teste-boot-rNN.txt with RESULT lines
     local f
     f="$OUT/teste-boot-r$(printf %02d "$1").txt"
-    CON exec --log "$SER" --timeout 180 -- "EXPECT_KREL=$KREL sh /root/a733-testes/boot-check.sh" \
+    CON exec --log "$SER" --timeout 180 -- \
+        "EXPECT_KREL=$KREL sh /root/a733-testes/boot.sh; st=\$(systemctl is-system-running); fu=\$(systemctl --failed --no-legend | wc -l); fs=\$(dmesg | grep -E 'EXT4-fs \\(mmcblk0p[0-9]\\)' | grep -ciE 'recovery|orphan|error'); [ \"\$st\" = running ] && echo \"RESULT system_running PASS\" || echo \"RESULT system_running FAIL \$st\"; [ \"\$fu\" = 0 ] && echo \"RESULT failed_units PASS\" || echo \"RESULT failed_units FAIL \$fu\"; [ \"\$fs\" = 0 ] && echo \"RESULT root_fs_clean PASS\" || echo \"RESULT root_fs_clean FAIL \$fs ext4 recovery/orphan/error lines\"" \
         > "$f" 2>&1
     grep -E '^RESULT .* FAIL|^METRIC dmesg_errors' "$f" | sed 's/^/    /'
 }
-REBOOT_SEND="systemctl reboot"
-[ -n "${REBOOT_AT:-}" ] && REBOOT_SEND="sh /root/a733-testes/reboot-at.sh $REBOOT_AT"
 retries() { grep -c 'BOOT0 não apareceu (tentativa' "$SER" 2>/dev/null || true; }
 
 echo "==> first boot of the test entry (power cycle)"
 CON boot --entry "$TEST_ENTRY" --power "$LAB/power.sh cycle" --log "$SER" > "$OUT/boot-00.txt" \
     || { echo "FAIL: first boot: $(cat "$OUT/boot-00.txt")"; N=0; }
-OK=0; NO_BOOT0=0; OTHER=0; RETRY=0; NOT_SENT=0
+OK=0; NO_BOOT0=0; OTHER=0; RETRY=0
 for i in $(seq 1 "$N"); do
     echo "==> $MODE $i/$N"
-    r0=$(retries); pos=$(wc -c < "$SER" 2>/dev/null || echo 0)
+    r0=$(retries)
     m=$MODE
     [ "$MODE" = alternate ] && { [ $((i % 2)) -eq 1 ] && m=cycle || m=reboot; }
     if [ "$m" = cycle ]; then
         CON boot --entry "$TEST_ENTRY" --power "$LAB/power.sh cycle" --log "$SER" > "$OUT/boot-$i.txt"; rc=$?
     elif [ "$m" = reboot ]; then
-        # REBOOT_AT=max|min holds the CPUs at that frequency for the reboot (#43); default: as is.
-        CON boot --entry "$TEST_ENTRY" --send "$REBOOT_SEND" --log "$SER" > "$OUT/boot-$i.txt"; rc=$?
+        CON boot --entry "$TEST_ENTRY" --send "systemctl reboot" --log "$SER" > "$OUT/boot-$i.txt"; rc=$?
     else
         CON boot --entry "$TEST_ENTRY" --send "systemctl poweroff" --send-wait "reboot: Power down" \
             --power "$LAB/power.sh cycle" --log "$SER" > "$OUT/boot-$i.txt"; rc=$?
@@ -84,13 +80,7 @@ for i in $(seq 1 "$N"); do
     RETRY=$((RETRY + $(retries) - r0))
     case $rc in
         0) OK=$((OK + 1)); echo "    OK"; check_boot "$i" ;;
-        2) # Only a kernel that printed "reboot: Restarting system" and then no BOOT0 is the #10 mode;
-           # otherwise the reboot command never ran (lost on the serial shell): a harness failure.
-           if tail -c +"$((pos + 1))" "$SER" | grep -aq 'reboot: Restarting system\|reboot: Power down'; then
-               NO_BOOT0=$((NO_BOOT0 + 1)); echo "    no BOOT0 (issue #10): power-cycle recovery"
-           else
-               NOT_SENT=$((NOT_SENT + 1)); echo "    reboot command did not run (serial shell): power-cycle recovery"
-           fi
+        2) NO_BOOT0=$((NO_BOOT0 + 1)); echo "    no BOOT0 (issue #10): power-cycle recovery"
            CON boot --entry "$TEST_ENTRY" --power "$LAB/power.sh cycle" --log "$SER" >> "$OUT/boot-$i.txt" || break ;;
         *) OTHER=$((OTHER + 1)); echo "    FAIL rc=$rc: $(tail -n1 "$OUT/boot-$i.txt")"
            CON boot --entry "$TEST_ENTRY" --power "$LAB/power.sh cycle" --log "$SER" >> "$OUT/boot-$i.txt" || break ;;
@@ -106,7 +96,6 @@ CON boot --entry "$SAFE_ENTRY" --power "$LAB/power.sh cycle" --log "$SER" > "$OU
     echo "METRIC boot0_retries $RETRY"
     echo "RESULT boot0_first_try $([ "$NO_BOOT0" -eq 0 ] && [ "$RETRY" -eq 0 ] && echo PASS || echo FAIL) no_boot0=$NO_BOOT0 retries=$RETRY"
     echo "METRIC other_failures $OTHER"
-    echo "METRIC reboot_not_run $NOT_SENT"
 } > "$OUT/teste-campaign.txt"
 python3 "$LAB/summarize.py" "$OUT" "$N" "$OK" "$SAFE" > "$OUT/resultado.json"
 cat "$OUT/teste-campaign.txt"
