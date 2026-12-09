@@ -3,7 +3,7 @@
 # on a NEW partition of the test card, then boot it once and check that it reaches the login prompt.
 # Runs on the lab VM; the board must be on the safe kernel (entry seguro, BOARD_HOST of lab.conf).
 #
-# Usage: boot01-from-guide.sh [--build] [--size-mib N] [--reuse] <disk> <partition> <artifacts>
+# Usage: boot01-from-guide.sh [--dry-run] [--build] [--size-mib N] [--reuse] <disk> <partition> <artifacts>
 #   <disk>       the card as the board sees it, e.g. /dev/mmcblk0
 #   <partition>  partition number, 5 or more (1-4 are the Radxa partitions and the lab trixie root)
 #   <artifacts>  build.sh output (Image, dtbs/, modules.tar.gz, manifest.json) of PROFILE=release
@@ -34,17 +34,18 @@ ROOT=$(cd "$LAB/.." && pwd)
 source "$LAB/lab.conf"
 
 LABEL=boot01
-BUILD=0; SIZE_MIB=20480; REUSE=0
+BUILD=0; SIZE_MIB=20480; REUSE=0; DRY=0
 while [ $# -gt 0 ]; do
     case $1 in
         --build) BUILD=1; shift ;;
         --size-mib) SIZE_MIB=${2:?}; shift 2 ;;
         --reuse) REUSE=1; shift ;;
+        --dry-run) DRY=1; shift ;;
         -*) echo "ERROR: unknown option $1" >&2; exit 1 ;;
         *) break ;;
     esac
 done
-USAGE="usage: boot01-from-guide.sh [--build] [--size-mib N] [--reuse] <disk> <partition> <artifacts>"
+USAGE="usage: boot01-from-guide.sh [--dry-run] [--build] [--size-mib N] [--reuse] <disk> <partition> <artifacts>"
 [ $# -eq 3 ] || { echo "$USAGE" >&2; exit 1; }
 DISK=$1; PN=$2; ART=$3
 die() { echo "ERROR: $*" >&2; exit 1; }
@@ -98,6 +99,7 @@ if SSH "[ -b $TGT ]"; then
         die "$TGT exists and holds $FS; pass --reuse to format it"
     fi
     say "==> $TGT exists (fs: ${FS:-none}); it will be formatted"
+    [ "$DRY" = 1 ] && { say "==> dry run: stop here (table in $OUT/table-before.txt)"; exit 0; }
 else
     LAST=$(awk -F'[ :]' -v d="$DISK" 'index($1, d "p") == 1 {n = substr($1, length(d) + 2); if (n + 0 > m) m = n + 0} END {print m + 0}' "$OUT/table-before.txt")
     [ "$PN" -eq $((LAST + 1)) ] || die "$TGT does not exist and is not the next number (last is p$LAST)"
@@ -108,6 +110,12 @@ else
     [ "$END" -gt 0 ] && [ $((START + SIZE + 34)) -le "$TOTAL" ] \
         || die "p$PN of $SIZE_MIB MiB does not fit after sector $END (disk $TOTAL sectors)"
     say "==> creating $TGT: start=$START size=$SIZE ($SIZE_MIB MiB)"
+    if [ "$DRY" = 1 ]; then
+        # --dry-run: sfdisk --no-act shows the new table without writing; nothing else runs.
+        SSH "echo 'start=$START, size=$SIZE, type=0FC63DAF-8483-4772-8E79-3D69D8477DE4' | sfdisk --no-act --no-reread --append $DISK" \
+            > "$OUT/table-dryrun.txt" 2>&1 || die "sfdisk --no-act failed (see $OUT/table-dryrun.txt)"
+        say "==> dry run: new table in $OUT/table-dryrun.txt; nothing was written"; exit 0
+    fi
     SSH "echo 'start=$START, size=$SIZE, type=0FC63DAF-8483-4772-8E79-3D69D8477DE4' | sfdisk --no-reread --append $DISK && partx -a --nr $PN $DISK; sync" \
         >> "$LOG" 2>&1 || die "sfdisk/partx failed (see $LOG)"
     SSH "for i in 1 2 3 4 5 6 7 8 9 10; do [ -b $TGT ] && exit 0; sleep 1; done; exit 1" \
