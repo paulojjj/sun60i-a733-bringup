@@ -1,0 +1,7 @@
+SAME base_sha: 292ac9b693fa0ccb541abb54c60a8507507ce364
+SAME profile: release
+SAME patch_count: 125
+SAME config_sha256: bfd0fdddba4fb61899d165571ee7224fceafdf80c64e673d0b188a369e97c492
+SAME kernel_tree: f9eae4ba0a524f9f66868b0506eaeca2d3c727a0
+SAME patches: 125 subjects in the same order
+RESULT kern01_same_kernel PASS
