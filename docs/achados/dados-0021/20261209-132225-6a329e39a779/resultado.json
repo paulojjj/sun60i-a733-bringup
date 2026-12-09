@@ -1,0 +1,550 @@
+{
+  "manifest": {
+    "repo_sha": "6a329e39a7793cb88d5829c01ea68ddd63cb4815",
+    "base_repo": "https://github.com/torvalds/linux.git",
+    "base_ref": "v7.4-rc6",
+    "base_sha": "292ac9b693fa0ccb541abb54c60a8507507ce364",
+    "kernelrelease": "7.4.0-rc6-a733bringup-r10+",
+    "kernel_head": "ff59c0bf3ac779d7682dbbf79b7e2bfb57033a1c",
+    "kernel_tree": "f9eae4ba0a524f9f66868b0506eaeca2d3c727a0",
+    "config_sha256": "bfd0fdddba4fb61899d165571ee7224fceafdf80c64e673d0b188a369e97c492",
+    "profile": "release",
+    "patch_count": 125,
+    "built_at": "2026-12-09T14:56:26Z"
+  },
+  "logdir": "20261209-132225-6a329e39a779",
+  "boots": {
+    "requested": 3,
+    "ok": 3
+  },
+  "returned_to_safe": false,
+  "tests": {
+    "boot-b01": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "56",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "58",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "56",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "58",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "57",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        }
+      ]
+    },
+    "boot-b02": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "59",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "59",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "57",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "59",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "58",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        }
+      ]
+    },
+    "boot-b03": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "58",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "57",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "56",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "58",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "58",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        }
+      ]
+    },
+    "boot": {
+      "pass": false,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "FAIL",
+          "detail": "4"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "5",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "4",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "59",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "58",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "59",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        }
+      ]
+    },
+    "manifest": {
+      "pass": true,
+      "results": [
+        {
+          "check": "manifest_match",
+          "status": "PASS",
+          "detail": "6a329e39a779"
+        }
+      ],
+      "metrics": []
+    },
+    "usb-vbus-b01": {
+      "pass": false,
+      "results": [],
+      "metrics": []
+    },
+    "usb-vbus-b02": {
+      "pass": false,
+      "results": [
+        {
+          "check": "usb_read_sda",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "usb_read_sdb",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "usb_read_sdc",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "usb_read_sdd",
+          "status": "FAIL",
+          "detail": "0 bytes copied, 32.4782 s, 0.0 kB/s"
+        },
+        {
+          "check": "usb_enumerate",
+          "status": "PASS",
+          "detail": "4 disks"
+        },
+        {
+          "check": "usb3_link",
+          "status": "PASS",
+          "detail": "1 SuperSpeed"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "leitura_sda",
+          "value": "38.1",
+          "unit": "MB/s"
+        },
+        {
+          "name": "usb_link_sda",
+          "value": "480",
+          "unit": "Mbit/s"
+        },
+        {
+          "name": "usb_speed_sda",
+          "value": "38",
+          "unit": "MB/s at 480M"
+        },
+        {
+          "name": "leitura_sdb",
+          "value": "38.6",
+          "unit": "MB/s"
+        },
+        {
+          "name": "usb_link_sdb",
+          "value": "480",
+          "unit": "Mbit/s"
+        },
+        {
+          "name": "usb_speed_sdb",
+          "value": "38",
+          "unit": "MB/s at 480M"
+        },
+        {
+          "name": "leitura_sdc",
+          "value": "31.4",
+          "unit": "MB/s"
+        },
+        {
+          "name": "usb_link_sdc",
+          "value": "480",
+          "unit": "Mbit/s"
+        },
+        {
+          "name": "usb_speed_sdc",
+          "value": "31",
+          "unit": "MB/s at 480M"
+        },
+        {
+          "name": "usb_link_sdd",
+          "value": "5000",
+          "unit": "Mbit/s"
+        },
+        {
+          "name": "usb_speed_sdd",
+          "value": "?",
+          "unit": "MB/s at 5000M"
+        },
+        {
+          "name": "discos_usb",
+          "value": "4",
+          "unit": ""
+        },
+        {
+          "name": "usb_superspeed_links",
+          "value": "1",
+          "unit": ""
+        }
+      ]
+    },
+    "usb-vbus-b03": {
+      "pass": false,
+      "results": [],
+      "metrics": []
+    }
+  },
+  "pass": false,
+  "profile": "trixie",
+  "duration_s": 637,
+  "dod": {
+    "DOD-BOOT-02": {
+      "status": "fail",
+      "tests": [
+        "boot"
+      ],
+      "why": ""
+    },
+    "DOD-SER-01": {
+      "status": "fail",
+      "tests": [
+        "boot"
+      ],
+      "why": ""
+    },
+    "DOD-ETH-01": {
+      "status": "not_run",
+      "tests": [
+        "link"
+      ],
+      "why": "missing: link"
+    },
+    "DOD-ETH-02": {
+      "status": "not_run",
+      "tests": [
+        "eth"
+      ],
+      "why": "missing: eth"
+    },
+    "DOD-WIFI-01": {
+      "status": "not_run",
+      "tests": [
+        "wifi-link"
+      ],
+      "why": "missing: wifi-link"
+    },
+    "DOD-USB-01": {
+      "status": "not_run",
+      "tests": [
+        "usb-vbus"
+      ],
+      "why": "missing: usb-vbus"
+    },
+    "DOD-THERM-01": {
+      "status": "not_run",
+      "tests": [
+        "ths"
+      ],
+      "why": "missing: ths"
+    },
+    "DOD-STAB-03": {
+      "status": "not_run",
+      "tests": [
+        "memtester"
+      ],
+      "why": "missing: memtester"
+    },
+    "DOD-STAB-06": {
+      "status": "not_run",
+      "tests": [
+        "watchdog"
+      ],
+      "why": "missing: watchdog"
+    },
+    "DOD-KERN-01": {
+      "status": "partial",
+      "tests": [
+        "manifest"
+      ],
+      "why": "this run checks the installed kernel = the artifacts; the clean-runner build is CI"
+    },
+    "DOD-BT-01": {
+      "status": "not_run",
+      "tests": [
+        "bt"
+      ],
+      "why": "missing: bt"
+    },
+    "DOD-ETH-04": {
+      "status": "not_run",
+      "tests": [
+        "mac"
+      ],
+      "why": "missing: mac"
+    },
+    "DOD-CPU-01": {
+      "status": "not_run",
+      "tests": [
+        "cpu-ratio"
+      ],
+      "why": "missing: cpu-ratio"
+    }
+  }
+}

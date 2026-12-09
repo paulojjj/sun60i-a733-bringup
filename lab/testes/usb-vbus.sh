@@ -23,15 +23,18 @@ for d in /sys/block/sd*; do
 	[ -e "$d" ] || continue; dev=/dev/$(basename $d); n=$((n + 1))
 	vel=$(readlink -f $d/device | grep -o 'usb[0-9]*/[0-9-]*' | head -1)
 	echo "-- $dev ($vel)"
-	r=$(dd if=$dev of=/dev/null bs=1M count=128 iflag=direct 2>&1 | tail -1); echo "$r"
-	echo "METRIC leitura_$(basename $d) $(echo "$r" | grep -o '[0-9.,]* [MG]B/s')"
 	# Negotiated link speed: sysfs "speed" of the USB device, Mbit/s.
 	p=$(readlink -f $d/device); while [ "$p" != / ] && [ ! -f "$p/speed" ]; do p=$(dirname "$p"); done
 	link=$(cat "$p/speed" 2>/dev/null || echo 0); link=${link%%.*}
-	# Identify the device at read time: names change when the ports are re-enumerated (#147 review).
+	# Identify the device before the read (it may drop off the bus during it); names change when
+	# the ports are re-enumerated (#147 review).
 	echo "DEVICE $(basename $d) port=$(basename "$p") id=$(cat "$p/idVendor" 2>/dev/null):$(cat "$p/idProduct" 2>/dev/null)" \
-		"serial=$(cat "$p/serial" 2>/dev/null || echo -) size_mb=$(( $(cat $d/size) / 2048 ))" \
+		"serial=$(cat "$p/serial" 2>/dev/null || echo -) size_mb=$(( $(cat $d/size 2>/dev/null || echo 0) / 2048 ))" \
 		"model=\"$(cat "$p/manufacturer" 2>/dev/null) $(cat "$p/product" 2>/dev/null)\" link=${link}M"
+	r=$(dd if=$dev of=/dev/null bs=1M count=128 iflag=direct 2>&1 | tail -1); echo "$r"
+	echo "METRIC leitura_$(basename $d) $(echo "$r" | grep -o '[0-9.,]* [MG]B/s')"
+	# A read error (I/O error, device gone) is a failure, not just a missing metric (r10, 2026-12-09).
+	echo "$r" | grep -q '[MG]B/s' && echo "RESULT usb_read_$(basename $d) PASS" || echo "RESULT usb_read_$(basename $d) FAIL $(echo "$r" | tail -c 80)"
 	mbs=$(echo "$r" | awk '{for (i = 1; i < NF; i++) if ($(i+1) ~ /^[MG]B\/s$/) {v = $i; sub(",", ".", v); if ($(i+1) == "GB/s") v *= 1000; printf "%d", v}}')
 	[ "$link" -ge 5000 ] && s3=$((s3 + 1))
 	echo "METRIC usb_link_$(basename $d) $link Mbit/s"

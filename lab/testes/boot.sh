@@ -34,4 +34,10 @@ dmesg --level=err,crit,alert,emerg 2>/dev/null | grep -vE "$KNOWN" | head -n 20 
 for z in /sys/class/thermal/thermal_zone*/temp; do
     [ -r "$z" ] && echo "METRIC temp_$(basename "$(dirname "$z")") $(( $(cat "$z") / 1000 )) C"
 done
+# DWC3 host reset time (#155): ms from "xHCI Host Controller" to "hcc params" for xhci-hcd.1.
+# The BSP takes 0.26 ms; mainline with the LAB combo PHY 135-222 ms, and 1 boot in 129 timed out.
+dmesg | awk 'function ts() { match($0, /[0-9]+\.[0-9]+/); return substr($0, RSTART, RLENGTH) }
+    /xhci-hcd\.1\.auto: xHCI Host Controller/ && t0 == "" { t0 = ts() }
+    /xhci-hcd\.1\.auto: hcc params/ && t0 != "" && !d { d = 1; printf "METRIC xhci1_hcrst_ms %.1f\n", (ts() - t0) * 1000 }
+    /xhci-hcd\.1\.auto: can.t setup/ { print "METRIC xhci1_hcrst_ms timeout" }'
 exit 0
