@@ -1,0 +1,51 @@
+
+[lab 19:39:42] exec: ip -4 -br addr show end0; cut -d" " -f1 /proc/uptime
+echo __A733_1796855982__BEGIN; ip -4 -br addr show end0; cut -d" " -f1 /proc/uptime; echo __A733_1796855982__RC=$?
+[?2004hroot@radxa-cubie-a7a:~# echo __A733_1796855982__BEGIN; ip -4 -br addr show end0; cut -d" " -f1 /proc/uptime; echo __A733_1796855982__RC=$?
+[?2004l__A733_1796855982__BEGIN
+[36mend0             [0m[32mUP             [0m[35m10.1.50.110[0m/24 metric 100 
+149.44
+__A733_1796855982__RC=0
+[?2004hroot@radxa-cubie-a7a:~# 
+[lab 19:40:00] exec: ip -4 -br addr show end0; cut -d" " -f1 /proc/uptime
+echo __A733_1796856000__BEGIN; ip -4 -br addr show end0; cut -d" " -f1 /proc/uptime; echo __A733_1796856000__RC=$?
+[?2004l__A733_1796856000__BEGIN
+[36mend0             [0m[32mUP             [0m[35m10.1.50.110[0m/24 metric 100 
+164.75
+__A733_1796856000__RC=0
+[?2004hroot@radxa-cubie-a7a:~# 
+[lab 19:40:15] exec: ip -4 -br addr show end0; cut -d" " -f1 /proc/uptime
+echo __A733_1796856015__BEGIN; ip -4 -br addr show end0; cut -d" " -f1 /proc/uptime; echo __A733_1796856015__RC=$?
+[?2004l__A733_1796856015__BEGIN
+[36mend0             [0m[32mUP             [0m[35m10.1.50.110[0m/24 metric 100 
+180.01
+__A733_1796856015__RC=0
+[?2004hroot@radxa-cubie-a7a:~# 
+[lab 19:40:30] exec: ip -4 -br addr show end0; cut -d" " -f1 /proc/uptime
+echo __A733_1796856030__BEGIN; ip -4 -br addr show end0; cut -d" " -f1 /proc/uptime; echo __A733_1796856030__RC=$?
+[?2004l__A733_1796856030__BEGIN
+[36mend0             [0m[32mUP             [0m[35m10.1.50.110[0m/24 metric 100 
+195.28
+__A733_1796856030__RC=0
+[?2004hroot@radxa-cubie-a7a:~# 
+[lab 19:40:46] exec: ip -4 -br addr show end0; cut -d" " -f1 /proc/uptime
+echo __A733_1796856046__BEGIN; ip -4 -br addr show end0; cut -d" " -f1 /proc/uptime; echo __A733_1796856046__RC=$?
+[?2004l__A733_1796856046__BEGIN
+[36mend0             [0m[32mUP             [0m[35m10.1.50.110[0m/24 metric 100 
+210.55
+__A733_1796856046__RC=0
+[?2004hroot@radxa-cubie-a7a:~# 
+[lab 19:41:01] exec: ip -4 -br addr show end0; cut -d" " -f1 /proc/uptime
+echo __A733_1796856061__BEGIN; ip -4 -br addr show end0; cut -d" " -f1 /proc/uptime; echo __A733_1796856061__RC=$?
+[?2004l__A733_1796856061__BEGIN
+[36mend0             [0m[32mUP             [0m[35m10.1.50.110[0m/24 metric 100 
+225.83
+__A733_1796856061__RC=0
+[?2004hroot@radxa-cubie-a7a:~# 
+[lab 19:41:16] exec: ip -4 -br addr show end0; cut -d" " -f1 /proc/uptime
+echo __A733_1796856076__BEGIN; ip -4 -br addr show end0; cut -d" " -f1 /proc/uptime; echo __A733_1796856076__RC=$?
+[?2004l__A733_1796856076__BEGIN
+[36mend0             [0m[32mUP             [0m[35m10.1.50.110[0m/24 metric 100 
+241.09
+__A733_1796856076__RC=0
+[?2004hroot@radxa-cubie-a7a:~# 

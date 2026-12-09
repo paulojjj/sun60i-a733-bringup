@@ -1,0 +1,31 @@
+
+[lab 19:18:12] exec: export SYSTEMD_COLORS=0; ip -4 -br addr; networkctl --no-pager status end0 | sed -n '20,60p'; cat /run/systemd/network/10-netplan-all-eth-interfaces.network
+echo __A733_1796854692__BEGIN; export SYSTEMD_COLORS=0; ip -4 -br addr; networkctl --no-pager status end0 | sed -n '20,60p'; cat /run/systemd/network/10-netplan-all-eth-interfaces.network; echo __A733_1796854692__RC=$?
+[?2004l__A733_1796854692__BEGIN
+[36mlo               [0mUNKNOWN        [35m127.0.0.1[0m/8 
+                              fe80::28d0:a6ff:fea1:87bc
+                     Gateway: fe80::96ff:3cff:fef7:21ed
+                         DNS: fd::aaaa
+                              fd::aabb
+           Activation Policy: up
+         Required For Online: yes
+          DHCPv6 Client IAID: 0xf8ce1ba1
+          DHCPv6 Client DUID: DUID-LL:00012ad0a6a187bc
+
+Dec 09 20:12:53 radxa-cubie-a7a systemd-networkd[371]: end0: Configuring with /run/systemd/network/10-netplan-all-eth-interfaces.network.
+Dec 09 20:12:53 radxa-cubie-a7a systemd-networkd[371]: end0: Link UP
+Dec 09 20:12:57 radxa-cubie-a7a systemd-networkd[371]: end0: Gained carrier
+Dec 09 20:12:58 radxa-cubie-a7a systemd-networkd[371]: end0: Gained IPv6LL
+[Match]
+Name=e*
+
+[Network]
+DHCP=yes
+LinkLocalAddressing=ipv6
+IPv6PrivacyExtensions=yes
+
+[DHCP]
+RouteMetric=100
+UseMTU=true
+__A733_1796854692__RC=0
+[?2004hroot@radxa-cubie-a7a:~# 

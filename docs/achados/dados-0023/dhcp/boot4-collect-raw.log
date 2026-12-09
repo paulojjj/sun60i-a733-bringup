@@ -1,0 +1,85 @@
+
+[lab 19:41:16] exec: export SYSTEMD_COLORS=0; echo "== uptime"; cat /proc/uptime; echo "== addr"; ip -br addr show end0; echo "== mac"; cat /sys/class/net/end0/address; echo "== dmesg"; dmesg | grep -E "end0|eth0|dwmac"; echo "== networkd"; journalctl -b -u systemd-networkd -o short-monotonic --no-pager; echo "== netplan/networkd start"; journalctl -b -o short-monotonic --no-pager | grep -E "netplan|systemd-networkd.service|network-online|Network Configuration" ; echo "== networkctl"; networkctl status end0 -n0 --no-pager; echo "== failed"; systemctl --failed --no-pager
+echo __A733_1796856076__BEGIN; export SYSTEMD_COLORS=0; echo "== uptime"; cat /proc/uptime; echo "== addr"; ip -br addr show end0; echo "== mac"; cat /sys/class/net/end0/address; echo "== dmesg"; dmesg | grep -E "end0|eth0|dwmac"; echo "== networkd"; journalctl -b -u systemd-networkd -o short-monotonic --no-pager; echo "== netplan/networkd start"; journalctl -b -o short-monotonic --no-pager | grep -E "netplan|systemd-networkd.service|network-online|Network Configuration" ; echo "== networkctl"; networkctl status end0 -n0 --no-page r; echo "== failed"; systemctl --failed --no-pager; echo __A733_1796856076__RC=$ ?
+[?2004l__A733_1796856076__BEGIN
+== uptime
+241.40 1724.42
+== addr
+[36mend0             [0m[32mUP             [0m[35m10.1.50.110[0m/24 metric 100 [34mfd8f:3ede:ca5a:121:861c:1be7:4807:14ca[0m/64 [34mfd8f:3ede:ca5a:121:28d0:a6ff:fea1:87bc[0m/64 [34mfe80::28d0:a6ff:fea1:87bc[0m/64 
+== mac
+2a:d0:a6:a1:87:bc
+== dmesg
+[  132.213100] dwmac-sun55i 4500000.ethernet: IRQ eth_wake_irq not found
+[  132.213113] dwmac-sun55i 4500000.ethernet: IRQ sfty not found
+[  132.214327] dwmac-sun55i 4500000.ethernet: User ID: 0x20, Synopsys ID: 0x53
+[  132.214342] dwmac-sun55i 4500000.ethernet: 	DWMAC4/5
+[  132.214347] dwmac-sun55i 4500000.ethernet: DMA HW capability register supported
+[  132.214350] dwmac-sun55i 4500000.ethernet: Active PHY interface: RGMII (1)
+[  132.214354] dwmac-sun55i 4500000.ethernet: RX Checksum Offload Engine supported
+[  132.214356] dwmac-sun55i 4500000.ethernet: TX Checksum insertion supported
+[  132.214359] dwmac-sun55i 4500000.ethernet: Wake-Up On Lan supported
+[  132.214424] dwmac-sun55i 4500000.ethernet: Enable RX Mitigation via HW Watchdog Timer
+[  132.214433] dwmac-sun55i 4500000.ethernet: device MAC address b2:23:6b:fc:28:61
+[  132.214438] dwmac-sun55i 4500000.ethernet: Enabled RFS Flow TC (entries=10)
+[  132.214442] dwmac-sun55i 4500000.ethernet: Using 32/40 bits DMA host/device width
+[  132.392525] dwmac-sun55i 4500000.ethernet end0: renamed from eth0
+[  140.959658] dwmac-sun55i 4500000.ethernet end0: Register MEM_TYPE_PAGE_POOL RxQ-0
+[  140.976949] dwmac-sun55i 4500000.ethernet end0: PHY [stmmac-0:01] driver [Generic PHY] (irq=POLL)
+[  140.978849] dwmac4: Master AXI performs fixed burst length
+[  140.978878] dwmac-sun55i 4500000.ethernet end0: No Safety Features support found
+[  140.993861] dwmac-sun55i 4500000.ethernet end0: IEEE 1588-2008 Advanced Timestamp supported
+[  140.994198] dwmac-sun55i 4500000.ethernet end0: registered PTP clock
+[  140.994211] dwmac-sun55i 4500000.ethernet end0: configuring for phy/rgmii link mode
+[  145.104643] dwmac-sun55i 4500000.ethernet end0: Link is Up - 1Gbps/Full - flow control off
+== networkd
+[  140.326028] radxa-cubie-a7a systemd-networkd[354]: lo: Link UP
+[  140.326051] radxa-cubie-a7a systemd-networkd[354]: lo: Gained carrier
+[  140.616547] radxa-cubie-a7a systemd-networkd[354]: end0: Configuring with /run/systemd/network/10-netplan-all-eth-interfaces.network.
+[  140.689645] radxa-cubie-a7a systemd-networkd[354]: end0: Link UP
+[  144.798098] radxa-cubie-a7a systemd-networkd[354]: end0: Gained carrier
+[  146.221234] radxa-cubie-a7a systemd-networkd[354]: end0: Gained IPv6LL
+[  147.248269] radxa-cubie-a7a systemd-networkd[354]: end0: DHCPv4 address 10.1.50.110/24, gateway 10.1.50.254 acquired from 10.1.50.254
+== netplan/networkd start
+[  142.139629] radxa-cubie-a7a systemd[1]: netplan-ovs-cleanup.service - OpenVSwitch configuration for cleanup skipped, unmet condition check ConditionFileIsExecutable=/usr/bin/ovs-vsctl
+[  142.156814] radxa-cubie-a7a systemd[1]: Starting systemd-networkd.service - Network Configuration...
+[  142.158516] radxa-cubie-a7a systemd[1]: Started systemd-networkd.service - Network Configuration.
+[  140.616547] radxa-cubie-a7a systemd-networkd[354]: end0: Configuring with /run/systemd/network/10-netplan-all-eth-interfaces.network.
+== networkctl
+● 2: end0
+                   Link File: /usr/lib/systemd/network/99-default.link
+                Network File: /run/systemd/network/10-netplan-all-eth-interface…
+                       State: routable (configured)
+                Online state: online
+                        Type: ether
+                        Path: platform-4500000.ethernet
+                      Driver: st_gmac
+            Hardware Address: 2a:d0:a6:a1:87:bc
+                         MTU: 1500 (min: 46, max: 9000)
+                       QDisc: mq
+IPv6 Address Generation Mode: eui64
+    Number of Queues (Tx/Rx): 8/8
+            Auto negotiation: yes
+                       Speed: 1Gbps
+                      Duplex: full
+                        Port: mii
+                     Address: 10.1.50.110 (DHCPv4 via 10.1.50.254)
+                              fd8f:3ede:ca5a:121:28d0:a6ff:fea1:87bc
+                              fd8f:3ede:ca5a:121:861c:1be7:4807:14ca
+                              fe80::28d0:a6ff:fea1:87bc
+                     Gateway: 10.1.50.254
+                              fe80::96ff:3cff:fef7:21ed
+                         DNS: 10.10.10.10
+                              10.10.11.11
+                              fd::aaaa
+                              fd::aabb
+           Activation Policy: up
+         Required For Online: yes
+            DHCPv4 Client ID: IAID:0xf8ce1ba1/DUID
+          DHCPv6 Client IAID: 0xf8ce1ba1
+          DHCPv6 Client DUID: DUID-LL:00012ad0a6a187bc
+== failed
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+__A733_1796856076__RC=0
+[?2004hroot@radxa-cubie-a7a:~# 

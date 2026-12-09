@@ -1,0 +1,33 @@
+
+[lab 19:18:32] exec: export SYSTEMD_COLORS=0; ip -4 -br addr; journalctl -b --no-pager | grep -i -E 'dhcp|end0' | tail -15; ethtool -S end0 2>/dev/null | grep -E 'rx_pkt_n|tx_pkt_n|rx_crc|mmc_rx_framecount_gb|mmc_tx_framecount_gb' ; ip -s link show end0
+echo __A733_1796854712__BEGIN; export SYSTEMD_COLORS=0; ip -4 -br addr; journalctl -b --no-pager | grep -i -E 'dhcp|end0' | tail -15; ethtool -S end0 2>/dev/null | grep -E 'rx_pkt_n|tx_pkt_n|rx_crc|mmc_rx_framecount_gb|mmc_tx_framecount_gb' ; ip -s link show end0; echo __A733_1796854712__RC=$?
+[?2004l__A733_1796854712__BEGIN
+[36mlo               [0mUNKNOWN        [35m127.0.0.1[0m/8 
+Dec 09 20:12:55 radxa-cubie-a7a kernel: dwmac-sun55i 4500000.ethernet end0: renamed from eth0
+Dec 09 20:12:55 radxa-cubie-a7a kernel: dwmac-sun55i 4500000.ethernet end0: Register MEM_TYPE_PAGE_POOL RxQ-0
+Dec 09 20:12:55 radxa-cubie-a7a kernel: dwmac-sun55i 4500000.ethernet end0: PHY [stmmac-0:01] driver [Generic PHY] (irq=POLL)
+Dec 09 20:12:55 radxa-cubie-a7a kernel: dwmac-sun55i 4500000.ethernet end0: No Safety Features support found
+Dec 09 20:12:55 radxa-cubie-a7a kernel: dwmac-sun55i 4500000.ethernet end0: IEEE 1588-2008 Advanced Timestamp supported
+Dec 09 20:12:55 radxa-cubie-a7a kernel: dwmac-sun55i 4500000.ethernet end0: registered PTP clock
+Dec 09 20:12:55 radxa-cubie-a7a kernel: dwmac-sun55i 4500000.ethernet end0: configuring for phy/rgmii link mode
+Dec 09 20:12:53 radxa-cubie-a7a systemd-networkd[371]: end0: Configuring with /run/systemd/network/10-netplan-all-eth-interfaces.network.
+Dec 09 20:12:53 radxa-cubie-a7a systemd-networkd[371]: end0: Link UP
+Dec 09 20:12:57 radxa-cubie-a7a systemd-networkd[371]: end0: Gained carrier
+Dec 09 20:12:57 radxa-cubie-a7a kernel: dwmac-sun55i 4500000.ethernet end0: Link is Up - 1Gbps/Full - flow control off
+Dec 09 20:12:58 radxa-cubie-a7a systemd-networkd[371]: end0: Gained IPv6LL
+     mmc_tx_framecount_gb: 46
+     mmc_rx_framecount_gb: 28
+     mmc_rx_crc_error: 0
+     rx_crc_errors: 0
+     rx_pkt_n: 28
+     tx_pkt_n: 46
+     q0_tx_pkt_n: 46
+     q0_rx_pkt_n: 28
+2: [36mend0: [0m<BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state [32mUP [0mmode DEFAULT group default qlen 1000
+    link/ether [33m2a:d0:a6:a1:87:bc[0m brd [33mff:ff:ff:ff:ff:ff[0m
+    RX:  bytes packets errors dropped  missed   mcast           
+          9329      28      0       0       0       0 
+    TX:  bytes packets errors dropped carrier collsns           
+          6592      46      0       0       0       0 
+__A733_1796854712__RC=0
+[?2004hroot@radxa-cubie-a7a:~# 

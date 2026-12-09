@@ -1,0 +1,19 @@
+== scan
+15
+== pci
+0x1f6d
+0xabcd
+[    0.734176] /soc/pcie@6000000: Fixed dependency cycle(s) with /soc/pcie@6000000/legacy-interrupt-controller
+[    2.257430] sun60i-a733-pcie 6000000.pcie: host bridge /soc/pcie@6000000 ranges:
+[    2.257454] sun60i-a733-pcie 6000000.pcie:       IO 0x0021000000..0x00210fffff -> 0x0000000000
+[    2.257465] sun60i-a733-pcie 6000000.pcie:      MEM 0x0022000000..0x0027ffffff -> 0x0022000000
+[    2.257475] sun60i-a733-pcie 6000000.pcie:   IB MEM 0x0040000000..0x00ffffffff -> 0x0040000000
+[    2.359089] sun60i-a733-pcie 6000000.pcie: iATU: unroll T, 8 ob, 8 ib, align 4K, limit 32G
+[    3.323027] sun60i-a733-pcie 6000000.pcie: Device not found
+[    3.323183] sun60i-a733-pcie 6000000.pcie: PCI host bridge to bus 0000:00
+== iperf3
+== bt
+hci0:	Type: Primary  Bus: USB
+	BD Address: 18:CE:DF:6D:95:FF  ACL MTU: 1021:9  SCO MTU: 255:4
+	UP RUNNING 
+hci0

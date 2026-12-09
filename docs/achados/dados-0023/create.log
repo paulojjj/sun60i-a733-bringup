@@ -1,0 +1,40 @@
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+Disk /dev/mmcblk0: 58.3 GiB, 62599987200 bytes, 122265600 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: gpt
+Disk identifier: FC81B821-2577-4DA4-9F9D-D9C737EDC85C
+
+Old situation:
+
+Device            Start       End  Sectors  Size Type
+/dev/mmcblk0p1    32768     65535    32768   16M Linux filesystem
+/dev/mmcblk0p2    65536    679935   614400  300M EFI System
+/dev/mmcblk0p3   679936  21651455 20971520   10G EFI System
+/dev/mmcblk0p4 21651456  63594495 41943040   20G Linux filesystem
+/dev/mmcblk0p5 63594496 105537535 41943040   20G Linux filesystem
+
+/dev/mmcblk0p6: Created a new partition 6 of type 'Linux filesystem' and of size 6 GiB.
+/dev/mmcblk0p7: Done.
+
+New situation:
+Disklabel type: gpt
+Disk identifier: FC81B821-2577-4DA4-9F9D-D9C737EDC85C
+
+Device             Start       End  Sectors  Size Type
+/dev/mmcblk0p1     32768     65535    32768   16M Linux filesystem
+/dev/mmcblk0p2     65536    679935   614400  300M EFI System
+/dev/mmcblk0p3    679936  21651455 20971520   10G EFI System
+/dev/mmcblk0p4  21651456  63594495 41943040   20G Linux filesystem
+/dev/mmcblk0p5  63594496 105537535 41943040   20G Linux filesystem
+/dev/mmcblk0p6 105537536 118120447 12582912    6G Linux filesystem
+
+The partition table has been altered.
+Calling ioctl() to re-read partition table.
+Re-reading the partition table failed.: Device or resource busy
+The kernel still uses the old table. The new table will be used at the next reboot or after you run partprobe(8) or partx(8).
+Syncing disks.
+brw------- 1 root root 179, 6 Dec  9 22:03 /dev/mmcblk0p6

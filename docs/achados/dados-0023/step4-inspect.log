@@ -1,0 +1,72 @@
+75:label trixie-pkg-prev
+82:label boot01
+88:label armbian
+14
+total 20
+drwx------  2 root root 4096 Dec  9 20:12 .
+drwxr-xr-x 19 root root 4096 Dec  9 20:14 ..
+-rw-r--r--  1 root root  491 Dec  9 20:01 .bash_aliases
+-rw-r--r--  1 root root 3526 Dec  9 20:01 .bashrc
+-rw-rw-r--  1 root root    0 Dec  9 20:01 .not_logged_in_yet
+-rw-r--r--  1 root root  807 Dec  9 20:01 .profile
+/mnt/armbian/etc/systemd/system/getty.target.wants:
+getty@tty1.service
+serial-getty@ttyS0.service
+
+/mnt/armbian/etc/systemd/system/multi-user.target.wants:
+armbian-firstrun-gui.service
+armbian-firstrun.service
+armbian-resize-filesystem.service
+console-setup.service
+cron.service
+e2scrub_reap.service
+remote-fs.target
+rsyslog.service
+ssh.service
+systemd-networkd.service
+wpa_supplicant.service
+
+/mnt/armbian/etc/systemd/system/serial-getty@.service.d:
+override.conf
+
+/mnt/armbian/etc/systemd/system/serial-getty@ttyS0.service.d:
+10-baud.conf
+armbian-firstrun-gui.service
+armbian-firstrun.service
+/mnt/armbian/etc/profile.d/armbian-check-first-login.sh
+$y$
+PermitRootLogin yes
+/mnt/armbian/etc/ssh/ssh_host_ecdsa_key
+/mnt/armbian/etc/ssh/ssh_host_ecdsa_key.pub
+/mnt/armbian/etc/ssh/ssh_host_ed25519_key
+ls: cannot access '/mnt/armbian/etc/network/interfaces.d': No such file or directory
+/mnt/armbian/etc/netplan:
+10-dhcp-all-interfaces.yaml
+# Added by Armbian
+#
+# Reference: https://netplan.readthedocs.io/en/stable/netplan-yaml/
+#
+# Let systemd-networkd manage all Ethernet devices on this system, but be configured by Netplan.
+
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    all-eth-interfaces:
+      match:
+        name: "e*"
+      dhcp4: yes
+      dhcp6: yes
+      ipv6-privacy: yes # Enabled by default on most current systems, but networkd currently doesn't enable IPv6 privacy by default, see https://man.archlinux.org/man/systemd.network.5
+    all-lan-interfaces: # interfaces named 'lan'/'lanX' (DSA switch labels or udev renames), e.g. nanopi-r2s, bananapi-r2
+      match:
+        name: "lan*"
+      dhcp4: yes
+      dhcp6: yes
+      ipv6-privacy: yes # Enabled by default on most current systems, but networkd currently doesn't enable IPv6 privacy by default, see https://man.archlinux.org/man/systemd.network.5
+    all-wan-interfaces: # interfaces named 'wan'/'wanX' (DSA switch labels or udev renames), e.g. nanopi-r1, bananapi-r2
+      match:
+        name: "wan*"
+      dhcp4: yes
+      dhcp6: yes
+      ipv6-privacy: yes # Enabled by default on most current systems, but networkd currently doesn't enable IPv6 privacy by default, see https://man.archlinux.org/man/systemd.network.5
