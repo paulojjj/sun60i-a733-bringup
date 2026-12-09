@@ -1,0 +1,44 @@
+2:[lab 14:12:59] boot entrada=11
+571:EXT4-fs (mmcblk0p4): recovery complete
+572:EXT4-fs (mmcblk0p4): mounted filesystem ca1a7b17-90bf-4689-a5d2-d549c564fd62 r/w with ordered data mode. Quota mode: none.
+736:[[0;32m  OK  [0m] Finished [0;1;39msystemd-udev-load-credent…[0m- Load udeEXT4-fs (mmcblk0p4): re-mounted ca1a7b17-90bf-4689-a5d2-d549c564fd62.
+854:[lab 14:13:34] boot OK
+856:[lab 14:13:34] boot entrada=11
+858:[lab 14:13:34] enviado: systemctl poweroff
+986:EXT4-fs (mmcblk0p4): re-mounted ca1a7b17-90bf-4689-a5d2-d549c564fd62 ro.
+1000:reboot: Power down
+1569:EXT4-fs (mmcblk0p4): mounted filesystem ca1a7b17-90bf-4689-a5d2-d549c564fd62 r/w with ordered data mode. Quota mode: none.
+1740:[[0;32m  OK  [0m] Finished [0;1;39msystemd-udev-trigger.serviEXT4-fs (mmcblk0p4): re-mounted ca1a7b17-90bf-4689-a5d2-d549c564fd62.
+1884:[lab 14:14:14] boot OK
+1886:[lab 14:14:14] exec: dmesg -n 4; EXPECT_KREL=7.4.0-rc6-a733bringup-r10+ sh /root/a733-testes/boot-check.sh
+1898:sh: 0: cannot open /root/733-testes/boot-check.sh: No such file
+1901:[lab 14:14:14] boot entrada=11
+1903:[lab 14:14:14] enviado: systemctl poweroff
+1989:reboot: Power down
+2558:EXT4-fs (mmcblk0p4): mounted filesystem ca1a7b17-90bf-4689-a5d2-d549c564fd62 r/w with ordered data mode. Quota mode: none.
+2725:EXT4-fs (mmcblk0p4): re-mounted ca1a7b17-90bf-4689-a5d2-d549c564fd62.
+2873:[lab 14:14:53] boot OK
+2875:[lab 14:14:53] exec: dmesg -n 4; EXPECT_KREL=7.4.0-rc6-a733bringup-r10+ sh /root/a733-testes/boot-check.sh
+2905:[lab 14:14:54] boot entrada=11
+2907:[lab 14:14:54] enviado: systemctl poweroff
+2995:reboot: Power down
+3564:EXT4-fs (mmcblk0p4): mounted filesystem ca1a7b17-90bf-4689-a5d2-d549c564fd62 r/w with ordered data mode. Quota mode: none.
+3736:EXT4-fs (mmcblk0p4): re-mounted ca1a7b17-90bf-4689-a5d2-d549c564fd62.
+3879:[lab 14:15:32] boot OK
+3881:[lab 14:15:33] exec: dmesg -n 4; EXPECT_KREL=7.4.0-rc6-a733bringup-r10+ sh /root/a733-testes/boot-check.sh
+3917:[lab 14:15:33] boot entrada=11
+3919:[lab 14:15:33] enviado: systemctl poweroff
+4007:reboot: Power down
+4576:EXT4-fs (mmcblk0p4): mounted filesystem ca1a7b17-90bf-4689-a5d2-d549c564fd62 r/w with ordered data mode. Quota mode: none.
+4737:EXT4-fs (mmcblk0p4): re-mounted ca1a7b17-90bf-4689-a5d2-d549c564fd62.
+4858:[lab 14:16:10] boot OK
+4860:[lab 14:16:10] exec: dmesg -n 4; EXPECT_KREL=7.4.0-rc6-a733bringup-r10+ sh /root/a733-testes/boot-check.sh
+4888:[lab 14:16:10] boot entrada=11
+4890:[lab 14:16:10] enviado: systemctl poweroff
+4973:reboot: Power down
+5542:EXT4-fs (mmcblk0p4): mounted filesystem ca1a7b17-90bf-4689-a5d2-d549c564fd62 r/w with ordered data mode. Quota mode: none.
+5707:[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@efi_pstore.service[0m - Load KerEXT4-fs (mmcblk0p4): re-mounted ca1a7b17-90bf-4689-a5d2-d549c564fd62.
+5857:[lab 14:16:49] boot OK
+5859:[lab 14:16:49] exec: dmesg -n 4; EXPECT_KREL=7.4.0-rc6-a733bringup-r10+ sh /root/a733-testes/boot-check.sh
+5887:[lab 14:16:50] boot entrada=1
+6386:[lab 14:17:31] boot OK
