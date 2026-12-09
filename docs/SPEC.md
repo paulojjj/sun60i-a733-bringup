@@ -6,7 +6,8 @@ This file is the reference copy for the agents. Goal changes are a human gate.
 ## 1. Objective and scope
 
 Run headless Debian on the Radxa Cubie A7A on a mainline kernel, fix the blockers and send the
-fixes to the community, with the minimum of human intervention.
+fixes to the community, with the minimum of human intervention. After the trixie release, bring the
+same fixes and tests to the Armbian image for the board (M6, decision 0021).
 
 **In scope:** mainline kernel (6.18.y or 7.x) + A733 series under review + our patches;
 gigabit Ethernet (P1); PCIe/NVMe (P2); basic stability (boot, microSD, USB, temperature,
@@ -56,6 +57,7 @@ A manager rejection goes back to `em-desenvolvimento` with a reason. 3rd rejecti
 | M3 Ethernet | BSP vs mainline (RGMII delays, clocks, PHY), patch, tests | Ethernet criteria reproduced by the manager |
 | M4 Community | Armbian post, `Tested-by`, our series | human reviews, signs, and sends or authorizes the send (decision 0013) |
 | M5 PCIe/NVMe | investigation; BSP port only if approved | human decision to port |
+| M6 Armbian edge image | the Armbian `radxa-cubie-a7a` board (armbian/build #11572, family `sun60iw2`, `edge`) built and tested with our battery; our fixes missing there sent as an armbian/build PR; `Tested-by` on their PRs (decision 0021) | the armbian/build image passes the REG-01 subset; the PR is posted by the human or with their per-post authorization |
 
 ## 7. Upstream
 
