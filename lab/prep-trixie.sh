@@ -39,6 +39,11 @@ while [ $# -gt 0 ]; do
     shift
 done
 case $DEV in /dev/mmcblk0p[1-3]) echo "ERROR: refusing $DEV (p1-p3 are the Radxa partitions)" >&2; exit 1 ;; esac
+# The default label "trixie" is the lab's p4 entry and /boot/trixie: any other partition needs its own
+# label, or it would replace the p4 entry's kernel and get no entry of its own (#158 review).
+if [ "$DEV" != /dev/mmcblk0p4 ] && [ "$LABEL" = trixie ]; then
+    echo "ERROR: $DEV needs its own --label (trixie belongs to /dev/mmcblk0p4)" >&2; exit 1
+fi
 [[ $LABEL =~ ^[a-z0-9][a-z0-9-]*$ ]] || { echo "ERROR: bad label $LABEL" >&2; exit 1; }
 case $LABEL in seguro|teste|resize|trixie-pkg*) echo "ERROR: label $LABEL belongs to another entry" >&2; exit 1 ;; esac
 MNT=/mnt/$LABEL
