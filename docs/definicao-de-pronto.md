@@ -140,7 +140,7 @@ armbian/build #11572.
 Counts: **29 must, 17 should, 3 nice** (49 criteria): 27/16/3 for the trixie release plus 2 must
 and 1 should for M6.
 
-## 4. Gap matrix (2026-12-09, r10)
+## 4. Gap matrix (2026-12-09, r10, BOOT-01 run)
 
 No criterion is `met` unless a manager-approved PR or result exists. Logs are `logs/<dir>` in this
 repository. Results were taken on the release kernels `7.4.0-rc6-a733bringup-r4+` (repo `cd55a39`) and
@@ -153,7 +153,7 @@ tests; `wifi-bsp` failed on a scan check fixed in #98); *20 boots* =
 
 | ID | Prio | Status | Evidence | Issue |
 |---|---|---|---|---|
-| DOD-BOOT-01 | must | partial | `PROFILE=release scripts/build.sh` (#77, #87) and `prep-trixie.sh --release` (#91) merged; user guide merged (#78, #81, #110); no run that follows only the guide | #57 |
+| DOD-BOOT-01 | must | partial | r10 on a new partition p5 with `lab/boot01-from-guide.sh` following the guide literally (deploy, `prep-trixie.sh --mkfs --release`): first boot reached login, 0 BOOT0 retries, no autologin, kernel r10, root p5 (`docs/achados/dados-boot01-20261209/` (#163)). Missing: the build was the existing `out-r10`, not a clean checkout at a tagged commit. To close: tag the release commit and show that its CI clean-build manifest equals `out-r10/manifest.json` (KERN-01 method), no board needed | #52, #163 |
 | DOD-BOOT-02 | must | met | *20 boots*: 20/20, `DOD-BOOT-02 pass` in `resultado.json` (PR #88) | #54 |
 | DOD-BOOT-03 | must | met | r10: 20/20 warm reboots with the BOOT-02 checks, `boot0_first_try` PASS (`logs/20261209-140124-reboot-reboot`, copy in `docs/achados/dados-rc-r10/`; harness finding 0019). The run's `resultado.json` says `pass: false` only because reboot 14's `kernel` check failed while naming the right kernel (`-r10+`): the expected-kernel variable was lost on the serial command; every other check of that reboot PASS | #43, #160 |
 | DOD-BOOT-04 | should | met | r10: 5/5 power-off then plug power-on, `poweroff_ok` PASS, per-boot checks (`root_fs_clean`, `failed_units`, `system_running`) PASS on power-ons 2-5; on power-on 1 the check command lost a character on the serial line (`/root/733-testes/boot-check.sh`) and did not run, but `serial.log` shows no `EXT4-fs (mmcblk0p4): recovery complete` after any of the 5 power-downs (the only one is on the initial power cycle, after the previous run's power cut) (`logs/20261209-141258-reboot-poweroff`, `docs/achados/dados-rc-r10/`) | #43, #160 |
@@ -196,8 +196,8 @@ tests; `wifi-bsp` failed on a scan check fixed in #98); *20 boots* =
 | DOD-UP-01 | must | met | `docs/upstream-state.md` matches the r6 `manifest.json` one to one: 121 patches, each merged/sent/local-only ([#56 check](https://github.com/paulojjj/sun60i-a733-bringup/issues/56#issuecomment-7507633973); #65, #79, #96, #119) | #56 |
 | DOD-UP-02 | must | partial | waived for this release (D3); stmmac patch withdrawn as a duplicate of net 686b5f47f8cc | #67 |
 | DOD-UP-03 | should | partial | `[PATCH net]` sent and withdrawn (duplicate); `series.txt` item 10 is the upstream fix | #67 |
-| DOD-DOC-01 | must | partial | `docs/user-guide.md` merged (#78, #81, #110); BOOT-01 run with the guide alone not done | #57 |
-| DOD-DOC-02 | must | partial | `docs/limitations.md` manager-approved (#122, #126), antenna photo added (#146); must also list the xhci -110 USB host timeout once its finding exists | #57 |
+| DOD-DOC-01 | must | partial | the guide alone was enough for the BOOT-01 run (`docs/achados/dados-boot01-20261209/` (#163), guide `d8faddf`); `met` together with BOOT-01 | #57, #163 |
+| DOD-DOC-02 | must | met | `docs/limitations.md`, manager-approved with #160: every item of the criterion plus LAB 0038-0041 (#155 fix), the xhci timeout, the Wi-Fi RX gap and finding 0019; UP-01 table referenced | #57, #160 |
 | DOD-DOC-03 | should | missing | — | — |
 | DOD-ARM-01 | must (M6) | missing | — | — |
 | DOD-ARM-02 | must (M6) | missing | — | — |
@@ -205,10 +205,10 @@ tests; `wifi-bsp` failed on a scan check fixed in #98); *20 boots* =
 
 | Priority | met | partial | missing | blocked | total |
 |---|---|---|---|---|---|
-| must | 17 | 7 | 1 | 2 | 27 |
+| must | 18 | 6 | 1 | 2 | 27 |
 | should | 9 | 3 | 4 | 0 | 16 |
 | nice | 0 | 0 | 2 | 1 | 3 |
-| **total** | **26** | **10** | **7** | **3** | **46** |
+| **total** | **27** | **9** | **7** | **3** | **46** |
 | M6 (must 2, should 1) | 0 | 0 | 3 | 0 | 3 |
 
 Waiver convention: a `should` with an accepted waiver in `docs/decisoes/` is written `met (waiver)`
@@ -224,11 +224,11 @@ first, test later"); steps marked *test* wait for the human to allow tests again
 
 | # | Step | Role | Milestone | Moves |
 |---|---|---|---|---|
-| 1 | *test* BOOT-01 with `lab/boot01-from-guide.sh` on a new partition of the test card (human OK 2026-12-09: "nova partição se tiver espaço livre") | `papel:lab` | M4 | BOOT-01, DOC-01 |
-| 2 | DOC-02: list LAB 0041 (#155 fix), the Wi-Fi RX gap and finding 0019; manager review | `papel:upstream` | M4 | DOC-02 |
-| 3 | Explain the Wi-Fi RX drop (161 vs 267 Mbit/s baseline), measure on r10 with a 10 min run | `papel:kernel-dev`, `papel:lab` | M2 | WIFI-02 |
+| 1 | Tag the release commit (r10); CI clean build of the tag; compare its `manifest.json` with `out-r10/manifest.json` | `papel:kernel-dev` | M4 | BOOT-01, DOC-01, KERN-01 (re-confirm on r10) |
+| 2 | Explain the Wi-Fi RX drop (161 vs 267 Mbit/s): desk comparison r4 vs r10 (config, driver params, power save, band/width, country), then one 10 min run on r10 | `papel:kernel-dev`, `papel:lab` | M2 | WIFI-02 |
+| 3 | M6: build the Armbian edge image (no board); boot its kernel + rootfs from a p6 extlinux entry under our U-Boot and run REG-01 (tests the Armbian kernel and rootfs, not their U-Boot/TF-A) | `papel:lab` | M6 | ARM-01 (partial) |
 | 4 | [H] 24 h mixed soak on r10 (human: "not yet") | `papel:lab` | M2 | STAB-01, STAB-02, STAB-04, WIFI-02 |
-| 5 | M6: review of finding 0020 (Armbian diff), then build the Armbian edge image and run REG-01 on the test card | `papel:lab` | M6 | ARM-01, ARM-02 |
+| 5 | [H] full Armbian image on a second card (their U-Boot/TF-A); writing other boot media is a human gate | `papel:lab` | M6 | ARM-01 |
 | 6 | PR lab job runs the REG-01 battery; [H] branch protection | `papel:lab`, human | M2 | REG-02 |
 | 7 | *test* NTP after a cold boot; USB 3 fio 1 h; 20 power cuts; 100-cycle campaign | `papel:lab` | M2 | RTC-01, USB-02, BOOT-05, STAB-05 |
 | 8 | [H] community report; armbian/build PR and Tested-by posts (each with authorization) | human | M4, M6 | DOC-03, ARM-02, ARM-03 |
@@ -240,8 +240,8 @@ The trixie release is **done** when every `must` is `met` and every `should` is 
 accepted waiver in `docs/decisoes/`. Decision 0012 waives, for this release only, DOD-NVME-01,
 DOD-NVME-02 (no adapter) and DOD-UP-02 (maintainer reply); they stay project goals, and
 DOD-UP-01 (upstream state known) still gates. The product role says so on the pinned status issue (#8). Today
-(2026-12-09, release candidate r10): **not done**. 17 of 27 `must` are `met` and 3 are waived
-(NVME-01, NVME-02, UP-02); 7 remain: BOOT-01, STAB-01, STAB-02, STAB-04, WIFI-02, DOC-01, DOC-02. M6 (DOD-ARM-*) is tracked separately
+(2026-12-09, release candidate r10): **not done**. 18 of 27 `must` are `met` and 3 are waived
+(NVME-01, NVME-02, UP-02); 6 remain: BOOT-01, STAB-01, STAB-02, STAB-04, WIFI-02, DOC-01. M6 (DOD-ARM-*) is tracked separately
 and does not gate this release.
 
 ## 7. Decisions of the human (first version)
