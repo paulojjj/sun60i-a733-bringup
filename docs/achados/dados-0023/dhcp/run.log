@@ -1,0 +1,49 @@
+### boot 1 19:23:07
+OK
+poll 1: [36mend0             [0m[32mUP             [0m[35m10.1.50.110[0m/24 metric 100  151.35 
+poll 2: [36mend0             [0m[32mUP             [0m[35m10.1.50.110[0m/24 metric 100  166.59 
+poll 3: [36mend0             [0m[32mUP             [0m[35m10.1.50.110[0m/24 metric 100  181.95 
+poll 4: [36mend0             [0m[32mUP             [0m[35m10.1.50.110[0m/24 metric 100  197.31 
+poll 5: [36mend0             [0m[32mUP             [0m[35m10.1.50.110[0m/24 metric 100  212.68 
+poll 6: [36mend0             [0m[32mUP             [0m[35m10.1.50.110[0m/24 metric 100  228.09 
+poll 7: [36mend0             [0m[32mUP             [0m[35m10.1.50.110[0m/24 metric 100  243.44 
+boot 1: lease=no
+### boot 2 19:27:41
+OK
+poll 1: [36mend0             [0m[32mUP             [0m[35m10.1.50.110[0m/24 metric 100  148.76 
+poll 2: [36mend0             [0m[32mUP             [0m[35m10.1.50.110[0m/24 metric 100  164.10 
+poll 3: [36mend0             [0m[32mUP             [0m[35m10.1.50.110[0m/24 metric 100  179.46 
+poll 4: [36mend0             [0m[32mUP             [0m[35m10.1.50.110[0m/24 metric 100  194.81 
+poll 5: [36mend0             [0m[32mUP             [0m[35m10.1.50.110[0m/24 metric 100  210.17 
+poll 6: [36mend0             [0m[32mUP             [0m[35m10.1.50.110[0m/24 metric 100  225.55 
+poll 7: [36mend0             [0m[32mUP             [0m[35m10.1.50.110[0m/24 metric 100  240.90 
+boot 2: lease=no
+### boot 3 19:32:13
+OK
+poll 1: [36mend0             [0m[32mUP             [0m[35m10.1.50.110[0m/24 metric 100  149.63 
+poll 2: [36mend0             [0m[32mUP             [0m[35m10.1.50.110[0m/24 metric 100  164.75 
+poll 3: [36mend0             [0m[32mUP             [0m[35m10.1.50.110[0m/24 metric 100  180.01 
+poll 4: [36mend0             [0m[32mUP             [0m[35m10.1.50.110[0m/24 metric 100  195.29 
+poll 5: [36mend0             [0m[32mUP             [0m[35m10.1.50.110[0m/24 metric 100  210.59 
+poll 6: [36mend0             [0m[32mUP             [0m[35m10.1.50.110[0m/24 metric 100  225.86 
+poll 7: [36mend0             [0m[32mUP             [0m[35m10.1.50.110[0m/24 metric 100  241.18 
+boot 3: lease=no
+### boot 4 19:36:45
+OK
+poll 1: [36mend0             [0m[32mUP             [0m[35m10.1.50.110[0m/24 metric 100  149.44 
+poll 2: [36mend0             [0m[32mUP             [0m[35m10.1.50.110[0m/24 metric 100  164.75 
+poll 3: [36mend0             [0m[32mUP             [0m[35m10.1.50.110[0m/24 metric 100  180.01 
+poll 4: [36mend0             [0m[32mUP             [0m[35m10.1.50.110[0m/24 metric 100  195.28 
+poll 5: [36mend0             [0m[32mUP             [0m[35m10.1.50.110[0m/24 metric 100  210.55 
+poll 6: [36mend0             [0m[32mUP             [0m[35m10.1.50.110[0m/24 metric 100  225.83 
+poll 7: [36mend0             [0m[32mUP             [0m[35m10.1.50.110[0m/24 metric 100  241.09 
+boot 4: lease=no
+### return to safe 19:41:17
+OK
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+5.15.147-10-a733
+/dev/mmcblk0p3
+default seguro
+### done 19:42:12

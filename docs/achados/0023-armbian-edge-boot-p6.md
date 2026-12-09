@@ -27,10 +27,11 @@ extra.txt, step*.log, table-*.txt). Image: `Armbian-unofficial_27.02.0-trunk_Rad
 - armbian-resize-filesystem ran: no partition change ("designed for expanding only"), fs already full size.
 
 ## What works (facts from this boot)
-- Ethernet: `end0` (dwmac-sun55i, Generic PHY, irq=POLL), 1000/Full, random MAC 2a:d0:a6:a1:87:bc.
-  IPv6 SLAAC worked at boot; ssh over IPv6 worked. **DHCPv4 did not get a lease at boot**
-  (networkd stuck in `selecting`, ~3 min); after `networkctl reconfigure end0` it got
-  DISCOVER/OFFER/REQUEST/ACK -> 10.1.50.110 at once. No iperf3 in the minimal image (no throughput test).
+- Ethernet: `end0` (dwmac-sun55i, Generic PHY, irq=POLL), 1000/Full, MAC 2a:d0:a6:a1:87:bc
+  (driver draws a random MAC, systemd then sets this stable one). IPv6 SLAAC worked at boot; ssh
+  over IPv6 worked. First boot: no DHCPv4 address for ~3 min, got 10.1.50.110 right after
+  `networkctl reconfigure end0` (observed during the session, **not logged**: networkd debug
+  logging was only enabled at the reconfigure). No iperf3 in the minimal image (no throughput test).
 - Wi-Fi: AIC8800D80 (USB a69c:8d81) with out-of-tree aic8800_fdrv; `wlan0` present, scan found 15 BSS.
   dmesg: `aic_userconfig_8800d80.txt file failed to open`, `aic_load_fw ... probe failed with error -1`
   (interfaces 0 and 2, after firmware load), permissive custom regulatory rules, trace_printk debug notice.
@@ -51,6 +52,25 @@ extra.txt, step*.log, table-*.txt). Image: `Armbian-unofficial_27.02.0-trunk_Rad
 - GPU power domain and HDMI/DRM present (sun4i-drm: no crtc/sizes, headless).
 - Same out-of-tree AIC8800 approach for Wi-Fi/BT.
 
+## DHCPv4 repeatability (4 cold boots, same day)
+Entry `armbian`, no `networkctl reconfigure`. Logs: `dados-0023/dhcp/` (journal `-o short-monotonic`
+and dmesg per boot; the `lease=no` flag in `run.log` is a script bug: ANSI colours in `ip -br`
+broke its match, the table comes from the journals). Times in s since kernel start.
+
+| Boot | Lease | Link UP (dmesg 1G) | DHCPv4 lease | Carrier to lease | Failed units |
+|---|---|---|---|---|---|
+| 1 | yes | 146.61 | 149.33 | 3.0 s | 0 |
+| 2 | yes | 145.69 | 147.92 | 2.6 s | 0 |
+| 3 | yes | 145.15 | 147.96 | 2.9 s | 0 |
+| 4 | yes | 145.10 | 147.25 | 2.5 s | 0 |
+
+networkd configured end0 before link-up every time. All 4 boots spent ~90 s in the initramfs:
+the USB3 SD600Q SSD logged `Spinning up disk...`, then `not responding`, then
+`Timed out while waiting for udev queue to empty`. The first (failing) boot had no such delay,
+so networkd started much earlier there.
+
 ## Open
-- DHCPv4 at boot: one boot only; not yet known whether repeatable.
+- First-boot DHCPv4 miss: 0/4 repeats; cause unknown (no debug log of the failing boot).
+  Next attempt: boots without the SD600Q and with networkd debug logging enabled.
+- ~90 s initramfs delay from the SD600Q on USB3 (known unstable on this board).
 - No throughput, soak or reboot campaign done.
