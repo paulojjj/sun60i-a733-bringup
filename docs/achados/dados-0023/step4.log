@@ -1,0 +1,18 @@
+[Service]
+ExecStart=
+ExecStart=-/sbin/agetty --autologin root --noreset --noclear --keep-baud 115200 %I $TERM
+/mnt/armbian/root:
+drwx------  3 root root 4096 Dec  9 22:16 .
+drwxr-xr-x 19 root root 4096 Dec  9 20:14 ..
+-rw-r--r--  1 root root  491 Dec  9 20:01 .bash_aliases
+-rw-r--r--  1 root root 3526 Dec  9 20:01 .bashrc
+-rw-r--r--  1 root root  807 Dec  9 20:01 .profile
+drwx------  2 root root 4096 Dec  9 22:16 .ssh
+
+/mnt/armbian/root/.ssh:
+drwx------ 2 root root 4096 Dec  9 22:16 .
+drwx------ 3 root root 4096 Dec  9 22:16 ..
+-rw------- 1 root root  476 Dec  9 22:16 authorized_keys
+2
+lrwxrwxrwx 1 root root 35 Dec  9 00:52 /mnt/armbian/etc/systemd/system/multi-user.target.wants/ssh.service -> /usr/lib/systemd/system/ssh.service
+0

@@ -1,0 +1,49 @@
+
+[lab 19:18:07] exec: export SYSTEMD_COLORS=0; systemctl is-active armbian-resize-filesystem; journalctl -b -u armbian-resize-filesystem --no-pager | tail -15; sfdisk -d /dev/mmcblk0 | grep mmcblk0p; ip -4 -br addr; networkctl --no-pager status end0 | head -20
+echo __A733_1796854687__BEGIN; export SYSTEMD_COLORS=0; systemctl is-active armbian-resize-filesystem; journalctl -b -u armbian-resize-filesystem --no-pager | tail -15; sfdisk -d /dev/mmcblk0 | grep mmcblk0p; ip -4 -br addr; networkctl --no-pager status end0 | head -20; echo __A733_1796854687__R C=$?
+[?2004l__A733_1796854687__BEGIN
+active
+Dec 09 20:12:58 radxa-cubie-a7a armbian-resize-filesystem[980]: diskdevname: mmcblk0
+Dec 09 20:12:58 radxa-cubie-a7a armbian-resize-filesystem[980]: diskdev: /dev/mmcblk0
+Dec 09 20:12:59 radxa-cubie-a7a armbian-resize-filesystem[980]: partindex: 6
+Dec 09 20:13:00 radxa-cubie-a7a armbian-resize-filesystem[980]: partstart: 84566016s
+Dec 09 20:13:00 radxa-cubie-a7a armbian-resize-filesystem[980]: partend: 122263551s
+Dec 09 20:13:02 radxa-cubie-a7a armbian-resize-filesystem[980]: capacity: 122265600s
+Dec 09 20:13:02 radxa-cubie-a7a armbian-resize-filesystem[980]: sectorsize: 512B
+Dec 09 20:13:02 radxa-cubie-a7a armbian-resize-filesystem[980]: Leaving 1% spare area
+Dec 09 20:13:02 radxa-cubie-a7a armbian-resize-filesystem[980]: 122263551 is larger than 121012223s, that means you trying to shrink filesystem. Sorry, this tool designed for expanding only.
+Dec 09 20:13:02 radxa-cubie-a7a armbian-resize-filesystem[980]: ### [resize2fs] Trying to resize ext4 filesystem on /dev/mmcblk0p6:
+Dec 09 20:13:02 radxa-cubie-a7a armbian-resize-filesystem[980]: Running 'resize2fs /dev/mmcblk0p6' now...
+Dec 09 20:13:02 radxa-cubie-a7a armbian-resize-filesystem[980]: resize2fs 1.47.2 (1-Jan-2025)
+Dec 09 20:13:04 radxa-cubie-a7a armbian-resize-filesystem[980]: The filesystem is already 4712192 (4k) blocks long.  Nothing to do!
+Dec 09 20:13:04 radxa-cubie-a7a armbian-resize-filesystem[980]: Removed '/etc/systemd/system/multi-user.target.wants/armbian-resize-filesystem.service'.
+Dec 09 20:13:05 radxa-cubie-a7a systemd[1]: Finished armbian-resize-filesystem.service - Armbian filesystem resize.
+/dev/mmcblk0p1 : start=       32768, size=       32768, type=0FC63DAF-8483-4772-8E79-3D69D8477DE4, uuid=4557E401-1F2F-4E12-A86E-0CC477011FED, name="primary"
+/dev/mmcblk0p2 : start=       65536, size=      614400, type=C12A7328-F81F-11D2-BA4B-00A0C93EC93B, uuid=25ABDDCD-183D-4588-9BE6-9DCFB96D1980, name="primary", attrs="LegacyBIOSBootable"
+/dev/mmcblk0p3 : start=      679936, size=    20971520, type=C12A7328-F81F-11D2-BA4B-00A0C93EC93B, uuid=63042C4C-89AB-4BB4-8D9D-15119601E586, name="primary", attrs="LegacyBIOSBootable"
+/dev/mmcblk0p4 : start=    21651456, size=    41943040, type=0FC63DAF-8483-4772-8E79-3D69D8477DE4, uuid=18ECEC53-0398-E049-A411-F8AA93D460F2
+/dev/mmcblk0p5 : start=    63594496, size=    20971520, type=0FC63DAF-8483-4772-8E79-3D69D8477DE4, uuid=B6AFE000-4D6C-E541-9588-67CB08FA0816
+/dev/mmcblk0p6 : start=    84566016, size=    37697536, type=0FC63DAF-8483-4772-8E79-3D69D8477DE4, uuid=D9F200BC-63D5-1D4C-8735-D7A9918C1E87
+[36mlo               [0mUNKNOWN        [35m127.0.0.1[0m/8 
+● 2: end0
+                   Link File: /usr/lib/systemd/network/99-default.link
+                Network File: /run/systemd/network/10-netplan-all-eth-interfaces.network
+                       State: routable (configured)
+                Online state: online
+                        Type: ether
+                        Path: platform-4500000.ethernet
+                      Driver: st_gmac
+            Hardware Address: 2a:d0:a6:a1:87:bc
+                         MTU: 1500 (min: 46, max: 9000)
+                       QDisc: mq
+IPv6 Address Generation Mode: eui64
+    Number of Queues (Tx/Rx): 8/8
+            Auto negotiation: yes
+                       Speed: 1Gbps
+                      Duplex: full
+                        Port: mii
+                     Address: fd8f:3ede:ca5a:121:28d0:a6ff:fea1:87bc
+                              fd8f:3ede:ca5a:121:5bc7:630a:1a91:b8dd
+                              fe80::28d0:a6ff:fea1:87bc
+__A733_1796854687__RC=0
+[?2004hroot@radxa-cubie-a7a:~# 

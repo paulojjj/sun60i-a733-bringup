@@ -1,0 +1,16 @@
+
+[lab 19:17:32] exec: uname -a; findmnt -n -o SOURCE,SIZE /; ip -br addr; ip -br link; systemctl is-active armbian-resize-filesystem ssh
+echo __A733_1796854652__BEGIN; uname -a; findmnt -n -o SOURCE,SIZE /; ip -br addr; ip -br link; systemctl is-active armbian-resize-filesystem ssh; echo __A733_1796854652__RC=$?
+[?2004l__A733_1796854652__BEGIN
+Linux radxa-cubie-a7a 7.3.8-edge-sun60iw2 #1 SMP PREEMPT Sun Dec  6 00:19:17 UTC 2026 aarch64 GNU/Linux
+/dev/mmcblk0p6 17.6G
+[36mlo               [0mUNKNOWN        [35m127.0.0.1[0m/8 [34m::1[0m/128 
+[36mend0             [0m[32mUP             [0m[34mfd8f:3ede:ca5a:121:5bc7:630a:1a91:b8dd[0m/64 [34mfd8f:3ede:ca5a:121:28d0:a6ff:fea1:87bc[0m/64 [34mfe80::28d0:a6ff:fea1:87bc[0m/64 
+[36mwlan0            [0m[31mDOWN           [0m
+[36mlo               [0mUNKNOWN        [33m00:00:00:00:00:00 [0m<LOOPBACK,UP,LOWER_UP> 
+[36mend0             [0m[32mUP             [0m[33m2a:d0:a6:a1:87:bc [0m<BROADCAST,MULTICAST,UP,LOWER_UP> 
+[36mwlan0            [0m[31mDOWN           [0m[33m18:ce:df:6d:ad:81 [0m<BROADCAST,MULTICAST> 
+active
+active
+__A733_1796854652__RC=0
+[?2004hroot@radxa-cubie-a7a:~# 

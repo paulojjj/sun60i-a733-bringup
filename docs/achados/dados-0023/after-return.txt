@@ -1,0 +1,10 @@
+5.15.147-10-a733
+/dev/mmcblk0p3
+default seguro
+14
+/dev/mmcblk0p1 : start=       32768, size=       32768, type=0FC63DAF-8483-4772-8E79-3D69D8477DE4, uuid=4557E401-1F2F-4E12-A86E-0CC477011FED, name="primary"
+/dev/mmcblk0p2 : start=       65536, size=      614400, type=C12A7328-F81F-11D2-BA4B-00A0C93EC93B, uuid=25ABDDCD-183D-4588-9BE6-9DCFB96D1980, name="primary", attrs="LegacyBIOSBootable"
+/dev/mmcblk0p3 : start=      679936, size=    20971520, type=C12A7328-F81F-11D2-BA4B-00A0C93EC93B, uuid=63042C4C-89AB-4BB4-8D9D-15119601E586, name="primary", attrs="LegacyBIOSBootable"
+/dev/mmcblk0p4 : start=    21651456, size=    41943040, type=0FC63DAF-8483-4772-8E79-3D69D8477DE4, uuid=18ECEC53-0398-E049-A411-F8AA93D460F2
+/dev/mmcblk0p5 : start=    63594496, size=    20971520, type=0FC63DAF-8483-4772-8E79-3D69D8477DE4, uuid=B6AFE000-4D6C-E541-9588-67CB08FA0816
+/dev/mmcblk0p6 : start=    84566016, size=    37697536, type=0FC63DAF-8483-4772-8E79-3D69D8477DE4, uuid=D9F200BC-63D5-1D4C-8735-D7A9918C1E87

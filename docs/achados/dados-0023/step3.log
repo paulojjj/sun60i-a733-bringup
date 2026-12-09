@@ -1,0 +1,17 @@
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+9489b5e0c77be281faeb2ba5aee5b6f00a038b8ea55a5e557182c75ec21ce9dc  /boot/armbian/armbianEnv.txt
+0d3f677e7225a8e94d6fbbef6f1bdb7fea487b8ae8ca9528430fa48249ac7bba  /boot/armbian/boot.cmd
+25474ca3e7d77342e42b395b72517f305ce487de2d67311f65ea292d164d59b4  /boot/armbian/config-7.3.8-edge-sun60iw2
+896e44eec102b41190c6c7be8a13d0910e645da6df3e8b22d86865ab91a5e39b  /boot/armbian/Image
+aa4e36fd070ac17648c8d8702589589871da108e3a61e95b6fec1967628b573d  /boot/armbian/initrd.img
+3af04707b72996564a07896bd64787b6ecc2bce3bb7cfde4a51c3731a536adc1  /boot/armbian/sun60i-a733-cubie-a7a.dtb
+86a87,93
+> 
+> label armbian
+> 	menu label armbian: Armbian trixie edge on mmcblk0p6, kernel in /boot/armbian (7.3.8-edge-sun60iw2)
+> 	linux /boot/armbian/Image
+> 	initrd /boot/armbian/initrd.img
+> 	fdt /boot/armbian/sun60i-a733-cubie-a7a.dtb
+> 	append root=PARTUUID=d9f200bc-63d5-1d4c-8735-d7a9918c1e87 rootwait rw rootfstype=ext4 console=ttyS0,115200 earlycon panic=10 consoleblank=0 clk_ignore_unused coherent_pool=2M swiotlb=65536

@@ -1,0 +1,46 @@
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+e2fsck 1.46.2 (28-Feb-2021)
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+armbi_root: 70865/164976 files (0.1% non-contiguous), 587197/659456 blocks
+fsck_rc=0
+resize2fs 1.46.2 (28-Feb-2021)
+Resizing the filesystem on /dev/mmcblk0p6 to 4712192 (4k) blocks.
+The filesystem on /dev/mmcblk0p6 is now 4712192 (4k) blocks long.
+
+resize_rc=0
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mmcblk0p6   18G  2.2G   16G  13% /mnt/armbian
+total 129212
+drwxr-xr-x  3 root  root      4096 Dec  9 20:15 .
+drwxr-xr-x 19 root  root      4096 Dec  9 20:14 ..
+-rw-r--r--  1 radxa radxa      263 Dec  9 20:14 armbianEnv.txt
+-rw-r--r--  1 root  root     38518 Dec  9 20:12 boot.bmp
+-rw-r--r--  1 radxa radxa     4475 Dec  9 18:50 boot.cmd
+-rw-rw-r--  1 root  root      4547 Dec  9 20:14 boot.scr
+-rw-r--r--  1 root  root    341102 Dec  9 20:00 config-7.3.8-edge-sun60iw2
+lrwxrwxrwx  1 root  root        23 Dec  9 20:03 dtb -> dtb-7.3.8-edge-sun60iw2
+drwxr-xr-x 43 root  root      4096 Dec  9 20:03 dtb-7.3.8-edge-sun60iw2
+lrwxrwxrwx  1 root  root        27 Dec  9 20:02 Image -> vmlinuz-7.3.8-edge-sun60iw2
+-rw-r--r--  1 root  root  24798879 Dec  9 20:15 initrd.img-7.3.8-edge-sun60iw2
+-rw-r--r--  1 root  root         0 Dec  9 20:02 .next
+-rw-r--r--  1 root  root  11138561 Dec  9 20:00 System.map-7.3.8-edge-sun60iw2
+lrwxrwxrwx  1 root  root        27 Dec  9 20:15 uInitrd -> uInitrd-7.3.8-edge-sun60iw2
+-rw-r--r--  1 root  root  24798943 Dec  9 20:15 uInitrd-7.3.8-edge-sun60iw2
+-rw-r--r--  1 root  root  71150080 Dec  9 20:00 vmlinuz-7.3.8-edge-sun60iw2
+verbosity=1
+console=both
+bootlogo=true
+extraargs=coherent_pool=2M no_console_suspend fsck.fix=yes fsck.repair=yes
+overlay_prefix=sun60i-a733
+fdtfile=allwinner/sun60i-a733-cubie-a7a.dtb
+branch=edge
+rootdev=UUID=7f37c5c3-4f2a-4adc-885f-875543aee9fb
+rootfstype=ext4
+UUID=7f37c5c3-4f2a-4adc-885f-875543aee9fb / ext4 defaults,errors=remount-ro 0 1
+tmpfs /tmp tmpfs defaults,nosuid,nodev 0 0
