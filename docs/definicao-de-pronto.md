@@ -224,14 +224,13 @@ first, test later"); steps marked *test* wait for the human to allow tests again
 
 | # | Step | Role | Milestone | Moves |
 |---|---|---|---|---|
-| 2 | Explain the Wi-Fi RX drop (161 vs 267 Mbit/s): desk comparison r4 vs r10 (config, driver params, power save, band/width, country), then one 10 min run on r10 | `papel:kernel-dev`, `papel:lab` | M2 | WIFI-02 |
-| 3 | M6: build the Armbian edge image (no board); boot its kernel + rootfs from a p6 extlinux entry under our U-Boot and run REG-01 (tests the Armbian kernel and rootfs, not their U-Boot/TF-A) | `papel:lab` | M6 | ARM-01 (partial) |
-| 4 | [H] 24 h mixed soak on r10 (human: "not yet") | `papel:lab` | M2 | STAB-01, STAB-02, STAB-04, WIFI-02 |
-| 5 | [H] full Armbian image on a second card (their U-Boot/TF-A); writing other boot media is a human gate | `papel:lab` | M6 | ARM-01 |
-| 6 | PR lab job runs the REG-01 battery; [H] branch protection | `papel:lab`, human | M2 | REG-02 |
-| 7 | *test* NTP after a cold boot; USB 3 fio 1 h; 20 power cuts; 100-cycle campaign | `papel:lab` | M2 | RTC-01, USB-02, BOOT-05, STAB-05 |
-| 8 | [H] community report; armbian/build PR and Tested-by posts (each with authorization) | human | M4, M6 | DOC-03, ARM-02, ARM-03 |
-| 9 | NVMe (deferred by the human) | human, then `papel:kernel-dev` | M5 | NVME-01, NVME-02 |
+| 1 | [H] 24 h mixed soak on r10 (human: "not yet") | `papel:lab` | M2 | STAB-01, STAB-02, STAB-04, WIFI-02 |
+| 2 | M6: build the Armbian edge image (no board); boot its kernel + rootfs from a p6 extlinux entry under our U-Boot and run REG-01 (tests the Armbian kernel and rootfs, not their U-Boot/TF-A) | `papel:lab` | M6 | ARM-01 (partial) |
+| 3 | [H] full Armbian image on a second card (their U-Boot/TF-A); writing other boot media is a human gate | `papel:lab` | M6 | ARM-01 |
+| 4 | PR lab job runs the REG-01 battery; [H] branch protection | `papel:lab`, human | M2 | REG-02 |
+| 5 | *test* NTP after a cold boot; USB 3 fio 1 h; 20 power cuts; 100-cycle campaign | `papel:lab` | M2 | RTC-01, USB-02, BOOT-05, STAB-05 |
+| 6 | [H] community report; armbian/build PR and Tested-by posts (each with authorization) | human | M4, M6 | DOC-03, ARM-02, ARM-03 |
+| 7 | NVMe (deferred by the human) | human, then `papel:kernel-dev` | M5 | NVME-01, NVME-02 |
 
 ## 6. Release decision
 
