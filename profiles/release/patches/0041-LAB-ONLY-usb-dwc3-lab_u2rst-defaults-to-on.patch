@@ -1,0 +1,32 @@
+From 6c5afd6a844d079d8b8b41a9b4854a8304c7a552 Mon Sep 17 00:00:00 2001
+From: paulojjj <paulojjj@users.noreply.github.com>
+Date: Wed, 9 Dec 2026 11:53:34 -0300
+Subject: [PATCH] LAB-ONLY: usb: dwc3: lab_u2rst defaults to on
+
+With dwc3.lab_u2rst=1 the xhci host reset ("xHCI Host Controller" to
+"hcc params") took 0.2 ms on 9 of 9 boots, as on the BSP (0.26 ms),
+against 170-217 ms with the U2P0 PHY reset released early (r9, 31 boots,
+lab_golden 0/1/2 made no difference). The slow reset is the tail that
+timed out (can't setup: -110) on 1 of 129 boots (#155).
+
+Assisted-by: Claude:claude-opus-5-5 [Claude Code]
+---
+ drivers/usb/dwc3/core.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/usb/dwc3/core.c b/drivers/usb/dwc3/core.c
+index cbe706cf48..e7a1fe6098 100644
+--- a/drivers/usb/dwc3/core.c
++++ b/drivers/usb/dwc3/core.c
+@@ -59,7 +59,7 @@ module_param(lab_softrst, bool, 0444);
+  * leaves SIDDQ while still in reset (Armbian sun60iw2-7.3 0213). combo0_usb_phy_init()
+  * releases it (combo_usb2_clk_set()) after the USB2 PHY's phy_init().
+  */
+-static bool lab_u2rst;
++static bool lab_u2rst = true;
+ module_param(lab_u2rst, bool, 0444);
+ 
+ #define DWC3_DEFAULT_AUTOSUSPEND_DELAY	5000 /* ms */
+-- 
+2.54.1
+
