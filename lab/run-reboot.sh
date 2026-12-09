@@ -55,7 +55,7 @@ echo "==> logs in $OUT (entry $TEST_ENTRY, mode $MODE, N=$N)"
 check_boot() {  # $1 = run number; writes teste-boot-rNN.txt with RESULT lines
     local f
     f="$OUT/teste-boot-r$(printf %02d "$1").txt"
-    CON exec --log "$SER" --timeout 180 -- "EXPECT_KREL=$KREL sh /root/a733-testes/boot-check.sh" \
+    CON exec --log "$SER" --timeout 180 -- "dmesg -n 4; EXPECT_KREL=$KREL sh /root/a733-testes/boot-check.sh" \
         > "$f" 2>&1
     grep -E '^RESULT .* FAIL|^METRIC dmesg_errors' "$f" | sed 's/^/    /'
 }
