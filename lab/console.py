@@ -136,7 +136,15 @@ def cmd_boot(args, conf):
         print("FALHA: menu do extlinux não apareceu (ver serial.log)")
         return 3
     con.send(f"{args.entry}\r")
-    ok = con.expect(conf.get("BOOT_OK_REGEX", r"login:"), int(conf.get("BOOT_TIMEOUT", 240)))
+    # The login/prompt must come from THIS boot: wait for the kernel banner first, so text left in
+    # the buffer (or a stray match before Linux starts) cannot end the wait early (#159).
+    t0 = time.time()
+    if not con.expect(r"Linux version ", 120):
+        con.note("FALHA: o kernel não iniciou (sem 'Linux version')")
+        print("FALHA: o kernel não iniciou (sem 'Linux version' na serial)")
+        return 4
+    left = max(30, int(conf.get("BOOT_TIMEOUT", 240)) - int(time.time() - t0))
+    ok = con.expect(conf.get("BOOT_OK_REGEX", r"login:"), left)
     if not ok:
         con.note("FALHA: boot não chegou ao shell/login")
         print("FALHA: boot não chegou ao shell/login no tempo limite")
