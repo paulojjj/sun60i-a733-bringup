@@ -130,8 +130,8 @@ def cmd_boot(args, conf):
             print("FALHA: placa não iniciou (sem BOOT0 na serial)")
             return 2
     # The vendor U-Boot tries usb0 before mmc0 (boot_targets, finding 0003) and its EHCI scan of the
-    # USB 2 hub disks sometimes times out ~38 times (~95 s, 2026-12-09) before the menu: wait longer.
-    if not con.expect(r"Enter choice:", int(conf.get("MENU_TIMEOUT", 240))):
+    # USB 2 hub disks sometimes times out ~38 times (~95 s, and over 240 s in a CI run, 2026-12-09) before the menu: wait longer.
+    if not con.expect(r"Enter choice:", int(conf.get("MENU_TIMEOUT", 600))):
         con.note("FALHA: menu do extlinux não apareceu")
         print("FALHA: menu do extlinux não apareceu (ver serial.log)")
         return 3
