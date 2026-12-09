@@ -40,11 +40,16 @@ fi
 CON exec --log "$SER" --timeout 60 -- uname -a > "$OUT/uname.txt" 2>&1 || true
 echo "==> teste $t (até ${TO}s)"
 # iperf pelo Wi-Fi: a placa anuncia o servidor e a VM roda o cliente (o firewall só deixa a VM abrir)
-( tail -n0 -F "$SER" 2>/dev/null | while read -r tag ip s; do [ "$tag" = IPERF_SERVIDOR ] || continue  # sem grep: o do BusyBox não libera a saída por linha
-    s=${s%$'\r'}; for dir in "" "-R"; do
-        r=$(timeout $((s + 20)) iperf3 -c "$ip" -t "$s" $dir --connect-timeout 5000 -J 2>/dev/null | awk -F':[ \t]*' '/"bits_per_second"/ {v=$2} END {gsub(/[ ,]/,"",v); printf "%d", v/1e6}')
-        [ -n "$dir" ] && n=placa_tx || n=placa_rx; echo "METRIC wifi_iperf_$n ${r:-0} Mbit/s"
-    done > "$OUT/iperf-vm.txt"; break; done ) &
+# Several IPERF_SERVIDOR lines are allowed; a 4th field labels the round (wifi-perf.sh). Each run's
+# JSON is kept (iperf-<label>-<dir>.json) so a stall inside a long run shows in the intervals.
+( tail -n0 -F "$SER" 2>/dev/null | while read -r tag ip s lbl; do [ "$tag" = IPERF_SERVIDOR ] || continue  # sem grep: o do BusyBox não libera a saída por linha
+    s=${s%$'\r'}; lbl=${lbl%$'\r'}; for dir in "" "-R"; do
+        [ -n "$dir" ] && n=placa_tx || n=placa_rx
+        j="$OUT/iperf-${lbl:-run}-$n.json"; sleep 2  # the one-client iperf3 server must finish the previous test
+        timeout $((s + 20)) iperf3 -c "$ip" -t "$s" $dir --connect-timeout 5000 -J > "$j" 2>/dev/null
+        r=$(awk -F':[ \t]*' '/"bits_per_second"/ {v=$2} END {gsub(/[ ,]/,"",v); printf "%d", v/1e6}' "$j")
+        echo "METRIC wifi_iperf_$n${lbl:+_$lbl} ${r:-0} Mbit/s"
+    done >> "$OUT/iperf-vm.txt"; done ) &
 IPF=$!
 vigiado "$SER" python3 "$LAB/console.py" exec --log "$SER" --timeout "$TO" -- \
     "dmesg -n 4; (while sleep 20; do echo BATIMENTO \$(cut -d' ' -f1 /proc/uptime); done) & B=\$!; IPERF_SERVER=$IPERF_SERVER IPERF_SECONDS=$IPERF_SECONDS sh /root/a733-testes/$t.sh; kill \$B" > "$OUT/teste-$t.txt" 2>&1
