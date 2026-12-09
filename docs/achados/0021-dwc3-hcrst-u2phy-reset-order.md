@@ -1,5 +1,7 @@
 # 0021 — Slow / timing-out xHCI host reset: the USB 2 PHY left reset before SIDDQ was cleared (#155)
 
+Copies of each run's `resultado.json`, `manifest.json` and RESULT/METRIC lines: `docs/achados/dados-0021/<log dir>/`.
+
 Date: 2026-12-09. Board: Cubie A7A V1.10. Kernels: release r9 (`7.4.0-rc6-a733bringup-r9+`, repo
 71d0663) with diagnostic LAB patches 0039 (`sunxi_cadence_combophy.lab_golden=`) and 0040
 (`dwc3.lab_u2rst=`), switched from the kernel command line.

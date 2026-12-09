@@ -1,0 +1,977 @@
+{
+  "manifest": {
+    "repo_sha": "71d0663a89da91c0c2fb4c9e412d4508917216cf",
+    "base_repo": "https://github.com/torvalds/linux.git",
+    "base_ref": "v7.4-rc6",
+    "base_sha": "292ac9b693fa0ccb541abb54c60a8507507ce364",
+    "kernelrelease": "7.4.0-rc6-a733bringup-r9+",
+    "kernel_head": "82d4c84cc7cb0c3d19634139cfd14cd842f864e4",
+    "kernel_tree": "7311aaa603b6c813d433c2d02f56f783a44ba83e",
+    "config_sha256": "bfd0fdddba4fb61899d165571ee7224fceafdf80c64e673d0b188a369e97c492",
+    "profile": "release",
+    "patch_count": 124,
+    "built_at": "2026-12-09T13:32:13Z"
+  },
+  "logdir": "20261209-111934-71d0663a89da",
+  "boots": {
+    "requested": 10,
+    "ok": 10
+  },
+  "returned_to_safe": true,
+  "tests": {
+    "boot-b01": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r9+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "55",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "54",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "53",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "55",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "54",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "175.5",
+          "unit": ""
+        }
+      ]
+    },
+    "boot-b02": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r9+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "54",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "53",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "52",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "54",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "53",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "170.0",
+          "unit": ""
+        }
+      ]
+    },
+    "boot-b03": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r9+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "53",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "53",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "54",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "53",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "183.2",
+          "unit": ""
+        }
+      ]
+    },
+    "boot-b04": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r9+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "54",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "53",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "52",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "54",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "52",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "189.0",
+          "unit": ""
+        }
+      ]
+    },
+    "boot-b05": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r9+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "53",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "52",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "53",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "52",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "194.8",
+          "unit": ""
+        }
+      ]
+    },
+    "boot-b06": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r9+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "52",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "52",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "53",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "52",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "209.6",
+          "unit": ""
+        }
+      ]
+    },
+    "boot-b07": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r9+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "52",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "52",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "52",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "185.2",
+          "unit": ""
+        }
+      ]
+    },
+    "boot-b08": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r9+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "52",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "52",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "53",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "192.0",
+          "unit": ""
+        }
+      ]
+    },
+    "boot-b09": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r9+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "52",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "52",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "54",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "52",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "193.0",
+          "unit": ""
+        }
+      ]
+    },
+    "boot-b10": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r9+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "53",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "52",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "53",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "52",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "178.0",
+          "unit": ""
+        }
+      ]
+    },
+    "boot": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r9+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "52",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "52",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "52",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "178.0",
+          "unit": ""
+        }
+      ]
+    },
+    "manifest": {
+      "pass": true,
+      "results": [
+        {
+          "check": "manifest_match",
+          "status": "PASS",
+          "detail": "71d0663a89da"
+        }
+      ],
+      "metrics": []
+    }
+  },
+  "pass": true,
+  "profile": "trixie",
+  "duration_s": 430,
+  "dod": {
+    "DOD-BOOT-02": {
+      "status": "partial",
+      "tests": [
+        "boot"
+      ],
+      "why": "10 boot(s) run, criterion needs 20"
+    },
+    "DOD-SER-01": {
+      "status": "partial",
+      "tests": [
+        "boot"
+      ],
+      "why": "10 boot(s) run, criterion needs 20"
+    },
+    "DOD-ETH-01": {
+      "status": "not_run",
+      "tests": [
+        "link"
+      ],
+      "why": "missing: link"
+    },
+    "DOD-ETH-02": {
+      "status": "not_run",
+      "tests": [
+        "eth"
+      ],
+      "why": "missing: eth"
+    },
+    "DOD-WIFI-01": {
+      "status": "not_run",
+      "tests": [
+        "wifi-link"
+      ],
+      "why": "missing: wifi-link"
+    },
+    "DOD-USB-01": {
+      "status": "not_run",
+      "tests": [
+        "usb-vbus"
+      ],
+      "why": "missing: usb-vbus"
+    },
+    "DOD-THERM-01": {
+      "status": "not_run",
+      "tests": [
+        "ths"
+      ],
+      "why": "missing: ths"
+    },
+    "DOD-STAB-03": {
+      "status": "not_run",
+      "tests": [
+        "memtester"
+      ],
+      "why": "missing: memtester"
+    },
+    "DOD-STAB-06": {
+      "status": "not_run",
+      "tests": [
+        "watchdog"
+      ],
+      "why": "missing: watchdog"
+    },
+    "DOD-KERN-01": {
+      "status": "partial",
+      "tests": [
+        "manifest"
+      ],
+      "why": "this run checks the installed kernel = the artifacts; the clean-runner build is CI"
+    },
+    "DOD-BT-01": {
+      "status": "not_run",
+      "tests": [
+        "bt"
+      ],
+      "why": "missing: bt"
+    },
+    "DOD-ETH-04": {
+      "status": "not_run",
+      "tests": [
+        "mac"
+      ],
+      "why": "missing: mac"
+    },
+    "DOD-CPU-01": {
+      "status": "not_run",
+      "tests": [
+        "cpu-ratio"
+      ],
+      "why": "missing: cpu-ratio"
+    }
+  }
+}

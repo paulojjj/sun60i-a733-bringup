@@ -50,10 +50,11 @@ from `profiles/release/README.md` (PR #77).
 | `reg_dcdc1` label (profile 0034) | the v7 DTS dropped it; vin-supply of the Wi-Fi enables | decision 0007 |
 | HYM8563 as `rtc0` (profile 0037) | the kernel reads and saves the time on the external RTC | finding 0017, #106 |
 | A733 CPU PLL clock driver (profile 0035) and CPU OPPs / cooling (profile 0036) | CPU frequency scaling with this board's BSP voltages | decision 0016, #89 |
+| U2P0 PHY reset order (profiles 0040/0041, `dwc3.lab_u2rst`), SerDes clock 100 MHz (0038), `lab_golden=` diagnostic (0039) | xhci host reset in 0.2 ms; without it the reset took ~180 ms and timed out on 1 boot in 129 (no USB hub, Wi-Fi or USB ports) | finding 0021, #155 |
 | AIC8800 Wi-Fi driver (out of tree) | Wi-Fi | finding 0008, #61 |
 
 ## Upstream state of the release kernel (DOD-UP-01)
 
 Every patch of the release kernel, with its source and state: `profiles/release/README.md`
-(profile patches 0001-0037) and `docs/upstream-state.md` (base, vendor queue, `series.txt`,
+(profile patches 0001-0041) and `docs/upstream-state.md` (base, vendor queue, `series.txt`,
 `patches/`).
