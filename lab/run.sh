@@ -70,7 +70,12 @@ BOOT_OK=0
 for i in $(seq 1 "$BOOTS"); do
     echo "==> boot $i/$BOOTS no kernel de teste"
     if CON boot --entry "$TEST_ENTRY" --power "$LAB/power.sh cycle" --log "$SER" > "$OUT/boot-$i.txt"; then
-        GOT=$(CON exec --log "$SER" -- uname -rv | tr -d '\r')
+        # The login match can come before the shell is ready (#159): retry an empty answer.
+        for _try in 1 2 3; do
+            GOT=$(CON exec --log "$SER" -- uname -rv | tr -d '\r')
+            echo "$GOT" | grep -qF "$KREL" && break
+            sleep 20
+        done
         if echo "$GOT" | grep -qF "$KREL" && { [ -z "$KVER" ] || echo "$GOT" | grep -qF "$KVER"; }; then
             BOOT_OK=$((BOOT_OK + 1)); echo "    OK"
             for t in $PER_BOOT; do

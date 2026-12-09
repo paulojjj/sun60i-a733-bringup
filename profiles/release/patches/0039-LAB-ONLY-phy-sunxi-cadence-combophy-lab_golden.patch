@@ -1,0 +1,86 @@
+From 29a1d227dacfec9e8695a3fcd8402dcbecda3e93 Mon Sep 17 00:00:00 2001
+From: paulojjj <paulojjj@users.noreply.github.com>
+Date: Wed, 9 Dec 2026 10:25:33 -0300
+Subject: [PATCH 1/2] LAB-ONLY: phy: sunxi-cadence-combophy: lab_golden=
+ selects when the golden table is written
+
+0 = never (as the BSP), 1 = after the resets are released (PR 10712,
+default, unchanged), 2 = while PHY0_RESET_N is held low (Torrent order).
+Diagnostic for the slow / timing-out xhci HCRST (#155).
+
+Assisted-by: Claude:claude-opus-5-5 [Claude Code]
+---
+ .../phy/allwinner/sunxi-cadence-combophy.c    | 36 +++++++++++++------
+ 1 file changed, 26 insertions(+), 10 deletions(-)
+
+diff --git a/drivers/phy/allwinner/sunxi-cadence-combophy.c b/drivers/phy/allwinner/sunxi-cadence-combophy.c
+index 8ba240aead..5745efe240 100644
+--- a/drivers/phy/allwinner/sunxi-cadence-combophy.c
++++ b/drivers/phy/allwinner/sunxi-cadence-combophy.c
+@@ -29,6 +29,15 @@
+ 
+ #include "combo0_calib_array.h"
+ 
++/*
++ * LAB-ONLY (#155): when combo0_usb_phy_reset() writes combo0_live_table.
++ *   0 = never (the BSP has no such table)
++ *   1 = after PHY0_RESET_N and the PIPE/DP link resets are released (PR 10712, default)
++ *   2 = while PHY0_RESET_N is held low, before the PMA starts (Torrent order)
++ */
++static int lab_golden = 1;
++module_param(lab_golden, int, 0444);
++
+ static struct phy *sunxi_cadence_phy_xlate(struct device *dev,
+ 					  const struct of_phandle_args *args);
+ 
+@@ -2950,6 +2959,18 @@ static void combo0_usb_param_config(struct sunxi_cadence_combophy *combo0)
+ 	phy_writew(combo0->phy_reg + (0x010B << 1), 0x007F);
+ }
+ 
++static void combo0_write_golden(struct sunxi_cadence_combophy *combo0)
++{
++	int i;
++
++	pr_info("[COMBOPHY0] Applying %zu golden registers (lab_golden=%d)...\n",
++		ARRAY_SIZE(combo0_live_table), lab_golden);
++	for (i = 0; i < ARRAY_SIZE(combo0_live_table); i++)
++		writew(combo0_live_table[i].val,
++		       combo0->phy_reg + (u32)combo0_live_table[i].offset * 2);
++	pr_info("[COMBOPHY0] Golden registers applied.\n");
++}
++
+ static void combo0_usb_phy_reset(struct sunxi_cadence_combophy *combo0, bool enable)
+ {
+ 	u32 val, cnt = 0;
+@@ -2960,6 +2981,9 @@ static void combo0_usb_phy_reset(struct sunxi_cadence_combophy *combo0, bool ena
+ 		val &= ~PHY0_RESET_N;
+ 		writel(val, COMB0_REG_PHYPINS_LINK_CTRL0(combo0->top_reg));
+ 
++		if (lab_golden == 2)
++			combo0_write_golden(combo0);
++
+ 		mdelay(1);
+ 
+ 		val = readl(COMB0_REG_PHYPINS_LINK_CTRL0(combo0->top_reg));
+@@ -3027,16 +3051,8 @@ static void combo0_usb_phy_reset(struct sunxi_cadence_combophy *combo0, bool ena
+ 		val &= ~(PHY0_DP_LINK_RESET_N_SOFT | PHY0_PIPE_LINK_RESET_N_SOFT | PHY0_RESET_N);
+ 	writel(val, COMB0_REG_PHYPINS_LINK_CTRL0(combo0->top_reg));
+ 
+-	if (enable) {
+-		int i;
+-		pr_info("[COMBOPHY0] Applying %zu golden registers...\n", ARRAY_SIZE(combo0_live_table));
+-		for (i = 0; i < ARRAY_SIZE(combo0_live_table); i++) {
+-			u32 byte_offset = (u32)combo0_live_table[i].offset * 2;
+-			void __iomem *addr = combo0->phy_reg + byte_offset;
+-			writew(combo0_live_table[i].val, addr);
+-		}
+-		pr_info("[COMBOPHY0] Golden registers applied.\n");
+-	}
++	if (enable && lab_golden == 1)
++		combo0_write_golden(combo0);
+ 
+ 	val = readl(COMB0_REG_PHYPINS_LINK_STUS0(combo0->top_reg));
+ 	if (!(val & PHY0_PMA_CMN_READY)) {
+-- 
+2.54.1
+

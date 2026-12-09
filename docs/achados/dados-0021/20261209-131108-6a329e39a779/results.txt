@@ -1,0 +1,22 @@
+RESULT manifest_match PASS 6a329e39a779
+RESULT usb_read_sda PASS
+RESULT usb_read_sdb PASS
+RESULT usb_read_sdc PASS
+RESULT usb_read_sdd FAIL 0 bytes copied, 32.4348 s, 0.0 kB/s
+RESULT usb_enumerate PASS 4 disks
+RESULT usb3_link PASS 1 SuperSpeed
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+RESULT cpus PASS 8
+RESULT rootfs PASS 
+RESULT dmesg_unknown PASS 
+METRIC xhci1_hcrst_ms 181.4
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+RESULT cpus PASS 8
+RESULT rootfs PASS 
+RESULT dmesg_unknown FAIL 3
+METRIC xhci1_hcrst_ms 174.5
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+RESULT cpus PASS 8
+RESULT rootfs PASS 
+RESULT dmesg_unknown PASS 
+METRIC xhci1_hcrst_ms 174.5

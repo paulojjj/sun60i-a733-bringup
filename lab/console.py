@@ -129,12 +129,23 @@ def cmd_boot(args, conf):
             con.note("FALHA: BOOT0 não apareceu em nenhuma tentativa")
             print("FALHA: placa não iniciou (sem BOOT0 na serial)")
             return 2
-    if not con.expect(r"Enter choice:", 90):
+    # The vendor U-Boot tries usb0 before mmc0 (boot_targets, finding 0003) and its EHCI scan of the
+    # USB 2 hub disks sometimes times out ~38 times (~95 s, and over 240 s in a CI run, 2026-12-09) before the menu: wait longer.
+    if not con.expect(r"Enter choice:", int(conf.get("MENU_TIMEOUT", 600))):
         con.note("FALHA: menu do extlinux não apareceu")
         print("FALHA: menu do extlinux não apareceu (ver serial.log)")
         return 3
     con.send(f"{args.entry}\r")
-    ok = con.expect(conf.get("BOOT_OK_REGEX", r"login:"), int(conf.get("BOOT_TIMEOUT", 240)))
+    # The login/prompt must come from THIS boot: wait for U-Boot's "Starting kernel" (the safe BSP
+    # kernel runs with loglevel=4 and prints no banner) or the kernel banner first, so text left in
+    # the buffer (or a stray match before Linux starts) cannot end the wait early (#159).
+    t0 = time.time()
+    if not con.expect(r"Starting kernel|Linux version ", 120):
+        con.note("FALHA: o kernel não iniciou (sem 'Starting kernel'/'Linux version')")
+        print("FALHA: o kernel não iniciou (sem 'Linux version' na serial)")
+        return 4
+    left = max(30, int(conf.get("BOOT_TIMEOUT", 240)) - int(time.time() - t0))
+    ok = con.expect(conf.get("BOOT_OK_REGEX", r"login:"), left)
     if not ok:
         con.note("FALHA: boot não chegou ao shell/login")
         print("FALHA: boot não chegou ao shell/login no tempo limite")

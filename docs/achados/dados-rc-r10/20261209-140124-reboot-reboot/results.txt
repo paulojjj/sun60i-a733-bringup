@@ -1,0 +1,346 @@
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 55 C
+METRIC temp_thermal_zone1 54 C
+METRIC temp_thermal_zone2 53 C
+METRIC temp_thermal_zone3 54 C
+METRIC temp_thermal_zone4 54 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 56 C
+METRIC temp_thermal_zone1 55 C
+METRIC temp_thermal_zone2 53 C
+METRIC temp_thermal_zone3 56 C
+METRIC temp_thermal_zone4 55 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 55 C
+METRIC temp_thermal_zone1 55 C
+METRIC temp_thermal_zone2 53 C
+METRIC temp_thermal_zone3 55 C
+METRIC temp_thermal_zone4 54 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+RESULT kernel FAIL 7.4.0-rc6-a733bringup-r10+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 53 C
+METRIC temp_thermal_zone1 53 C
+METRIC temp_thermal_zone2 52 C
+METRIC temp_thermal_zone3 54 C
+METRIC temp_thermal_zone4 53 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 53 C
+METRIC temp_thermal_zone1 52 C
+METRIC temp_thermal_zone2 52 C
+METRIC temp_thermal_zone3 54 C
+METRIC temp_thermal_zone4 52 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 54 C
+METRIC temp_thermal_zone1 53 C
+METRIC temp_thermal_zone2 52 C
+METRIC temp_thermal_zone3 54 C
+METRIC temp_thermal_zone4 53 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 52 C
+METRIC temp_thermal_zone1 51 C
+METRIC temp_thermal_zone2 50 C
+METRIC temp_thermal_zone3 52 C
+METRIC temp_thermal_zone4 51 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 51 C
+METRIC temp_thermal_zone1 51 C
+METRIC temp_thermal_zone2 50 C
+METRIC temp_thermal_zone3 52 C
+METRIC temp_thermal_zone4 51 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 53 C
+METRIC temp_thermal_zone1 53 C
+METRIC temp_thermal_zone2 51 C
+METRIC temp_thermal_zone3 54 C
+METRIC temp_thermal_zone4 53 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 52 C
+METRIC temp_thermal_zone1 51 C
+METRIC temp_thermal_zone2 51 C
+METRIC temp_thermal_zone3 53 C
+METRIC temp_thermal_zone4 52 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 53 C
+METRIC temp_thermal_zone1 53 C
+METRIC temp_thermal_zone2 52 C
+METRIC temp_thermal_zone3 53 C
+METRIC temp_thermal_zone4 52 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 53 C
+METRIC temp_thermal_zone1 52 C
+METRIC temp_thermal_zone2 50 C
+METRIC temp_thermal_zone3 53 C
+METRIC temp_thermal_zone4 52 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 53 C
+METRIC temp_thermal_zone1 52 C
+METRIC temp_thermal_zone2 51 C
+METRIC temp_thermal_zone3 53 C
+METRIC temp_thermal_zone4 52 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 53 C
+METRIC temp_thermal_zone1 52 C
+METRIC temp_thermal_zone2 51 C
+METRIC temp_thermal_zone3 53 C
+METRIC temp_thermal_zone4 52 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 53 C
+METRIC temp_thermal_zone1 53 C
+METRIC temp_thermal_zone2 51 C
+METRIC temp_thermal_zone3 54 C
+METRIC temp_thermal_zone4 53 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 53 C
+METRIC temp_thermal_zone1 53 C
+METRIC temp_thermal_zone2 52 C
+METRIC temp_thermal_zone3 54 C
+METRIC temp_thermal_zone4 53 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 51 C
+METRIC temp_thermal_zone1 51 C
+METRIC temp_thermal_zone2 50 C
+METRIC temp_thermal_zone3 52 C
+METRIC temp_thermal_zone4 50 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+RESULT reboot_ok PASS 20/20
+METRIC no_boot0 0
+METRIC boot0_retries 0
+RESULT boot0_first_try PASS no_boot0=0 retries=0
+METRIC other_failures 0
+METRIC reboot_not_run 0
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 53 C
+METRIC temp_thermal_zone1 53 C
+METRIC temp_thermal_zone2 51 C
+METRIC temp_thermal_zone3 53 C
+METRIC temp_thermal_zone4 52 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 52 C
+METRIC temp_thermal_zone1 52 C
+METRIC temp_thermal_zone2 51 C
+METRIC temp_thermal_zone3 52 C
+METRIC temp_thermal_zone4 52 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 53 C
+METRIC temp_thermal_zone1 53 C
+METRIC temp_thermal_zone2 51 C
+METRIC temp_thermal_zone3 53 C
+METRIC temp_thermal_zone4 52 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS

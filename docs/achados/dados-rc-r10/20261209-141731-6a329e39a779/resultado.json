@@ -1,0 +1,935 @@
+{
+  "manifest": {
+    "repo_sha": "6a329e39a7793cb88d5829c01ea68ddd63cb4815",
+    "base_repo": "https://github.com/torvalds/linux.git",
+    "base_ref": "v7.4-rc6",
+    "base_sha": "292ac9b693fa0ccb541abb54c60a8507507ce364",
+    "kernelrelease": "7.4.0-rc6-a733bringup-r10+",
+    "kernel_head": "ff59c0bf3ac779d7682dbbf79b7e2bfb57033a1c",
+    "kernel_tree": "f9eae4ba0a524f9f66868b0506eaeca2d3c727a0",
+    "config_sha256": "bfd0fdddba4fb61899d165571ee7224fceafdf80c64e673d0b188a369e97c492",
+    "profile": "release",
+    "patch_count": 125,
+    "built_at": "2026-12-09T14:56:26Z"
+  },
+  "logdir": "20261209-141731-6a329e39a779",
+  "boots": {
+    "requested": 1,
+    "ok": 1
+  },
+  "returned_to_safe": true,
+  "tests": {
+    "boot-b01": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "49",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        }
+      ]
+    },
+    "boot": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "49",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "50",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        }
+      ]
+    },
+    "bt": {
+      "pass": true,
+      "results": [
+        {
+          "check": "bluez",
+          "status": "PASS",
+          "detail": "bluetoothctl: 5.82"
+        },
+        {
+          "check": "bt_module",
+          "status": "PASS",
+          "detail": "aic_btusb"
+        },
+        {
+          "check": "hci0",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "bt_power",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "bt_scan",
+          "status": "PASS",
+          "detail": "8 devices in 20 s"
+        },
+        {
+          "check": "bt_dmesg",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "bt_scan_devices",
+          "value": "8",
+          "unit": ""
+        }
+      ]
+    },
+    "cpu-ratio": {
+      "pass": true,
+      "results": [
+        {
+          "check": "cpus_online",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "cpu_ratio_run",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "nproc",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "md5_1g_cpu0",
+          "value": "4.89",
+          "unit": "s"
+        },
+        {
+          "name": "md5_1g_cpu7",
+          "value": "2.81",
+          "unit": "s"
+        }
+      ]
+    },
+    "cpufreq": {
+      "pass": true,
+      "results": [
+        {
+          "check": "cpufreq_policies",
+          "status": "PASS",
+          "detail": "cpufreq-dt"
+        },
+        {
+          "check": "cpufreq_opps",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "cpufreq_stress",
+          "status": "PASS",
+          "detail": "120s, max 86 C"
+        },
+        {
+          "check": "cpufreq_dmesg",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "opp",
+          "value": "policy0",
+          "unit": "416000 kHz cur=416000 uV=800000 md5_256M=5050ms"
+        },
+        {
+          "name": "opp",
+          "value": "policy0",
+          "unit": "780000 kHz cur=780000 uV=800000 md5_256M=2710ms"
+        },
+        {
+          "name": "opp",
+          "value": "policy0",
+          "unit": "1014000 kHz cur=1014000 uV=800000 md5_256M=2100ms"
+        },
+        {
+          "name": "opp",
+          "value": "policy0",
+          "unit": "1196000 kHz cur=1196000 uV=800000 md5_256M=1789ms"
+        },
+        {
+          "name": "opp",
+          "value": "policy0",
+          "unit": "1404000 kHz cur=1404000 uV=840000 md5_256M=1530ms"
+        },
+        {
+          "name": "opp",
+          "value": "policy0",
+          "unit": "1508000 kHz cur=1508000 uV=880000 md5_256M=1429ms"
+        },
+        {
+          "name": "opp",
+          "value": "policy0",
+          "unit": "1612000 kHz cur=1612000 uV=920000 md5_256M=1350ms"
+        },
+        {
+          "name": "opp",
+          "value": "policy0",
+          "unit": "1716000 kHz cur=1716000 uV=960000 md5_256M=1270ms"
+        },
+        {
+          "name": "opp",
+          "value": "policy0",
+          "unit": "1794000 kHz cur=1794000 uV=1000000 md5_256M=1220ms"
+        },
+        {
+          "name": "opp",
+          "value": "policy6",
+          "unit": "416000 kHz cur=416000 uV=800000 md5_256M=3170ms"
+        },
+        {
+          "name": "opp",
+          "value": "policy6",
+          "unit": "780000 kHz cur=780000 uV=800000 md5_256M=1709ms"
+        },
+        {
+          "name": "opp",
+          "value": "policy6",
+          "unit": "1014000 kHz cur=1014000 uV=800000 md5_256M=1319ms"
+        },
+        {
+          "name": "opp",
+          "value": "policy6",
+          "unit": "1196000 kHz cur=1196000 uV=800000 md5_256M=1140ms"
+        },
+        {
+          "name": "opp",
+          "value": "policy6",
+          "unit": "1404000 kHz cur=1404000 uV=800000 md5_256M=970ms"
+        },
+        {
+          "name": "opp",
+          "value": "policy6",
+          "unit": "1508000 kHz cur=1508000 uV=820000 md5_256M=909ms"
+        },
+        {
+          "name": "opp",
+          "value": "policy6",
+          "unit": "1612000 kHz cur=1612000 uV=840000 md5_256M=870ms"
+        },
+        {
+          "name": "opp",
+          "value": "policy6",
+          "unit": "1716000 kHz cur=1716000 uV=870000 md5_256M=810ms"
+        },
+        {
+          "name": "opp",
+          "value": "policy6",
+          "unit": "1794000 kHz cur=1794000 uV=920000 md5_256M=769ms"
+        },
+        {
+          "name": "opp",
+          "value": "policy6",
+          "unit": "1898000 kHz cur=1898000 uV=970000 md5_256M=740ms"
+        },
+        {
+          "name": "opp",
+          "value": "policy6",
+          "unit": "1950000 kHz cur=1950000 uV=1000000 md5_256M=720ms"
+        },
+        {
+          "name": "opp",
+          "value": "policy6",
+          "unit": "2002000 kHz cur=2002000 uV=1050000 md5_256M=709ms"
+        },
+        {
+          "name": "stress_tmax_c",
+          "value": "86",
+          "unit": "C"
+        }
+      ]
+    },
+    "eth": {
+      "pass": true,
+      "results": [
+        {
+          "check": "iface",
+          "status": "PASS",
+          "detail": "eth0"
+        },
+        {
+          "check": "carrier",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "link_1000_full",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "ipv4",
+          "status": "PASS",
+          "detail": "10.1.50.116/24"
+        },
+        {
+          "check": "ping",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "iperf_tx_900",
+          "status": "PASS",
+          "detail": "938"
+        },
+        {
+          "check": "iperf_rx_900",
+          "status": "PASS",
+          "detail": "938"
+        },
+        {
+          "check": "if_errors",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "link_speed",
+          "value": "1000",
+          "unit": "Mb/s"
+        },
+        {
+          "name": "ping_loss",
+          "value": "0",
+          "unit": "%"
+        },
+        {
+          "name": "iperf_tx",
+          "value": "938",
+          "unit": "Mbit/s"
+        },
+        {
+          "name": "iperf_rx",
+          "value": "938",
+          "unit": "Mbit/s"
+        },
+        {
+          "name": "if_errors",
+          "value": "0",
+          "unit": ""
+        }
+      ]
+    },
+    "link-b01": {
+      "pass": true,
+      "results": [
+        {
+          "check": "link_1000_full",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "eth_dmesg_clean",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "link_up_s",
+          "value": "3",
+          "unit": "s"
+        },
+        {
+          "name": "eth_dmesg_errors",
+          "value": "0",
+          "unit": ""
+        }
+      ]
+    },
+    "link": {
+      "pass": true,
+      "results": [
+        {
+          "check": "link_1000_full",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "eth_dmesg_clean",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "link_up_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "eth_dmesg_errors",
+          "value": "0",
+          "unit": ""
+        }
+      ]
+    },
+    "mac": {
+      "pass": true,
+      "results": [
+        {
+          "check": "eth_mac_stable",
+          "status": "PASS",
+          "detail": "b6:9f:3e:9c:0c:51 (type 3)"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "eth0_mac",
+          "value": "b6:9f:3e:9c:0c:51",
+          "unit": ""
+        }
+      ]
+    },
+    "manifest": {
+      "pass": true,
+      "results": [
+        {
+          "check": "manifest_match",
+          "status": "PASS",
+          "detail": "6a329e39a779"
+        }
+      ],
+      "metrics": []
+    },
+    "memtester": {
+      "pass": true,
+      "results": [
+        {
+          "check": "memtester",
+          "status": "PASS",
+          "detail": "900M x3"
+        }
+      ],
+      "metrics": []
+    },
+    "rtc": {
+      "pass": true,
+      "results": [
+        {
+          "check": "rtc0_hym8563",
+          "status": "PASS",
+          "detail": "rtc-hym8563 1-0051"
+        },
+        {
+          "check": "rtc_rw",
+          "status": "PASS",
+          "detail": "write+read within 3 s"
+        }
+      ],
+      "metrics": []
+    },
+    "ths": {
+      "pass": true,
+      "results": [
+        {
+          "check": "ths_sensors",
+          "status": "PASS",
+          "detail": "(5 readings)"
+        },
+        {
+          "check": "ths_consistent",
+          "status": "PASS",
+          "detail": "54-56 C at idle (BSP idle ~58-59 C, finding 0010)"
+        },
+        {
+          "check": "ths_zones",
+          "status": "PASS",
+          "detail": "(5 zones)"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "ths_idle_min",
+          "value": "54",
+          "unit": "C"
+        },
+        {
+          "name": "ths_idle_max",
+          "value": "56",
+          "unit": "C"
+        }
+      ]
+    },
+    "usb-vbus": {
+      "pass": true,
+      "results": [
+        {
+          "check": "usb_read_sda",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "usb_read_sdb",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "usb_read_sdc",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "usb_read_sdd",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "usb_enumerate",
+          "status": "PASS",
+          "detail": "4 disks"
+        },
+        {
+          "check": "usb3_link",
+          "status": "PASS",
+          "detail": "1 SuperSpeed"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "leitura_sda",
+          "value": "38.0",
+          "unit": "MB/s"
+        },
+        {
+          "name": "usb_link_sda",
+          "value": "480",
+          "unit": "Mbit/s"
+        },
+        {
+          "name": "usb_speed_sda",
+          "value": "38",
+          "unit": "MB/s at 480M"
+        },
+        {
+          "name": "leitura_sdb",
+          "value": "38.5",
+          "unit": "MB/s"
+        },
+        {
+          "name": "usb_link_sdb",
+          "value": "480",
+          "unit": "Mbit/s"
+        },
+        {
+          "name": "usb_speed_sdb",
+          "value": "38",
+          "unit": "MB/s at 480M"
+        },
+        {
+          "name": "leitura_sdc",
+          "value": "32.2",
+          "unit": "MB/s"
+        },
+        {
+          "name": "usb_link_sdc",
+          "value": "480",
+          "unit": "Mbit/s"
+        },
+        {
+          "name": "usb_speed_sdc",
+          "value": "32",
+          "unit": "MB/s at 480M"
+        },
+        {
+          "name": "leitura_sdd",
+          "value": "198",
+          "unit": "MB/s"
+        },
+        {
+          "name": "usb_link_sdd",
+          "value": "5000",
+          "unit": "Mbit/s"
+        },
+        {
+          "name": "usb_speed_sdd",
+          "value": "198",
+          "unit": "MB/s at 5000M"
+        },
+        {
+          "name": "discos_usb",
+          "value": "4",
+          "unit": ""
+        },
+        {
+          "name": "usb_superspeed_links",
+          "value": "1",
+          "unit": ""
+        }
+      ]
+    },
+    "watchdog": {
+      "pass": true,
+      "results": [
+        {
+          "check": "watchdog_probe",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "watchdog_systemd",
+          "status": "PASS",
+          "detail": "RuntimeWatchdogUSec=15s"
+        },
+        {
+          "check": "watchdog_keepalive",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "watchdog_reset",
+          "status": "PASS",
+          "detail": "timeout=10 s, last mark 9.0 s"
+        }
+      ],
+      "metrics": []
+    },
+    "wifi-bsp": {
+      "pass": true,
+      "results": [
+        {
+          "check": "load_fw",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wlan_iface",
+          "status": "PASS",
+          "detail": "wlan0"
+        },
+        {
+          "check": "scan",
+          "status": "PASS",
+          "detail": "16 networks (no WIFI_SSID)"
+        }
+      ],
+      "metrics": []
+    },
+    "wifi-link-b01": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.100/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_present_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_ready_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.100/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_present_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_ready_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    }
+  },
+  "pass": true,
+  "profile": "trixie",
+  "duration_s": 1938,
+  "dod": {
+    "DOD-BOOT-02": {
+      "status": "partial",
+      "tests": [
+        "boot"
+      ],
+      "why": "1 boot(s) run, criterion needs 20"
+    },
+    "DOD-SER-01": {
+      "status": "partial",
+      "tests": [
+        "boot"
+      ],
+      "why": "1 boot(s) run, criterion needs 20"
+    },
+    "DOD-ETH-01": {
+      "status": "partial",
+      "tests": [
+        "link"
+      ],
+      "why": "1 boot(s) run, criterion needs 20"
+    },
+    "DOD-ETH-02": {
+      "status": "pass",
+      "tests": [
+        "eth"
+      ],
+      "why": ""
+    },
+    "DOD-WIFI-01": {
+      "status": "partial",
+      "tests": [
+        "wifi-link"
+      ],
+      "why": "1 boot(s) run, criterion needs 20"
+    },
+    "DOD-USB-01": {
+      "status": "pass",
+      "tests": [
+        "usb-vbus"
+      ],
+      "why": ""
+    },
+    "DOD-THERM-01": {
+      "status": "pass",
+      "tests": [
+        "ths"
+      ],
+      "why": ""
+    },
+    "DOD-STAB-03": {
+      "status": "partial",
+      "tests": [
+        "memtester"
+      ],
+      "why": "radio-off memtester only; the radio-on runs are wifi-memtester.sh (#55)"
+    },
+    "DOD-STAB-06": {
+      "status": "pass",
+      "tests": [
+        "watchdog"
+      ],
+      "why": ""
+    },
+    "DOD-KERN-01": {
+      "status": "partial",
+      "tests": [
+        "manifest"
+      ],
+      "why": "this run checks the installed kernel = the artifacts; the clean-runner build is CI"
+    },
+    "DOD-BT-01": {
+      "status": "partial",
+      "tests": [
+        "bt"
+      ],
+      "why": "bt.sh checks controller, power and scan; pairing a device is not automated"
+    },
+    "DOD-ETH-04": {
+      "status": "partial",
+      "tests": [
+        "mac"
+      ],
+      "why": "mac.sh shows eth0 has the udev persistent MAC (not the random probe MAC); identity on 20/20 boots needs the boot campaign"
+    },
+    "DOD-CPU-01": {
+      "status": "partial",
+      "tests": [
+        "cpu-ratio"
+      ],
+      "why": "the BSP side of the ratio is a separate run (lab/run-seguro.sh cpu-ratio); ratio recorded in finding 0016 and DOC-02"
+    }
+  }
+}

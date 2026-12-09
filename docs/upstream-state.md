@@ -52,6 +52,13 @@ not in the base.
 `ccu-sun60iw2-cpupll.c`) and `0036` DT (cpupll node, OPP tables with this board's BSP voltages,
 power_allocator CPU cooling).
 
+**USB3 host reset (#155, finding 0021, LAB-only):** `0038` SerDes clock 100 MHz as in the BSP (no
+measurable effect), `0039` `lab_golden=` diagnostic, `0040`/`0041` `dwc3.lab_u2rst` (on): the U2P0
+PHY leaves SIDDQ while still in reset, so the xhci HCRST takes 0.2 ms instead of ~180 ms. Existing
+work: Armbian sun60iw2-7.3 patch 0213 does the same in the USB 2 PHY driver (finding 0020);
+mainline and lore not checked for it yet (lore refuses scripted requests). Not for upstream as a
+DWC3 register poke.
+
 Search for existing upstream work (global rule), 2026-12-08, via web search of LKML mirrors
 (lkml.iu.edu, lists.infradead.org, ratatoskr.run, lwn.net/ml; lore.kernel.org is not reachable from
 the lab VM): terms "A733"/"sun60i" with "cpufreq", "cpu pll", "cpupll", "CPU clocks".

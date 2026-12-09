@@ -1,0 +1,21 @@
+RESULT manifest_match PASS 6a329e39a779
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+RESULT cpus PASS 8
+RESULT rootfs PASS 
+RESULT dmesg_unknown PASS 
+METRIC xhci1_hcrst_ms 0.2
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+RESULT cpus PASS 8
+RESULT rootfs PASS 
+RESULT dmesg_unknown PASS 
+METRIC xhci1_hcrst_ms 0.2
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+RESULT cpus PASS 8
+RESULT rootfs PASS 
+RESULT dmesg_unknown PASS 
+METRIC xhci1_hcrst_ms 0.2
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+RESULT cpus PASS 8
+RESULT rootfs PASS 
+RESULT dmesg_unknown FAIL 4
+METRIC xhci1_hcrst_ms 0.2

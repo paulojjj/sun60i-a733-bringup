@@ -34,6 +34,10 @@ is left out.
 | 0035 | **LAB-ONLY** A733 CPU PLL clock driver (`ccu-sun60i-a733-cpupll.c`, port of the BSP driver) | ours, decision 0016, #89 | LAB-only; upstream plan in `docs/upstream-state.md` (follow the A523 CPU CCU series) |
 | 0036 | **LAB-ONLY** CPU clocks, OPP tables (this board's BSP voltages), CPU cooling / power_allocator | ours, decision 0016, #89 | LAB-only |
 | 0037 | **LAB-ONLY** cubie-a7a: HYM8563 as `rtc0` (aliases) | ours, #106 | LAB-only (alias choice) |
+| 0038 | **LAB-ONLY** combo PHY: USB3 SerDes clock at 100 MHz as in the BSP (`combo0_usb_phy_init()`) | ours (BSP value), #155 | LAB-only (no measurable effect, finding 0021) |
+| 0039 | **LAB-ONLY** combo PHY: `lab_golden=` selects when the PR 10712 golden table is written (default unchanged) | ours, diagnostic, #155 | LAB-only (diagnostic) |
+| 0040 | **LAB-ONLY** DWC3: `lab_u2rst=` keeps the U2P0 PHY in reset while SIDDQ is cleared (Armbian sun60iw2-7.3 0213 order) | ours, #155 | LAB-only |
+| 0041 | **LAB-ONLY** DWC3: `lab_u2rst` on by default: xhci HCRST 0.2 ms as on the BSP | ours, finding 0021, #155 | LAB-only (the clean fix belongs in the U2 PHY driver) |
 
 ## LAB-only changes in the release kernel (DOD-KERN-02)
 

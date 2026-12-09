@@ -1,0 +1,556 @@
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+RESULT cpus PASS 8
+RESULT rootfs PASS 
+RESULT dmesg_unknown PASS 
+METRIC xhci1_hcrst_ms 0.2
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+RESULT cpus PASS 8
+RESULT rootfs PASS 
+RESULT dmesg_unknown PASS 
+METRIC xhci1_hcrst_ms 0.2
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+RESULT cpus PASS 8
+RESULT rootfs PASS 
+RESULT dmesg_unknown PASS 
+METRIC xhci1_hcrst_ms 0.2
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+RESULT cpus PASS 8
+RESULT rootfs PASS 
+RESULT dmesg_unknown PASS 
+METRIC xhci1_hcrst_ms 0.2
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+RESULT cpus PASS 8
+RESULT rootfs PASS 
+RESULT dmesg_unknown PASS 
+METRIC xhci1_hcrst_ms 0.2
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+RESULT cpus PASS 8
+RESULT rootfs PASS 
+RESULT dmesg_unknown PASS 
+METRIC xhci1_hcrst_ms 0.2
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+RESULT cpus PASS 8
+RESULT rootfs PASS 
+RESULT dmesg_unknown PASS 
+METRIC xhci1_hcrst_ms 0.2
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+RESULT cpus PASS 8
+RESULT rootfs PASS 
+RESULT dmesg_unknown PASS 
+METRIC xhci1_hcrst_ms 0.2
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+RESULT cpus PASS 8
+RESULT rootfs PASS 
+RESULT dmesg_unknown PASS 
+METRIC xhci1_hcrst_ms 0.2
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+RESULT cpus PASS 8
+RESULT rootfs PASS 
+RESULT dmesg_unknown PASS 
+METRIC xhci1_hcrst_ms 0.2
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+RESULT cpus PASS 8
+RESULT rootfs PASS 
+RESULT dmesg_unknown PASS 
+METRIC xhci1_hcrst_ms 0.2
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+RESULT cpus PASS 8
+RESULT rootfs PASS 
+RESULT dmesg_unknown PASS 
+METRIC xhci1_hcrst_ms 0.2
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+RESULT cpus PASS 8
+RESULT rootfs PASS 
+RESULT dmesg_unknown PASS 
+METRIC xhci1_hcrst_ms 0.2
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+RESULT cpus PASS 8
+RESULT rootfs PASS 
+RESULT dmesg_unknown PASS 
+METRIC xhci1_hcrst_ms 0.2
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+RESULT cpus PASS 8
+RESULT rootfs PASS 
+RESULT dmesg_unknown PASS 
+METRIC xhci1_hcrst_ms 0.2
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+RESULT cpus PASS 8
+RESULT rootfs PASS 
+RESULT dmesg_unknown PASS 
+METRIC xhci1_hcrst_ms 0.2
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+RESULT cpus PASS 8
+RESULT rootfs PASS 
+RESULT dmesg_unknown PASS 
+METRIC xhci1_hcrst_ms 0.2
+RESULT eth_mac_stable PASS b6:9f:3e:9c:0c:51 (type 3)
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+RESULT cpus PASS 8
+RESULT rootfs PASS 
+RESULT dmesg_unknown PASS 
+METRIC xhci1_hcrst_ms 0.2
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+RESULT cpus PASS 8
+RESULT rootfs PASS 
+RESULT dmesg_unknown PASS 
+METRIC xhci1_hcrst_ms 0.2
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+RESULT cpus PASS 8
+RESULT rootfs PASS 
+RESULT dmesg_unknown PASS 
+METRIC xhci1_hcrst_ms 0.2
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+RESULT cpus PASS 8
+RESULT rootfs PASS 
+RESULT dmesg_unknown PASS 
+METRIC xhci1_hcrst_ms 0.2
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+RESULT cpus PASS 8
+RESULT rootfs PASS 
+RESULT dmesg_unknown PASS 
+METRIC xhci1_hcrst_ms 0.2
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+RESULT cpus PASS 8
+RESULT rootfs PASS 
+RESULT dmesg_unknown PASS 
+METRIC xhci1_hcrst_ms 0.2
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+RESULT cpus PASS 8
+RESULT rootfs PASS 
+RESULT dmesg_unknown PASS 
+METRIC xhci1_hcrst_ms 0.2
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+RESULT cpus PASS 8
+RESULT rootfs PASS 
+RESULT dmesg_unknown PASS 
+METRIC xhci1_hcrst_ms 0.2
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+RESULT cpus PASS 8
+RESULT rootfs PASS 
+RESULT dmesg_unknown PASS 
+METRIC xhci1_hcrst_ms 0.2
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+RESULT cpus PASS 8
+RESULT rootfs PASS 
+RESULT dmesg_unknown PASS 
+METRIC xhci1_hcrst_ms 0.2
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+RESULT cpus PASS 8
+RESULT rootfs PASS 
+RESULT dmesg_unknown PASS 
+METRIC xhci1_hcrst_ms 0.2
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+RESULT cpus PASS 8
+RESULT rootfs PASS 
+RESULT dmesg_unknown PASS 
+METRIC xhci1_hcrst_ms 0.2
+RESULT eth_mac_stable PASS b6:9f:3e:9c:0c:51 (type 3)
+RESULT eth_mac_stable PASS b6:9f:3e:9c:0c:51 (type 3)
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+RESULT cpus PASS 8
+RESULT rootfs PASS 
+RESULT dmesg_unknown PASS 
+METRIC xhci1_hcrst_ms 0.2
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+RESULT cpus PASS 8
+RESULT rootfs PASS 
+RESULT dmesg_unknown PASS 
+METRIC xhci1_hcrst_ms 0.2
+RESULT eth_mac_stable PASS b6:9f:3e:9c:0c:51 (type 3)
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+RESULT cpus PASS 8
+RESULT rootfs PASS 
+RESULT dmesg_unknown PASS 
+METRIC xhci1_hcrst_ms 0.2
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+RESULT cpus PASS 8
+RESULT rootfs PASS 
+RESULT dmesg_unknown PASS 
+METRIC xhci1_hcrst_ms 0.2
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+RESULT cpus PASS 8
+RESULT rootfs PASS 
+RESULT dmesg_unknown PASS 
+METRIC xhci1_hcrst_ms 0.2
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+RESULT cpus PASS 8
+RESULT rootfs PASS 
+RESULT dmesg_unknown PASS 
+METRIC xhci1_hcrst_ms 0.2
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+RESULT cpus PASS 8
+RESULT rootfs PASS 
+RESULT dmesg_unknown PASS 
+METRIC xhci1_hcrst_ms 0.2
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+RESULT cpus PASS 8
+RESULT rootfs PASS 
+RESULT dmesg_unknown PASS 
+METRIC xhci1_hcrst_ms 0.2
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+RESULT cpus PASS 8
+RESULT rootfs PASS 
+RESULT dmesg_unknown PASS 
+METRIC xhci1_hcrst_ms 0.2
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+RESULT cpus PASS 8
+RESULT rootfs PASS 
+RESULT dmesg_unknown PASS 
+METRIC xhci1_hcrst_ms 0.2
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+RESULT cpus PASS 8
+RESULT rootfs PASS 
+RESULT dmesg_unknown PASS 
+METRIC xhci1_hcrst_ms 0.2
+RESULT eth_mac_stable PASS b6:9f:3e:9c:0c:51 (type 3)
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+RESULT cpus PASS 8
+RESULT rootfs PASS 
+RESULT dmesg_unknown PASS 
+METRIC xhci1_hcrst_ms 0.2
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+RESULT cpus PASS 8
+RESULT rootfs PASS 
+RESULT dmesg_unknown PASS 
+METRIC xhci1_hcrst_ms 0.2
+RESULT eth_mac_stable PASS b6:9f:3e:9c:0c:51 (type 3)
+RESULT eth_mac_stable PASS b6:9f:3e:9c:0c:51 (type 3)
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+RESULT cpus PASS 8
+RESULT rootfs PASS 
+RESULT dmesg_unknown PASS 
+METRIC xhci1_hcrst_ms 0.2
+RESULT eth_mac_stable PASS b6:9f:3e:9c:0c:51 (type 3)
+RESULT eth_mac_stable PASS b6:9f:3e:9c:0c:51 (type 3)
+RESULT eth_mac_stable PASS b6:9f:3e:9c:0c:51 (type 3)
+RESULT eth_mac_stable PASS b6:9f:3e:9c:0c:51 (type 3)
+RESULT eth_mac_stable PASS b6:9f:3e:9c:0c:51 (type 3)
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+RESULT cpus PASS 8
+RESULT rootfs PASS 
+RESULT dmesg_unknown PASS 
+METRIC xhci1_hcrst_ms 0.2
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+RESULT cpus PASS 8
+RESULT rootfs PASS 
+RESULT dmesg_unknown PASS 
+METRIC xhci1_hcrst_ms 0.2
+RESULT eth_mac_stable PASS b6:9f:3e:9c:0c:51 (type 3)
+RESULT eth_mac_stable PASS b6:9f:3e:9c:0c:51 (type 3)
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+RESULT cpus PASS 8
+RESULT rootfs PASS 
+RESULT dmesg_unknown PASS 
+METRIC xhci1_hcrst_ms 0.2
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+RESULT cpus PASS 8
+RESULT rootfs PASS 
+RESULT dmesg_unknown PASS 
+METRIC xhci1_hcrst_ms 0.2
+RESULT eth_mac_stable PASS b6:9f:3e:9c:0c:51 (type 3)
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+RESULT cpus PASS 8
+RESULT rootfs PASS 
+RESULT dmesg_unknown PASS 
+METRIC xhci1_hcrst_ms 0.2
+RESULT eth_mac_stable PASS b6:9f:3e:9c:0c:51 (type 3)
+RESULT manifest_match PASS 6a329e39a779
+RESULT eth_mac_stable PASS b6:9f:3e:9c:0c:51 (type 3)
+RESULT eth_mac_stable PASS b6:9f:3e:9c:0c:51 (type 3)
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+RESULT cpus PASS 8
+RESULT rootfs PASS 
+RESULT dmesg_unknown PASS 
+METRIC xhci1_hcrst_ms 0.2
+RESULT eth_mac_stable PASS b6:9f:3e:9c:0c:51 (type 3)
+RESULT eth_mac_stable PASS b6:9f:3e:9c:0c:51 (type 3)
+RESULT eth_mac_stable PASS b6:9f:3e:9c:0c:51 (type 3)
+RESULT eth_mac_stable PASS b6:9f:3e:9c:0c:51 (type 3)
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+RESULT cpus PASS 8
+RESULT rootfs PASS 
+RESULT dmesg_unknown PASS 
+METRIC xhci1_hcrst_ms 0.2
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+RESULT cpus PASS 8
+RESULT rootfs PASS 
+RESULT dmesg_unknown PASS 
+METRIC xhci1_hcrst_ms 0.2
+RESULT eth_mac_stable PASS b6:9f:3e:9c:0c:51 (type 3)
+RESULT eth_mac_stable PASS b6:9f:3e:9c:0c:51 (type 3)
+RESULT eth_mac_stable PASS b6:9f:3e:9c:0c:51 (type 3)
+RESULT eth_mac_stable PASS b6:9f:3e:9c:0c:51 (type 3)
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+RESULT cpus PASS 8
+RESULT rootfs PASS 
+RESULT dmesg_unknown PASS 
+METRIC xhci1_hcrst_ms 0.2
+RESULT eth_mac_stable PASS b6:9f:3e:9c:0c:51 (type 3)
+RESULT eth_mac_stable PASS b6:9f:3e:9c:0c:51 (type 3)
+RESULT eth_mac_stable PASS b6:9f:3e:9c:0c:51 (type 3)
+RESULT eth_mac_stable PASS b6:9f:3e:9c:0c:51 (type 3)
+RESULT eth_mac_stable PASS b6:9f:3e:9c:0c:51 (type 3)
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+RESULT cpus PASS 8
+RESULT rootfs PASS 
+RESULT dmesg_unknown PASS 
+METRIC xhci1_hcrst_ms 0.2
+RESULT eth_mac_stable PASS b6:9f:3e:9c:0c:51 (type 3)
+RESULT eth_mac_stable PASS b6:9f:3e:9c:0c:51 (type 3)
+RESULT eth_mac_stable PASS b6:9f:3e:9c:0c:51 (type 3)
+RESULT wifi_present PASS 
+RESULT wifi_associated PASS casa
+RESULT wifi_5ghz PASS 5745 MHz
+RESULT wifi_ipv4 PASS 10.1.91.100/24
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+RESULT cpus PASS 8
+RESULT rootfs PASS 
+RESULT dmesg_unknown PASS 
+METRIC xhci1_hcrst_ms 0.2
+RESULT eth_mac_stable PASS b6:9f:3e:9c:0c:51 (type 3)
+RESULT eth_mac_stable PASS b6:9f:3e:9c:0c:51 (type 3)
+RESULT eth_mac_stable PASS b6:9f:3e:9c:0c:51 (type 3)
+RESULT eth_mac_stable PASS b6:9f:3e:9c:0c:51 (type 3)
+RESULT eth_mac_stable PASS b6:9f:3e:9c:0c:51 (type 3)
+RESULT eth_mac_stable PASS b6:9f:3e:9c:0c:51 (type 3)
+RESULT eth_mac_stable PASS b6:9f:3e:9c:0c:51 (type 3)
+RESULT eth_mac_stable PASS b6:9f:3e:9c:0c:51 (type 3)
+RESULT eth_mac_stable PASS b6:9f:3e:9c:0c:51 (type 3)
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r10+
+RESULT cpus PASS 8
+RESULT rootfs PASS 
+RESULT dmesg_unknown PASS 
+METRIC xhci1_hcrst_ms 0.2
+RESULT eth_mac_stable PASS b6:9f:3e:9c:0c:51 (type 3)
+RESULT wifi_present PASS 
+RESULT wifi_associated PASS casa
+RESULT wifi_5ghz PASS 5745 MHz
+RESULT wifi_ipv4 PASS 10.1.91.100/24
+RESULT wifi_present PASS 
+RESULT wifi_associated PASS casa
+RESULT wifi_5ghz PASS 5745 MHz
+RESULT wifi_ipv4 PASS 10.1.91.100/24
+RESULT wifi_present PASS 
+RESULT wifi_associated PASS casa
+RESULT wifi_5ghz PASS 5745 MHz
+RESULT wifi_ipv4 PASS 10.1.91.100/24
+RESULT wifi_present PASS 
+RESULT wifi_associated PASS casa
+RESULT wifi_5ghz PASS 5745 MHz
+RESULT wifi_ipv4 PASS 10.1.91.100/24
+RESULT eth_mac_stable PASS b6:9f:3e:9c:0c:51 (type 3)
+RESULT wifi_present PASS 
+RESULT wifi_associated PASS casa
+RESULT wifi_5ghz PASS 5745 MHz
+RESULT wifi_ipv4 PASS 10.1.91.100/24
+RESULT wifi_present PASS 
+RESULT wifi_associated PASS casa
+RESULT wifi_5ghz PASS 5745 MHz
+RESULT wifi_ipv4 PASS 10.1.91.100/24
+RESULT wifi_present PASS 
+RESULT wifi_associated PASS casa
+RESULT wifi_5ghz PASS 5745 MHz
+RESULT wifi_ipv4 PASS 10.1.91.100/24
+RESULT wifi_present PASS 
+RESULT wifi_associated PASS casa
+RESULT wifi_5ghz PASS 5745 MHz
+RESULT wifi_ipv4 PASS 10.1.91.100/24
+RESULT eth_mac_stable PASS b6:9f:3e:9c:0c:51 (type 3)
+RESULT wifi_present PASS 
+RESULT wifi_associated PASS casa
+RESULT wifi_5ghz PASS 5745 MHz
+RESULT wifi_ipv4 PASS 10.1.91.100/24
+RESULT wifi_present PASS 
+RESULT wifi_associated PASS casa
+RESULT wifi_5ghz PASS 5745 MHz
+RESULT wifi_ipv4 PASS 10.1.91.100/24
+RESULT wifi_present PASS 
+RESULT wifi_associated PASS casa
+RESULT wifi_5ghz PASS 5745 MHz
+RESULT wifi_ipv4 PASS 10.1.91.100/24
+RESULT eth_mac_stable PASS b6:9f:3e:9c:0c:51 (type 3)
+RESULT eth_mac_stable PASS b6:9f:3e:9c:0c:51 (type 3)
+RESULT wifi_present PASS 
+RESULT wifi_associated PASS casa
+RESULT wifi_5ghz PASS 5745 MHz
+RESULT wifi_ipv4 PASS 10.1.91.100/24
+RESULT wifi_present PASS 
+RESULT wifi_associated PASS casa
+RESULT wifi_5ghz PASS 5745 MHz
+RESULT wifi_ipv4 PASS 10.1.91.100/24
+RESULT eth_mac_stable PASS b6:9f:3e:9c:0c:51 (type 3)
+RESULT wifi_present PASS 
+RESULT wifi_associated PASS casa
+RESULT wifi_5ghz PASS 5745 MHz
+RESULT wifi_ipv4 PASS 10.1.91.100/24
+RESULT wifi_present PASS 
+RESULT wifi_associated PASS casa
+RESULT wifi_5ghz PASS 5745 MHz
+RESULT wifi_ipv4 PASS 10.1.91.100/24
+RESULT eth_mac_stable PASS b6:9f:3e:9c:0c:51 (type 3)
+RESULT wifi_present PASS 
+RESULT wifi_associated PASS casa
+RESULT wifi_5ghz PASS 5745 MHz
+RESULT wifi_ipv4 PASS 10.1.91.100/24
+RESULT wifi_present PASS 
+RESULT wifi_associated PASS casa
+RESULT wifi_5ghz PASS 5745 MHz
+RESULT wifi_ipv4 PASS 10.1.91.100/24
+RESULT wifi_present PASS 
+RESULT wifi_associated PASS casa
+RESULT wifi_5ghz PASS 5745 MHz
+RESULT wifi_ipv4 PASS 10.1.91.100/24
+RESULT wifi_present PASS 
+RESULT wifi_associated PASS casa
+RESULT wifi_5ghz PASS 5745 MHz
+RESULT wifi_ipv4 PASS 10.1.91.100/24
+RESULT wifi_present PASS 
+RESULT wifi_associated PASS casa
+RESULT wifi_5ghz PASS 5745 MHz
+RESULT wifi_ipv4 PASS 10.1.91.100/24
+RESULT wifi_present PASS 
+RESULT wifi_associated PASS casa
+RESULT wifi_5ghz PASS 5745 MHz
+RESULT wifi_ipv4 PASS 10.1.91.100/24
+RESULT wifi_present PASS 
+RESULT wifi_associated PASS casa
+RESULT wifi_5ghz PASS 5745 MHz
+RESULT wifi_ipv4 PASS 10.1.91.100/24
+RESULT wifi_present PASS 
+RESULT wifi_associated PASS casa
+RESULT wifi_5ghz PASS 5745 MHz
+RESULT wifi_ipv4 PASS 10.1.91.100/24
+RESULT eth_mac_stable PASS b6:9f:3e:9c:0c:51 (type 3)
+RESULT wifi_present PASS 
+RESULT wifi_associated PASS casa
+RESULT wifi_5ghz PASS 5745 MHz
+RESULT wifi_ipv4 PASS 10.1.91.100/24
+RESULT wifi_present PASS 
+RESULT wifi_associated PASS casa
+RESULT wifi_5ghz PASS 5745 MHz
+RESULT wifi_ipv4 PASS 10.1.91.100/24
+RESULT eth_mac_stable PASS b6:9f:3e:9c:0c:51 (type 3)
+RESULT wifi_present PASS 
+RESULT wifi_associated PASS casa
+RESULT wifi_5ghz PASS 5745 MHz
+RESULT wifi_ipv4 PASS 10.1.91.100/24
+RESULT wifi_present PASS 
+RESULT wifi_associated PASS casa
+RESULT wifi_5ghz PASS 5745 MHz
+RESULT wifi_ipv4 PASS 10.1.91.100/24
+RESULT wifi_present PASS 
+RESULT wifi_associated PASS casa
+RESULT wifi_5ghz PASS 5745 MHz
+RESULT wifi_ipv4 PASS 10.1.91.100/24
+RESULT eth_mac_stable PASS b6:9f:3e:9c:0c:51 (type 3)
+RESULT wifi_present PASS 
+RESULT wifi_associated PASS casa
+RESULT wifi_5ghz PASS 5745 MHz
+RESULT wifi_ipv4 PASS 10.1.91.100/24
+RESULT wifi_present PASS 
+RESULT wifi_associated PASS casa
+RESULT wifi_5ghz PASS 5745 MHz
+RESULT wifi_ipv4 PASS 10.1.91.100/24
+RESULT wifi_present PASS 
+RESULT wifi_associated PASS casa
+RESULT wifi_5ghz PASS 5745 MHz
+RESULT wifi_ipv4 PASS 10.1.91.100/24
+RESULT wifi_present PASS 
+RESULT wifi_associated PASS casa
+RESULT wifi_5ghz PASS 5745 MHz
+RESULT wifi_ipv4 PASS 10.1.91.100/24
+RESULT wifi_present PASS 
+RESULT wifi_associated PASS casa
+RESULT wifi_5ghz PASS 5745 MHz
+RESULT wifi_ipv4 PASS 10.1.91.100/24
+RESULT wifi_present PASS 
+RESULT wifi_associated PASS casa
+RESULT wifi_5ghz PASS 5745 MHz
+RESULT wifi_ipv4 PASS 10.1.91.100/24
+RESULT eth_mac_stable PASS b6:9f:3e:9c:0c:51 (type 3)
+RESULT wifi_present PASS 
+RESULT wifi_associated PASS casa
+RESULT wifi_5ghz PASS 5745 MHz
+RESULT wifi_ipv4 PASS 10.1.91.100/24
+RESULT eth_mac_stable PASS b6:9f:3e:9c:0c:51 (type 3)
+RESULT wifi_present PASS 
+RESULT wifi_associated PASS casa
+RESULT wifi_5ghz PASS 5745 MHz
+RESULT wifi_ipv4 PASS 10.1.91.100/24
+RESULT wifi_present PASS 
+RESULT wifi_associated PASS casa
+RESULT wifi_5ghz PASS 5745 MHz
+RESULT wifi_ipv4 PASS 10.1.91.100/24
+RESULT wifi_present PASS 
+RESULT wifi_associated PASS casa
+RESULT wifi_5ghz PASS 5745 MHz
+RESULT wifi_ipv4 PASS 10.1.91.100/24
+RESULT wifi_present PASS 
+RESULT wifi_associated PASS casa
+RESULT wifi_5ghz PASS 5745 MHz
+RESULT wifi_ipv4 PASS 10.1.91.100/24
+RESULT wifi_present PASS 
+RESULT wifi_associated PASS casa
+RESULT wifi_5ghz PASS 5745 MHz
+RESULT wifi_ipv4 PASS 10.1.91.100/24
+RESULT wifi_present PASS 
+RESULT wifi_associated PASS casa
+RESULT wifi_5ghz PASS 5745 MHz
+RESULT wifi_ipv4 PASS 10.1.91.100/24
+RESULT wifi_present PASS 
+RESULT wifi_associated PASS casa
+RESULT wifi_5ghz PASS 5745 MHz
+RESULT wifi_ipv4 PASS 10.1.91.100/24
+RESULT wifi_present PASS 
+RESULT wifi_associated PASS casa
+RESULT wifi_5ghz PASS 5745 MHz
+RESULT wifi_ipv4 PASS 10.1.91.100/24
+RESULT wifi_present PASS 
+RESULT wifi_associated PASS casa
+RESULT wifi_5ghz PASS 5745 MHz
+RESULT wifi_ipv4 PASS 10.1.91.100/24
+RESULT wifi_present PASS 
+RESULT wifi_associated PASS casa
+RESULT wifi_5ghz PASS 5745 MHz
+RESULT wifi_ipv4 PASS 10.1.91.100/24
+RESULT wifi_present PASS 
+RESULT wifi_associated PASS casa
+RESULT wifi_5ghz PASS 5745 MHz
+RESULT wifi_ipv4 PASS 10.1.91.100/24
+RESULT wifi_present PASS 
+RESULT wifi_associated PASS casa
+RESULT wifi_5ghz PASS 5745 MHz
+RESULT wifi_ipv4 PASS 10.1.91.100/24
+RESULT wifi_present PASS 
+RESULT wifi_associated PASS casa
+RESULT wifi_5ghz PASS 5745 MHz
+RESULT wifi_ipv4 PASS 10.1.91.100/24
+RESULT wifi_present PASS 
+RESULT wifi_associated PASS casa
+RESULT wifi_5ghz PASS 5745 MHz
+RESULT wifi_ipv4 PASS 10.1.91.100/24
+RESULT wifi_present PASS 
+RESULT wifi_associated PASS casa
+RESULT wifi_5ghz PASS 5745 MHz
+RESULT wifi_ipv4 PASS 10.1.91.100/24
+RESULT wifi_present PASS 
+RESULT wifi_associated PASS casa
+RESULT wifi_5ghz PASS 5745 MHz
+RESULT wifi_ipv4 PASS 10.1.91.100/24
+RESULT wifi_present PASS 
+RESULT wifi_associated PASS casa
+RESULT wifi_5ghz PASS 5745 MHz
+RESULT wifi_ipv4 PASS 10.1.91.100/24
+RESULT wifi_present PASS 
+RESULT wifi_associated PASS casa
+RESULT wifi_5ghz PASS 5745 MHz
+RESULT wifi_ipv4 PASS 10.1.91.100/24
+RESULT wifi_present PASS 
+RESULT wifi_associated PASS casa
+RESULT wifi_5ghz PASS 5745 MHz
+RESULT wifi_ipv4 PASS 10.1.91.100/24
+RESULT eth_mac_stable PASS b6:9f:3e:9c:0c:51 (type 3)
+RESULT wifi_present PASS 
+RESULT wifi_associated PASS casa
+RESULT wifi_5ghz PASS 5745 MHz
+RESULT wifi_ipv4 PASS 10.1.91.100/24
