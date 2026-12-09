@@ -1,0 +1,16 @@
+==> BOOT-01 from the guide: /dev/mmcblk0p5 (label boot01), logs in /home/paulo/IA/cubie-a7a/wt/boot01/logs/20261209-151629-boot01
+==> /dev/mmcblk0p5 exists (fs: ext4); it will be formatted
+==> guide 3.2: lab/deploy.sh /home/paulo/IA/cubie-a7a/wt/serdes100/out-r10 (7.4.0-rc6-a733bringup-r10+)
+==> guide 3.5: prep-trixie.sh --mkfs --release --dev /dev/mmcblk0p5 --label boot01
+75:label trixie-pkg-prev
+82:label boot01
+trixie ready: PARTUUID=b6afe000-4d6c-e541-9588-67cb08fa0816 kernel=7.4.0-rc6-a733bringup-r10+
+RESULT extlinux_default PASS seguro
+==> boot entry 13 (boot01), PARTUUID b6afe000-4d6c-e541-9588-67cb08fa0816
+RESULT boot01_login PASS entry 13, BOOT0 retries 0
+RESULT boot01_kernel PASS 7.4.0-rc6-a733bringup-r10+
+RESULT boot01_root PASS /dev/mmcblk0p5 b6afe000-4d6c-e541-9588-67cb08fa0816
+RESULT boot01_release_login PASS login prompt, no autologin
+==> back to the safe entry
+RESULT safe_entry PASS 
+BOOT-01: PASS (/home/paulo/IA/cubie-a7a/wt/boot01/logs/20261209-151629-boot01)
