@@ -6,14 +6,17 @@
 # entry at the end of /boot/extlinux/extlinux.conf (backup: extlinux.conf.antes-trixie).
 # debootstrap and the archive keyring come from trixie itself (bullseye's are too old):
 #   /root/trixie-tools/root = dpkg -x of debootstrap_*.deb and debian-archive-keyring_*.deb.
-# Usage: prep-trixie.sh [--mkfs] [--release]
+# Usage: prep-trixie.sh [--mkfs] [--release] [--dev /dev/mmcblk0pN] [--label NAME]
 #   --mkfs     formats p4; required on the first run
 #   --release  user image: no root autologin on the serial console and no lab Wi-Fi profiles
 #              (decision of the human, 2026-12-07, #57). Without it: lab image (lab/console.py needs
 #              the autologin).
+#   --dev      target partition (default /dev/mmcblk0p4); p1-p3 are refused
+#   --label    extlinux entry label and kernel directory /boot/NAME (default trixie), so a second
+#              root (DOD-BOOT-01 run, lab/boot01-from-guide.sh) does not touch the trixie entry
 set -euo pipefail
 DEV=/dev/mmcblk0p4
-MNT=/mnt/trixie
+LABEL=trixie
 SUITE=trixie
 MIRROR=http://deb.debian.org/debian
 TOOLS=/root/trixie-tools/root
@@ -21,12 +24,33 @@ KDIR=/boot/teste
 DTB=sun60i-a733-cubie-a7a.dtb
 PKGS=systemd-sysv,udev,dbus,openssh-server,network-manager,systemd-timesyncd,systemd-resolved,iproute2,iputils-ping,ethtool,iperf3,memtester,usbutils,pciutils,iw,wpasupplicant,bluez,lm-sensors,wireless-regdb,python3,curl,ca-certificates,kmod,busybox,less,vim-tiny,locales
 
-[ -b $DEV ] || { echo "ERROR: $DEV missing (run the resize step first)" >&2; exit 1; }
 KREL=$(python3 -c 'import json; print(json.load(open("/boot/teste/manifest.json"))["kernelrelease"])')
 [ -d /lib/modules/$KREL ] || { echo "ERROR: /lib/modules/$KREL missing" >&2; exit 1; }
 
 MKFS=0; RELEASE=0
-for a; do case $a in --mkfs) MKFS=1 ;; --release) RELEASE=1 ;; *) echo "ERROR: unknown option $a" >&2; exit 1 ;; esac; done
+while [ $# -gt 0 ]; do
+    case $1 in
+        --mkfs) MKFS=1 ;;
+        --release) RELEASE=1 ;;
+        --dev) DEV=${2:?--dev needs a partition}; shift ;;
+        --label) LABEL=${2:?--label needs a name}; shift ;;
+        *) echo "ERROR: unknown option $1" >&2; exit 1 ;;
+    esac
+    shift
+done
+case $DEV in /dev/mmcblk0p[1-3]) echo "ERROR: refusing $DEV (p1-p3 are the Radxa partitions)" >&2; exit 1 ;; esac
+# The default label "trixie" is the lab's p4 entry and /boot/trixie: any other partition needs its own
+# label, or it would replace the p4 entry's kernel and get no entry of its own (#158 review).
+if [ "$DEV" != /dev/mmcblk0p4 ] && [ "$LABEL" = trixie ]; then
+    echo "ERROR: $DEV needs its own --label (trixie belongs to /dev/mmcblk0p4)" >&2; exit 1
+fi
+[[ $LABEL =~ ^[a-z0-9][a-z0-9-]*$ ]] || { echo "ERROR: bad label $LABEL" >&2; exit 1; }
+case $LABEL in seguro|teste|resize|trixie-pkg*) echo "ERROR: label $LABEL belongs to another entry" >&2; exit 1 ;; esac
+MNT=/mnt/$LABEL
+[ -b "$DEV" ] || { echo "ERROR: $DEV missing (run the resize step first)" >&2; exit 1; }
+if grep -q "^$DEV " /proc/mounts || grep -q "^$DEV " /proc/swaps; then
+    echo "ERROR: $DEV is mounted or in use as swap" >&2; exit 1
+fi
 
 if [ $MKFS = 1 ]; then
     mountpoint -q $MNT && { echo "ERROR: $MNT is mounted" >&2; exit 1; }
@@ -138,17 +162,17 @@ chroot $MNT apt-get clean
 sync
 
 echo "== kernel copy and extlinux entry"
-mkdir -p /boot/trixie
-cp $KDIR/Image $KDIR/$DTB $KDIR/manifest.json /boot/trixie/
+mkdir -p /boot/$LABEL
+cp $KDIR/Image $KDIR/$DTB $KDIR/manifest.json /boot/$LABEL/
 E=/boot/extlinux/extlinux.conf
-if ! grep -q '^label trixie$' $E; then
-    cp $E $E.antes-trixie
+if ! grep -q "^label $LABEL\$" $E; then
+    cp $E $E.antes-$LABEL
     cat >> $E <<EOF
 
-label trixie
-	menu label trixie: Debian 13 on mmcblk0p4, kernel in /boot/trixie ($KREL)
-	linux /boot/trixie/Image
-	fdt /boot/trixie/$DTB
+label $LABEL
+	menu label $LABEL: Debian 13 on ${DEV#/dev/}, kernel in /boot/$LABEL ($KREL)
+	linux /boot/$LABEL/Image
+	fdt /boot/$LABEL/$DTB
 	append root=PARTUUID=$PARTUUID rootwait rw console=ttyS0,115200 earlycon panic=10 net.ifnames=0
 EOF
 fi
