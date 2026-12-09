@@ -1,0 +1,286 @@
+Bluetooth: RFCOMM TTY layer initialized
+Bluetooth: RFCOMM socket layer initialized
+Bluetooth: RFCOMM ver 1.11
+[1] 356
+== state as booted
+7.4.0-rc6-a733bringup-r10+
+policy0 cpus=0 1 2 3 4 5 gov=ondemand cur=1196000 min=416000 max=1794000
+policy6 cpus=6 7 gov=ondemand cur=1404000 min=416000 max=2002000
+58528 56792 55552 57350 57102 (mC)
+/:  Bus 001.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 480M
+    |__ Port 001: Dev 002, If 0, Class=Hub, Driver=hub/4p, 480M
+        |__ Port 001: Dev 003, If 0, Class=Mass Storage, Driver=usb-storage, 480M
+        |__ Port 002: Dev 004, If 0, Class=Mass Storage, Driver=usb-storage, 480M
+        |__ Port 003: Dev 005, If 0, Class=Mass Storage, Driver=usb-storage, 480M
+        |__ Port 004: Dev 007, If 0, Class=Wireless, Driver=btusb, 480M
+        |__ Port 004: Dev 007, If 1, Class=Wireless, Driver=btusb, 480M
+        |__ Port 004: Dev 007, If 2, Class=Vendor Specific Class, Driver=aic8800_fdrv, 480M
+/:  Bus 002.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 10000M
+    |__ Port 001: Dev 002, If 0, Class=Mass Storage, Driver=uas, 5000M
+/:  Bus 003.Port 001: Dev 001, Class=root_hub, Driver=ohci-platform/1p, 12M
+/:  Bus 004.Port 001: Dev 001, Class=root_hub, Driver=ehci-platform/1p, 480M
+aic_btusb              36864  0
+btusb                  69632  0
+aic8800_fdrv          561152  0
+bluetooth             733184  31 btrtl,aic_btusb,btmtk,btintel,btbcm,bnep,btusb,rfcomm
+aic_load_fw            73728  1 aic8800_fdrv
+active active 
+aicwf_dbg_level=1 align_param=8 amsdu_maxnb=6 amsdu_rx_max=1 ant_div=Y ap_uapsd_on=Y auto_reply=N bfmee=Y bfmer=N ccode_channels=1 2 3 4 5 6 7 8 9 10 11 12 13 14 36 40 44 48 52 56 60 64 100 104 108 112 116 120 124 128 132 136 140 144 149 153 157 161 165  country_code=00 custchan=N custregd=Y dpsm=N ftl= gf_rx_on=N he_mcs_map=2 he_on=Y he_ul_on=N ht_on=Y ldpc_on=Y listen_bcmc=Y listen_itv=0 lp_clk_ppm=20 mcs_map=2 mesh=Y murx=Y mutx=Y mutx_on=Y nss=2 phycfg=2 ps_on=Y reorder_timeout=50 roc_dur_max=500 sgi=Y sgi80=Y stbc_on=Y tdls=N tx_lft=1000 uapsd_queues=1 uapsd_timeout=300 uf=N use_2040=Y use_80=Y vht_on=Y 
+aic8800-firmware 5.0+git20260123.5f7be68d-11
+aic8800-usb-dkms 
+aic8800-usb-modules-7.4.0-rc1-a733bringup-r1+ 20261207170952+g5a6458734bb5
+aic8800-usb-modules-7.4.0-rc1-a733bringup-r2+ 20261207201101+gf542c0312f0d
+aic8800-usb-modules-7.4.0-rc6-a733bringup-r10+ 20261209145626+g6a329e39a779
+aic8800-usb-modules-7.4.0-rc6-a733bringup-r3+ 20261207215140+gf2f48f2f166b
+aic8800-usb-modules-7.4.0-rc6-a733bringup-r4+ 20261207232434+gcd55a3940952
+aic8800-usb-modules-7.4.0-rc6-a733bringup-r5+ 20261208035149+gee6393f031b4
+aic8800-usb-modules-7.4.0-rc6-a733bringup-r6+ 20261208043102+g04667ef60d33
+aic8800-usb-modules-7.4.0-rc6-a733bringup-r7+ 20261208125813+g2039efc198a2
+aic8800-usb-modules-7.4.0-rc6-a733bringup-r8+ 20261209125254+g3d7803596752
+aic8800-usb-modules-7.4.0-rc6-a733bringup-r9+ 20261209133213+g71d0663a89da
+34d63c0b5377f73d9a03f6868ef7412a  /lib/firmware/aic8800_fw/USB/aic8800D80/calibmode_8800d80.bin
+c1c1d3966ab477c25c23611cb7a73a26  /lib/firmware/aic8800_fw/USB/aic8800D80/fmacfw_8800d80_h_u02.bin
+274a469b54f0c4aeea59b95d361b781c  /lib/firmware/aic8800_fw/USB/aic8800D80/fmacfw_8800d80_h_u02_ipc.bin
+280bb388f3b44bf1cbe5ec072ba274da  /lib/firmware/aic8800_fw/USB/aic8800D80/fmacfw_8800d80_u02.bin
+d322d08fa6dd403dbb38195eda2ff5e7  /lib/firmware/aic8800_fw/USB/aic8800D80/fmacfw_8800d80_u02_ipc.bin
+xhci irq=446 affinity=0-7 effective=0
+== connect
+Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/2)
+Connected to b4:b2:e9:47:82:9c (on wlan0)
+	freq: 5745.0
+	signal: -55 dBm
+	rx bitrate: 324.2 MBit/s 80MHz HE-MCS 6 HE-NSS 1 HE-GI 0 HE-DCM 0
+	tx bitrate: 600.4 MBit/s 80MHz HE-MCS 11 HE-NSS 1 HE-GI 0 HE-DCM 0
+Power save: on
+default
+== round base (15.81 s)
+policy0 gov=ondemand cur=1196000  policy6 gov=ondemand cur=1404000  
+power_save: Power save: on  xhci affinity: 0-7
+IPERF_SERVIDOR 10.1.91.100 45 base
+F t=5 1196000 1404000
+F t=10 1196000 1404000
+F t=15 1196000 1404000
+BATIMENTO 31.67
+F t=20 1404000 1404000
+F t=25 1196000 1404000
+F t=30 1196000 1404000
+F t=35 1196000 1404000
+BATIMENTO 51.67
+F t=40 1196000 1404000
+F t=45 1196000 1404000
+F t=50 1196000 1404000
+F t=55 1196000 1404000
+BATIMENTO 71.68
+F t=60 1196000 1404000
+F t=65 1196000 1404000
+F t=70 1196000 1404000
+F t=75 1196000 1404000
+BATIMENTO 91.69
+F t=80 1196000 1404000
+F t=85 1196000 1404000
+F t=90 1196000 1404000
+F t=95 1196000 1404000
+BATIMENTO 111.70
+F t=100 1196000 1404000
+F t=105 1196000 1404000
+IRQ_DELTA base xhci=1081666
+CPU base cpu0 busy=7% sirq=7% irq=0% cpu1 busy=13% sirq=0% irq=0% cpu2 busy=2% sirq=0% irq=0% cpu3 busy=3% sirq=0% irq=0% cpu4 busy=0% sirq=0% irq=0% cpu5 busy=0% sirq=0% irq=0% cpu6 busy=0% sirq=0% irq=0% cpu7 busy=0% sirq=0% irq=0%
+TIS base policy0@1196MHz=95s policy0@1404MHz=1s policy0@1508MHz=0s policy0@1612MHz=0s policy0@1716MHz=0s policy0@1794MHz=6s policy6@1404MHz=105s policy6@1508MHz=0s policy6@1716MHz=0s policy6@2002MHz=0s
+LINK base freq: 5745.0 signal: -55 dBm rx bitrate: 432.4 MBit/s 80MHz HE-MCS 8 HE-NSS 1 HE-GI 0 HE-DCM 0 tx bitrate: 432.4 MBit/s 80MHz HE-MCS 8 HE-NSS 1 HE-GI 0 HE-DCM 0 
+TEMP base 60884 60388 59706 62310 60264 
+== round perf (121.20 s)
+policy0 gov=performance cur=1794000  policy6 gov=performance cur=2002000  
+power_save: Power save: on  xhci affinity: 0-7
+IPERF_SERVIDOR 10.1.91.100 45 perf
+F t=5 1794000 2002000
+F t=10 1794000 2002000
+BATIMENTO 131.71
+F t=15 1794000 2002000
+F t=20 1794000 2002000
+F t=25 1794000 2002000
+F t=30 1794000 2002000
+BATIMENTO 151.72
+F t=35 1794000 2002000
+F t=40 1794000 2002000
+F t=45 1794000 2002000
+F t=50 1794000 2002000
+BATIMENTO 171.73
+F t=55 1794000 2002000
+F t=60 1794000 2002000
+F t=65 1794000 2002000
+F t=70 1794000 2002000
+BATIMENTO 191.74
+F t=75 1794000 2002000
+F t=80 1794000 2002000
+F t=85 1794000 2002000
+F t=90 1794000 2002000
+BATIMENTO 211.74
+F t=95 1794000 2002000
+F t=100 1794000 2002000
+F t=105 1794000 2002000
+IRQ_DELTA perf xhci=998266
+CPU perf cpu0 busy=4% sirq=4% irq=0% cpu1 busy=9% sirq=0% irq=0% cpu2 busy=0% sirq=0% irq=0% cpu3 busy=0% sirq=0% irq=0% cpu4 busy=0% sirq=0% irq=0% cpu5 busy=3% sirq=0% irq=0% cpu6 busy=0% sirq=0% irq=0% cpu7 busy=0% sirq=0% irq=0%
+TIS perf policy0@1794MHz=105s policy6@2002MHz=105s
+LINK perf freq: 5745.0 signal: -55 dBm rx bitrate: 6.0 MBit/s tx bitrate: 432.4 MBit/s 80MHz HE-MCS 8 HE-NSS 1 HE-GI 0 HE-DCM 0 
+TEMP perf 64192 63071 64542 65372 62894 
+== round perf_ps0 (226.48 s)
+policy0 gov=performance cur=1794000  policy6 gov=performance cur=2002000  
+power_save: Power save: off  xhci affinity: 0-7
+IPERF_SERVIDOR 10.1.91.100 45 perf_ps0
+F t=5 1794000 2002000
+BATIMENTO 231.75
+F t=10 1794000 2002000
+F t=15 1794000 2002000
+F t=20 1794000 2002000
+F t=25 1794000 2002000
+BATIMENTO 251.76
+F t=30 1794000 2002000
+F t=35 1794000 2002000
+F t=40 1794000 2002000
+F t=45 1794000 2002000
+BATIMENTO 271.77
+F t=50 1794000 2002000
+F t=55 1794000 2002000
+F t=60 1794000 2002000
+F t=65 1794000 2002000
+BATIMENTO 291.78
+F t=70 1794000 2002000
+F t=75 1794000 2002000
+F t=80 1794000 2002000
+F t=85 1794000 2002000
+BATIMENTO 311.78
+F t=90 1794000 2002000
+F t=95 1794000 2002000
+F t=100 1794000 2002000
+F t=105 1794000 2002000
+IRQ_DELTA perf_ps0 xhci=962576
+CPU perf_ps0 cpu0 busy=3% sirq=3% irq=0% cpu1 busy=8% sirq=0% irq=0% cpu2 busy=0% sirq=0% irq=0% cpu3 busy=4% sirq=0% irq=0% cpu4 busy=0% sirq=0% irq=0% cpu5 busy=0% sirq=0% irq=0% cpu6 busy=0% sirq=0% irq=0% cpu7 busy=0% sirq=0% irq=0%
+TIS perf_ps0 policy0@1794MHz=105s policy6@2002MHz=105s
+LINK perf_ps0 freq: 5745.0 signal: -57 dBm rx bitrate: 6.0 MBit/s tx bitrate: 360.3 MBit/s 80MHz HE-MCS 7 HE-NSS 1 HE-GI 0 HE-DCM 0 
+TEMP perf_ps0 66080 64959 62894 66611 64369 
+== round perf_ps0_nobt (331.77 s)
+policy0 gov=performance cur=1794000  policy6 gov=performance cur=2002000  
+power_save: Power save: off  xhci affinity: 0-7
+BATIMENTO 331.79
+IPERF_SERVIDOR 10.1.91.100 45 perf_ps0_nobt
+F t=5 1794000 2002000
+F t=10 1794000 2002000
+F t=15 1794000 2002000
+BATIMENTO 351.80
+F t=20 1794000 2002000
+F t=25 1794000 2002000
+F t=30 1794000 2002000
+F t=35 1794000 2002000
+BATIMENTO 371.81
+F t=40 1794000 2002000
+F t=45 1794000 2002000
+F t=50 1794000 2002000
+F t=55 1794000 2002000
+BATIMENTO 391.82
+F t=60 1794000 2002000
+F t=65 1794000 2002000
+F t=70 1794000 2002000
+F t=75 1794000 2002000
+BATIMENTO 411.83
+F t=80 1794000 2002000
+F t=85 1794000 2002000
+F t=90 1794000 2002000
+F t=95 1794000 2002000
+BATIMENTO 431.84
+F t=100 1794000 2002000
+F t=105 1794000 2002000
+IRQ_DELTA perf_ps0_nobt xhci=1151306
+CPU perf_ps0_nobt cpu0 busy=4% sirq=4% irq=0% cpu1 busy=10% sirq=0% irq=0% cpu2 busy=0% sirq=0% irq=0% cpu3 busy=4% sirq=0% irq=0% cpu4 busy=0% sirq=0% irq=0% cpu5 busy=0% sirq=0% irq=0% cpu6 busy=0% sirq=0% irq=0% cpu7 busy=0% sirq=0% irq=0%
+TIS perf_ps0_nobt policy0@1794MHz=105s policy6@2002MHz=105s
+LINK perf_ps0_nobt freq: 5745.0 signal: -55 dBm rx bitrate: 6.0 MBit/s tx bitrate: 360.3 MBit/s 80MHz HE-MCS 7 HE-NSS 1 HE-GI 0 HE-DCM 0 
+TEMP perf_ps0_nobt 66021 65077 64192 67024 64900 
+== round perf_ps0_nobt_irq7 (437.04 s)
+policy0 gov=performance cur=1794000  policy6 gov=performance cur=2002000  
+power_save: Power save: off  xhci affinity: 7
+IPERF_SERVIDOR 10.1.91.100 45 perf_ps0_nobt_irq7
+F t=5 1794000 2002000
+F t=10 1794000 2002000
+BATIMENTO 451.84
+F t=15 1794000 2002000
+F t=20 1794000 2002000
+F t=25 1794000 2002000
+F t=30 1794000 2002000
+BATIMENTO 471.85
+F t=35 1794000 2002000
+F t=40 1794000 2002000
+F t=45 1794000 2002000
+F t=50 1794000 2002000
+BATIMENTO 491.86
+F t=55 1794000 2002000
+F t=60 1794000 2002000
+F t=65 1794000 2002000
+F t=70 1794000 2002000
+BATIMENTO 511.87
+F t=75 1794000 2002000
+F t=80 1794000 2002000
+F t=85 1794000 2002000
+F t=90 1794000 2002000
+BATIMENTO 531.87
+F t=95 1794000 2002000
+F t=100 1794000 2002000
+F t=105 1794000 2002000
+IRQ_DELTA perf_ps0_nobt_irq7 xhci=196317
+CPU perf_ps0_nobt_irq7 cpu0 busy=0% sirq=0% irq=0% cpu1 busy=6% sirq=0% irq=0% cpu2 busy=1% sirq=0% irq=0% cpu3 busy=3% sirq=0% irq=0% cpu4 busy=0% sirq=0% irq=0% cpu5 busy=0% sirq=0% irq=0% cpu6 busy=0% sirq=0% irq=0% cpu7 busy=0% sirq=0% irq=0%
+TIS perf_ps0_nobt_irq7 policy0@1794MHz=105s policy6@2002MHz=105s
+LINK perf_ps0_nobt_irq7 freq: 5745.0 signal: -55 dBm rx bitrate: 6.0 MBit/s tx bitrate: 432.4 MBit/s 80MHz HE-MCS 8 HE-NSS 1 HE-GI 0 HE-DCM 0 
+TEMP perf_ps0_nobt_irq7 64369 63130 63860 65195 63366 
+== round base_again (542.31 s)
+policy0 gov=ondemand cur=1794000  policy6 gov=ondemand cur=1404000  
+power_save: Power save: on  xhci affinity: 0-7
+IPERF_SERVIDOR 10.1.91.100 45 base_again
+F t=5 1196000 1404000
+BATIMENTO 551.88
+F t=10 1196000 1404000
+F t=15 1196000 1404000
+F t=20 1196000 1404000
+F t=25 1196000 1404000
+BATIMENTO 571.90
+F t=30 1794000 1404000
+F t=35 1196000 1404000
+F t=40 1196000 1404000
+F t=45 1196000 1404000
+BATIMENTO 591.91
+F t=50 1196000 1404000
+F t=55 1196000 1404000
+F t=60 1196000 1404000
+F t=65 1196000 1404000
+BATIMENTO 611.91
+F t=70 1196000 1404000
+F t=75 1196000 1404000
+F t=80 1196000 1404000
+F t=85 1196000 1404000
+BATIMENTO 631.92
+F t=90 1196000 1404000
+F t=95 1196000 1404000
+F t=100 1196000 1404000
+F t=105 1196000 1404000
+IRQ_DELTA base_again xhci=282539
+CPU base_again cpu0 busy=0% sirq=0% irq=0% cpu1 busy=9% sirq=0% irq=0% cpu2 busy=3% sirq=0% irq=0% cpu3 busy=0% sirq=0% irq=0% cpu4 busy=3% sirq=0% irq=0% cpu5 busy=0% sirq=0% irq=0% cpu6 busy=0% sirq=0% irq=0% cpu7 busy=0% sirq=0% irq=0%
+TIS base_again policy0@1196MHz=100s policy0@1404MHz=0s policy0@1508MHz=0s policy0@1612MHz=0s policy0@1716MHz=0s policy0@1794MHz=3s policy6@1404MHz=105s
+LINK base_again freq: 5745.0 signal: -55 dBm rx bitrate: 6.0 MBit/s tx bitrate: 432.4 MBit/s 80MHz HE-MCS 8 HE-NSS 1 HE-GI 0 HE-DCM 0 
+TEMP base_again 62682 62744 61256 63364 61194 
+Server listening on 5201 (test #11)
+-----------------------------------------------------------
+iperf3: interrupt - the server has terminated
+[   11.432201] rwnx_set_mac_address enter 
+[   11.555906] AICWFDBG(LOGERROR)	p2p dev addr=1e ce df 6d ad 81
+[   12.550783] AICWFDBG(LOGERROR)	rwnx_rx_scanu_start_cfm rwnx_hw->scan_request is NULL!!
+[   12.587179] rwnx_set_mac_address enter 
+RESULT wifi_perf DONE
+METRIC wifi_iperf_placa_rx_base 232 Mbit/s
+METRIC wifi_iperf_placa_tx_base 250 Mbit/s
+METRIC wifi_iperf_placa_rx_perf 231 Mbit/s
+METRIC wifi_iperf_placa_tx_perf 251 Mbit/s
+METRIC wifi_iperf_placa_rx_perf_ps0 194 Mbit/s
+METRIC wifi_iperf_placa_tx_perf_ps0 197 Mbit/s
+METRIC wifi_iperf_placa_rx_perf_ps0_nobt 195 Mbit/s
+METRIC wifi_iperf_placa_tx_perf_ps0_nobt 243 Mbit/s
+METRIC wifi_iperf_placa_rx_perf_ps0_nobt_irq7 233 Mbit/s
+METRIC wifi_iperf_placa_tx_perf_ps0_nobt_irq7 0 Mbit/s
+METRIC wifi_iperf_placa_rx_base_again 230 Mbit/s
+METRIC wifi_iperf_placa_tx_base_again 0 Mbit/s

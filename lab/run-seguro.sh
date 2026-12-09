@@ -45,7 +45,7 @@ echo "==> teste $t (até ${TO}s)"
 ( tail -n0 -F "$SER" 2>/dev/null | while read -r tag ip s lbl; do [ "$tag" = IPERF_SERVIDOR ] || continue  # sem grep: o do BusyBox não libera a saída por linha
     s=${s%$'\r'}; lbl=${lbl%$'\r'}; for dir in "" "-R"; do
         [ -n "$dir" ] && n=placa_tx || n=placa_rx
-        j="$OUT/iperf-${lbl:-run}-$n.json"
+        j="$OUT/iperf-${lbl:-run}-$n.json"; sleep 2  # the one-client iperf3 server must finish the previous test
         timeout $((s + 20)) iperf3 -c "$ip" -t "$s" $dir --connect-timeout 5000 -J > "$j" 2>/dev/null
         r=$(awk -F':[ \t]*' '/"bits_per_second"/ {v=$2} END {gsub(/[ ,]/,"",v); printf "%d", v/1e6}' "$j")
         echo "METRIC wifi_iperf_$n${lbl:+_$lbl} ${r:-0} Mbit/s"
