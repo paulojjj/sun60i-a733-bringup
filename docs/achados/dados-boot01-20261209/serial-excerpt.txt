@@ -1,0 +1,8 @@
+[150]HELLO! BOOT0 is starting!
+[13.449]Starting kernel ...
+Linux version 7.4.0-rc6-a733bringup-r10+ (paulo@ia) (aarch64-none-elf-gcc (Alpine Linux) 16.1.0, GNU ld (GNU Binutils) 2.45.1) #11 SMP PREEMPT Wed Dec  9 11:55:31 -03 2026
+Kernel command line: root=PARTUUID=b6afe000-4d6c-e541-9588-67cb08fa0816 rootwait rw console=ttyS0,115200 earlycon panic=10 net.ifnames=0
+a7a-trixie login: 
+[182]HELLO! BOOT0 is starting!
+[16.553]Starting kernel ...
+radxa-cubie-a7a login: root (automatic login)
