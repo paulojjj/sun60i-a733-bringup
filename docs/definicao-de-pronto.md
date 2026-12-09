@@ -199,7 +199,7 @@ tests; `wifi-bsp` failed on a scan check fixed in #98); *20 boots* =
 | DOD-DOC-01 | must | met | BOOT-01 passed with the guide alone (guide `d8faddf`, `docs/achados/dados-boot01-20261209/`) | #57, #163 |
 | DOD-DOC-02 | must | met | `docs/limitations.md`, manager-approved with #160: every item of the criterion plus LAB 0038-0041 (#155 fix), the xhci timeout, the Wi-Fi RX gap and finding 0019; UP-01 table referenced | #57, #160 |
 | DOD-DOC-03 | should | missing | — | — |
-| DOD-ARM-01 | must (M6) | missing | — | — |
+| DOD-ARM-01 | must (M6) | partial | Armbian trixie edge `7.3.8-edge-sun60iw2` (armbian/build 91816c9, user-built minimal image) booted from p6 through our vendor U-Boot (extlinux entry `armbian`): Ethernet link, IPv6, Wi-Fi scan, Bluetooth, USB 2/3 and thermal work; DHCPv4 missed on the first boot, then 4/4 cold boots got a lease 2.5-3.0 s after carrier (cause of the first miss not logged); ~90 s initramfs delay on every boot from the USB 3 SD600Q; no cpufreq (expected, our CPU PLL is LAB-only, decision 0021) (finding 0023, `docs/achados/dados-0023/`, #167). Missing: the REG-01 battery as a `resultado.json` with the armbian/build SHA, 20 cold boots with the BOOT-02 checks, and the full image with Armbian's own U-Boot/TF-A (second card, human gate) | #167 |
 | DOD-ARM-02 | must (M6) | missing | — | — |
 | DOD-ARM-03 | should (M6) | missing | — | — |
 
@@ -209,7 +209,7 @@ tests; `wifi-bsp` failed on a scan check fixed in #98); *20 boots* =
 | should | 9 | 3 | 4 | 0 | 16 |
 | nice | 0 | 0 | 2 | 1 | 3 |
 | **total** | **29** | **7** | **7** | **3** | **46** |
-| M6 (must 2, should 1) | 0 | 0 | 3 | 0 | 3 |
+| M6 (must 2, should 1) | 0 | 1 | 2 | 0 | 3 |
 
 Waiver convention: a `should` with an accepted waiver in `docs/decisoes/` is written `met (waiver)`
 and counted as `met` (KERN-04, BT-01: decision 0018; SAFE-01: the two voltage differences are
