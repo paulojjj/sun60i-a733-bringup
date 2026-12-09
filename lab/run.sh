@@ -74,7 +74,7 @@ for i in $(seq 1 "$BOOTS"); do
         if echo "$GOT" | grep -qF "$KREL" && { [ -z "$KVER" ] || echo "$GOT" | grep -qF "$KVER"; }; then
             BOOT_OK=$((BOOT_OK + 1)); echo "    OK"
             for t in $PER_BOOT; do
-                CON exec --log "$SER" --timeout 120 -- "EXPECT_KREL=$KREL sh /root/a733-testes/$t.sh" \
+                CON exec --log "$SER" --timeout 120 -- "dmesg -n 4; EXPECT_KREL=$KREL sh /root/a733-testes/$t.sh" \
                     > "$OUT/teste-$t-b$(printf %02d "$i").txt" 2>&1
                 grep -hE '^RESULT .* FAIL|^METRIC (dmesg_errors|link_up_s)' "$OUT/teste-$t-b$(printf %02d "$i").txt" | sed 's/^/    /'
             done
@@ -118,7 +118,7 @@ PY
         TO=${TEST_TIMEOUT:-600}; [ "$t" = memtester ] && TO=${MEMT_TIMEOUT:-1800}
         POS=$(wc -c < "$SER")
         vigiado "$SER" python3 "$LAB/console.py" exec --log "$SER" --timeout "$TO" -- \
-            "(while sleep 20; do echo BATIMENTO \$(cut -d' ' -f1 /proc/uptime); done) & B=\$!; IPERF_SERVER=$IPERF_SERVER IPERF_SECONDS=$IPERF_SECONDS EXPECT_KREL=$KREL sh /root/a733-testes/$t.sh; kill \$B" \
+            "dmesg -n 4; (while sleep 20; do echo BATIMENTO \$(cut -d' ' -f1 /proc/uptime); done) & B=\$!; IPERF_SERVER=$IPERF_SERVER IPERF_SECONDS=$IPERF_SECONDS EXPECT_KREL=$KREL sh /root/a733-testes/$t.sh; kill \$B" \
             > "$F" 2>&1
         [ $? -eq 99 ] && { echo "RESULT placa_travou FAIL (vigia)" | tee -a "$F"; break; }
         # console.py keeps the output only when the command ends; a test that resets the board
