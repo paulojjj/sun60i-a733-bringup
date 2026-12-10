@@ -1,0 +1,20 @@
+[3] 2332
+RESULT bluez PASS bluetoothctl: 5.82
+btusb                  65536  0
+aic_btusb              36864  0
+bluetooth             622592  25 btrtl,aic_btusb,btmtk,btintel,btbcm,btusb
+RESULT bt_module PASS aic_btusb
+hci0
+RESULT hci0 PASS 
+Controller 18:CE:DF:6D:95:FF (public)
+	Name: radxa-cubie-a7a
+	Powered: yes
+Changing power on succeeded
+RESULT bt_power PASS 
+BATIMENTO 589.30
+METRIC bt_scan_devices 14
+RESULT bt_scan PASS 14 devices in 20 s
+RESULT bt_dmesg PASS 
+[2]   Terminated              ( while sleep 20; do
+    echo BATIMENTO $(cut -d' ' -f1 /proc/uptime);
+done )

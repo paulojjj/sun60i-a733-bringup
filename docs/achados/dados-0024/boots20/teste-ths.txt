@@ -1,0 +1,143 @@
+[1] 1244
+== uname
+7.3.8-edge-sun60iw2
+== zones
+thermal_zone0 type=cpub-thermal temp=59892
+thermal_zone1 type=ddr-thermal temp=59830
+thermal_zone2 type=npu-thermal temp=57722
+thermal_zone3 type=cpul-thermal temp=59768
+thermal_zone4 type=gpu-thermal temp=59272
+== hwmon
+hwmon0 cpub_thermal 59892
+hwmon1 ddr_thermal 59830
+hwmon2 npu_thermal 57722
+hwmon3 cpul_thermal 59768
+hwmon4 gpu_thermal 59272
+== sensors
+gpu_thermal-virtual-0
+Adapter: Virtual device
+temp1:        +59.3°C  
+
+npu_thermal-virtual-0
+Adapter: Virtual device
+temp1:        +57.7°C  
+
+cpub_thermal-virtual-0
+Adapter: Virtual device
+temp1:        +59.9°C  
+
+cpul_thermal-virtual-0
+Adapter: Virtual device
+temp1:        +59.8°C  
+
+ddr_thermal-virtual-0
+Adapter: Virtual device
+temp1:        +59.8°C  
+
+RESULT ths_sensors PASS (5 readings)
+METRIC ths_idle_min 57 C
+METRIC ths_idle_max 59 C
+RESULT ths_consistent PASS 57-59 C at idle (BSP idle ~58-59 C, finding 0010)
+== dmesg
+[    0.533373] thermal_sys: Registered thermal governor 'step_wise'
+[    0.533386] thermal_sys: Registered thermal governor 'power_allocator'
+[    0.557424] ASID allocator initialised with 65536 entries
+[    1.505814] thermal_sys: No trip points found for thermal-sensor@2522000 id=1
+[    1.513624] thermal_sys: No trip points found for thermal-sensor@2522000 id=2
+[  138.119997] systemd[1]: Reached target paths.target - Path Units.
+== interrupts
+ 110:        630          0          0          0          0          0          0          0  GICv3              71 Level     ths
+== nvmem
+2-00503: 000040 00000000 00000000 53520000 2d313035
+mtd0: 000040 7464734d 87e5eff9 e8c8e69a 0fcbdff2
+nvmem0: od: cannot skip past end of combined input
+sunxi-sid0: 000040 00000000 6c9630f1 597096c9 00000496
+EFUSE 0x44=0x6c9630f1 0x48=0x597096c9 0x4c=0x00000496
+EFUSE fields(12b): ft_temp=241 s0..s4=[2403, 2412, 2412, 2416, 2405]
+THS +0x00=0x01df002f
+THS +0x04=0x0000001f
+THS +0x08=0x0016d000
+THS +0x10=0x0000001f
+THS +0x20=0x00000000
+THS +0x30=0x00000005
+THS +0xa0=0x07eb07e2
+THS +0xa4=0x07ef07eb
+THS +0xa8=0x000007e4
+THS data s0=1856
+THS data s1=1857
+THS data s2=1891
+THS data s3=1858
+THS data s4=1866
+GIC pending SPIs: [189]
+== mapping
+T idle t=0 cpub-thermal=59892 ddr-thermal=59830 npu-thermal=57722 cpul-thermal=59768 gpu-thermal=59272
+T idle t=5 cpub-thermal=58900 ddr-thermal=59396 npu-thermal=57660 cpul-thermal=59334 gpu-thermal=59024
+T idle t=10 cpub-thermal=58838 ddr-thermal=59458 npu-thermal=58032 cpul-thermal=59520 gpu-thermal=58528
+T idle t=15 cpub-thermal=58900 ddr-thermal=59458 npu-thermal=57722 cpul-thermal=59458 gpu-thermal=59024
+T big t=0 cpub-thermal=58900 ddr-thermal=59458 npu-thermal=57722 cpul-thermal=59458 gpu-thermal=59024
+BATIMENTO 179.08
+T big t=5 cpub-thermal=63798 ddr-thermal=62620 npu-thermal=60574 cpul-thermal=64604 gpu-thermal=61380
+T big t=10 cpub-thermal=62953 ddr-thermal=64356 npu-thermal=62806 cpul-thermal=64192 gpu-thermal=63116
+T big t=15 cpub-thermal=63071 ddr-thermal=64542 npu-thermal=63240 cpul-thermal=66080 gpu-thermal=63550
+T big t=20 cpub-thermal=63720 ddr-thermal=64418 npu-thermal=63054 cpul-thermal=65431 gpu-thermal=63012
+BATIMENTO 199.09
+T big t=25 cpub-thermal=64605 ddr-thermal=65100 npu-thermal=64542 cpul-thermal=66670 gpu-thermal=64251
+T big t=30 cpub-thermal=65549 ddr-thermal=63543 npu-thermal=64790 cpul-thermal=67614 gpu-thermal=64841
+T big t=35 cpub-thermal=66198 ddr-thermal=64487 npu-thermal=64914 cpul-thermal=67732 gpu-thermal=64782
+T big t=40 cpub-thermal=65726 ddr-thermal=63779 npu-thermal=64852 cpul-thermal=66611 gpu-thermal=64487
+BATIMENTO 219.10
+T big t=45 cpub-thermal=65844 ddr-thermal=63130 npu-thermal=64480 cpul-thermal=67614 gpu-thermal=64015
+T big t=50 cpub-thermal=65608 ddr-thermal=63720 npu-thermal=64790 cpul-thermal=67319 gpu-thermal=64605
+T big t=55 cpub-thermal=66316 ddr-thermal=64369 npu-thermal=64976 cpul-thermal=67791 gpu-thermal=64605
+T big t=60 cpub-thermal=66375 ddr-thermal=64192 npu-thermal=64976 cpul-thermal=68145 gpu-thermal=64428
+T cool t=0 cpub-thermal=66375 ddr-thermal=64192 npu-thermal=64976 cpul-thermal=68145 gpu-thermal=64428
+BATIMENTO 239.11
+T cool t=5 cpub-thermal=64480 ddr-thermal=63922 npu-thermal=62744 cpul-thermal=64728 gpu-thermal=63612
+T cool t=10 cpub-thermal=63550 ddr-thermal=63488 npu-thermal=62124 cpul-thermal=63612 gpu-thermal=63054
+T cool t=15 cpub-thermal=63054 ddr-thermal=63426 npu-thermal=61318 cpul-thermal=63736 gpu-thermal=62558
+T cool t=20 cpub-thermal=62310 ddr-thermal=62992 npu-thermal=61380 cpul-thermal=63488 gpu-thermal=62434
+BATIMENTO 259.12
+T cool t=25 cpub-thermal=62806 ddr-thermal=63178 npu-thermal=61442 cpul-thermal=63488 gpu-thermal=62372
+T cool t=30 cpub-thermal=62434 ddr-thermal=62930 npu-thermal=61318 cpul-thermal=62992 gpu-thermal=62248
+T cool t=35 cpub-thermal=62744 ddr-thermal=62682 npu-thermal=61194 cpul-thermal=63240 gpu-thermal=62248
+T cool t=40 cpub-thermal=62868 ddr-thermal=62930 npu-thermal=61380 cpul-thermal=63178 gpu-thermal=62310
+BATIMENTO 279.13
+T cool t=45 cpub-thermal=62620 ddr-thermal=62868 npu-thermal=61256 cpul-thermal=63116 gpu-thermal=62124
+T cool t=50 cpub-thermal=62682 ddr-thermal=63178 npu-thermal=61380 cpul-thermal=63116 gpu-thermal=61504
+T cool t=55 cpub-thermal=62806 ddr-thermal=62868 npu-thermal=61442 cpul-thermal=63054 gpu-thermal=62434
+T cool t=60 cpub-thermal=62434 ddr-thermal=62310 npu-thermal=61380 cpul-thermal=63178 gpu-thermal=62496
+T little t=0 cpub-thermal=62434 ddr-thermal=62310 npu-thermal=61380 cpul-thermal=63178 gpu-thermal=62496
+BATIMENTO 299.13
+T little t=5 cpub-thermal=64487 ddr-thermal=63071 npu-thermal=64294 cpul-thermal=63779 gpu-thermal=63661
+T little t=10 cpub-thermal=64546 ddr-thermal=63779 npu-thermal=64666 cpul-thermal=65490 gpu-thermal=63661
+T little t=15 cpub-thermal=65254 ddr-thermal=64015 npu-thermal=65162 cpul-thermal=65431 gpu-thermal=64310
+T little t=20 cpub-thermal=64900 ddr-thermal=64428 npu-thermal=65224 cpul-thermal=65195 gpu-thermal=63956
+BATIMENTO 319.14
+T little t=25 cpub-thermal=65608 ddr-thermal=64605 npu-thermal=63012 cpul-thermal=66139 gpu-thermal=64841
+T little t=30 cpub-thermal=65431 ddr-thermal=64664 npu-thermal=65162 cpul-thermal=66198 gpu-thermal=65490
+T little t=35 cpub-thermal=65667 ddr-thermal=64900 npu-thermal=63189 cpul-thermal=65903 gpu-thermal=65018
+T little t=40 cpub-thermal=66257 ddr-thermal=65195 npu-thermal=63307 cpul-thermal=66847 gpu-thermal=65785
+BATIMENTO 339.15
+T little t=45 cpub-thermal=65431 ddr-thermal=64959 npu-thermal=63425 cpul-thermal=66316 gpu-thermal=65077
+T little t=50 cpub-thermal=66375 ddr-thermal=64546 npu-thermal=63602 cpul-thermal=66670 gpu-thermal=65608
+T little t=55 cpub-thermal=66375 ddr-thermal=65077 npu-thermal=63779 cpul-thermal=66788 gpu-thermal=65549
+T little t=60 cpub-thermal=66670 ddr-thermal=64841 npu-thermal=63012 cpul-thermal=66965 gpu-thermal=65372
+T cool2 t=0 cpub-thermal=66670 ddr-thermal=64841 npu-thermal=63012 cpul-thermal=66965 gpu-thermal=65372
+BATIMENTO 359.15
+T cool2 t=5 cpub-thermal=65162 ddr-thermal=62953 npu-thermal=63860 cpul-thermal=63307 gpu-thermal=62953
+T cool2 t=10 cpub-thermal=65100 ddr-thermal=64852 npu-thermal=63550 cpul-thermal=65100 gpu-thermal=64418
+T cool2 t=15 cpub-thermal=63922 ddr-thermal=64666 npu-thermal=62806 cpul-thermal=64790 gpu-thermal=63798
+T cool2 t=20 cpub-thermal=63798 ddr-thermal=64418 npu-thermal=63178 cpul-thermal=65038 gpu-thermal=63922
+BATIMENTO 379.16
+T cool2 t=25 cpub-thermal=63736 ddr-thermal=64542 npu-thermal=62496 cpul-thermal=64542 gpu-thermal=64046
+T cool2 t=30 cpub-thermal=64294 ddr-thermal=64170 npu-thermal=62806 cpul-thermal=64604 gpu-thermal=63860
+T cool2 t=35 cpub-thermal=63798 ddr-thermal=64170 npu-thermal=63302 cpul-thermal=64542 gpu-thermal=63488
+T cool2 t=40 cpub-thermal=63922 ddr-thermal=63984 npu-thermal=62496 cpul-thermal=64728 gpu-thermal=62930
+BATIMENTO 399.17
+T cool2 t=45 cpub-thermal=63860 ddr-thermal=64294 npu-thermal=62930 cpul-thermal=64418 gpu-thermal=63674
+T cool2 t=50 cpub-thermal=63674 ddr-thermal=63798 npu-thermal=62930 cpul-thermal=64418 gpu-thermal=63302
+T cool2 t=55 cpub-thermal=63302 ddr-thermal=64170 npu-thermal=62744 cpul-thermal=64728 gpu-thermal=63488
+T cool2 t=60 cpub-thermal=63984 ddr-thermal=63736 npu-thermal=63302 cpul-thermal=64542 gpu-thermal=63364
+== interrupts after
+ 110:       1660          0          0          0          0          0          0          0  GICv3              71 Level     ths
+RESULT ths_zones PASS (5 zones)

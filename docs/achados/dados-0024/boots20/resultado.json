@@ -1,0 +1,4612 @@
+{
+  "manifest": {
+    "repo": "armbian/build",
+    "repo_sha": "91816c9884c363748a648c9d5695afb26e9f7c49",
+    "kernelrelease": "7.3.8-edge-sun60iw2",
+    "kernel_head": "armbian edge 7.3.8 (linux-image-edge-sun60iw2)",
+    "image": "Armbian-unofficial_27.02.0-trunk_Radxa-cubie-a7a_trixie_edge_7.3.8_minimal.img",
+    "image_sha256_Image": "896e44eec102b41190c6c7be8a13d0910e645da6df3e8b22d86865ab91a5e39b",
+    "built_at": "2026-12-09",
+    "note": "Armbian image on p6, booted by the vendor U-Boot via extlinux label armbian (M6, decision 0021)"
+  },
+  "logdir": "20261209-204654-91816c9884c3",
+  "boots": {
+    "requested": 20,
+    "ok": 20
+  },
+  "returned_to_safe": true,
+  "tests": {
+    "boot-b01": {
+      "pass": false,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.3.8-edge-sun60iw2"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "FAIL",
+          "detail": "4"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7850",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "10",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "4",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "62",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "61",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "63",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "61",
+          "unit": "C"
+        }
+      ]
+    },
+    "boot-b02": {
+      "pass": false,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.3.8-edge-sun60iw2"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "FAIL",
+          "detail": "4"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7850",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "10",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "4",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "58",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "61",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "60",
+          "unit": "C"
+        }
+      ]
+    },
+    "boot-b03": {
+      "pass": false,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.3.8-edge-sun60iw2"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "FAIL",
+          "detail": "4"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7850",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "10",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "4",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "62",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "62",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "63",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "61",
+          "unit": "C"
+        }
+      ]
+    },
+    "boot-b04": {
+      "pass": false,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.3.8-edge-sun60iw2"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "FAIL",
+          "detail": "4"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7850",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "10",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "4",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "58",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "61",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "60",
+          "unit": "C"
+        }
+      ]
+    },
+    "boot-b05": {
+      "pass": false,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.3.8-edge-sun60iw2"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "FAIL",
+          "detail": "4"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7850",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "10",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "4",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "58",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "62",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "59",
+          "unit": "C"
+        }
+      ]
+    },
+    "boot-b06": {
+      "pass": false,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.3.8-edge-sun60iw2"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "FAIL",
+          "detail": "4"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7850",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "10",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "4",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "59",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "57",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "59",
+          "unit": "C"
+        }
+      ]
+    },
+    "boot-b07": {
+      "pass": false,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.3.8-edge-sun60iw2"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "FAIL",
+          "detail": "4"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7850",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "10",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "4",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "58",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "62",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "59",
+          "unit": "C"
+        }
+      ]
+    },
+    "boot-b08": {
+      "pass": false,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.3.8-edge-sun60iw2"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "FAIL",
+          "detail": "4"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7850",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "10",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "4",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "58",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "60",
+          "unit": "C"
+        }
+      ]
+    },
+    "boot-b09": {
+      "pass": false,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.3.8-edge-sun60iw2"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "FAIL",
+          "detail": "1"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7850",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "7",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "59",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "59",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "58",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "59",
+          "unit": "C"
+        }
+      ]
+    },
+    "boot-b10": {
+      "pass": false,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.3.8-edge-sun60iw2"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "FAIL",
+          "detail": "4"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7850",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "10",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "4",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "59",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "59",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "58",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "59",
+          "unit": "C"
+        }
+      ]
+    },
+    "boot-b11": {
+      "pass": false,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.3.8-edge-sun60iw2"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "FAIL",
+          "detail": "4"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7850",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "10",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "4",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "59",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "61",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "59",
+          "unit": "C"
+        }
+      ]
+    },
+    "boot-b12": {
+      "pass": false,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.3.8-edge-sun60iw2"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "FAIL",
+          "detail": "4"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7850",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "10",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "4",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "59",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "58",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "56",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "59",
+          "unit": "C"
+        }
+      ]
+    },
+    "boot-b13": {
+      "pass": false,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.3.8-edge-sun60iw2"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "FAIL",
+          "detail": "4"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7850",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "10",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "4",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "59",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "59",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "62",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "60",
+          "unit": "C"
+        }
+      ]
+    },
+    "boot-b14": {
+      "pass": false,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.3.8-edge-sun60iw2"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "FAIL",
+          "detail": "4"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7850",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "10",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "4",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "59",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "57",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "57",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "59",
+          "unit": "C"
+        }
+      ]
+    },
+    "boot-b15": {
+      "pass": false,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.3.8-edge-sun60iw2"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "FAIL",
+          "detail": "4"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7850",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "10",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "4",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "63",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "62",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "63",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "62",
+          "unit": "C"
+        }
+      ]
+    },
+    "boot-b16": {
+      "pass": false,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.3.8-edge-sun60iw2"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "FAIL",
+          "detail": "4"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7850",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "10",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "4",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "59",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "58",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "62",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "60",
+          "unit": "C"
+        }
+      ]
+    },
+    "boot-b17": {
+      "pass": false,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.3.8-edge-sun60iw2"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "FAIL",
+          "detail": "4"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7850",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "10",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "4",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "62",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "62",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "62",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "62",
+          "unit": "C"
+        }
+      ]
+    },
+    "boot-b18": {
+      "pass": false,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.3.8-edge-sun60iw2"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "FAIL",
+          "detail": "4"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7850",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "10",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "4",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "58",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "61",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "58",
+          "unit": "C"
+        }
+      ]
+    },
+    "boot-b19": {
+      "pass": false,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.3.8-edge-sun60iw2"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "FAIL",
+          "detail": "4"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7850",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "10",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "4",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "61",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "57",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "59",
+          "unit": "C"
+        }
+      ]
+    },
+    "boot-b20": {
+      "pass": false,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.3.8-edge-sun60iw2"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "FAIL",
+          "detail": "4"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7850",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "10",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "4",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "59",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "59",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "58",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "59",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "58",
+          "unit": "C"
+        }
+      ]
+    },
+    "boot-check-b01": {
+      "pass": false,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.3.8-edge-sun60iw2"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "FAIL",
+          "detail": "4"
+        },
+        {
+          "check": "system_running",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "failed_units",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "root_fs_clean",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7850",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "10",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "4",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "62",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "61",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "63",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "61",
+          "unit": "C"
+        }
+      ]
+    },
+    "boot-check-b02": {
+      "pass": false,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.3.8-edge-sun60iw2"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "FAIL",
+          "detail": "4"
+        },
+        {
+          "check": "system_running",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "failed_units",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "root_fs_clean",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7850",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "10",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "4",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "61",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "59",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "60",
+          "unit": "C"
+        }
+      ]
+    },
+    "boot-check-b03": {
+      "pass": false,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.3.8-edge-sun60iw2"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "FAIL",
+          "detail": "4"
+        },
+        {
+          "check": "system_running",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "failed_units",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "root_fs_clean",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7850",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "10",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "4",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "62",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "62",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "63",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "61",
+          "unit": "C"
+        }
+      ]
+    },
+    "boot-check-b04": {
+      "pass": false,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.3.8-edge-sun60iw2"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "FAIL",
+          "detail": "4"
+        },
+        {
+          "check": "system_running",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "failed_units",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "root_fs_clean",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7850",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "10",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "4",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "58",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "61",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "60",
+          "unit": "C"
+        }
+      ]
+    },
+    "boot-check-b05": {
+      "pass": false,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.3.8-edge-sun60iw2"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "FAIL",
+          "detail": "4"
+        },
+        {
+          "check": "system_running",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "failed_units",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "root_fs_clean",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7850",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "10",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "4",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "58",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "62",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "59",
+          "unit": "C"
+        }
+      ]
+    },
+    "boot-check-b06": {
+      "pass": false,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.3.8-edge-sun60iw2"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "FAIL",
+          "detail": "4"
+        },
+        {
+          "check": "system_running",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "failed_units",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "root_fs_clean",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7850",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "10",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "4",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "59",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "57",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "59",
+          "unit": "C"
+        }
+      ]
+    },
+    "boot-check-b07": {
+      "pass": false,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.3.8-edge-sun60iw2"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "FAIL",
+          "detail": "4"
+        },
+        {
+          "check": "system_running",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "failed_units",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "root_fs_clean",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7850",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "10",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "4",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "58",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "62",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "59",
+          "unit": "C"
+        }
+      ]
+    },
+    "boot-check-b08": {
+      "pass": false,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.3.8-edge-sun60iw2"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "FAIL",
+          "detail": "4"
+        },
+        {
+          "check": "system_running",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "failed_units",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "root_fs_clean",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7850",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "10",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "4",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "58",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "60",
+          "unit": "C"
+        }
+      ]
+    },
+    "boot-check-b09": {
+      "pass": false,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.3.8-edge-sun60iw2"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "FAIL",
+          "detail": "1"
+        },
+        {
+          "check": "system_running",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "failed_units",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "root_fs_clean",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7850",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "7",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "59",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "59",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "58",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "59",
+          "unit": "C"
+        }
+      ]
+    },
+    "boot-check-b10": {
+      "pass": false,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.3.8-edge-sun60iw2"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "FAIL",
+          "detail": "4"
+        },
+        {
+          "check": "system_running",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "failed_units",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "root_fs_clean",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7850",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "10",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "4",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "59",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "59",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "58",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "59",
+          "unit": "C"
+        }
+      ]
+    },
+    "boot-check-b11": {
+      "pass": false,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.3.8-edge-sun60iw2"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "FAIL",
+          "detail": "4"
+        },
+        {
+          "check": "system_running",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "failed_units",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "root_fs_clean",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7850",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "10",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "4",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "59",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "61",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "59",
+          "unit": "C"
+        }
+      ]
+    },
+    "boot-check-b12": {
+      "pass": false,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.3.8-edge-sun60iw2"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "FAIL",
+          "detail": "4"
+        },
+        {
+          "check": "system_running",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "failed_units",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "root_fs_clean",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7850",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "10",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "4",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "59",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "56",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "59",
+          "unit": "C"
+        }
+      ]
+    },
+    "boot-check-b13": {
+      "pass": false,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.3.8-edge-sun60iw2"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "FAIL",
+          "detail": "4"
+        },
+        {
+          "check": "system_running",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "failed_units",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "root_fs_clean",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7850",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "10",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "4",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "59",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "59",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "62",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "60",
+          "unit": "C"
+        }
+      ]
+    },
+    "boot-check-b14": {
+      "pass": false,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.3.8-edge-sun60iw2"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "FAIL",
+          "detail": "4"
+        },
+        {
+          "check": "system_running",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "failed_units",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "root_fs_clean",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7850",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "10",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "4",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "59",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "59",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "58",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "59",
+          "unit": "C"
+        }
+      ]
+    },
+    "boot-check-b15": {
+      "pass": false,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.3.8-edge-sun60iw2"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "FAIL",
+          "detail": "4"
+        },
+        {
+          "check": "system_running",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "failed_units",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "root_fs_clean",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7850",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "10",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "4",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "63",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "62",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "63",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "62",
+          "unit": "C"
+        }
+      ]
+    },
+    "boot-check-b16": {
+      "pass": false,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.3.8-edge-sun60iw2"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "FAIL",
+          "detail": "4"
+        },
+        {
+          "check": "system_running",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "failed_units",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "root_fs_clean",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7850",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "10",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "4",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "59",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "58",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "62",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "60",
+          "unit": "C"
+        }
+      ]
+    },
+    "boot-check-b17": {
+      "pass": false,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.3.8-edge-sun60iw2"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "FAIL",
+          "detail": "4"
+        },
+        {
+          "check": "system_running",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "failed_units",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "root_fs_clean",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7850",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "10",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "4",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "62",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "62",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "62",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "62",
+          "unit": "C"
+        }
+      ]
+    },
+    "boot-check-b18": {
+      "pass": false,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.3.8-edge-sun60iw2"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "FAIL",
+          "detail": "4"
+        },
+        {
+          "check": "system_running",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "failed_units",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "root_fs_clean",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7850",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "10",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "4",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "58",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "61",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "59",
+          "unit": "C"
+        }
+      ]
+    },
+    "boot-check-b19": {
+      "pass": false,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.3.8-edge-sun60iw2"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "FAIL",
+          "detail": "4"
+        },
+        {
+          "check": "system_running",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "failed_units",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "root_fs_clean",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7850",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "10",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "4",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "61",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "57",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "59",
+          "unit": "C"
+        }
+      ]
+    },
+    "boot-check-b20": {
+      "pass": false,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.3.8-edge-sun60iw2"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "FAIL",
+          "detail": "4"
+        },
+        {
+          "check": "system_running",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "failed_units",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "root_fs_clean",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7850",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "10",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "4",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "59",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "59",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "58",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "59",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "58",
+          "unit": "C"
+        }
+      ]
+    },
+    "link-b01": {
+      "pass": true,
+      "results": [
+        {
+          "check": "link_1000_full",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "eth_dmesg_clean",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "link_up_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "eth_dmesg_errors",
+          "value": "0",
+          "unit": ""
+        }
+      ]
+    },
+    "link-b02": {
+      "pass": true,
+      "results": [
+        {
+          "check": "link_1000_full",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "eth_dmesg_clean",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "link_up_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "eth_dmesg_errors",
+          "value": "0",
+          "unit": ""
+        }
+      ]
+    },
+    "link-b03": {
+      "pass": true,
+      "results": [
+        {
+          "check": "link_1000_full",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "eth_dmesg_clean",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "link_up_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "eth_dmesg_errors",
+          "value": "0",
+          "unit": ""
+        }
+      ]
+    },
+    "link-b04": {
+      "pass": true,
+      "results": [
+        {
+          "check": "link_1000_full",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "eth_dmesg_clean",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "link_up_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "eth_dmesg_errors",
+          "value": "0",
+          "unit": ""
+        }
+      ]
+    },
+    "link-b05": {
+      "pass": true,
+      "results": [
+        {
+          "check": "link_1000_full",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "eth_dmesg_clean",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "link_up_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "eth_dmesg_errors",
+          "value": "0",
+          "unit": ""
+        }
+      ]
+    },
+    "link-b06": {
+      "pass": true,
+      "results": [
+        {
+          "check": "link_1000_full",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "eth_dmesg_clean",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "link_up_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "eth_dmesg_errors",
+          "value": "0",
+          "unit": ""
+        }
+      ]
+    },
+    "link-b07": {
+      "pass": true,
+      "results": [
+        {
+          "check": "link_1000_full",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "eth_dmesg_clean",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "link_up_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "eth_dmesg_errors",
+          "value": "0",
+          "unit": ""
+        }
+      ]
+    },
+    "link-b08": {
+      "pass": true,
+      "results": [
+        {
+          "check": "link_1000_full",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "eth_dmesg_clean",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "link_up_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "eth_dmesg_errors",
+          "value": "0",
+          "unit": ""
+        }
+      ]
+    },
+    "link-b09": {
+      "pass": true,
+      "results": [
+        {
+          "check": "link_1000_full",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "eth_dmesg_clean",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "link_up_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "eth_dmesg_errors",
+          "value": "0",
+          "unit": ""
+        }
+      ]
+    },
+    "link-b10": {
+      "pass": true,
+      "results": [
+        {
+          "check": "link_1000_full",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "eth_dmesg_clean",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "link_up_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "eth_dmesg_errors",
+          "value": "0",
+          "unit": ""
+        }
+      ]
+    },
+    "link-b11": {
+      "pass": true,
+      "results": [
+        {
+          "check": "link_1000_full",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "eth_dmesg_clean",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "link_up_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "eth_dmesg_errors",
+          "value": "0",
+          "unit": ""
+        }
+      ]
+    },
+    "link-b12": {
+      "pass": true,
+      "results": [
+        {
+          "check": "link_1000_full",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "eth_dmesg_clean",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "link_up_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "eth_dmesg_errors",
+          "value": "0",
+          "unit": ""
+        }
+      ]
+    },
+    "link-b13": {
+      "pass": true,
+      "results": [
+        {
+          "check": "link_1000_full",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "eth_dmesg_clean",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "link_up_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "eth_dmesg_errors",
+          "value": "0",
+          "unit": ""
+        }
+      ]
+    },
+    "link-b14": {
+      "pass": true,
+      "results": [
+        {
+          "check": "link_1000_full",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "eth_dmesg_clean",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "link_up_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "eth_dmesg_errors",
+          "value": "0",
+          "unit": ""
+        }
+      ]
+    },
+    "link-b15": {
+      "pass": true,
+      "results": [
+        {
+          "check": "link_1000_full",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "eth_dmesg_clean",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "link_up_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "eth_dmesg_errors",
+          "value": "0",
+          "unit": ""
+        }
+      ]
+    },
+    "link-b16": {
+      "pass": true,
+      "results": [
+        {
+          "check": "link_1000_full",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "eth_dmesg_clean",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "link_up_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "eth_dmesg_errors",
+          "value": "0",
+          "unit": ""
+        }
+      ]
+    },
+    "link-b17": {
+      "pass": true,
+      "results": [
+        {
+          "check": "link_1000_full",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "eth_dmesg_clean",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "link_up_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "eth_dmesg_errors",
+          "value": "0",
+          "unit": ""
+        }
+      ]
+    },
+    "link-b18": {
+      "pass": true,
+      "results": [
+        {
+          "check": "link_1000_full",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "eth_dmesg_clean",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "link_up_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "eth_dmesg_errors",
+          "value": "0",
+          "unit": ""
+        }
+      ]
+    },
+    "link-b19": {
+      "pass": true,
+      "results": [
+        {
+          "check": "link_1000_full",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "eth_dmesg_clean",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "link_up_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "eth_dmesg_errors",
+          "value": "0",
+          "unit": ""
+        }
+      ]
+    },
+    "link-b20": {
+      "pass": true,
+      "results": [
+        {
+          "check": "link_1000_full",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "eth_dmesg_clean",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "link_up_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "eth_dmesg_errors",
+          "value": "0",
+          "unit": ""
+        }
+      ]
+    },
+    "manifest": {
+      "pass": false,
+      "results": [
+        {
+          "check": "manifest_match",
+          "status": "FAIL",
+          "detail": "differs: repo_sha kernel_head kernelrelease built_at"
+        }
+      ],
+      "metrics": []
+    },
+    "ths": {
+      "pass": true,
+      "results": [
+        {
+          "check": "ths_sensors",
+          "status": "PASS",
+          "detail": "(5 readings)"
+        },
+        {
+          "check": "ths_consistent",
+          "status": "PASS",
+          "detail": "57-59 C at idle (BSP idle ~58-59 C, finding 0010)"
+        },
+        {
+          "check": "ths_zones",
+          "status": "PASS",
+          "detail": "(5 zones)"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "ths_idle_min",
+          "value": "57",
+          "unit": "C"
+        },
+        {
+          "name": "ths_idle_max",
+          "value": "59",
+          "unit": "C"
+        }
+      ]
+    },
+    "wifi-link-b01": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.104/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_ready_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b02": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.104/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_ready_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b03": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.104/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_ready_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b04": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.104/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_ready_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b05": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.104/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_ready_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b06": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.104/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_ready_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b07": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.104/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_ready_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b08": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.104/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_ready_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b09": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.104/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_ready_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b10": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.104/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_ready_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b11": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.104/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_ready_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b12": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.104/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_ready_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b13": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.104/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_ready_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b14": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.104/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_ready_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b15": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.104/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_ready_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b16": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.104/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_ready_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b17": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.104/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_ready_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b18": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.104/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_ready_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b19": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.104/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_ready_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link-b20": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.104/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_ready_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    }
+  },
+  "pass": false,
+  "profile": "armbian",
+  "duration_s": 3902,
+  "dod": {
+    "DOD-BOOT-02": {
+      "status": "not_run",
+      "tests": [
+        "boot"
+      ],
+      "why": "missing: boot"
+    },
+    "DOD-SER-01": {
+      "status": "not_run",
+      "tests": [
+        "boot"
+      ],
+      "why": "missing: boot"
+    },
+    "DOD-ETH-01": {
+      "status": "not_run",
+      "tests": [
+        "link"
+      ],
+      "why": "missing: link"
+    },
+    "DOD-ETH-02": {
+      "status": "not_run",
+      "tests": [
+        "eth"
+      ],
+      "why": "missing: eth"
+    },
+    "DOD-WIFI-01": {
+      "status": "not_run",
+      "tests": [
+        "wifi-link"
+      ],
+      "why": "missing: wifi-link"
+    },
+    "DOD-USB-01": {
+      "status": "not_run",
+      "tests": [
+        "usb-vbus"
+      ],
+      "why": "missing: usb-vbus"
+    },
+    "DOD-THERM-01": {
+      "status": "pass",
+      "tests": [
+        "ths"
+      ],
+      "why": ""
+    },
+    "DOD-STAB-03": {
+      "status": "not_run",
+      "tests": [
+        "memtester"
+      ],
+      "why": "missing: memtester"
+    },
+    "DOD-STAB-06": {
+      "status": "not_run",
+      "tests": [
+        "watchdog"
+      ],
+      "why": "missing: watchdog"
+    },
+    "DOD-BT-01": {
+      "status": "not_run",
+      "tests": [
+        "bt"
+      ],
+      "why": "missing: bt"
+    },
+    "DOD-ETH-04": {
+      "status": "not_run",
+      "tests": [
+        "mac"
+      ],
+      "why": "missing: mac"
+    },
+    "DOD-CPU-01": {
+      "status": "not_run",
+      "tests": [
+        "cpu-ratio"
+      ],
+      "why": "missing: cpu-ratio"
+    }
+  }
+}

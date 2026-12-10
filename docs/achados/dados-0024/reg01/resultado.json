@@ -1,0 +1,820 @@
+{
+  "manifest": {
+    "repo": "armbian/build",
+    "repo_sha": "91816c9884c363748a648c9d5695afb26e9f7c49",
+    "kernelrelease": "7.3.8-edge-sun60iw2",
+    "kernel_head": "armbian edge 7.3.8 (linux-image-edge-sun60iw2)",
+    "image": "Armbian-unofficial_27.02.0-trunk_Radxa-cubie-a7a_trixie_edge_7.3.8_minimal.img",
+    "image_sha256_Image": "896e44eec102b41190c6c7be8a13d0910e645da6df3e8b22d86865ab91a5e39b",
+    "built_at": "2026-12-09",
+    "note": "Armbian image on p6, booted by the vendor U-Boot via extlinux label armbian (M6, decision 0021)"
+  },
+  "logdir": "20261209-195305-91816c9884c3",
+  "boots": {
+    "requested": 1,
+    "ok": 1
+  },
+  "returned_to_safe": true,
+  "tests": {
+    "boot-b01": {
+      "pass": false,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.3.8-edge-sun60iw2"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "FAIL",
+          "detail": "4"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7850",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "10",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "4",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "59",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "58",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "57",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "58",
+          "unit": "C"
+        }
+      ]
+    },
+    "boot-check-b01": {
+      "pass": false,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.3.8-edge-sun60iw2"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "FAIL",
+          "detail": "4"
+        },
+        {
+          "check": "system_running",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "failed_units",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "root_fs_clean",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7850",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "10",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "4",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "59",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "57",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "58",
+          "unit": "C"
+        }
+      ]
+    },
+    "boot": {
+      "pass": false,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.3.8-edge-sun60iw2"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "FAIL",
+          "detail": "4"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7850",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "10",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "4",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "58",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "58",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "57",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "58",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "58",
+          "unit": "C"
+        }
+      ]
+    },
+    "bt": {
+      "pass": true,
+      "results": [
+        {
+          "check": "bluez",
+          "status": "PASS",
+          "detail": "bluetoothctl: 5.82"
+        },
+        {
+          "check": "bt_module",
+          "status": "PASS",
+          "detail": "aic_btusb"
+        },
+        {
+          "check": "hci0",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "bt_power",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "bt_scan",
+          "status": "PASS",
+          "detail": "14 devices in 20 s"
+        },
+        {
+          "check": "bt_dmesg",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "bt_scan_devices",
+          "value": "14",
+          "unit": ""
+        }
+      ]
+    },
+    "cpu-ratio": {
+      "pass": true,
+      "results": [
+        {
+          "check": "cpus_online",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "cpu_ratio_run",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "nproc",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "md5_1g_cpu0",
+          "value": "8.40",
+          "unit": "s"
+        },
+        {
+          "name": "md5_1g_cpu7",
+          "value": "5.31",
+          "unit": "s"
+        }
+      ]
+    },
+    "cpufreq": {
+      "pass": false,
+      "results": [
+        {
+          "check": "cpufreq_policies",
+          "status": "FAIL",
+          "detail": ""
+        }
+      ],
+      "metrics": []
+    },
+    "eth": {
+      "pass": true,
+      "results": [
+        {
+          "check": "iface",
+          "status": "PASS",
+          "detail": "eth0"
+        },
+        {
+          "check": "carrier",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "link_1000_full",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "ipv4",
+          "status": "PASS",
+          "detail": "10.1.50.110/24"
+        },
+        {
+          "check": "ping",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "iperf_tx_900",
+          "status": "PASS",
+          "detail": "938"
+        },
+        {
+          "check": "iperf_rx_900",
+          "status": "PASS",
+          "detail": "938"
+        },
+        {
+          "check": "if_errors",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "link_speed",
+          "value": "1000",
+          "unit": "Mb/s"
+        },
+        {
+          "name": "ping_loss",
+          "value": "0",
+          "unit": "%"
+        },
+        {
+          "name": "iperf_tx",
+          "value": "938",
+          "unit": "Mbit/s"
+        },
+        {
+          "name": "iperf_rx",
+          "value": "938",
+          "unit": "Mbit/s"
+        },
+        {
+          "name": "if_errors",
+          "value": "0",
+          "unit": ""
+        }
+      ]
+    },
+    "link-b01": {
+      "pass": true,
+      "results": [
+        {
+          "check": "link_1000_full",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "eth_dmesg_clean",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "link_up_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "eth_dmesg_errors",
+          "value": "0",
+          "unit": ""
+        }
+      ]
+    },
+    "link": {
+      "pass": true,
+      "results": [
+        {
+          "check": "link_1000_full",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "eth_dmesg_clean",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "link_up_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "eth_dmesg_errors",
+          "value": "0",
+          "unit": ""
+        }
+      ]
+    },
+    "mac": {
+      "pass": true,
+      "results": [
+        {
+          "check": "eth_mac_stable",
+          "status": "PASS",
+          "detail": "2a:d0:a6:a1:87:bc (type 3)"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "eth0_mac",
+          "value": "2a:d0:a6:a1:87:bc",
+          "unit": ""
+        }
+      ]
+    },
+    "manifest": {
+      "pass": false,
+      "results": [
+        {
+          "check": "manifest_match",
+          "status": "FAIL",
+          "detail": "differs: repo_sha kernel_head kernelrelease built_at"
+        }
+      ],
+      "metrics": []
+    },
+    "memtester": {
+      "pass": true,
+      "results": [
+        {
+          "check": "memtester",
+          "status": "PASS",
+          "detail": "869M x3"
+        }
+      ],
+      "metrics": []
+    },
+    "rtc": {
+      "pass": false,
+      "results": [
+        {
+          "check": "rtc0_hym8563",
+          "status": "FAIL",
+          "detail": "rtc0 is 'sun6i-rtc 7090000.rtc'"
+        },
+        {
+          "check": "rtc_rw",
+          "status": "PASS",
+          "detail": "write+read within 3 s"
+        }
+      ],
+      "metrics": []
+    },
+    "ths": {
+      "pass": false,
+      "results": [
+        {
+          "check": "ths_sensors",
+          "status": "FAIL",
+          "detail": "(lm-sensors not installed)"
+        },
+        {
+          "check": "ths_consistent",
+          "status": "PASS",
+          "detail": "60-62 C at idle (BSP idle ~58-59 C, finding 0010)"
+        },
+        {
+          "check": "ths_zones",
+          "status": "PASS",
+          "detail": "(5 zones)"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "ths_idle_min",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "ths_idle_max",
+          "value": "62",
+          "unit": "C"
+        }
+      ]
+    },
+    "usb-vbus": {
+      "pass": true,
+      "results": [
+        {
+          "check": "usb_enumerate",
+          "status": "PASS",
+          "detail": "4 disks"
+        },
+        {
+          "check": "usb3_link",
+          "status": "PASS",
+          "detail": "1 SuperSpeed"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "usb_link_sda",
+          "value": "5000",
+          "unit": "Mbit/s"
+        },
+        {
+          "name": "usb_speed_sda",
+          "value": "?",
+          "unit": "MB/s at 5000M"
+        },
+        {
+          "name": "leitura_sdb",
+          "value": "38.0",
+          "unit": "MB/s"
+        },
+        {
+          "name": "usb_link_sdb",
+          "value": "480",
+          "unit": "Mbit/s"
+        },
+        {
+          "name": "usb_speed_sdb",
+          "value": "38",
+          "unit": "MB/s at 480M"
+        },
+        {
+          "name": "leitura_sdc",
+          "value": "37.9",
+          "unit": "MB/s"
+        },
+        {
+          "name": "usb_link_sdc",
+          "value": "480",
+          "unit": "Mbit/s"
+        },
+        {
+          "name": "usb_speed_sdc",
+          "value": "37",
+          "unit": "MB/s at 480M"
+        },
+        {
+          "name": "leitura_sdd",
+          "value": "31.8",
+          "unit": "MB/s"
+        },
+        {
+          "name": "usb_link_sdd",
+          "value": "480",
+          "unit": "Mbit/s"
+        },
+        {
+          "name": "usb_speed_sdd",
+          "value": "31",
+          "unit": "MB/s at 480M"
+        },
+        {
+          "name": "discos_usb",
+          "value": "4",
+          "unit": ""
+        },
+        {
+          "name": "usb_superspeed_links",
+          "value": "1",
+          "unit": ""
+        }
+      ]
+    },
+    "watchdog": {
+      "pass": false,
+      "results": [
+        {
+          "check": "watchdog_probe",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "watchdog_systemd",
+          "status": "FAIL",
+          "detail": "RuntimeWatchdogUSec=0"
+        },
+        {
+          "check": "watchd[",
+          "status": "1443.549420]",
+          "detail": "WDT alimentado 20 s sem reset: ok"
+        },
+        {
+          "check": "watchdog_reset",
+          "status": "PASS",
+          "detail": "timeout=10 s, last mark 9.0 s"
+        }
+      ],
+      "metrics": []
+    },
+    "wifi-link-b01": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.104/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_ready_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    },
+    "wifi-link": {
+      "pass": true,
+      "results": [
+        {
+          "check": "wifi_present",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "wifi_associated",
+          "status": "PASS",
+          "detail": "casa"
+        },
+        {
+          "check": "wifi_5ghz",
+          "status": "PASS",
+          "detail": "5745 MHz"
+        },
+        {
+          "check": "wifi_ipv4",
+          "status": "PASS",
+          "detail": "10.1.91.104/24"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "wifi_ready_s",
+          "value": "0",
+          "unit": "s"
+        },
+        {
+          "name": "wifi_freq",
+          "value": "5745",
+          "unit": "MHz"
+        }
+      ]
+    }
+  },
+  "pass": false,
+  "profile": "armbian",
+  "duration_s": 2091,
+  "dod": {
+    "DOD-BOOT-02": {
+      "status": "fail",
+      "tests": [
+        "boot"
+      ],
+      "why": ""
+    },
+    "DOD-SER-01": {
+      "status": "fail",
+      "tests": [
+        "boot"
+      ],
+      "why": ""
+    },
+    "DOD-ETH-01": {
+      "status": "partial",
+      "tests": [
+        "link"
+      ],
+      "why": "1 boot(s) run, criterion needs 20"
+    },
+    "DOD-ETH-02": {
+      "status": "pass",
+      "tests": [
+        "eth"
+      ],
+      "why": ""
+    },
+    "DOD-WIFI-01": {
+      "status": "partial",
+      "tests": [
+        "wifi-link"
+      ],
+      "why": "1 boot(s) run, criterion needs 20"
+    },
+    "DOD-USB-01": {
+      "status": "pass",
+      "tests": [
+        "usb-vbus"
+      ],
+      "why": ""
+    },
+    "DOD-THERM-01": {
+      "status": "fail",
+      "tests": [
+        "ths"
+      ],
+      "why": ""
+    },
+    "DOD-STAB-03": {
+      "status": "partial",
+      "tests": [
+        "memtester"
+      ],
+      "why": "radio-off memtester only; the radio-on runs are wifi-memtester.sh (#55)"
+    },
+    "DOD-STAB-06": {
+      "status": "fail",
+      "tests": [
+        "watchdog"
+      ],
+      "why": ""
+    },
+    "DOD-BT-01": {
+      "status": "partial",
+      "tests": [
+        "bt"
+      ],
+      "why": "bt.sh checks controller, power and scan; pairing a device is not automated"
+    },
+    "DOD-ETH-04": {
+      "status": "partial",
+      "tests": [
+        "mac"
+      ],
+      "why": "mac.sh shows eth0 has the udev persistent MAC (not the random probe MAC); identity on 20/20 boots needs the boot campaign"
+    },
+    "DOD-CPU-01": {
+      "status": "partial",
+      "tests": [
+        "cpu-ratio"
+      ],
+      "why": "the BSP side of the ratio is a separate run (lab/run-seguro.sh cpu-ratio); ratio recorded in finding 0016 and DOC-02"
+    }
+  }
+}

@@ -1,0 +1,771 @@
+[32m[    0.000000] [0mBooting Linux on physical CPU 0x0000000000 [0x412fd050]
+[32m[    0.000000] [0mLinux version 7.3.8-edge-sun60iw2 (build@armbian) (aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #1 SMP PREEMPT Sun Dec  6 00:19:17 UTC 2026
+[32m[    0.000000] [0m[1mKASLR disabled due to lack of seed[0m
+[32m[    0.000000] [0m[33mrandom: [0mcrng init done
+[32m[    0.000000] [0m[33mMachine model: [0mRadxa Cubie A7A
+[32m[    0.000000] [0m[33mefi: [0mUEFI not found.
+[32m[    0.000000] [0m[33mearlycon: [0muart0 MMIO32:0x0000000002500000 (options '115200n8')
+[32m[    0.000000] [0m[33mprintk: [0mlegacy bootconsole [uart0] enabled
+[32m[    0.000000] [0m[33mOF: [0mreserved mem: 0x0000000048000000..0x00000000481fffff (2048 KiB) nomap non-reusable tf-a@48000000
+[32m[    0.000000] [0m[33mNUMA: [0mFaking a node at [mem 0x0000000040000000-0x000000023fffffff]
+[32m[    0.000000] [0mNODE_DATA(0) allocated [mem 0x23efb92c0-0x23efbbabf]
+[32m[    0.000000] [0m[33mcma: [0mReserved 32 MiB at 0x00000000fe000000
+[32m[    0.000000] [0m[33mpsci: [0mprobing for conduit method from DT.
+[32m[    0.000000] [0m[33mpsci: [0mPSCIv1.1 detected in firmware.
+[32m[    0.000000] [0m[33mpsci: [0mUsing standard PSCI v0.2 function IDs
+[32m[    0.000000] [0m[33mpsci: [0mMIGRATE_INFO_TYPE not supported.
+[32m[    0.000000] [0m[33mpsci: [0mSMC Calling Convention v1.2
+[32m[    0.000000] [0mZone ranges:
+[32m[    0.000000] [0m  DMA      [mem 0x0000000040000000-0x00000000ffffffff]
+[32m[    0.000000] [0m  DMA32    empty
+[32m[    0.000000] [0m  Normal   [mem 0x0000000100000000-0x000000023fffffff]
+[32m[    0.000000] [0mMovable zone start for each node
+[32m[    0.000000] [0mEarly memory node ranges
+[32m[    0.000000] [0m[33m  node   0: [0m[mem 0x0000000040000000-0x0000000047ffffff]
+[32m[    0.000000] [0m[33m  node   0: [0m[mem 0x0000000048000000-0x00000000481fffff]
+[32m[    0.000000] [0m[33m  node   0: [0m[mem 0x0000000048200000-0x000000023fffffff]
+[32m[    0.000000] [0mInitmem setup node 0 [mem 0x0000000040000000-0x000000023fffffff]
+[32m[    0.000000] [0m[33mpercpu: [0mEmbedded 36 pages/cpu s107160 r8192 d32104 u147456
+[32m[    0.000000] [0m[33mpcpu-alloc: [0ms107160 r8192 d32104 u147456 alloc=36*4096
+[32m[    0.000000] [0m[33mpcpu-alloc: [0m[0] 0 [0] 1 [0] 2 [0] 3 [0] 4 [0] 5 [0] 6 [0] 7 
+[32m[    0.000000] [0mDetected VIPT I-cache on CPU0
+[32m[    0.000000] [0m[33mCPU features: [0mdetected: GICv3 CPU interface
+[32m[    0.000000] [0m[33mCPU features: [0mdetected: ARM errata 1165522, 1319367, or 1530923
+[32m[    0.000000] [0m[33malternatives: [0mapplying boot alternatives
+[32m[    0.000000] [0m[33mKernel command line: [0mroot=PARTUUID=d9f200bc-63d5-1d4c-8735-d7a9918c1e87 rootwait rw rootfstype=ext4 console=ttyS0,115200 earlycon panic=10 consoleblank=0 clk_ignore_unused coherent_pool=2M swiotlb=65536
+[32m[    0.000000] [0m[33mprintk: [0mlog buffer data + meta data: 131072 + 458752 = 589824 bytes
+[32m[    0.000000] [0m[33mDentry cache hash table entries: [0m1048576 (order: 11, 8388608 bytes, linear)
+[32m[    0.000000] [0m[33mInode-cache hash table entries: [0m524288 (order: 10, 4194304 bytes, linear)
+[32m[    0.000000] [0m[33msoftware IO TLB: [0marea num 8.
+[32m[    0.000000] [0m[33msoftware IO TLB: [0mmapped [mem 0x00000000f6000000-0x00000000fe000000] (128MB)
+[32m[    0.000000] [0m[33mFallback order for Node 0: [0m0 
+[32m[    0.000000] [0m[33mBuilt 1 zonelists, mobility grouping on.  Total pages: [0m2097152
+[32m[    0.000000] [0m[33mPolicy zone: [0mNormal
+[32m[    0.000000] [0m[33mmem auto-init: [0mstack:all(zero), heap alloc:off, heap free:off
+[32m[    0.000000] [0m[33mSLUB: [0mHWalign=64, Order=0-3, MinObjects=0, CPUs=8, Nodes=1
+[32m[    0.000000] [0m[33mftrace: [0mallocating 71018 entries in 278 pages
+[32m[    0.000000] [0m[33mftrace: [0mallocated 278 pages with 4 groups
+[32m[    0.000000] [0m[33mrcu: [0mPreemptible hierarchical RCU implementation.
+[32m[    0.000000] [0m[33mrcu: [0m	RCU event tracing is enabled.
+[32m[    0.000000] [0m[33mrcu: [0m	RCU restricting CPUs from NR_CPUS=512 to nr_cpu_ids=8.
+[32m[    0.000000] [0m	Trampoline variant of Tasks RCU enabled.
+[32m[    0.000000] [0m	Rude variant of Tasks RCU enabled.
+[32m[    0.000000] [0m	Tracing variant of Tasks RCU enabled.
+[32m[    0.000000] [0m[33mrcu: [0mRCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[32m[    0.000000] [0m[33mrcu: [0mAdjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=8
+[32m[    0.000000] [0m[33mRCU Tasks: [0mSetting shift to 3 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=8.
+[32m[    0.000000] [0m[33mRCU Tasks Rude: [0mSetting shift to 3 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=8.
+[32m[    0.000000] [0m[33mNR_IRQS: [0m64, nr_irqs: 64, preallocated irqs: 0
+[32m[    0.000000] [0m[33mGICv3: [0m256 SPIs implemented
+[32m[    0.000000] [0m[33mGICv3: [0m0 Extended SPIs implemented
+[32m[    0.000000] [0m[33mRoot IRQ handler: [0mgic_handle_irq
+[32m[    0.000000] [0m[33mGICv3: [0mGICv3 features: 16 PPIs
+[32m[    0.000000] [0m[33mGICv3: [0mGICD_CTLR.DS=0, SCR_EL3.FIQ=0
+[32m[    0.000000] [0m[33mGICv3: [0mCPU0: found redistributor 0 region 0:0x0000000003460000
+[32m[    0.000000] [0m[33mITS: [0m[1mNo ITS available, not enabling LPIs[0m
+[32m[    0.000000] [0m[33mrcu: [0msrcu_init: Setting srcu_struct sizes based on contention.
+[32m[    0.000000] [0m[33mclocksource: [0mjiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[32m[    0.000000] [0m[33march_timer: [0mcp15 timer running at 24.00MHz (virt).
+[32m[    0.000000] [0m[33mclocksource: [0march_sys_counter: mask: 0xffffffffffffff max_cycles: 0x588fe9dc0, max_idle_ns: 440795202592 ns
+[32m[    0.000000] [0m[33msched_clock: [0m56 bits at 24MHz, resolution 41ns, wraps every 4398046511097ns
+[32m[    0.010072] [0m[33mConsole: [0mcolour dummy device 80x25
+[32m[    0.014642] [0mCalibrating delay loop (skipped), value calculated using timer frequency.. 48.00 BogoMIPS (lpj=96000)
+[32m[    0.024944] [0m[33mpid_max: [0mdefault: 32768 minimum: 301
+[32m[    0.030037] [0m[33mAppArmor: [0mAppArmor initialized
+[32m[    0.034652] [0mLSM support for eBPF active
+[32m[    0.038658] [0m[33mVFS: [0mDisk quotas dquot_6.6.0
+[32m[    0.042606] [0m[33mVFS: [0mDquot-cache hash table entries: 512 (4096 bytes)
+[32m[    0.048771] [0m[33mMount-cache hash table entries: [0m16384 (order: 5, 131072 bytes, linear)
+[32m[    0.056381] [0m[33mMountpoint-cache hash table entries: [0m16384 (order: 5, 131072 bytes, linear)
+[32m[    0.064728] [0m[33mVFS: [0mFinished mounting rootfs on nullfs
+[32m[    0.071841] [0m[33mrcu: [0mHierarchical SRCU implementation.
+[32m[    0.076683] [0m[33mrcu: [0m	Max phase no-delay instances is 1000.
+[32m[    0.082160] [0m[33mTimer migration: [0m1 hierarchy levels; 8 children per group; 1 crossnode level
+[32m[    0.093103] [0mEFI services will not be available.
+[32m[    0.098017] [0m[33msmp: [0mBringing up secondary CPUs ...
+[32m[    0.103189] [0mDetected VIPT I-cache on CPU1
+[32m[    0.103260] [0m[33mGICv3: [0mCPU1: found redistributor 100 region 0:0x0000000003480000
+[32m[    0.103307] [0m[33mCPU1: [0mBooted secondary processor 0x0000000100 [0x412fd050]
+[32m[    0.104016] [0mDetected VIPT I-cache on CPU2
+[32m[    0.104071] [0m[33mGICv3: [0mCPU2: found redistributor 200 region 0:0x00000000034a0000
+[32m[    0.104105] [0m[33mCPU2: [0mBooted secondary processor 0x0000000200 [0x412fd050]
+[32m[    0.104746] [0mDetected VIPT I-cache on CPU3
+[32m[    0.104797] [0m[33mGICv3: [0mCPU3: found redistributor 300 region 0:0x00000000034c0000
+[32m[    0.104827] [0m[33mCPU3: [0mBooted secondary processor 0x0000000300 [0x412fd050]
+[32m[    0.105496] [0mDetected VIPT I-cache on CPU4
+[32m[    0.105546] [0m[33mGICv3: [0mCPU4: found redistributor 400 region 0:0x00000000034e0000
+[32m[    0.105575] [0m[33mCPU4: [0mBooted secondary processor 0x0000000400 [0x412fd050]
+[32m[    0.106293] [0mDetected VIPT I-cache on CPU5
+[32m[    0.106346] [0m[33mGICv3: [0mCPU5: found redistributor 500 region 0:0x0000000003500000
+[32m[    0.106376] [0m[33mCPU5: [0mBooted secondary processor 0x0000000500 [0x412fd050]
+[32m[    0.107126] [0m[33mCPU features: [0mdetected: Spectre-v4
+[32m[    0.107132] [0m[33mCPU features: [0mdetected: Spectre-BHB
+[32m[    0.107138] [0m[33mCPU features: [0mdetected: Broken broadcast TLBI completion
+[32m[    0.107140] [0m[33mCPU features: [0mdetected: SSBS not fully self-synchronizing
+[32m[    0.107143] [0mDetected PIPT I-cache on CPU6
+[32m[    0.107174] [0m[33mGICv3: [0mCPU6: found redistributor 600 region 0:0x0000000003520000
+[32m[    0.107191] [0m[33mCPU6: [0mBooted secondary processor 0x0000000600 [0x414fd0b1]
+[32m[    0.107791] [0mDetected PIPT I-cache on CPU7
+[32m[    0.107827] [0m[33mGICv3: [0mCPU7: found redistributor 700 region 0:0x0000000003540000
+[32m[    0.107844] [0m[33mCPU7: [0mBooted secondary processor 0x0000000700 [0x414fd0b1]
+[32m[    0.107927] [0m[33msmp: [0mBrought up 1 node, 8 CPUs
+[32m[    0.257019] [0m[33mSMP: [0mTotal of 8 processors activated.
+[32m[    0.261757] [0m[33mCPU: [0mAll CPU(s) started at EL1
+[32m[    0.265892] [0m[33mCPU features: [0mdetected: 32-bit EL0 Support
+[32m[    0.271046] [0m[33mCPU features: [0mdetected: Data cache clean to the PoU not required for I/D coherence
+[32m[    0.279681] [0m[33mCPU features: [0mdetected: Common not Private translations
+[32m[    0.285978] [0m[33mCPU features: [0mdetected: CRC32 instructions
+[32m[    0.291121] [0m[33mCPU features: [0mdetected: RCpc load-acquire (LDAPR)
+[32m[    0.296884] [0m[33mCPU features: [0mdetected: LSE atomic instructions
+[32m[    0.302464] [0m[33mCPU features: [0mdetected: Privileged Access Never
+[32m[    0.308043] [0m[33mCPU features: [0mdetected: PMUv3
+[32m[    0.312071] [0m[33mCPU features: [0mdetected: RAS Extension Support
+[32m[    0.317480] [0m[33mCPU features: [0mdetected: XNX
+[32m[    0.321338] [0m[33mCPU features: [0mdetected: Speculative Store Bypassing Safe (SSBS)
+[32m[    0.328361] [0m[33malternatives: [0mapplying system-wide alternatives
+[32m[    0.339931] [0m[33mCPU features: [0mdetected: Hardware dirty bit management on CPU6-7
+[32m[    0.347742] [0m[33mMemory: [0m7957068K/8388608K available (21824K kernel code, 6506K rwdata, 23904K rodata, 17088K init, 744K bss, 390996K reserved, 32768K cma-reserved)
+[32m[    0.364812] [0m[33mdevtmpfs: [0minitialized
+[32m[    0.380370] [0m[33mposixtimers hash table entries: [0m4096 (order: 4, 65536 bytes, linear)
+[32m[    0.387942] [0m[33mfutex hash table entries: [0m2048 (131072 bytes on 1 NUMA nodes, total 128 KiB, linear).
+[32m[    0.397234] [0m15184 pages in range for non-PLT usage
+[32m[    0.397243] [0m506704 pages in range for PLT usage
+[32m[    0.406519] [0m[33mDMI: [0mnot present or invalid.
+[32m[    0.417684] [0m[33mNET: [0mRegistered PF_NETLINK/PF_ROUTE protocol family
+[32m[    0.424715] [0m[33mDMA: [0mpreallocated 2048 KiB GFP_KERNEL pool for atomic allocations
+[32m[    0.432230] [0m[33mDMA: [0mpreallocated 2048 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[32m[    0.440126] [0m[33maudit: [0minitializing netlink subsys (disabled)
+[32m[    0.445687] [0m[33maudit: [0mtype=2000 audit(0.292:1): state=initialized audit_enabled=0 res=1
+[32m[    0.533148] [0m[33mthermal_sys: [0mRegistered thermal governor 'step_wise'
+[32m[    0.533161] [0m[33mthermal_sys: [0mRegistered thermal governor 'power_allocator'
+[32m[    0.539361] [0m[33mcpuidle: [0musing governor menu
+[32m[    0.550183] [0m[33mhw-breakpoint: [0mfound 6 breakpoint and 4 watchpoint registers.
+[32m[    0.557204] [0mASID allocator initialised with 65536 entries
+[32m[    0.567617] [0m[33mSerial: [0mAMBA PL011 UART driver
+[32m[    0.577673] [0m[33m/soc/bus@5000000/mixer@280000: [0mFixed dependency cycle(s) with /soc/bus@5000000/writeback@11000
+[32m[    0.587477] [0m[33m/soc/bus@5000000/writeback@11000: [0mFixed dependency cycle(s) with /soc/bus@5000000/mixer@280000
+[32m[    0.597261] [0m[33m/soc/tcon-top@5510000: [0mFixed dependency cycle(s) with /soc/bus@5000000/mixer@280000
+[32m[    0.605995] [0m[33m/soc/bus@5000000/mixer@280000: [0mFixed dependency cycle(s) with /soc/tcon-top@5510000
+[32m[    0.614781] [0m[33m/soc/clock-controller@7010000: [0mFixed dependency cycle(s) with /soc/clock-controller@2002000
+[32m[    0.624190] [0m[33m/soc/rtc@7090000: [0mFixed dependency cycle(s) with /soc/clock-controller@7010000
+[32m[    0.632477] [0m[33m/soc/clock-controller@2002000: [0mFixed dependency cycle(s) with /soc/rtc@7090000
+[32m[    0.641242] [0m[33m/soc/clock-controller@7010000: [0mFixed dependency cycle(s) with /soc/rtc@7090000
+[32m[    0.649655] [0m[33m/soc/hdmi@5520000: [0mFixed dependency cycle(s) with /soc/tcon-top@5510000
+[32m[    0.657363] [0m[33m/soc/tcon-top@5510000: [0mFixed dependency cycle(s) with /soc/hdmi@5520000
+[32m[    0.665026] [0m[33m/soc/lcd-controller@5730000: [0mFixed dependency cycle(s) with /soc/tcon-top@5510000
+[32m[    0.673579] [0m[33m/soc/tcon-top@5510000: [0mFixed dependency cycle(s) with /soc/lcd-controller@5730000
+[32m[    0.697139] [0m[33m/soc/pcie@6000000: [0mFixed dependency cycle(s) with /soc/pcie@6000000/legacy-interrupt-controller
+[32m[    0.711141] [0m[33m/soc/pinctrl@7025000: [0mFixed dependency cycle(s) with /soc/i2c@7083000/pmic@36/regulators/cldo1
+[32m[    0.720894] [0m[33m/soc/i2c@7083000: [0mFixed dependency cycle(s) with /soc/pinctrl@7025000/r-i2c0-pins
+[32m[    0.736852] [0m[33m/hdmi-connector: [0mFixed dependency cycle(s) with /soc/hdmi@5520000
+[32m[    0.744020] [0m[33m/soc/hdmi@5520000: [0mFixed dependency cycle(s) with /hdmi-connector
+[32m[    0.757149] [0m[33mHugeTLB: [0mregistered 1.00 GiB page size, pre-allocated 0 pages
+[32m[    0.764007] [0m[33mHugeTLB: [0m0 KiB vmemmap can be freed for a 1.00 GiB page
+[32m[    0.770295] [0m[33mHugeTLB: [0mregistered 32.0 MiB page size, pre-allocated 0 pages
+[32m[    0.777150] [0m[33mHugeTLB: [0m0 KiB vmemmap can be freed for a 32.0 MiB page
+[32m[    0.783418] [0m[33mHugeTLB: [0mregistered 2.00 MiB page size, pre-allocated 0 pages
+[32m[    0.790239] [0m[33mHugeTLB: [0m0 KiB vmemmap can be freed for a 2.00 MiB page
+[32m[    0.796550] [0m[33mHugeTLB: [0mregistered 64.0 KiB page size, pre-allocated 0 pages
+[32m[    0.803334] [0m[33mHugeTLB: [0m0 KiB vmemmap can be freed for a 64.0 KiB page
+[32m[    0.812297] [0m[33mACPI: [0mInterpreter disabled.
+[32m[    0.822844] [0m[33miommu: [0mDefault domain type: Translated
+[32m[    0.827802] [0m[33miommu: [0mDMA domain TLB invalidation policy: strict mode
+[32m[    0.840901] [0mSCSI subsystem initialized
+[32m[    0.844827] [0mlibata version 3.00 loaded.
+[32m[    0.845095] [0m[33musbcore: [0mregistered new interface driver usbfs
+[32m[    0.850691] [0m[33musbcore: [0mregistered new interface driver hub
+[32m[    0.856052] [0m[33musbcore: [0mregistered new device driver usb
+[32m[    0.862725] [0m[33mpps_core: [0mLinuxPPS API ver. 1 registered
+[32m[    0.867744] [0m[33mpps_core: [0mSoftware ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[32m[    0.876900] [0mPTP clock support registered
+[32m[    0.881070] [0m[33mEDAC MC: [0mVer: 3.0.0
+[32m[    0.884694] [0m[33mscmi_core: [0mSCMI protocol bus registered
+[32m[    0.891227] [0mFPGA manager framework
+[32m[    0.896067] [0m[33mvgaarb: [0mloaded
+[32m[    0.899302] [0m[33mclocksource: [0mSwitched to clocksource arch_sys_counter
+[32m[    0.906524] [0m[33mAppArmor: [0mAppArmor Filesystem Enabled
+[32m[    0.911339] [0m[33mpnp: [0mPnP ACPI: disabled
+[32m[    0.922275] [0m[33mNET: [0mRegistered PF_INET protocol family
+[32m[    0.927464] [0m[33mIP idents hash table entries: [0m131072 (order: 8, 1048576 bytes, linear)
+[32m[    0.941256] [0m[33mtcp_listen_portaddr_hash hash table entries: [0m4096 (order: 4, 65536 bytes, linear)
+[32m[    0.949906] [0m[33mTable-perturb hash table entries: [0m65536 (order: 6, 262144 bytes, linear)
+[32m[    0.957696] [0m[33mTCP established hash table entries: [0m65536 (order: 7, 524288 bytes, linear)
+[32m[    0.966045] [0m[33mTCP bind hash table entries: [0m65536 (order: 9, 2097152 bytes, linear)
+[32m[    0.975071] [0m[33mTCP: [0mHash tables configured (established 65536 bind 65536)
+[32m[    0.981849] [0m[33mUDP hash table entries: [0m4096 (order: 6, 262144 bytes, linear)
+[32m[    0.989041] [0m[33mNET: [0mRegistered PF_UNIX/PF_LOCAL protocol family
+[32m[    0.995239] [0m[33mRPC: [0mRegistered named UNIX socket transport module.
+[32m[    1.001216] [0m[33mRPC: [0mRegistered udp transport module.
+[32m[    1.005944] [0m[33mRPC: [0mRegistered tcp transport module.
+[32m[    1.010668] [0m[33mRPC: [0mRegistered tcp-with-tls transport module.
+[32m[    1.016182] [0m[33mRPC: [0mRegistered tcp NFSv4.1 backchannel transport module.
+[32m[    1.022646] [0m[33mPCI: [0mCLS 0 bytes, default 64
+[32m[    1.026814] [0mUnpacking initramfs...
+[32m[    1.030504] [0m[33mkvm [1]: [0mHYP mode not available
+[32m[    1.036614] [0mInitialise system trusted keyrings
+[32m[    1.041417] [0m[33mworkingset: [0mtimestamp_bits=42 (anon: 37) max_order=21 bucket_order=0 (anon: 0)
+[32m[    1.050530] [0m[33msquashfs: [0mversion 4.0 (2009/01/31) Phillip Lougher
+[32m[    1.056927] [0m[33mNFS: [0mRegistering the id_resolver key type
+[32m[    1.062218] [0mKey type id_resolver registered
+[32m[    1.066598] [0mKey type id_legacy registered
+[32m[    1.070801] [0m[33mnfs4filelayout_init: [0mNFSv4 File Layout Driver Registering...
+[32m[    1.077741] [0m[33mnfs4flexfilelayout_init: [0mNFSv4 Flexfile Layout Driver Registering...
+[32m[    1.085954] [0mKey type asymmetric registered
+[32m[    1.090231] [0mAsymmetric key parser 'x509' registered
+[32m[    1.095353] [0mBlock layer SCSI generic (bsg) driver version 0.4 loaded (major 243)
+[32m[    1.103255] [0mio scheduler mq-deadline registered
+[32m[    1.107988] [0mio scheduler kyber registered
+[32m[    1.112160] [0mio scheduler bfq registered
+[32m[    1.142643] [0m[33mledtrig-cpu: [0mregistered to indicate activity on CPUs
+[32m[    1.237767] [0m[33mSerial: [0m8250/16550 driver, 4 ports, IRQ sharing enabled
+[32m[    1.251719] [0m[33mmsm_serial: [0mdriver initialized
+[32m[    1.257114] [0mSuperH (H)SCI(F) driver initialized
+[32m[    1.262300] [0mSTM32 USART driver initialized
+[32m[    1.280714] [0m[33mloop: [0mmodule loaded
+[32m[    1.286457] [0m[33mmegasas: [0m07.734.00.00-rc1
+[32m[    1.302754] [0m[33mtun: [0mUniversal TUN/TAP device driver, 1.6
+[32m[    1.308965] [0m[33mVFIO - User Level meta-driver version: [0m0.3
+[32m[    1.322883] [0m[33musbcore: [0mregistered new interface driver usb-storage
+[32m[    1.338321] [0m[33msun6i-rtc 7090000.rtc: [0mregistered as rtc0
+[32m[    1.343678] [0m[33msun6i-rtc 7090000.rtc: [0msetting system clock to 1970-01-02T00:00:18 UTC (86418)
+[32m[    1.353690] [0m[33mi2c_dev: [0mi2c /dev entries driver
+[32m[    1.374000] [0m[33mdevice-mapper: [0mioctl: 4.50.0-ioctl (2025-04-28) initialised: dm-devel@lists.linux.dev
+[32m[    1.399092] [0m[33mSMCCC: [0mSOC_ID: ARCH_SOC_ID not implemented, skipping ....
+[32m[    1.408299] [0m[33musbcore: [0mregistered new interface driver usbhid
+[32m[    1.414104] [0m[33musbhid: [0mUSB HID core driver
+[32m[    1.434141] [0m[33mNET: [0mRegistered PF_INET6 protocol family
+[32m[    1.440324] [0mSegment Routing with IPv6
+[32m[    1.444206] [0mIn-situ OAM (IOAM) with IPv6
+[32m[    1.448337] [0m[33mNET: [0mRegistered PF_PACKET protocol family
+[32m[    1.453612] [0m[33mbridge: [0mfiltering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[32m[    1.467439] [0mKey type dns_resolver registered
+[32m[    1.508961] [0mregistered taskstats version 1
+[32m[    1.513934] [0mLoading compiled-in X.509 certificates
+[32m[    1.531221] [0m[33mDemotion targets for Node 0: [0mnull
+[32m[    1.535933] [0mKey type encrypted registered
+[32m[    1.540118] [0m[33mAppArmor: [0mAppArmor sha256 policy hashing enabled
+[32m[    1.583852] [0m[33mgpio gpiochip0: [0m[1mStatic allocation of GPIO base is deprecated, use dynamic allocation.[0m
+[32m[    1.595978] [0m[33msun55i-a523-r-pinctrl 7025000.pinctrl: [0minitialized sunXi PIO driver
+[32m[    1.635764] [0m[33msun55i-a523-r-pinctrl 7025000.pinctrl: [0m[1msupply vcc-pl not found, using dummy regulator[0m
+[32m[    1.646162] [0m[33m/soc/i2c@7083000/pmic@36: [0mFixed dependency cycle(s) with /soc/i2c@7083000/pmic@36/regulators/dcdc9
+[32m[    1.657052] [0m[33maxp20x-i2c 0-0036: [0mAXP20x variant AXP318W found
+[32m[    1.668887] [0m[33maxp20x-i2c 0-0036: [0mAXP20X driver loaded
+[32m[    1.682835] [0m[33mthermal_sys: [0mNo trip points found for thermal-sensor@2522000 id=1
+[32m[    1.690756] [0m[33mthermal_sys: [0mNo trip points found for thermal-sensor@2522000 id=2
+[32m[    1.723987] [0m[33mgpio gpiochip1: [0m[1mStatic allocation of GPIO base is deprecated, use dynamic allocation.[0m
+[32m[    1.745628] [0m[33msun60i-a733-pinctrl 2000000.pinctrl: [0minitialized sunXi PIO driver
+[32m[    1.758849] [0m[33mprintk: [0mconsole [ttyS0] disabled
+[32m[    1.783899] [0m[33m2500000.serial: [0mttyS0 MMIO32:0x0000000002500000 (irq = 441, base_baud = 1500000) is a 16550A
+[32m[    1.793800] [0m[33mprintk: [0mconsole [ttyS0] enabled
+[32m[    1.802376] [0m[33mprintk: [0mlegacy bootconsole [uart0] disabled
+[32m[    1.833544] [0m[33mspi-nor spi0.0: [0m[1msupply vcc not found, using dummy regulator[0m
+[32m[    2.138642] [0m[33mFreeing initrd memory: [0m24216K
+[32m[    2.154773] [0m[33mdwc3-of-simple soc:usb@6a00000: [0mA733 DWC3: VBUS regulator enabled
+[32m[    2.184879] [0m[33msunxi-mmc 4020000.mmc: [0mGot CD GPIO
+[32m[    2.191120] [0m[33msun60i-a733-pcie 6000000.pcie: [0mhost bridge /soc/pcie@6000000 ranges:
+[32m[    2.191167] [0m[33msun60i-a733-pcie 6000000.pcie: [0m      IO 0x0021000000..0x00210fffff -> 0x0000000000
+[32m[    2.191188] [0m[33msun60i-a733-pcie 6000000.pcie: [0m     MEM 0x0022000000..0x0027ffffff -> 0x0022000000
+[32m[    2.191210] [0m[33msun60i-a733-pcie 6000000.pcie: [0m  IB MEM 0x0040000000..0x00ffffffff -> 0x0040000000
+[32m[    2.207479] [0m[33msunxi-mmc 4020000.mmc: [0minitialized, max. request size: 2048 KB, uses new timings mode
+[32m[    2.213694] [0m[33msunxi-mmc 4022000.mmc: [0minitialized, max. request size: 2048 KB, uses new timings mode
+[32m[    2.229418] [0m[33mmmc2: [0mFailed to initialize a non-removable card
+[32m[    2.295455] [0m[33msun60i-a733-pcie 6000000.pcie: [0miATU: unroll T, 8 ob, 8 ib, align 4K, limit 32G
+[32m[    2.402689] [0m[33mmmc0: [0m[1mhost does not support reading read-only switch, assuming write-enable[0m
+[32m[    2.407130] [0m[33mmmc0: [0mnew high speed SDXC card at address 544c
+[32m[    2.407790] [0m[33mmmcblk0: [0mmmc0:544c MSSD0 58.3 GiB
+[32m[    2.413502] [0m[33m mmcblk0: [0mp1 p2 p3 p4 p5 p6
+[32m[    3.255333] [0m[33msun60i-a733-pcie 6000000.pcie: [0mDevice not found
+[32m[    3.255551] [0m[33msun60i-a733-pcie 6000000.pcie: [0mPCI host bridge to bus 0000:00
+[32m[    3.255566] [0m[33mpci_bus 0000:00: [0mroot bus resource [bus 00-ff]
+[32m[    3.255577] [0m[33mpci_bus 0000:00: [0mroot bus resource [io  0x0000-0xfffff]
+[32m[    3.255585] [0m[33mpci_bus 0000:00: [0mroot bus resource [mem 0x22000000-0x27ffffff]
+[32m[    3.255639] [0m[33mpci 0000:00:00.0: [0m[1f6d:abcd] type 01 class 0x060400 PCIe Root Port
+[32m[    3.255662] [0m[33mpci 0000:00:00.0: [0mBAR 0 [mem 0x00000000-0x000fffff]
+[32m[    3.255672] [0m[33mpci 0000:00:00.0: [0mROM [mem 0x22100000-0x2210ffff pref]
+[32m[    3.255681] [0m[33mpci 0000:00:00.0: [0mPCI bridge to [bus 01-ff]
+[32m[    3.255691] [0m[33mpci 0000:00:00.0: [0m  bridge window [io  0x0000-0xffff]
+[32m[    3.255770] [0m[33mpci 0000:00:00.0: [0msupports D1
+[32m[    3.255777] [0m[33mpci 0000:00:00.0: [0mPME# supported from D0 D1 D3hot
+[32m[    3.258478] [0m[33mpci 0000:00:00.0: [0mBAR 0 [mem 0x22000000-0x220fffff]: assigned
+[32m[    3.258495] [0m[33mpci 0000:00:00.0: [0mROM [mem 0x22100000-0x2210ffff pref]: assigned
+[32m[    3.258506] [0m[33mpci 0000:00:00.0: [0mPCI bridge to [bus 01-ff]
+[32m[    3.258518] [0m[33mpci_bus 0000:00: [0mresource 4 [io  0x0000-0xfffff]
+[32m[    3.258527] [0m[33mpci_bus 0000:00: [0mresource 5 [mem 0x22000000-0x27ffffff]
+[32m[    3.258896] [0m[33mpcieport 0000:00:00.0: [0mPME: Signaling with IRQ 448
+[32m[    3.259136] [0m[33mpcieport 0000:00:00.0: [0mAER: enabled with IRQ 448
+[32m[    3.300510] [0m[33mxhci-hcd xhci-hcd.1.auto: [0mxHCI Host Controller
+[32m[    3.300536] [0m[33mxhci-hcd xhci-hcd.1.auto: [0mnew USB bus registered, assigned bus number 1
+[32m[    3.300761] [0m[33mxhci-hcd xhci-hcd.1.auto: [0mhcc params 0x0118ffc5 hci version 0x120 quirks 0x0008808000000010
+[32m[    3.300820] [0m[33mxhci-hcd xhci-hcd.1.auto: [0mirq 449, io mem 0x06a00000
+[32m[    3.301020] [0m[33mxhci-hcd xhci-hcd.1.auto: [0mxHCI Host Controller
+[32m[    3.301035] [0m[33mxhci-hcd xhci-hcd.1.auto: [0mnew USB bus registered, assigned bus number 2
+[32m[    3.301049] [0m[33mxhci-hcd xhci-hcd.1.auto: [0mHost supports USB 3.1 Enhanced SuperSpeed
+[32m[    3.301789] [0m[33mhub 1-0:1.0: [0mUSB hub found
+[32m[    3.301827] [0m[33mhub 1-0:1.0: [0m1 port detected
+[32m[    3.302218] [0m[33musb usb2: [0mWe don't know the algorithms for LPM for this host, disabling LPM.
+[32m[    3.302770] [0m[33mhub 2-0:1.0: [0mUSB hub found
+[32m[    3.302803] [0m[33mhub 2-0:1.0: [0m1 port detected
+[32m[    3.310102] [0m[33mphy phy-4100400.phy.2: [0mChanging dr_mode to 1
+[32m[    3.310127] [0m[33mehci-platform 4101000.usb: [0mEHCI Host Controller
+[32m[    3.310148] [0m[33mehci-platform 4101000.usb: [0mnew USB bus registered, assigned bus number 3
+[32m[    3.310301] [0m[33mehci-platform 4101000.usb: [0mirq 450, io mem 0x04101000
+[32m[    3.313727] [0m[33mehci-platform 4200000.usb: [0mEHCI Host Controller
+[32m[    3.313751] [0m[33mehci-platform 4200000.usb: [0mnew USB bus registered, assigned bus number 4
+[32m[    3.313879] [0m[33mehci-platform 4200000.usb: [0mirq 451, io mem 0x04200000
+[32m[    3.320250] [0m[33mclk: [0m[1mNot disabling unused clocks[0m
+[32m[    3.320261] [0m[33mPM: [0mgenpd: Disabling unused power domains
+[32m[    3.320559] [0m[33mohci-platform 4200400.usb: [0mGeneric Platform OHCI controller
+[32m[    3.320581] [0m[33mohci-platform 4200400.usb: [0mnew USB bus registered, assigned bus number 5
+[32m[    3.320715] [0m[33mohci-platform 4200400.usb: [0mirq 453, io mem 0x04200400
+[32m[    3.323317] [0m[33mehci-platform 4101000.usb: [0mUSB 2.0 started, EHCI 1.00
+[32m[    3.324094] [0m[33mhub 3-0:1.0: [0mUSB hub found
+[32m[    3.324143] [0m[33mhub 3-0:1.0: [0m1 port detected
+[32m[    3.335319] [0m[33mehci-platform 4200000.usb: [0mUSB 2.0 started, EHCI 1.00
+[32m[    3.335951] [0m[33mhub 4-0:1.0: [0mUSB hub found
+[32m[    3.335989] [0m[33mhub 4-0:1.0: [0m1 port detected
+[32m[    3.379970] [0m[33mhub 5-0:1.0: [0mUSB hub found
+[32m[    3.380009] [0m[33mhub 5-0:1.0: [0m1 port detected
+[32m[    3.515346] [0m[33mohci-platform 4101400.usb: [0mGeneric Platform OHCI controller
+[32m[    3.515373] [0m[33mohci-platform 4101400.usb: [0mnew USB bus registered, assigned bus number 6
+[32m[    3.515471] [0m[33mohci-platform 4101400.usb: [0mirq 452, io mem 0x04101400
+[32m[    3.547323] [0m[33musb 1-1: [0mnew high-speed USB device number 2 using xhci-hcd
+[32m[    3.575946] [0m[33mhub 6-0:1.0: [0mUSB hub found
+[32m[    3.575980] [0m[33mhub 6-0:1.0: [0m1 port detected
+[32m[    3.591974] [0m[33mFreeing unused kernel memory: [0m17088K
+[32m[    3.592180] [0mRun /init as init process
+[32m[    3.592185] [0m  with arguments:
+[32m[    3.592188] [0m    /init
+[32m[    3.592191] [0m  with environment:
+[32m[    3.592193] [0m    HOME=/
+[32m[    3.592196] [0m    TERM=linux
+[32m[    3.697443] [0m[33mhub 1-1:1.0: [0mUSB hub found
+[32m[    3.697525] [0m[33mhub 1-1:1.0: [0m4 ports detected
+[32m[    3.710334] [0m[33musbcore: [0mregistered new device driver onboard-usb-dev
+[32m[    3.875426] [0m[33musb 2-1: [0mnew SuperSpeed USB device number 2 using xhci-hcd
+[32m[    3.897472] [0m[33musb-storage 2-1:1.0: [0mUSB Mass Storage device detected
+[32m[    3.898431] [0m[33mscsi host0: [0musb-storage 2-1:1.0
+[32m[    4.079345] [0m[33musb 1-1.1: [0mnew high-speed USB device number 3 using xhci-hcd
+[32m[    4.321684] [0m[33musb-storage 1-1.1:1.0: [0mUSB Mass Storage device detected
+[32m[    4.322265] [0m[33mscsi host1: [0musb-storage 1-1.1:1.0
+[32m[    4.511337] [0m[33musb 1-1.2: [0mnew high-speed USB device number 4 using xhci-hcd
+[32m[    4.723864] [0m[33musb-storage 1-1.2:1.0: [0mUSB Mass Storage device detected
+[32m[    4.725086] [0m[33mscsi host2: [0musb-storage 1-1.2:1.0
+[32m[    4.895373] [0m[33musb 1-1.3: [0mnew high-speed USB device number 5 using xhci-hcd
+[32m[    4.912024] [0m[33mscsi 0:0:0:0: [0mDirect-Access     ADATA    SD600Q           9304 PQ: 0 ANSI: 6
+[32m[    5.087031] [0m[33musb-storage 1-1.3:1.0: [0mUSB Mass Storage device detected
+[32m[    5.087583] [0m[33mscsi host3: [0musb-storage 1-1.3:1.0
+[32m[    5.211830] [0m[33msunxi-wdt 2050000.watchdog: [0mWatchdog enabled (timeout=16 sec, nowayout=0)
+[32m[    5.265703] [0m[33musb 1-1.4: [0mnew high-speed USB device number 6 using xhci-hcd
+[32m[    5.287729] [0m[33mat24 2-0050: [0m2048 byte 24c16 EEPROM, writable, 16 bytes/write
+[32m[    5.328469] [0m[33mscsi 1:0:0:0: [0mDirect-Access     PNY      USB 3.0 FD       PMAP PQ: 0 ANSI: 6
+[32m[    5.342096] [0m[33mrtc-hym8563 1-0051: [0m[1mno valid clock/calendar values available[0m
+[32m[    5.342395] [0m[33mrtc-hym8563 1-0051: [0mregistered as rtc1
+[32m[    5.460083] [0m[33msd 1:0:0:0: [0m[sdb] 30310400 512-byte logical blocks: (15.5 GB/14.5 GiB)
+[32m[    5.461470] [0m[33msd 1:0:0:0: [0m[sdb] Write Protect is off
+[32m[    5.461480] [0m[33msd 1:0:0:0: [0m[sdb] Mode Sense: 2b 00 00 08
+[32m[    5.462607] [0m[33msd 1:0:0:0: [0m[sdb] Write cache: disabled, read cache: enabled, doesn't support DPO or FUA
+[32m[    5.505538] [0m[33m sdb: [0msdb1
+[32m[    5.505948] [0m[33msd 1:0:0:0: [0m[sdb] Attached SCSI removable disk
+[32m[    5.744128] [0m[33mscsi 2:0:0:0: [0mDirect-Access     PNY      USB 3.0 FD       PMAP PQ: 0 ANSI: 6
+[32m[    5.799871] [0m[33msd 2:0:0:0: [0m[sdc] 121110528 512-byte logical blocks: (62.0 GB/57.8 GiB)
+[32m[    5.800307] [0m[33msd 2:0:0:0: [0m[sdc] Write Protect is off
+[32m[    5.800318] [0m[33msd 2:0:0:0: [0m[sdc] Mode Sense: 45 00 00 00
+[32m[    5.800693] [0m[33msd 2:0:0:0: [0m[sdc] Write cache: disabled, read cache: enabled, doesn't support DPO or FUA
+[32m[    5.840586] [0m[33m sdc: [0msdc1
+[32m[    5.840859] [0m[33msd 2:0:0:0: [0m[sdc] Attached SCSI removable disk
+[32m[    6.233506] [0m[33mscsi 3:0:0:0: [0mDirect-Access     Lexar    USB Flash Drive  1100 PQ: 0 ANSI: 4
+[32m[    6.234826] [0m[33msd 3:0:0:0: [0m[sdd] 31285248 512-byte logical blocks: (16.0 GB/14.9 GiB)
+[32m[    6.235386] [0m[33msd 3:0:0:0: [0m[sdd] Write Protect is off
+[32m[    6.235399] [0m[33msd 3:0:0:0: [0m[sdd] Mode Sense: 43 00 00 00
+[32m[    6.235923] [0m[33msd 3:0:0:0: [0m[1m[sdd] No Caching mode page found[0m
+[32m[    6.235932] [0m[33msd 3:0:0:0: [0m[1m[sdd] Assuming drive cache: write through[0m
+[32m[    6.284202] [0m[33m sdd: [0msdd1 sdd2
+[32m[    6.284615] [0m[33msd 3:0:0:0: [0m[sdd] Attached SCSI removable disk
+[32m[   15.375479] [0m[33msunxi-pck-600 7060000.power-controller: [0msync_state() pending due to 5280000.mixer
+[32m[   15.375498] [0m[33msunxi-pck-600 7060000.power-controller: [0msync_state() pending due to 5011000.writeback
+[32m[   15.375505] [0m[33msunxi-pck-600 7060000.power-controller: [0msync_state() pending due to 1800000.gpu
+[32m[   15.375516] [0m[33msunxi-pck-600 7060000.power-controller: [0msync_state() pending due to 5520000.hdmi
+[32m[   15.375523] [0m[33msunxi-pck-600 7060000.power-controller: [0msync_state() pending due to 5600000.hdmi-phy
+[32m[   15.375531] [0m[33msunxi-pck-600 7060000.power-controller: [0msync_state() pending due to 5730000.lcd-controller
+[32m[   16.946955] [0m[33msd 0:0:0:0: [0m[sda] Spinning up disk...
+[32m[   19.983319] [0m[1m..[0m
+[32m[   34.063326] [0m[33mvcc18-hdmi: [0mdisabling
+[32m[   34.063672] [0m[33mvcc-ufs: [0mdisabling
+[32m[   34.063972] [0m[33meldo2: [0mdisabling
+[32m[   38.031320] [0m[1m..........not responding...[0m
+[32m[  125.563122] [0m[33mraid6: [0musing neon recovery algorithm
+[32m[  125.613935] [0m[33mraid6: [0mint64x1  gen()   516 MB/s
+[32m[  125.641861] [0m[33mraid6: [0mint64x2  gen()   939 MB/s
+[32m[  125.663536] [0m[33mraid6: [0mint64x4  gen()  1209 MB/s
+[32m[  125.685325] [0m[33mraid6: [0mint64x8  gen()  1203 MB/s
+[32m[  125.709983] [0m[33mraid6: [0mneonx1   gen()  1063 MB/s
+[32m[  125.726526] [0m[33mraid6: [0mneonx2   gen()  1585 MB/s
+[32m[  125.740046] [0m[33mraid6: [0mneonx4   gen()  1940 MB/s
+[32m[  125.753324] [0m[33mraid6: [0mneonx8   gen()  1975 MB/s
+[32m[  125.753330] [0m[33mraid6: [0musing algorithm neonx8 gen() 1975 MB/s
+[32m[  125.761678] [0m[33mraid6: [0m.... xor() 1571 MB/s, rmw enabled
+[32m[  127.269732] [0m[33msd 0:0:0:0: [0m[sda] Read Capacity(10) failed: Result: hostbyte=0x00 driverbyte=DRIVER_OK
+[32m[  127.269748] [0m[33msd 0:0:0:0: [0m[sda] Sense Key : 0x2 [current] 
+[32m[  127.269756] [0m[33msd 0:0:0:0: [0m[sda] ASC=0x4 ASCQ=0x1 
+[32m[  129.275358] [0m[33msd 0:0:0:0: [0m[sda] 0 512-byte logical blocks: (0 B/0 B)
+[32m[  129.275369] [0m[33msd 0:0:0:0: [0m[sda] 0-byte physical blocks
+[32m[  131.280982] [0m[33msd 0:0:0:0: [0m[1m[sda] Test WP failed, assume Write Enabled[0m
+[32m[  133.286607] [0m[33msd 0:0:0:0: [0m[31m[sda] Asking for cache data failed[0m
+[32m[  133.286618] [0m[33msd 0:0:0:0: [0m[1m[sda] Assuming drive cache: write through[0m
+[32m[  133.307613] [0m[33msd 0:0:0:0: [0m[sda] Attached SCSI disk
+[32m[  133.314464] [0m[33mxor: [0mmeasuring software checksum speed
+[32m[  133.317912] [0m[33m   neon            : [0m 3819 MB/sec
+[32m[  133.320798] [0m[33m   32regs          : [0m 4558 MB/sec
+[32m[  133.324088] [0m[33m   8regs           : [0m 3993 MB/sec
+[32m[  133.324093] [0m[33mxor: [0musing function: 32regs (4558 MB/sec)
+[32m[  133.341549] [0m[33mdwmac-sun55i 4500000.ethernet: [0mIRQ eth_wake_irq not found
+[32m[  133.341561] [0m[33mdwmac-sun55i 4500000.ethernet: [0mIRQ sfty not found
+[32m[  133.342469] [0m[33mdwmac-sun55i 4500000.ethernet: [0mUser ID: 0x20, Synopsys ID: 0x53
+[32m[  133.342482] [0m[33mdwmac-sun55i 4500000.ethernet: [0m	DWMAC4/5
+[32m[  133.342486] [0m[33mdwmac-sun55i 4500000.ethernet: [0mDMA HW capability register supported
+[32m[  133.342489] [0m[33mdwmac-sun55i 4500000.ethernet: [0mActive PHY interface: RGMII (1)
+[32m[  133.342493] [0m[33mdwmac-sun55i 4500000.ethernet: [0mRX Checksum Offload Engine supported
+[32m[  133.342495] [0m[33mdwmac-sun55i 4500000.ethernet: [0mTX Checksum insertion supported
+[32m[  133.342498] [0m[33mdwmac-sun55i 4500000.ethernet: [0mWake-Up On Lan supported
+[32m[  133.342552] [0m[33mdwmac-sun55i 4500000.ethernet: [0mEnable RX Mitigation via HW Watchdog Timer
+[32m[  133.342559] [0m[33mdwmac-sun55i 4500000.ethernet: [0mdevice MAC address 2e:24:e3:c0:24:49
+[32m[  133.342564] [0m[33mdwmac-sun55i 4500000.ethernet: [0mEnabled RFS Flow TC (entries=10)
+[32m[  133.342568] [0m[33mdwmac-sun55i 4500000.ethernet: [0mUsing 32/40 bits DMA host/device width
+[32m[  133.483504] [0mBtrfs loaded, zoned=no, fsverity=no
+[32m[  133.529491] [0m[33mdwmac-sun55i 4500000.ethernet end0: [0mrenamed from eth0
+[32m[  135.598431] [0m[33mEXT4-fs (mmcblk0p6): [0mmounted filesystem 7f37c5c3-4f2a-4adc-885f-875543aee9fb r/w with writeback data mode. Quota mode: none.
+[32m[  136.532384] [0m[33msystemd[1]: [0mSystem time advanced to timestamp on /var/lib/systemd/timesync/clock: Wed 2026-12-09 22:20:12 UTC
+[32m[  136.679417] [0m[33msystemd[1]: [0msystemd 257.13-1~deb13u1 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +IPE +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +IPTC +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK +BTF -XKBCOMMON -UTMP +SYSVINIT +LIBARCHIVE)
+[32m[  136.679455] [0m[33msystemd[1]: [0mDetected architecture arm64.
+[32m[  136.736311] [0m[33msystemd[1]: [0mHostname set to <radxa-cubie-a7a>.
+[32m[  137.470484] [0m[33msystemd[1]: [0mbpf-restrict-fs: LSM BPF program attached
+[32m[  137.879565] [0m[33msystemd[1]: [0m[1m/etc/systemd/system/serial-getty@ttyS0.service.d/10-baud.conf:3: Ignoring unknown escape sequences: "-- \u"[0m
+[32m[  138.341348] [0m[33msystemd[1]: [0mQueued start job for default target graphical.target.
+[32m[  138.356486] [0m[33msystemd[1]: [0mCreated slice system-getty.slice - Slice /system/getty.
+[32m[  138.377378] [0m[33msystemd[1]: [0mCreated slice system-modprobe.slice - Slice /system/modprobe.
+[32m[  138.401355] [0m[33msystemd[1]: [0mCreated slice system-serial\x2dgetty.slice - Slice /system/serial-getty.
+[32m[  138.424713] [0m[33msystemd[1]: [0mCreated slice user.slice - User and Session Slice.
+[32m[  138.443685] [0m[33msystemd[1]: [0mStarted systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch.
+[32m[  138.467599] [0m[33msystemd[1]: [0mStarted systemd-ask-password-wall.path - Forward Password Requests to Wall Directory Watch.
+[32m[  138.491602] [0m[33msystemd[1]: [0mproc-sys-fs-binfmt_misc.automount - Arbitrary Executable File Formats File System Automount Point skipped, unmet condition check ConditionPathExists=/proc/sys/fs/binfmt_misc
+[32m[  138.491704] [0m[33msystemd[1]: [0mExpecting device sys-subsystem-net-devices-wlan0.device - /sys/subsystem/net/devices/wlan0...
+[32m[  138.535560] [0m[33msystemd[1]: [0mReached target paths.target - Path Units.
+[32m[  138.551446] [0m[33msystemd[1]: [0mReached target remote-fs.target - Remote File Systems.
+[32m[  138.571436] [0m[33msystemd[1]: [0mReached target slices.target - Slice Units.
+[32m[  138.591466] [0m[33msystemd[1]: [0mReached target swap.target - Swaps.
+[32m[  138.607906] [0m[33msystemd[1]: [0mListening on syslog.socket - Syslog Socket.
+[32m[  138.634944] [0m[33msystemd[1]: [0mListening on systemd-creds.socket - Credential Encryption/Decryption.
+[32m[  138.659715] [0m[33msystemd[1]: [0mListening on systemd-initctl.socket - initctl Compatibility Named Pipe.
+[32m[  138.683763] [0m[33msystemd[1]: [0mListening on systemd-journald-dev-log.socket - Journal Socket (/dev/log).
+[32m[  138.707829] [0m[33msystemd[1]: [0mListening on systemd-journald.socket - Journal Sockets.
+[32m[  138.727996] [0m[33msystemd[1]: [0mListening on systemd-networkd.socket - Network Service Netlink Socket.
+[32m[  138.751479] [0m[33msystemd[1]: [0msystemd-pcrextend.socket - TPM PCR Measurements skipped, unmet condition check ConditionSecurity=measured-uki
+[32m[  138.751579] [0m[33msystemd[1]: [0msystemd-pcrlock.socket - Make TPM PCR Policy skipped, unmet condition check ConditionSecurity=measured-uki
+[32m[  138.751980] [0m[33msystemd[1]: [0mListening on systemd-udevd-control.socket - udev Control Socket.
+[32m[  138.799647] [0m[33msystemd[1]: [0mListening on systemd-udevd-kernel.socket - udev Kernel Socket.
+[32m[  138.831176] [0m[33msystemd[1]: [0mMounting dev-hugepages.mount - Huge Pages File System...
+[32m[  138.855684] [0m[33msystemd[1]: [0mMounting dev-mqueue.mount - POSIX Message Queue File System...
+[32m[  138.880022] [0m[33msystemd[1]: [0mMounting run-lock.mount - Legacy Locks Directory /run/lock...
+[32m[  138.903547] [0m[33msystemd[1]: [0mMounting sys-kernel-debug.mount - Kernel Debug File System...
+[32m[  138.928011] [0m[33msystemd[1]: [0mMounting sys-kernel-tracing.mount - Kernel Trace File System...
+[32m[  138.956531] [0m[33msystemd[1]: [0mStarting fake-hwclock-load.service - Restore the current clock...
+[32m[  138.984312] [0m[33msystemd[1]: [0mStarting keyboard-setup.service - Set the console keyboard layout...
+[32m[  139.012459] [0m[33msystemd[1]: [0mStarting kmod-static-nodes.service - Create List of Static Device Nodes...
+[32m[  139.045116] [0m[33msystemd[1]: [0mStarting modprobe@configfs.service - Load Kernel Module configfs...
+[32m[  139.072787] [0m[33msystemd[1]: [0mStarting modprobe@drm.service - Load Kernel Module drm...
+[32m[  139.100838] [0m[33msystemd[1]: [0mStarting modprobe@efi_pstore.service - Load Kernel Module efi_pstore...
+[32m[  139.128594] [0m[33msystemd[1]: [0mStarting modprobe@fuse.service - Load Kernel Module fuse...
+[32m[  139.151644] [0m[33msystemd[1]: [0mnetplan-ovs-cleanup.service - OpenVSwitch configuration for cleanup skipped, unmet condition check ConditionFileIsExecutable=/usr/bin/ovs-vsctl
+[32m[  139.152094] [0m[33msystemd[1]: [0msystemd-hibernate-clear.service - Clear Stale Hibernate Storage Info skipped, unmet condition check ConditionPathExists=/sys/firmware/efi/efivars/HibernateLocation-8cf2644b-4b0b-428f-9387-6d876050dc67
+[32m[  139.159026] [0m[33msystemd[1]: [0mStarting systemd-modules-load.service - Load Kernel Modules...
+[32m[  139.201301] [0m[33mfuse: [0minit (API version 7.46)
+[32m[  139.220212] [0m[33msystemd[1]: [0mStarting systemd-network-generator.service - Generate Network Units from Kernel Command Line...
+[32m[  139.247625] [0m[33msystemd[1]: [0msystemd-pcrmachine.service - TPM PCR Machine ID Measurement skipped, unmet condition check ConditionSecurity=measured-uki
+[32m[  139.248074] [0m[33msystemd[1]: [0msystemd-tpm2-setup-early.service - Early TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-uki
+[32m[  139.249040] [0m[33maic_load_fw: [0m[1mloading out-of-tree module taints kernel.[0m
+[32m[  139.251190] [0m[1maic_bluetooth_mod_init [0m
+[32m[  139.251201] [0m[1mRELEASE DATE:2026_0123_5f7be68d [0m
+[32m[  139.254343] [0m[33msystemd[1]: [0mStarting systemd-udev-load-credentials.service - Load udev Rules from Credentials...
+[32m[  139.258498] [0m[1mAic high speed USB device detected[0m
+[32m[  139.259026] [0m[1mchip_id=7, chip_mcu_id = 0[0m
+[32m[  139.259037] [0m[1maic_load_firmware :firmware path = /lib/firmware/aic8800_fw/USB/aic8800D80/fw_patch_table_8800d80_u02.bin  [0m
+[32m[  139.281805] [0m[1mfile md5:54b15ce88b3b9ba14bf961e6f90839fc[0m
+[32m[  139.281825] [0m[1m### Upload fw_patch_table_8800d80_u02.bin fw_patch_table, size=1384[0m
+[32m[  139.282003] [0m[1maddr_adid 0x201940, addr_patch 0x1e0000[0m
+[32m[  139.282014] [0m[1maic_load_firmware :firmware path = /lib/firmware/aic8800_fw/USB/aic8800D80/fw_adid_8800d80_u02.bin  [0m
+[32m[  139.293128] [0m[1mfile md5:f546881a81b960d89a672578eb45a809[0m
+[32m[  139.293149] [0m[1m### Upload fw_adid_8800d80_u02.bin firmware, @ = 201940  size=1708[0m
+[32m[  139.293633] [0m[1mfw download complete
+[0m
+[32m[  139.293643] [0m[1maic_load_firmware :firmware path = /lib/firmware/aic8800_fw/USB/aic8800D80/fw_patch_8800d80_u02.bin  [0m
+[32m[  139.296557] [0m[1mfile md5:f5400db1d64e0150c3232eb53e7f78b6[0m
+[32m[  139.296578] [0m[1m### Upload fw_patch_8800d80_u02.bin firmware, @ = 1e0000  size=32700[0m
+[32m[  139.308431] [0m[1mfw download complete
+[0m
+[32m[  139.308448] [0m[1maic_load_firmware :firmware path = /lib/firmware/aic8800_fw/USB/aic8800D80/fw_patch_8800d80_u02_ext0.bin  [0m
+[32m[  139.309824] [0m[1mfile md5:6fcbe60f7bcf7bc39bdf6e9c3fb7f1d8[0m
+[32m[  139.309838] [0m[1m### Upload fw_patch_8800d80_u02_ext0.bin firmware, @ = 20b43c  size=16136[0m
+[32m[  139.325503] [0m[1mfw download complete
+[0m
+[32m[  139.342235] [0m[1maicbt_patch_table_load bt btmode[4]:5[0m
+[32m[  139.342247] [0m[1maicbt_patch_table_load bt btport[4]:1[0m
+[32m[  139.342252] [0m[1maicbt_patch_table_load bt uart_baud[4]:1500000[0m
+[32m[  139.342257] [0m[1maicbt_patch_table_load bt uart_flowctrl[4]:1[0m
+[32m[  139.342262] [0m[1maicbt_patch_table_load bt lpm_enable[4]:0[0m
+[32m[  139.342266] [0m[1maicbt_patch_table_load bt tx_pwr[4]:6F2F[0m
+[32m[  139.404853] [0m[33msystemd[1]: [0mStarting systemd-udev-trigger.service - Coldplug All udev Devices...
+[32m[  139.460810] [0m[1mpatch version - Aug 01 2025 11:05:26 - git a26f071[0m
+[32m[  139.460909] [0m[1maic_load_firmware :firmware path = /lib/firmware/aic8800_fw/USB/aic8800D80/fmacfw_8800d80_u02.bin  [0m
+[32m[  139.482124] [0m[1mfile md5:280bb388f3b44bf1cbe5ec072ba274da[0m
+[32m[  139.482143] [0m[1m### Upload fmacfw_8800d80_u02.bin firmware, @ = 120000  size=358072[0m
+[32m[  139.518287] [0m[33msystemd[1]: [0mMounted dev-hugepages.mount - Huge Pages File System.
+[32m[  139.536438] [0m[1mfw download complete
+[0m
+[32m[  139.536451] [0m[33mAICWFDBG(LOGERROR)	Read FW mem: [0m[1m00120198[0m
+[32m[  139.536547] [0m[1mAICWFDBG(LOGERROR)	120198=177158[0m
+[32m[  139.536643] [0m[1mAICWFDBG(LOGERROR)	1201a0=177c00[0m
+[32m[  139.537905] [0m[33musbcore: [0mregistered new interface driver aic_load_fw
+[32m[  139.544896] [0m[33msystemd[1]: [0mMounted dev-mqueue.mount - POSIX Message Queue File System.
+[32m[  139.550641] [0m[1mapp_cmp[0m
+[32m[  139.550756] [0m[1mapp_cmp[0m
+[32m[  139.550882] [0m[1mapp_cmp[0m
+[32m[  139.551007] [0m[1mapp_cmp[0m
+[32m[  139.551133] [0m[1mapp_cmp[0m
+[32m[  139.551259] [0m[1mapp_cmp[0m
+[32m[  139.551391] [0m[1mapp_cmp[0m
+[32m[  139.551514] [0m[1mapp_cmp[0m
+[32m[  139.551638] [0m[1mapp_cmp[0m
+[32m[  139.551766] [0m[1mapp_cmp[0m
+[32m[  139.551892] [0m[1mapp_cmp[0m
+[32m[  139.552018] [0m[1mapp_cmp[0m
+[32m[  139.552145] [0m[1mapp_cmp[0m
+[32m[  139.552271] [0m[1mapp_cmp[0m
+[32m[  139.552397] [0m[1mapp_cmp[0m
+[32m[  139.552524] [0m[1mapp_cmp[0m
+[32m[  139.552651] [0m[1mapp_cmp[0m
+[32m[  139.552779] [0m[1mapp_cmp[0m
+[32m[  139.552904] [0m[1mapp_cmp[0m
+[32m[  139.553029] [0m[1mapp_cmp[0m
+[32m[  139.606509] [0m[33msystemd[1]: [0mMounted run-lock.mount - Legacy Locks Directory /run/lock.
+[32m[  139.644218] [0m[33msystemd[1]: [0mMounted sys-kernel-debug.mount - Kernel Debug File System.
+[32m[  139.664248] [0m[33msystemd[1]: [0mMounted sys-kernel-tracing.mount - Kernel Trace File System.
+[32m[  139.688967] [0m[33msystemd[1]: [0mfake-hwclock-load.service: Deactivated successfully.
+[32m[  139.690055] [0m[33msystemd[1]: [0mFinished fake-hwclock-load.service - Restore the current clock.
+[32m[  139.696209] [0m[33mcfg80211: [0mLoading compiled-in X.509 certificates for regulatory database
+[32m[  139.711866] [0m[33mLoaded X.509 cert 'sforshee: [0m00b28ddf47aef9cea7'
+[32m[  139.712721] [0m[33mLoaded X.509 cert 'wens: [0m61c038651aabdcf94bd0ac7ff06c7248db18c600'
+[32m[  139.741739] [0m[33msystemd[1]: [0mFinished keyboard-setup.service - Set the console keyboard layout.
+[32m[  139.749477] [0m[33musb 1-1.4: [0mUSB disconnect, device number 6
+[32m[  139.749875] [0m[1maicwf_usb_disconnect enter [0m
+[32m[  139.749881] [0m[1maicwf_bus_deinit[0m
+[32m[  139.777302] [0m[33msystemd[1]: [0mFinished kmod-static-nodes.service - Create List of Static Device Nodes.
+
+[32m[  139.801822] [0m[1m**********************************************************[0m
+[32m[  139.801825] [0m[1m**   NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE   **[0m
+[32m[  139.801828] [0m[1m**                                                      **[0m
+[32m[  139.801831] [0m[1m** trace_printk() being used. Allocating extra memory.  **[0m
+[32m[  139.801834] [0m[1m**                                                      **[0m
+[32m[  139.801836] [0m[1m** This means that this is a DEBUG kernel and it is     **[0m
+[32m[  139.801839] [0m[1m** unsafe for production use.                           **[0m
+[32m[  139.801841] [0m[1m**                                                      **[0m
+[32m[  139.801844] [0m[1m** If you see this message and you are not debugging    **[0m
+[32m[  139.801846] [0m[1m** the kernel, report this immediately to your vendor!  **[0m
+[32m[  139.801849] [0m[1m**                                                      **[0m
+[32m[  139.801851] [0m[1m**   NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE   **[0m
+[32m[  139.801853] [0m[1m**********************************************************[0m
+[32m[  139.807207] [0m[33msystemd[1]: [0mmodprobe@configfs.service: Deactivated successfully.
+[32m[  139.808605] [0m[33msystemd[1]: [0mFinished modprobe@configfs.service - Load Kernel Module configfs.
+[32m[  139.921336] [0m[33msystemd[1]: [0mmodprobe@drm.service: Deactivated successfully.
+[32m[  139.922357] [0m[33msystemd[1]: [0mFinished modprobe@drm.service - Load Kernel Module drm.
+[32m[  139.953018] [0m[33msystemd[1]: [0mmodprobe@efi_pstore.service: Deactivated successfully.
+[32m[  139.954003] [0m[33msystemd[1]: [0mFinished modprobe@efi_pstore.service - Load Kernel Module efi_pstore.
+[32m[  139.985086] [0m[33msystemd[1]: [0mmodprobe@fuse.service: Deactivated successfully.
+[32m[  139.986041] [0m[33msystemd[1]: [0mFinished modprobe@fuse.service - Load Kernel Module fuse.
+[32m[  140.013334] [0m[33msystemd[1]: [0mFinished systemd-network-generator.service - Generate Network Units from Kernel Command Line.
+[32m[  140.047598] [0m[33msystemd[1]: [0mFinished systemd-udev-load-credentials.service - Load udev Rules from Credentials.
+[32m[  140.075125] [0m[33msystemd[1]: [0mReached target network-pre.target - Preparation for Network.
+[32m[  140.099092] [0m[33msystemd[1]: [0mMounting sys-fs-fuse-connections.mount - FUSE Control File System...
+[32m[  140.123334] [0m[33msystemd[1]: [0mMounting sys-kernel-config.mount - Kernel Configuration File System...
+[32m[  140.143555] [0m[33msystemd[1]: [0msystemd-fsck-root.service - File System Check on Root Device skipped, unmet condition check ConditionPathExists=!/run/initramfs/fsck-root
+[32m[  140.148079] [0m[33msystemd[1]: [0mStarting systemd-remount-fs.service - Remount Root and Kernel File Systems...
+[32m[  140.175384] [0m[33msystemd[1]: [0mStarting systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully...
+[32m[  140.211097] [0m[33msystemd[1]: [0mMounted sys-fs-fuse-connections.mount - FUSE Control File System.
+[32m[  140.227494] [0m[33mEXT4-fs (mmcblk0p6): [0mre-mounted 7f37c5c3-4f2a-4adc-885f-875543aee9fb.
+[32m[  140.242531] [0m[33msystemd[1]: [0mMounted sys-kernel-config.mount - Kernel Configuration File System.
+[32m[  140.268879] [0m[33msystemd[1]: [0mFinished systemd-remount-fs.service - Remount Root and Kernel File Systems.
+[32m[  140.297338] [0m[33msystemd[1]: [0mFinished systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully.
+[32m[  140.329979] [0m[33msystemd[1]: [0msystemd-hwdb-update.service - Rebuild Hardware Database skipped, unmet condition check ConditionNeedsUpdate=/etc
+[32m[  140.330265] [0m[33msystemd[1]: [0msystemd-pstore.service - Platform Persistent Storage Archival skipped, unmet condition check ConditionDirectoryNotEmpty=/sys/fs/pstore
+[32m[  140.334683] [0m[33msystemd[1]: [0mStarting systemd-random-seed.service - Load/Save OS Random Seed...
+[32m[  140.342379] [0m[33mq_sz/max: [0m[1m 0 /  8 - next tkn: 559[0m
+[32m[  140.342395] [0m[33mq_sz/max: [0m[1m 0 /  8 - next tkn: 559[0m
+[32m[  140.342418] [0m[1musb bustx thread will to stop[0m
+[32m[  140.342422] [0m[1musb bustx thread stop[0m
+[32m[  140.342447] [0m[1mexit aicwf_bus_deinit[0m
+[32m[  140.342601] [0m[1musb busrx thread will to stop[0m
+[32m[  140.342607] [0m[1musb busrx thread stop[0m
+[32m[  140.407732] [0m[33msystemd[1]: [0msystemd-sysusers.service - Create System Users skipped, no trigger condition checks were met.
+[32m[  140.423044] [0m[33musbcore: [0mregistered new interface driver aic8800_fdrv
+[32m[  140.425316] [0m[33msystemd[1]: [0mStarting systemd-timesyncd.service - Network Time Synchronization...
+[32m[  140.453685] [0m[33msystemd[1]: [0mStarting systemd-tmpfiles-setup-dev.service - Create Static Device Nodes in /dev...
+[32m[  140.483419] [0m[33msystemd[1]: [0msystemd-tpm2-setup.service - TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-uki
+[32m[  140.484573] [0m[33msystemd[1]: [0mFinished systemd-random-seed.service - Load/Save OS Random Seed.
+[32m[  140.516564] [0m[33mBluetooth: [0mCore ver 2.22
+[32m[  140.516677] [0m[33mNET: [0mRegistered PF_BLUETOOTH protocol family
+[32m[  140.516682] [0m[33mBluetooth: [0mHCI device and connection manager initialized
+[32m[  140.516700] [0m[33mBluetooth: [0mHCI socket layer initialized
+[32m[  140.516709] [0m[33mBluetooth: [0mL2CAP socket layer initialized
+[32m[  140.516729] [0m[33mBluetooth: [0mSCO socket layer initialized
+[32m[  140.528512] [0m[33msystemd[1]: [0mFinished systemd-tmpfiles-setup-dev.service - Create Static Device Nodes in /dev.
+[32m[  140.535678] [0m[33maic_btusb: [0m[1mAICBT_RELEASE_NAME: 202012_ANDROID[0m
+[32m[  140.535689] [0m[33maic_btusb: [0m[1mAicSemi Bluetooth USB driver module init, version 2.1.0[0m
+[32m[  140.535692] [0m[33maic_btusb: [0m[1mRELEASE DATE: 2023_1211_1958 
+[0m
+[32m[  140.535814] [0m[33musbcore: [0mregistered new interface driver aic_btusb
+[32m[  140.603580] [0m[33msystemd[1]: [0mFinished systemd-modules-load.service - Load Kernel Modules.
+[32m[  140.624433] [0m[33msystemd[1]: [0mfirst-boot-complete.target - First Boot Complete skipped, unmet condition check ConditionFirstBoot=yes
+[32m[  140.624536] [0m[33msystemd[1]: [0mReached target local-fs-pre.target - Preparation for Local File Systems.
+[32m[  140.649131] [0m[33musb 1-1.4: [0mnew high-speed USB device number 7 using xhci-hcd
+[32m[  140.668243] [0m[33msystemd[1]: [0mSet up automount efi.automount - EFI System Partition Automount.
+[32m[  140.696793] [0m[33msystemd[1]: [0mMounting tmp.mount - /tmp...
+[32m[  140.716226] [0m[33msystemd[1]: [0mStarting systemd-sysctl.service - Apply Kernel Variables...
+[32m[  140.742421] [0m[33msystemd[1]: [0mStarting systemd-udevd.service - Rule-based Manager for Device Events and Files...
+[32m[  140.771980] [0m[33msystemd[1]: [0mStarted systemd-timesyncd.service - Network Time Synchronization.
+[32m[  140.801274] [0m[33msystemd[1]: [0mMounted tmp.mount - /tmp.
+[32m[  140.817263] [0m[33msystemd[1]: [0mFinished systemd-sysctl.service - Apply Kernel Variables.
+[32m[  140.842660] [0m[33msystemd[1]: [0mReached target local-fs.target - Local File Systems.
+[32m[  140.857925] [0m[33maic_load_fw 1-1.4:1.0: [0m[31mprobe with driver aic_load_fw failed with error -1[0m
+[32m[  140.857984] [0m[33maic_btusb: [0m[1mbtusb_probe: usb_interface 00000000da0d4511, bInterfaceNumber 0, idVendor 0xa69c, idProduct 0x8d81[0m
+[32m[  140.857995] [0m[1maicwf_usb_chipmatch USE AIC8800D80[0m
+[32m[  140.857999] [0m[1mendpoint num 3[0m
+[32m[  140.858003] [0m[1mendpoint num 4[0m
+[32m[  140.858006] [0m[1mendpoint num 4[0m
+[32m[  140.858011] [0m[33maic_btusb: [0m[1mfirmware_info_init: Auto suspend is disabled[0m
+[32m[  140.858015] [0m[33maic_btusb: [0m[1mbtusb_probe: download begining...[0m
+[32m[  140.858018] [0m[33maic_btusb: [0m[1mbtusb_probe: download ending...[0m
+[32m[  140.858510] [0m[33maic_btusb: [0m[1mbtusb_open: Start[0m
+[32m[  140.858518] [0m[1m download_patch 0[0m
+[32m[  140.858537] [0m[33maic_btusb: [0m[1mbtusb_open: End[0m
+[32m[  140.859000] [0m[33maic_load_fw 1-1.4:1.2: [0m[31mprobe with driver aic_load_fw failed with error -1[0m
+[32m[  140.867695] [0m[33msystemd[1]: [0mReached target time-set.target - System Time Set.
+[32m[  140.953029] [0m[33msystemd[1]: [0mListening on systemd-sysext.socket - System Extension Image Management.
+[32m[  140.964798] [0m[1m========== tcp ack debug tcp_ack_init [0m
+[32m[  140.965066] [0m[33mAICWFDBG(LOGERROR)	rwnx_load_firmware: [0m[1maic_userconfig_8800d80.txt file failed to open[0m
+[32m[  140.965074] [0m[1mAICWFDBG(LOGERROR)	wrong size of firmware file[0m
+[32m[  140.995746] [0m[33msystemd[1]: [0marmbian-console-loglevel.service - Armbian console log level from kernel command line skipped, unmet condition check ConditionKernelCommandLine=loglevel
+[32m[  141.000359] [0m[33msystemd[1]: [0mStarting armbian-zram-config.service - Armbian ZRAM config...
+[32m[  141.027810] [0m[33msystemd[1]: [0mStarting console-setup.service - Set console font and keymap...
+[32m[  141.075394] [0m[33msystemd[1]: [0msystemd-binfmt.service - Set Up Additional Binary Formats skipped, unmet condition check ConditionPathIsMountPoint=/proc/sys/fs/binfmt_misc
+[32m[  141.075690] [0m[33msystemd[1]: [0msystemd-machine-id-commit.service - Save Transient machine-id to Disk skipped, unmet condition check ConditionPathIsMountPoint=/etc/machine-id
+[32m[  141.097494] [0m[33msystemd[1]: [0mStarting systemd-resolved.service - Network Name Resolution...
+[32m[  141.134375] [0m[33msystemd[1]: [0mStarted systemd-udevd.service - Rule-based Manager for Device Events and Files.
+[32m[  141.164781] [0m[33msystemd[1]: [0mFinished console-setup.service - Set console font and keymap.
+[32m[  141.207578] [0m[33msystemd[1]: [0mListening on systemd-rfkill.socket - Load/Save RF Kill Switch Status /dev/rfkill Watch.
+[32m[  141.246500] [0m[33msystemd[1]: [0mStarting systemd-networkd.service - Network Configuration...
+[32m[  141.277034] [0m[33msystemd[1]: [0mStarting systemd-rfkill.service - Load/Save RF Kill Switch Status...
+[32m[  141.355433] [0m[33mzram: [0mAdded device: zram0
+[32m[  141.356014] [0m[33mzram: [0mAdded device: zram1
+[32m[  141.356799] [0m[33mzram: [0mAdded device: zram2
+[32m[  141.451107] [0m[33mzswap: [0mloaded using pool lzo
+[32m[  141.581836] [0m[33mzram0: [0mdetected capacity change from 0 to 8038920
+[32m[  141.658330] [0mAdding 4019456k swap on /dev/zram0.  Priority:5 extents:1 across:4019456k SS
+[32m[  141.678032] [0m[33msystemd[1]: [0mFinished systemd-udev-trigger.service - Coldplug All udev Devices.
+[32m[  141.818022] [0m[33msystemd[1]: [0mStarted systemd-networkd.service - Network Configuration.
+[32m[  141.834577] [0m[33mdwmac-sun55i 4500000.ethernet end0: [0mRegister MEM_TYPE_PAGE_POOL RxQ-0
+[32m[  141.838366] [0m[33mdwmac-sun55i 4500000.ethernet end0: [0mPHY [stmmac-0:01] driver [Generic PHY] (irq=POLL)
+[32m[  141.841278] [0m[33mdwmac4: [0mMaster AXI performs fixed burst length
+[32m[  141.841311] [0m[33mdwmac-sun55i 4500000.ethernet end0: [0mNo Safety Features support found
+[32m[  141.863550] [0m[33msystemd[1]: [0mStarting systemd-networkd-persistent-storage.service - Enable Persistent Storage in systemd-networkd...
+[32m[  141.867766] [0m[33mdwmac-sun55i 4500000.ethernet end0: [0mIEEE 1588-2008 Advanced Timestamp supported
+[32m[  141.868151] [0m[33mdwmac-sun55i 4500000.ethernet end0: [0mregistered PTP clock
+[32m[  141.868167] [0m[33mdwmac-sun55i 4500000.ethernet end0: [0mconfiguring for phy/rgmii link mode
+[32m[  141.939890] [0m[33mzram1: [0mdetected capacity change from 0 to 102400
+[32m[  141.948007] [0m[33msystemd[1]: [0mStarted systemd-resolved.service - Network Name Resolution.
+[32m[  141.974511] [0m[33msystemd[1]: [0mFinished systemd-networkd-persistent-storage.service - Enable Persistent Storage in systemd-networkd.
+[32m[  142.004176] [0m[33msystemd[1]: [0mReached target nss-lookup.target - Host and Network Name Lookups.
+[32m[  142.033150] [0m[33msystemd[1]: [0mFinished armbian-zram-config.service - Armbian ZRAM config.
+[32m[  142.065995] [0m[33msystemd[1]: [0mStarting armbian-ramlog.service - Armbian memory supported logging...
+[32m[  142.105967] [0m[33mieee80211 phy0: [0m[31m
+               *******************************************************
+               ** CAUTION: USING PERMISSIVE CUSTOM REGULATORY RULES **
+               *******************************************************[0m
+[32m[  142.215588] [0m[33mEXT4-fs (zram1): [0mmounted filesystem ef54b415-f7ce-44ab-9679-eb2ffba8c744 r/w without journal. Quota mode: none.
+[32m[  142.351205] [0m[33musbcore: [0mregistered new interface driver btusb
+[32m[  142.385143] [0m[33msystemd[1]: [0mproc-sys-fs-binfmt_misc.automount - Arbitrary Executable File Formats File System Automount Point skipped, unmet condition check ConditionPathExists=/proc/sys/fs/binfmt_misc
+[32m[  142.385440] [0m[33msystemd[1]: [0marmbian-console-loglevel.service - Armbian console log level from kernel command line skipped, unmet condition check ConditionKernelCommandLine=loglevel
+[32m[  142.391968] [0m[33msystemd[1]: [0mStarting fake-hwclock-load.service - Restore the current clock...
+[32m[  142.461679] [0m[33mdwmac-sun55i 4500000.ethernet eth0: [0mrenamed from end0 (while UP)
+[32m[  142.487911] [0m[33msystemd[1]: [0mStarting modprobe@efi_pstore.service - Load Kernel Module efi_pstore...
+[32m[  142.512417] [0m[33msystemd[1]: [0msystemd-binfmt.service - Set Up Additional Binary Formats skipped, unmet condition check ConditionPathIsMountPoint=/proc/sys/fs/binfmt_misc
+[32m[  142.512520] [0m[33msystemd[1]: [0msystemd-hibernate-clear.service - Clear Stale Hibernate Storage Info skipped, unmet condition check ConditionPathExists=/sys/firmware/efi/efivars/HibernateLocation-8cf2644b-4b0b-428f-9387-6d876050dc67
+[32m[  142.512705] [0m[33msystemd[1]: [0msystemd-hwdb-update.service - Rebuild Hardware Database skipped, unmet condition check ConditionNeedsUpdate=/etc
+[32m[  142.512838] [0m[33msystemd[1]: [0msystemd-machine-id-commit.service - Save Transient machine-id to Disk skipped, unmet condition check ConditionPathIsMountPoint=/etc/machine-id
+[32m[  142.512869] [0m[33msystemd[1]: [0msystemd-pcrmachine.service - TPM PCR Machine ID Measurement skipped, unmet condition check ConditionSecurity=measured-uki
+[32m[  142.512993] [0m[33msystemd[1]: [0msystemd-sysusers.service - Create System Users skipped, no trigger condition checks were met.
+[32m[  142.513041] [0m[33msystemd[1]: [0msystemd-tpm2-setup-early.service - Early TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-uki
+[32m[  142.513065] [0m[33msystemd[1]: [0msystemd-tpm2-setup.service - TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-uki
+[32m[  142.513960] [0m[33msystemd[1]: [0mfake-hwclock-load.service: Deactivated successfully.
+[32m[  142.514507] [0m[33msystemd[1]: [0mFinished fake-hwclock-load.service - Restore the current clock.
+[32m[  142.623904] [0m[33msystemd[1]: [0mmodprobe@efi_pstore.service: Deactivated successfully.
+[32m[  142.625909] [0m[33msystemd[1]: [0mFinished modprobe@efi_pstore.service - Load Kernel Module efi_pstore.
+[32m[  142.684072] [0m[33msystemd[1]: [0mStarted systemd-rfkill.service - Load/Save RF Kill Switch Status.
+[32m[  142.732568] [0m[33msystemd[1]: [0mproc-sys-fs-binfmt_misc.automount - Arbitrary Executable File Formats File System Automount Point skipped, unmet condition check ConditionPathExists=/proc/sys/fs/binfmt_misc
+[32m[  142.732726] [0m[33msystemd[1]: [0marmbian-console-loglevel.service - Armbian console log level from kernel command line skipped, unmet condition check ConditionKernelCommandLine=loglevel
+[32m[  142.739735] [0m[33msystemd[1]: [0mStarting fake-hwclock-load.service - Restore the current clock...
+[32m[  142.796265] [0m[33msystemd[1]: [0mStarting modprobe@efi_pstore.service - Load Kernel Module efi_pstore...
+[32m[  142.824508] [0m[33msystemd[1]: [0msystemd-binfmt.service - Set Up Additional Binary Formats skipped, unmet condition check ConditionPathIsMountPoint=/proc/sys/fs/binfmt_misc
+[32m[  142.824614] [0m[33msystemd[1]: [0msystemd-hibernate-clear.service - Clear Stale Hibernate Storage Info skipped, unmet condition check ConditionPathExists=/sys/firmware/efi/efivars/HibernateLocation-8cf2644b-4b0b-428f-9387-6d876050dc67
+[32m[  142.824793] [0m[33msystemd[1]: [0msystemd-hwdb-update.service - Rebuild Hardware Database skipped, unmet condition check ConditionNeedsUpdate=/etc
+[32m[  142.824905] [0m[33msystemd[1]: [0msystemd-machine-id-commit.service - Save Transient machine-id to Disk skipped, unmet condition check ConditionPathIsMountPoint=/etc/machine-id
+[32m[  142.824934] [0m[33msystemd[1]: [0msystemd-pcrmachine.service - TPM PCR Machine ID Measurement skipped, unmet condition check ConditionSecurity=measured-uki
+[32m[  142.825053] [0m[33msystemd[1]: [0msystemd-sysusers.service - Create System Users skipped, no trigger condition checks were met.
+[32m[  142.825096] [0m[33msystemd[1]: [0msystemd-tpm2-setup-early.service - Early TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-uki
+[32m[  142.825118] [0m[33msystemd[1]: [0msystemd-tpm2-setup.service - TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-uki
+[32m[  142.842663] [0m[33msystemd[1]: [0mfake-hwclock-load.service: Deactivated successfully.
+[32m[  142.854873] [0m[33msystemd[1]: [0mFinished fake-hwclock-load.service - Restore the current clock.
+[32m[  142.970258] [0m[33msystemd[1]: [0mFinished armbian-ramlog.service - Armbian memory supported logging.
+[32m[  142.987034] [0m[33msun4i-drm display-engine: [0mbound 5280000.mixer (ops sun8i_mixer_ops [sun8i_mixer])
+[32m[  142.987125] [0m[33msun4i-drm display-engine: [0mbound 5510000.tcon-top (ops sun8i_tcon_top_ops [sun8i_tcon_top])
+[32m[  142.987190] [0m[33msun4i-tcon 5730000.lcd-controller: [0m[31mCouldn't get the TCON channel 1 clock[0m
+[32m[  142.987194] [0m[33msun4i-tcon 5730000.lcd-controller: [0m[31mCouldn't init our TCON clocks[0m
+[32m[  142.987449] [0m[33msun4i-drm display-engine: [0m[31mCouldn't bind all pipelines components[0m
+[32m[  142.992706] [0m[33msun4i-drm display-engine: [0mbound 5280000.mixer (ops sun8i_mixer_ops [sun8i_mixer])
+[32m[  142.992855] [0m[33msun4i-drm display-engine: [0mbound 5510000.tcon-top (ops sun8i_tcon_top_ops [sun8i_tcon_top])
+[32m[  142.993500] [0m[33msun4i-drm display-engine: [0mbound 5730000.lcd-controller (ops sun4i_tcon_ops [sun4i_tcon])
+[32m[  142.994979] [0m[33msun8i-dw-hdmi 5520000.hdmi: [0mDetected HDMI TX controller v2.12a with HDCP (sun8i_dw_hdmi_phy)
+[32m[  142.996019] [0m[33msun8i-dw-hdmi 5520000.hdmi: [0mregistered DesignWare HDMI I2C bus driver
+[32m[  142.997236] [0m[33msystemd[1]: [0mmodprobe@efi_pstore.service: Deactivated successfully.
+[32m[  142.997763] [0m[33msystemd[1]: [0mFinished modprobe@efi_pstore.service - Load Kernel Module efi_pstore.
+[32m[  142.998693] [0m[33msun4i-drm display-engine: [0mbound 5520000.hdmi (ops sun8i_dw_hdmi_ops [sun8i_drm_hdmi])
+[32m[  142.998865] [0m[33msun4i-drm display-engine: [0mbound 5011000.writeback (ops sun50i_wb_ops [sun50i_wb])
+[32m[  143.002226] [0m[33msun4i-drm display-engine: [0m[1m[drm] [PLANE:35:plane-0] pixel format with alpha exposed but blend mode not setup. Please fix.[0m
+[32m[  143.002242] [0m[33msun4i-drm display-engine: [0m[1m[drm] [PLANE:41:plane-1] pixel format with alpha exposed but blend mode not setup. Please fix.[0m
+[32m[  143.002250] [0m[33msun4i-drm display-engine: [0m[1m[drm] [PLANE:47:plane-2] pixel format with alpha exposed but blend mode not setup. Please fix.[0m
+[32m[  143.002257] [0m[33msun4i-drm display-engine: [0m[1m[drm] [PLANE:51:plane-3] pixel format with alpha exposed but blend mode not setup. Please fix.[0m
+[32m[  143.002264] [0m[33msun4i-drm display-engine: [0m[1m[drm] [PLANE:55:plane-4] pixel format with alpha exposed but blend mode not setup. Please fix.[0m
+[32m[  143.091163] [0m[drm] Initialized sun4i-drm 1.0.0 for display-engine on minor 0
+[32m[  143.091327] [0m[1maic btusb_shutdown[0m
+[32m[  143.091392] [0m[33msun4i-drm display-engine: [0m[drm] Cannot find any crtc or sizes
+[32m[  143.091995] [0m[33msun4i-drm display-engine: [0m[drm] Cannot find any crtc or sizes
+[32m[  143.225492] [0m[33maic_btusb: [0m[1mbtusb_close: hci running 0[0m
+[32m[  143.246528] [0m[33mpowervr 1800000.gpu: [0m[drm] loaded firmware powervr/rogue_36.56.104.183_v1.fw
+[32m[  143.246550] [0m[33mpowervr 1800000.gpu: [0m[drm] FW version v1.0 (build 6852738 OS)
+[32m[  143.252699] [0m[drm] Initialized powervr 1.0.0 for 1800000.gpu on minor 1
+[32m[  143.488450] [0m[33msystemd[1]: [0mFound device sys-subsystem-net-devices-wlan0.device - /sys/subsystem/net/devices/wlan0.
+[32m[  143.513857] [0m[33msystemd[1]: [0mStarted netplan-wpa-wlan0.service - WPA supplicant for netplan wlan0.
+[32m[  143.541260] [0m[33msystemd[1]: [0mStarting systemd-journald.service - Journal Service...
+[32m[  143.559463] [0m[33msystemd[1]: [0msystemd-pstore.service - Platform Persistent Storage Archival skipped, unmet condition check ConditionDirectoryNotEmpty=/sys/fs/pstore
+[32m[  143.693697] [0m[33msystemd-journald[497]: [0mCollecting audit messages is disabled.
+[32m[  143.870490] [0m[1mAICWFDBG(LOGERROR)	p2p dev addr=1e ce df 6d ad 81[0m
+[32m[  143.912031] [0m[33msystemd[1]: [0mStarted systemd-journald.service - Journal Service.
+[32m[  144.033041] [0m[33msystemd-journald[497]: [0mReceived client request to flush runtime journal.
+[32m[  145.196855] [0m[33msystemd-journald[497]: [0mReceived client request to relinquish /var/log/journal/52d7e341d75e41d588b8aef2848261ea access.
+[32m[  145.336469] [0m[33mBluetooth: [0mMGMT ver 1.23
+[32m[  145.374766] [0m[33mNET: [0mRegistered PF_ALG protocol family
+[32m[  145.456337] [0m[33maic_btusb: [0m[1mbtusb_open: Start[0m
+[32m[  145.456365] [0m[1m download_patch 0[0m
+[32m[  145.456375] [0m[33maic_btusb: [0m[1mbtusb_open: End[0m
+[32m[  145.968640] [0m[33mdwmac-sun55i 4500000.ethernet eth0: [0mLink is Up - 1Gbps/Full - flow control off
+[32m[  146.067486] [0m[33mNOTICE: [0m[1mAutomounting of tracing to debugfs is deprecated and will be removed in 2030[0m
+[32m[  146.771336] [0m[1mrx eapol[0m
+[32m[  146.775363] [0m[1mrx eapol[0m

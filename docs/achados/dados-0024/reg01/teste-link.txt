@@ -1,0 +1,8 @@
+[2] 1275
+METRIC link_up_s 0 s
+RESULT link_1000_full PASS 
+METRIC eth_dmesg_errors 0
+RESULT eth_dmesg_clean PASS 
+[1]   Terminated              ( while sleep 20; do
+    echo BATIMENTO $(cut -d' ' -f1 /proc/uptime);
+done )

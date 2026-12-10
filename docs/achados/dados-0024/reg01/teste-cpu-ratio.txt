@@ -1,0 +1,10 @@
+[2] 2312
+7.3.8-edge-sun60iw2
+METRIC nproc 8
+RESULT cpus_online PASS 8
+METRIC md5_1g_cpu0 8.40 s
+METRIC md5_1g_cpu7 5.31 s
+RESULT cpu_ratio_run PASS 
+[1]   Terminated              ( while sleep 20; do
+    echo BATIMENTO $(cut -d' ' -f1 /proc/uptime);
+done )

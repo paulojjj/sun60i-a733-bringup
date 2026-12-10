@@ -1,0 +1,9 @@
+[5] 2392
+kernel probe MAC: 2e:24:e3:c0:24:49
+eth0 now: 2a:d0:a6:a1:87:bc addr_assign_type=3 (0 perm, 1 random, 3 set)
+Parsed configuration file "/usr/lib/systemd/network/73-usb-net-by-mac.link"
+METRIC eth0_mac 2a:d0:a6:a1:87:bc
+RESULT eth_mac_stable PASS 2a:d0:a6:a1:87:bc (type 3)
+[4]   Terminated              ( while sleep 20; do
+    echo BATIMENTO $(cut -d' ' -f1 /proc/uptime);
+done )

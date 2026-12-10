@@ -1,0 +1,1 @@
+cat: /usr/share/doc/aic8800-usb-modules-7.3.8-edge-sun60iw2/info.txt: No such file or directory
