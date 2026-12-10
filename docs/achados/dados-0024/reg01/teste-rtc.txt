@@ -1,0 +1,9 @@
+[4] 2381
+rtc0: sun6i-rtc 7090000.rtc
+rtc1: rtc-hym8563 1-0051
+RESULT rtc0_hym8563 FAIL rtc0 is 'sun6i-rtc 7090000.rtc'
+rtc0 since_epoch=1796857416 system=1796857416
+RESULT rtc_rw PASS write+read within 3 s
+[3]   Terminated              ( while sleep 20; do
+    echo BATIMENTO $(cut -d' ' -f1 /proc/uptime);
+done )

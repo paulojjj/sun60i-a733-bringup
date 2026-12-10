@@ -1,0 +1,21 @@
+RESULT kernel PASS 7.3.8-edge-sun60iw2
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7850 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 7
+DMESG_ERR [  133.326311] sd 0:0:0:0: [sda] Asking for cache data failed
+DMESG_ERR [  140.642212] aic_load_fw 1-1.4:1.0: probe with driver aic_load_fw failed with error -1
+DMESG_ERR [  140.643644] aic_load_fw 1-1.4:1.2: probe with driver aic_load_fw failed with error -1
+DMESG_ERR [  141.891122] ieee80211 phy0: 
+DMESG_ERR                *******************************************************
+DMESG_ERR                ** CAUTION: USING PERMISSIVE CUSTOM REGULATORY RULES **
+DMESG_ERR                *******************************************************
+METRIC dmesg_errors_unknown 1
+DMESG_UNKNOWN [  133.326311] sd 0:0:0:0: [sda] Asking for cache data failed
+RESULT dmesg_unknown FAIL 1
+METRIC temp_thermal_zone0 59 C
+METRIC temp_thermal_zone1 59 C
+METRIC temp_thermal_zone2 58 C
+METRIC temp_thermal_zone3 60 C
+METRIC temp_thermal_zone4 59 C

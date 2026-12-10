@@ -1,0 +1,5 @@
+FALHA: comando não terminou no tempo limite
+RESULT watchdog_probe PASS
+RESULT watchdog_systemd FAIL RuntimeWatchdogUSec=0
+RESULT watchd[ 1443.549420] WDT alimentado 20 s sem reset: ok
+RESULT watchdog_reset PASS timeout=10 s, last mark 9.0 s

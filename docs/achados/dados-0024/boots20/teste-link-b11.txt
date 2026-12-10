@@ -1,0 +1,5 @@
+METRIC link_up_s 0 s
+RESULT link_1000_full PASS 
+[  152.847595] sun4i-drm display-engine: [drm] Cannot find any crtc or sizes
+METRIC eth_dmesg_errors 0
+RESULT eth_dmesg_clean PASS 

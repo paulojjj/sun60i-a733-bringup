@@ -1,0 +1,2 @@
+[1] 2303
+RESULT cpufreq_policies FAIL 

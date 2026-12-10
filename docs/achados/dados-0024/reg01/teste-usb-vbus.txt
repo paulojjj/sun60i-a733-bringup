@@ -1,0 +1,121 @@
+[5] 1360
+== uname
+7.3.8-edge-sun60iw2
+== reguladores
+vcc-5v  users=14
+vdd-cpus-usb enabled users=1
+vcc5v0-usb20 enabled users=3
+vcc5v0-usb30-otg enabled users=2
+== pinos
+PINO PL2 mux=1 dado=1
+PINO PM5 mux=1 dado=1
+== dmesg usb/phy
+[    3.335319] ehci-platform 4200000.usb: USB 2.0 started, EHCI 1.00
+[    3.515346] ohci-platform 4101400.usb: Generic Platform OHCI controller
+[    3.515373] ohci-platform 4101400.usb: new USB bus registered, assigned bus number 6
+[    3.515471] ohci-platform 4101400.usb: irq 452, io mem 0x04101400
+[    3.547323] usb 1-1: new high-speed USB device number 2 using xhci-hcd
+[    3.875426] usb 2-1: new SuperSpeed USB device number 2 using xhci-hcd
+[    3.898431] scsi host0: usb-storage 2-1:1.0
+[    4.322265] scsi host1: usb-storage 1-1.1:1.0
+[    4.725086] scsi host2: usb-storage 1-1.2:1.0
+[    4.912024] scsi 0:0:0:0: Direct-Access     ADATA    SD600Q           9304 PQ: 0 ANSI: 6
+[    5.087583] scsi host3: usb-storage 1-1.3:1.0
+[    5.328469] scsi 1:0:0:0: Direct-Access     PNY      USB 3.0 FD       PMAP PQ: 0 ANSI: 6
+[    5.460083] sd 1:0:0:0: [sdb] 30310400 512-byte logical blocks: (15.5 GB/14.5 GiB)
+[    5.461470] sd 1:0:0:0: [sdb] Write Protect is off
+[    5.461480] sd 1:0:0:0: [sdb] Mode Sense: 2b 00 00 08
+[    5.462607] sd 1:0:0:0: [sdb] Write cache: disabled, read cache: enabled, doesn't support DPO or FUA
+[    5.505948] sd 1:0:0:0: [sdb] Attached SCSI removable disk
+[    5.744128] scsi 2:0:0:0: Direct-Access     PNY      USB 3.0 FD       PMAP PQ: 0 ANSI: 6
+[    5.799871] sd 2:0:0:0: [sdc] 121110528 512-byte logical blocks: (62.0 GB/57.8 GiB)
+[    5.800307] sd 2:0:0:0: [sdc] Write Protect is off
+[    5.800318] sd 2:0:0:0: [sdc] Mode Sense: 45 00 00 00
+[    5.800693] sd 2:0:0:0: [sdc] Write cache: disabled, read cache: enabled, doesn't support DPO or FUA
+[    5.840859] sd 2:0:0:0: [sdc] Attached SCSI removable disk
+[    6.233506] scsi 3:0:0:0: Direct-Access     Lexar    USB Flash Drive  1100 PQ: 0 ANSI: 4
+[    6.234826] sd 3:0:0:0: [sdd] 31285248 512-byte logical blocks: (16.0 GB/14.9 GiB)
+[    6.235386] sd 3:0:0:0: [sdd] Write Protect is off
+[    6.235399] sd 3:0:0:0: [sdd] Mode Sense: 43 00 00 00
+[    6.235923] sd 3:0:0:0: [sdd] No Caching mode page found
+[    6.235932] sd 3:0:0:0: [sdd] Assuming drive cache: write through
+[    6.284615] sd 3:0:0:0: [sdd] Attached SCSI removable disk
+[   16.946955] sd 0:0:0:0: [sda] Spinning up disk...
+[  127.269732] sd 0:0:0:0: [sda] Read Capacity(10) failed: Result: hostbyte=0x00 driverbyte=DRIVER_OK
+[  127.269748] sd 0:0:0:0: [sda] Sense Key : 0x2 [current] 
+[  127.269756] sd 0:0:0:0: [sda] ASC=0x4 ASCQ=0x1 
+[  129.275358] sd 0:0:0:0: [sda] 0 512-byte logical blocks: (0 B/0 B)
+[  129.275369] sd 0:0:0:0: [sda] 0-byte physical blocks
+[  131.280982] sd 0:0:0:0: [sda] Test WP failed, assume Write Enabled
+[  133.286607] sd 0:0:0:0: [sda] Asking for cache data failed
+[  133.286618] sd 0:0:0:0: [sda] Assuming drive cache: write through
+[  133.307613] sd 0:0:0:0: [sda] Attached SCSI disk
+== lsusb
+Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 001 Device 002: ID 1a40:0101 Terminus Technology Inc. Hub
+Bus 001 Device 003: ID 154b:00ed PNY USB 3.0 FD
+Bus 001 Device 004: ID 154b:00ed PNY USB 3.0 FD
+Bus 001 Device 005: ID 05dc:a81d Lexar Media, Inc. LJDTT16G [JumpDrive 16GB]
+Bus 001 Device 007: ID a69c:8d81 AICSemi AIC 8800D80
+Bus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+Bus 002 Device 002: ID 125f:a88a A-DATA Technology Co., Ltd. SD600Q
+Bus 003 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 004 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 005 Device 001: ID 1d6b:0001 Linux Foundation 1.1 root hub
+Bus 006 Device 001: ID 1d6b:0001 Linux Foundation 1.1 root hub
+/:  Bus 001.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 480M
+    |__ Port 001: Dev 002, If 0, Class=Hub, Driver=hub/4p, 480M
+        |__ Port 001: Dev 003, If 0, Class=Mass Storage, Driver=usb-storage, 480M
+        |__ Port 002: Dev 004, If 0, Class=Mass Storage, Driver=usb-storage, 480M
+        |__ Port 003: Dev 005, If 0, Class=Mass Storage, Driver=usb-storage, 480M
+        |__ Port 004: Dev 007, If 0, Class=Wireless, Driver=aic_btusb, 480M
+        |__ Port 004: Dev 007, If 1, Class=Wireless, Driver=aic_btusb, 480M
+        |__ Port 004: Dev 007, If 2, Class=Vendor Specific Class, Driver=aic8800_fdrv, 480M
+/:  Bus 002.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 10000M
+    |__ Port 001: Dev 002, If 0, Class=Mass Storage, Driver=usb-storage, 5000M
+/:  Bus 003.Port 001: Dev 001, Class=root_hub, Driver=ehci-platform/1p, 480M
+/:  Bus 004.Port 001: Dev 001, Class=root_hub, Driver=ehci-platform/1p, 480M
+/:  Bus 005.Port 001: Dev 001, Class=root_hub, Driver=ohci-platform/1p, 12M
+/:  Bus 006.Port 001: Dev 001, Class=root_hub, Driver=ohci-platform/1p, 12M
+== discos
+NAME      TRAN  SIZE MODEL
+sda       usb     0B SD600Q
+sdb       usb  14.5G USB 3.0 FD
+sdc       usb  57.8G USB 3.0 FD
+sdd       usb  14.9G USB Flash Drive
+mtdblock0         8M 
+mmcblk0   mmc  58.3G 
+zram0           3.8G 
+zram1            50M 
+zram2             0B 
+-- /dev/sda (usb/)
+0 bytes copied, 0.000101792 s, 0.0 kB/s
+METRIC leitura_sda 
+DEVICE sda port=2-1 id=125f:a88a serial=2K412LADHNR7 size_mb=0 model="ADATA SD600Q" link=5000M
+METRIC usb_link_sda 5000 Mbit/s
+METRIC usb_speed_sda ? MB/s at 5000M
+-- /dev/sdb (usb/)
+134217728 bytes (134 MB, 128 MiB) copied, 3.52898 s, 38.0 MB/s
+METRIC leitura_sdb 38.0 MB/s
+DEVICE sdb port=1-1.1 id=154b:00ed serial=071997B80C2AAA07 size_mb=14800 model="PNY USB 3.0 FD" link=480M
+METRIC usb_link_sdb 480 Mbit/s
+METRIC usb_speed_sdb 38 MB/s at 480M
+-- /dev/sdc (usb/)
+134217728 bytes (134 MB, 128 MiB) copied, 3.53849 s, 37.9 MB/s
+METRIC leitura_sdc 37.9 MB/s
+DEVICE sdc port=1-1.2 id=154b:00ed serial=07009680F22B5233 size_mb=59136 model="PNY USB 3.0 FD" link=480M
+METRIC usb_link_sdc 480 Mbit/s
+METRIC usb_speed_sdc 37 MB/s at 480M
+-- /dev/sdd (usb/)
+134217728 bytes (134 MB, 128 MiB) copied, 4.22512 s, 31.8 MB/s
+METRIC leitura_sdd 31.8 MB/s
+DEVICE sdd port=1-1.3 id=05dc:a81d serial=AA9US4D5QX34E7QB size_mb=15276 model="Lexar USB Flash Drive" link=480M
+METRIC usb_link_sdd 480 Mbit/s
+METRIC usb_speed_sdd 31 MB/s at 480M
+METRIC discos_usb 4
+METRIC usb_superspeed_links 1
+RESULT usb_enumerate PASS 4 disks
+RESULT usb3_link PASS 1 SuperSpeed
+[4]   Terminated              ( while sleep 20; do
+    echo BATIMENTO $(cut -d' ' -f1 /proc/uptime);
+done )
