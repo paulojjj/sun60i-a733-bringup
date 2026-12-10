@@ -23,7 +23,7 @@ Packages added on p6 only: iperf3 and friends (`prep-apt.log`).
 | eth, link, mac, bt, wifi-link, usb-vbus, memtester, cpu-ratio | pass | |
 | boot | fail | `dmesg_unknown` 4: the SSD and TCON lines above |
 | cpufreq | fail | no cpufreq policies in Armbian edge (expected, see 0023) |
-| rtc | fail | `rtc0` is `sun6i-rtc 7090000.rtc`, not hym8563 (rtc0 ordering differs from our DT/config) |
+| rtc | fail | `rtc0` is `sun6i-rtc 7090000.rtc`, not hym8563 |
 | ths | fail | `lm-sensors` not installed in the image (test tool missing, not a kernel fault) |
 | watchdog | fail | `RuntimeWatchdogUSec=0` (Armbian does not enable the systemd watchdog); the kernel watchdog itself was fed 20 s without reset |
 | manifest | fail | expected: not our kernel |
