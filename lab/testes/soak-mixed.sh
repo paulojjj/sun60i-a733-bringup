@@ -51,6 +51,7 @@ fioloop() {  # dir tag
         echo "$k $e" > /tmp/mix-fio-$2.count
     done
 }
+rm -f /tmp/mix-fio-*.count
 fioloop /var/tmp/a733-soak sd & PIDS="$PIDS $!"
 [ -n "${FIO_USB_DIR:-}" ] && { fioloop "$FIO_USB_DIR/a733-soak" usb & PIDS="$PIDS $!"; }
 WIP=""; W0=0
@@ -102,7 +103,9 @@ DELTA=$(awk 'NR==FNR {a[$1]=$2; next} ($2 - a[$1]) != 0 {printf "%s+%d ", $1, $2
 case $SRC in 0|143) r stress_ng PASS ;; *) r stress_ng FAIL "rc=$SRC" ;; esac
 [ -n "${FIO_USB_DIR:-}" ] || r fio_verify_usb FAIL "FIO_USB_DIR not set (STAB-01 needs a USB disk)"
 for tag in sd usb; do
-    [ -f /tmp/mix-fio-$tag.count ] || continue
+    [ "$tag" = usb ] && [ -z "${FIO_USB_DIR:-}" ] && continue
+    # A loop that never completed (slow disk, short run) is a FAIL, not a silent skip.
+    [ -f /tmp/mix-fio-$tag.count ] || { r "fio_verify_$tag" FAIL "no completed loop"; continue; }
     # shellcheck disable=SC2046
     set -- $(cat /tmp/mix-fio-$tag.count)
     [ "${2:-1}" = 0 ] && r "fio_verify_$tag" PASS "$1 loops" || r "fio_verify_$tag" FAIL "${2} of ${1} loops"
