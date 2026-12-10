@@ -1,0 +1,75 @@
+{
+  "_comment": "DoD id -> rule (docs/definicao-de-pronto.md). tests: lab/testes/ names whose RESULT lines must all PASS. min_boots: boots that must succeed (boots.ok, and every per-boot file teste-<per_boot>-bNN.txt must pass); below it the id is 'partial'. partial_only: this run covers only part of the criterion, so the best status is 'partial'. Status order: not_run (a test missing) > fail > partial > pass.",
+  "DOD-BOOT-02": {
+    "tests": [
+      "boot"
+    ],
+    "min_boots": 20,
+    "per_boot": "boot"
+  },
+  "DOD-SER-01": {
+    "tests": [
+      "boot"
+    ],
+    "min_boots": 20
+  },
+  "DOD-ETH-01": {
+    "tests": [
+      "link"
+    ],
+    "min_boots": 20,
+    "per_boot": "link"
+  },
+  "DOD-ETH-02": {
+    "tests": [
+      "eth"
+    ]
+  },
+  "DOD-WIFI-01": {
+    "tests": [
+      "wifi-link"
+    ],
+    "min_boots": 20,
+    "per_boot": "wifi-link"
+  },
+  "DOD-USB-01": {
+    "tests": [
+      "usb-vbus"
+    ]
+  },
+  "DOD-THERM-01": {
+    "tests": [
+      "ths"
+    ]
+  },
+  "DOD-STAB-03": {
+    "tests": [
+      "memtester"
+    ],
+    "partial_only": "radio-off memtester only; the radio-on runs are wifi-memtester.sh (#55)"
+  },
+  "DOD-STAB-06": {
+    "tests": [
+      "watchdog"
+    ]
+  },
+  "DOD-BT-01": {
+    "tests": [
+      "bt"
+    ],
+    "partial_only": "bt.sh checks controller, power and scan; pairing a device is not automated"
+  },
+  "DOD-ETH-04": {
+    "tests": [
+      "mac"
+    ],
+    "partial_only": "mac.sh shows eth0 has the udev persistent MAC (not the random probe MAC); identity on 20/20 boots needs the boot campaign"
+  },
+  "DOD-CPU-01": {
+    "tests": [
+      "cpu-ratio"
+    ],
+    "partial_only": "the BSP side of the ratio is a separate run (lab/run-seguro.sh cpu-ratio); ratio recorded in finding 0016 and DOC-02"
+  },
+  "_comment_armbian": "Copy of trixie-dod.json for the Armbian p6 entry (DOD-ARM-01): DOD-KERN-01 removed (Armbian ships no lab manifest; kernel identity is checked by run.sh uname -rv)."
+}
