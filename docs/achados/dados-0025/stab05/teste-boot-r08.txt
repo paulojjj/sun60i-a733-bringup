@@ -1,0 +1,1 @@
+FALHA: comando não terminou no tempo limite

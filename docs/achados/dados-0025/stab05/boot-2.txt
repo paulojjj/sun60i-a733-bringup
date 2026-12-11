@@ -1,0 +1,2 @@
+FALHA: sem BOOT0 depois do reboot (issue #10)
+OK

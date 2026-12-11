@@ -1,0 +1,2040 @@
+{
+  "manifest": {
+    "repo_sha": "6a329e39a7793cb88d5829c01ea68ddd63cb4815",
+    "base_repo": "https://github.com/torvalds/linux.git",
+    "base_ref": "v7.4-rc6",
+    "base_sha": "292ac9b693fa0ccb541abb54c60a8507507ce364",
+    "kernelrelease": "7.4.0-rc6-a733bringup-r10+",
+    "kernel_head": "ff59c0bf3ac779d7682dbbf79b7e2bfb57033a1c",
+    "kernel_tree": "f9eae4ba0a524f9f66868b0506eaeca2d3c727a0",
+    "config_sha256": "bfd0fdddba4fb61899d165571ee7224fceafdf80c64e673d0b188a369e97c492",
+    "profile": "release",
+    "patch_count": 125,
+    "built_at": "2026-12-09T14:56:26Z"
+  },
+  "logdir": "20261210-034920-powercut",
+  "boots": {
+    "requested": 20,
+    "ok": 20
+  },
+  "returned_to_safe": true,
+  "tests": {
+    "campaign": {
+      "pass": true,
+      "results": [
+        {
+          "check": "powercut_boots",
+          "status": "PASS",
+          "detail": "20/20"
+        },
+        {
+          "check": "powercut_checks",
+          "status": "PASS",
+          "detail": "20/20"
+        }
+      ],
+      "metrics": []
+    },
+    "cut-r01": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "system_running",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "failed_units",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "ext4_no_errors",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "fio_closed_verify",
+          "status": "PASS",
+          "detail": "5 files"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cut_after_s",
+          "value": "23",
+          "unit": ""
+        },
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "52",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "53",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "51",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "53",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "52",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        },
+        {
+          "name": "ext4_recovery_lines",
+          "value": "2",
+          "unit": ""
+        },
+        {
+          "name": "closed_files",
+          "value": "5",
+          "unit": ""
+        }
+      ]
+    },
+    "cut-r02": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "system_running",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "failed_units",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "ext4_no_errors",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "fio_closed_verify",
+          "status": "PASS",
+          "detail": "8 files"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cut_after_s",
+          "value": "34",
+          "unit": ""
+        },
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "55",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "54",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "53",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "57",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "54",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        },
+        {
+          "name": "ext4_recovery_lines",
+          "value": "2",
+          "unit": ""
+        },
+        {
+          "name": "closed_files",
+          "value": "8",
+          "unit": ""
+        }
+      ]
+    },
+    "cut-r03": {
+      "pass": true,
+      "results": [
+        {
+          "check": "ext4_no_errors",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "fio_closed_verify",
+          "status": "PASS",
+          "detail": "14 files"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cut_after_s",
+          "value": "59",
+          "unit": ""
+        },
+        {
+          "name": "ext4_recovery_lines",
+          "value": "2",
+          "unit": ""
+        },
+        {
+          "name": "closed_files",
+          "value": "14",
+          "unit": ""
+        }
+      ]
+    },
+    "cut-r04": {
+      "pass": true,
+      "results": [
+        {
+          "check": "ext4_no_errors",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "fio_closed_verify",
+          "status": "PASS",
+          "detail": "10 files"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cut_after_s",
+          "value": "46",
+          "unit": ""
+        },
+        {
+          "name": "ext4_recovery_lines",
+          "value": "2",
+          "unit": ""
+        },
+        {
+          "name": "closed_files",
+          "value": "10",
+          "unit": ""
+        }
+      ]
+    },
+    "cut-r05": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "system_running",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "failed_units",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "ext4_no_errors",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "fio_closed_verify",
+          "status": "PASS",
+          "detail": "10 files"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cut_after_s",
+          "value": "45",
+          "unit": ""
+        },
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "62",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "61",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "59",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "62",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "61",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        },
+        {
+          "name": "ext4_recovery_lines",
+          "value": "2",
+          "unit": ""
+        },
+        {
+          "name": "closed_files",
+          "value": "10",
+          "unit": ""
+        }
+      ]
+    },
+    "cut-r06": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "system_running",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "failed_units",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "ext4_no_errors",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "fio_closed_verify",
+          "status": "PASS",
+          "detail": "3 files"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cut_after_s",
+          "value": "16",
+          "unit": ""
+        },
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "61",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "59",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "61",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        },
+        {
+          "name": "ext4_recovery_lines",
+          "value": "2",
+          "unit": ""
+        },
+        {
+          "name": "closed_files",
+          "value": "3",
+          "unit": ""
+        }
+      ]
+    },
+    "cut-r07": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "system_running",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "failed_units",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "ext4_no_errors",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "fio_closed_verify",
+          "status": "PASS",
+          "detail": "12 files"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cut_after_s",
+          "value": "54",
+          "unit": ""
+        },
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "61",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "59",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "61",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        },
+        {
+          "name": "ext4_recovery_lines",
+          "value": "2",
+          "unit": ""
+        },
+        {
+          "name": "closed_files",
+          "value": "12",
+          "unit": ""
+        }
+      ]
+    },
+    "cut-r08": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "system_running",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "failed_units",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "ext4_no_errors",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "fio_closed_verify",
+          "status": "PASS",
+          "detail": "7 files"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cut_after_s",
+          "value": "29",
+          "unit": ""
+        },
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "59",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "62",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        },
+        {
+          "name": "ext4_recovery_lines",
+          "value": "2",
+          "unit": ""
+        },
+        {
+          "name": "closed_files",
+          "value": "7",
+          "unit": ""
+        }
+      ]
+    },
+    "cut-r09": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "system_running",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "failed_units",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "ext4_no_errors",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "fio_closed_verify",
+          "status": "PASS",
+          "detail": "9 files"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cut_after_s",
+          "value": "39",
+          "unit": ""
+        },
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "61",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "59",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "62",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        },
+        {
+          "name": "ext4_recovery_lines",
+          "value": "2",
+          "unit": ""
+        },
+        {
+          "name": "closed_files",
+          "value": "9",
+          "unit": ""
+        }
+      ]
+    },
+    "cut-r10": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "system_running",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "failed_units",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "ext4_no_errors",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "fio_closed_verify",
+          "status": "PASS",
+          "detail": "13 files"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cut_after_s",
+          "value": "58",
+          "unit": ""
+        },
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "62",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "61",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "59",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "62",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "61",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        },
+        {
+          "name": "ext4_recovery_lines",
+          "value": "2",
+          "unit": ""
+        },
+        {
+          "name": "closed_files",
+          "value": "13",
+          "unit": ""
+        }
+      ]
+    },
+    "cut-r11": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "system_running",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "failed_units",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "ext4_no_errors",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "fio_closed_verify",
+          "status": "PASS",
+          "detail": "9 files"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cut_after_s",
+          "value": "40",
+          "unit": ""
+        },
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "63",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "61",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "63",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        },
+        {
+          "name": "ext4_recovery_lines",
+          "value": "2",
+          "unit": ""
+        },
+        {
+          "name": "closed_files",
+          "value": "9",
+          "unit": ""
+        }
+      ]
+    },
+    "cut-r12": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "system_running",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "failed_units",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "ext4_no_errors",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "fio_closed_verify",
+          "status": "PASS",
+          "detail": "6 files"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cut_after_s",
+          "value": "27",
+          "unit": ""
+        },
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "61",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "59",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "61",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        },
+        {
+          "name": "ext4_recovery_lines",
+          "value": "2",
+          "unit": ""
+        },
+        {
+          "name": "closed_files",
+          "value": "6",
+          "unit": ""
+        }
+      ]
+    },
+    "cut-r13": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "system_running",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "failed_units",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "ext4_no_errors",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "fio_closed_verify",
+          "status": "PASS",
+          "detail": "5 files"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cut_after_s",
+          "value": "23",
+          "unit": ""
+        },
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "61",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "58",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "61",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "61",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        },
+        {
+          "name": "ext4_recovery_lines",
+          "value": "2",
+          "unit": ""
+        },
+        {
+          "name": "closed_files",
+          "value": "5",
+          "unit": ""
+        }
+      ]
+    },
+    "cut-r14": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "system_running",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "failed_units",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "ext4_no_errors",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "fio_closed_verify",
+          "status": "PASS",
+          "detail": "11 files"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cut_after_s",
+          "value": "49",
+          "unit": ""
+        },
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "62",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "61",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "59",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        },
+        {
+          "name": "ext4_recovery_lines",
+          "value": "2",
+          "unit": ""
+        },
+        {
+          "name": "closed_files",
+          "value": "11",
+          "unit": ""
+        }
+      ]
+    },
+    "cut-r15": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "system_running",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "failed_units",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "ext4_no_errors",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "fio_closed_verify",
+          "status": "PASS",
+          "detail": "6 files"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cut_after_s",
+          "value": "28",
+          "unit": ""
+        },
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "61",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "59",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "58",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "62",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        },
+        {
+          "name": "ext4_recovery_lines",
+          "value": "2",
+          "unit": ""
+        },
+        {
+          "name": "closed_files",
+          "value": "6",
+          "unit": ""
+        }
+      ]
+    },
+    "cut-r16": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "system_running",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "failed_units",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "ext4_no_errors",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "fio_closed_verify",
+          "status": "PASS",
+          "detail": "10 files"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cut_after_s",
+          "value": "45",
+          "unit": ""
+        },
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "61",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "58",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "61",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        },
+        {
+          "name": "ext4_recovery_lines",
+          "value": "2",
+          "unit": ""
+        },
+        {
+          "name": "closed_files",
+          "value": "10",
+          "unit": ""
+        }
+      ]
+    },
+    "cut-r17": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "system_running",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "failed_units",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "ext4_no_errors",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "fio_closed_verify",
+          "status": "PASS",
+          "detail": "5 files"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cut_after_s",
+          "value": "22",
+          "unit": ""
+        },
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "61",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "58",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "62",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        },
+        {
+          "name": "ext4_recovery_lines",
+          "value": "2",
+          "unit": ""
+        },
+        {
+          "name": "closed_files",
+          "value": "5",
+          "unit": ""
+        }
+      ]
+    },
+    "cut-r18": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "system_running",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "failed_units",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "ext4_no_errors",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "fio_closed_verify",
+          "status": "PASS",
+          "detail": "3 files"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cut_after_s",
+          "value": "16",
+          "unit": ""
+        },
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "61",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "58",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "59",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        },
+        {
+          "name": "ext4_recovery_lines",
+          "value": "2",
+          "unit": ""
+        },
+        {
+          "name": "closed_files",
+          "value": "3",
+          "unit": ""
+        }
+      ]
+    },
+    "cut-r19": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r10+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "system_running",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "failed_units",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "ext4_no_errors",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "fio_closed_verify",
+          "status": "PASS",
+          "detail": "9 files"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cut_after_s",
+          "value": "41",
+          "unit": ""
+        },
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "59",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "58",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "62",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "60",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        },
+        {
+          "name": "ext4_recovery_lines",
+          "value": "2",
+          "unit": ""
+        },
+        {
+          "name": "closed_files",
+          "value": "9",
+          "unit": ""
+        }
+      ]
+    },
+    "cut-r20": {
+      "pass": true,
+      "results": [
+        {
+          "check": "ext4_no_errors",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "fio_closed_verify",
+          "status": "PASS",
+          "detail": "4 files"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cut_after_s",
+          "value": "18",
+          "unit": ""
+        },
+        {
+          "name": "ext4_recovery_lines",
+          "value": "2",
+          "unit": ""
+        },
+        {
+          "name": "closed_files",
+          "value": "4",
+          "unit": ""
+        }
+      ]
+    }
+  },
+  "pass": true
+}

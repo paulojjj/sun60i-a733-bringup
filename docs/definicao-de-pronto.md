@@ -157,17 +157,17 @@ tests; `wifi-bsp` failed on a scan check fixed in #98); *20 boots* =
 | DOD-BOOT-02 | must | met | *20 boots*: 20/20, `DOD-BOOT-02 pass` in `resultado.json` (PR #88) | #54 |
 | DOD-BOOT-03 | must | met | r10: 20/20 warm reboots with the BOOT-02 checks, `boot0_first_try` PASS (`logs/20261209-140124-reboot-reboot`, copy in `docs/achados/dados-rc-r10/`; harness finding 0019). The run's `resultado.json` says `pass: false` only because reboot 14's `kernel` check failed while naming the right kernel (`-r10+`): the expected-kernel variable was lost on the serial command; every other check of that reboot PASS | #43, #160 |
 | DOD-BOOT-04 | should | met | r10: 5/5 power-off then plug power-on, `poweroff_ok` PASS, per-boot checks (`root_fs_clean`, `failed_units`, `system_running`) PASS on power-ons 2-5; on power-on 1 the check command lost a character on the serial line (`/root/733-testes/boot-check.sh`) and did not run, but `serial.log` shows no `EXT4-fs (mmcblk0p4): recovery complete` after any of the 5 power-downs (the only one is on the initial power cycle, after the previous run's power cut) (`logs/20261209-141258-reboot-poweroff`, `docs/achados/dados-rc-r10/`) | #43, #160 |
-| DOD-BOOT-05 | should | missing | — | #59 |
+| DOD-BOOT-05 | should | met | 20 hard power cuts on r10 after 16-59 s of fio writes (`lab/run-powercut.sh`): 20/20 boots reach login, no EXT4-fs error, fio verify PASS on 3-14 files closed before each cut (finding 0025) | #59 |
 | DOD-KERN-01 | must | met | CI clean release build, run 47995245991: base, 121 patch subjects, config hash and tree hash `d73d7293` identical to the r6 board manifest; the lab job of the same run passed (#130, #131) | #52 |
 | DOD-KERN-02 | must | met | every one of the 121 r6 patches (56 vendor + 22 series + 6 `patches/` + 37 profile) matches a row in `profiles/release/README.md`/`docs/limitations.md` with its decision or finding ([#56 check](https://github.com/paulojjj/sun60i-a733-bringup/issues/56#issuecomment-7507633973); #119, #122) | #56 |
 | DOD-KERN-03 | must | met | `.deb` + extlinux hook (#73); on r6 `kern_entries`, `apt remove` and fallback boot PASS (`logs/20261208-022532-04667ef60d33`, `logs/20261208-022718-fallback`, PR #121) | #53 |
 | DOD-KERN-04 | should | met (waiver) | waiver decision 0018: the prebuilt `aic8800-usb-modules` package per kernel replaces DKMS (#83, guide §5 #110); installed with r4, r5, r6 and `wifi-link` PASS on each | #61 |
 | DOD-KERN-05 | should | met | `checkpatch.pl --strict` on the 12 upstream-bound patches: clean except `BAD_SIGN_OFF` on `Assisted-by` (expected, decision 0009; 0002 is Andre's code); `dtbs_check`: no warning from upstream-bound patches (`docs/achados/dados-kern05-20261208/`, #136, #137) | #20 |
-| DOD-STAB-01 | must | missing | runner merged (#76); no run (human decision) | #55 |
-| DOD-STAB-02 | must | partial | 600 s bidir and 6 h soak on earlier kernels (finding 0012); 24 h belongs to the #55 run | #55 |
+| DOD-STAB-01 | must | met | 24 h soak-mixed on r10 (trixie-rc1 build): 144/144 iperf chunks, no oops/panic/lockup, stress_ng PASS, fio verify 1203 card / 25 USB loops with 0 errors, temperatures logged (finding 0025, `docs/achados/dados-0025/soak/`) | #55 |
+| DOD-STAB-02 | must | met | Ethernet share of the 24 h soak on r10: 144 x 600 s iperf3 --bidir chunks, error/drop counters PASS, carrier_changes unchanged, GMAC dmesg clean; min 551 tx / 669 rx Mbit/s under full CPU load (finding 0025) | #55 |
 | DOD-STAB-03 | must | met | r7: 3 × `wifi-memtester` PASS (`logs/20261208-162512-seguro-wifi-memtester`, `logs/20261208-164132-seguro-wifi-memtester`, `logs/20261208-165851-seguro-wifi-memtester`) and radio-off memtester PASS (`logs/20261208-171459-2039efc198a2`); 0 failures, 0 oops | #55 |
-| DOD-STAB-04 | must | partial | CPU DVFS + `power_allocator` as in the BSP (#94, #95, finding 0016); no 24 h thermal log | #55 |
-| DOD-STAB-05 | should | missing | runner merged (#75); no result | #43 |
+| DOD-STAB-04 | must | partial | 24 h soak on r10: no critical-trip shutdown, but temp_peak 90.6 C > 83.8 C (BSP CPU-only peak, finding 0010) under the mixed load; big cores throttled to 416 MHz (finding 0025). FAIL as written; the limit compares unlike loads | #55 |
+| DOD-STAB-05 | should | partial | 100 alternating cycles on r10: 97/100 by the runner; the 3 misses are `systemctl reboot` lost on the serial shell (harness), 0 missing BOOT0, 0 retries; ext4 journal replay on 46/50 power-cycle boots, 0/47 reboots, no EXT4 error (finding 0025) | #43 |
 | DOD-STAB-06 | should | met | `watchdog` reset PASS (*battery*); `RuntimeWatchdogSec=15s` in the image, `watchdog_systemd` PASS (`logs/20261208-002725-cd55a3940952`, PR #105) | #104 |
 | DOD-SAFE-01 | must | met | r7 (2039efc) eldo1 back to the factory 1.075 V (decision 0019): `eldo1_read PASS 1075 mV`, every AXP318W voltage = BSP, differences on/off only and explained (finding 0009, `logs/20261208-100221-2039efc198a2`); CPU rail follows the LAB DVFS (decision 0016) | #58 |
 | DOD-ETH-01 | must | met | *20 boots*: `DOD-ETH-01 pass` | #54 |
@@ -175,19 +175,19 @@ tests; `wifi-bsp` failed on a scan check fixed in #98); *20 boots* =
 | DOD-ETH-03 | should | met | 600 s `iperf3 --bidir` on r6: TX 915 / RX 912 Mbit/s = 98 %/98 % of the BSP 931/933 (`logs/20261208-033102-04667ef60d33`, #140) | #60 |
 | DOD-ETH-04 | should | met | r10: same MAC on 56/56 boots of the 60-boot campaign (`docs/achados/dados-0021/` (r10 runs `20261209-1206*`..`1333*`, finding 0021)); r7 19/20 with one unreadable boot (`logs/20261208-185841-2039efc198a2`) | #59 |
 | DOD-WIFI-01 | must | met | r10 (LAB 0041, #155 fixed): 60-boot campaign, `wlan0` present, associated on 5 GHz with IPv4 on 56/56 boots read; HCRST 0.2 ms on 55/55, 0 × -110; 4 boots lost to the harness (#159, fixed), so the sample is 56 ≥ 20 (`docs/achados/dados-0021/` (r10 runs `20261209-1206*`..`1333*`, finding 0021)) | #54, #155, #160 |
-| DOD-WIFI-02 | must | partial | 1 h on its own on r7: no hang/oops, RX 161 / TX 276 Mbit/s (`logs/20261208-151230-seguro-wifi-bsp`); r10: RX ~230 / TX ~250 Mbit/s, CPU not the limit (finding 0022, #165; single-round observations), baseline 267/302 recorded. Missing: the Wi-Fi share of STAB-01 | #55 |
+| DOD-WIFI-02 | must | met | 1 h on its own on r7 (RX 161 / TX 276 Mbit/s) and r10 (RX ~230 / TX ~250, finding 0022); Wi-Fi share of the 24 h soak on r10: no hang/oops, wifi_link PASS, 48 Mbit/s average over 24 h (finding 0025) | #55 |
 | DOD-WIFI-03 | must | met | STAB-03 passed on r7 with the antenna in the position photographed in DOC-02 and the guide (#146) | #57 |
 | DOD-WIFI-04 | should | met | LAB driver patch `patches-lab/aic8800/0002` makes `country_code` effective; `iw reg get` shows the chosen country (BR) (`logs/20261208-040119-04667ef60d33`, #141); guide updated | #57 |
 | DOD-BT-01 | should | met (waiver) | `hci0` up, scan finds 9-10 devices (`logs/20261208-001720-cd55a3940952`, `logs/20261208-005619-ee6393f031b4`, #103); pairing waived by decision 0018 and listed in DOC-02 | #61 |
 | DOD-USB-01 | must | met | r7 vs BSP, same devices and ports, same session (decision 0020): 4 disks, USB 3 port at 5000M, reads 109–125 % of the BSP (SSD 207 vs 165 MB/s) (finding 0018, `logs/20261208-134201-2039efc198a2`, `logs/20261208-134350-seguro-usb-vbus`) | #54 |
-| DOD-USB-02 | should | missing | — | — |
+| DOD-USB-02 | should | met | 1 h fio verify on the USB 3.0 stick at 5000M on r10: 4 cycles, 0 verify errors, 0 USB/SCSI errors (finding 0025) | — |
 | DOD-STOR-01 | must | met | r7: `fio-sd` verify 1 h, 14 cycles, 0 verify errors, no mmc error (`logs/20261208-172842-2039efc198a2`; the xhci -110 of that boot is a USB issue, see WIFI-01) | #55 |
 | DOD-NVME-01 | must | blocked | waived for this release (decision 0012, D2); no adapter, PCIe off | #62 |
 | DOD-NVME-02 | must | blocked | same | #62 |
 | DOD-THERM-01 | must | met | 5 THS zones + `sensors` on r6, idle 44.5-45.9 °C (#118); same-night BSP idle 45.9-47.7 °C, within ~2 °C (#129, finding 0010) | #54 |
 | DOD-THERM-02 | nice | blocked | needs an A733 PWM driver: the sun20i/sun8i PWM series (v13) is not merged; a BSP port is a human gate | #111 |
 | DOD-CPU-01 | should | met | 8 cores online; md5 1 GiB BSP 5.08/3.64 s vs r6 4.86/2.78 s (#125, method per section 3); ratio in DOC-02 (`docs/limitations.md`, #122) | #59 |
-| DOD-RTC-01 | should | partial | HYM8563 is `rtc0`, `rtc_rw` PASS on r5 (PR #109); no battery fitted, behaviour documented (guide §9, #110); NTP setting the time after a cold boot not checked | #106 |
+| DOD-RTC-01 | should | met | No battery fitted: after 10 min powered off the clock was 12 min behind at login (restored from the last saved time); timesyncd set it by NTP within 2 min (finding 0025); HYM8563 `rtc0` and `rtc_rw` as before (PR #109) | #106 |
 | DOD-SER-01 | must | met | *20 boots*: `DOD-SER-01 pass` (lab image); the user image has no autologin (#91) | #54 |
 | DOD-GPIO-01 | nice | missing | — | — |
 | DOD-REG-01 | must | met | r10: one unattended `--profile trixie` run, 18 tests, `pass: true`, 1938 s (≤ 2 h) (`logs/20261209-141731-6a329e39a779`, `docs/achados/dados-rc-r10/`) | #54, #160 |
@@ -205,10 +205,10 @@ tests; `wifi-bsp` failed on a scan check fixed in #98); *20 boots* =
 
 | Priority | met | partial | missing | blocked | total |
 |---|---|---|---|---|---|
-| must | 20 | 4 | 1 | 2 | 27 |
-| should | 9 | 3 | 4 | 0 | 16 |
+| must | 23 | 2 | 0 | 2 | 27 |
+| should | 12 | 3 | 1 | 0 | 16 |
 | nice | 0 | 0 | 2 | 1 | 3 |
-| **total** | **29** | **7** | **7** | **3** | **46** |
+| **total** | **35** | **5** | **3** | **3** | **46** |
 | M6 (must 2, should 1) | 0 | 1 | 2 | 0 | 3 |
 
 Waiver convention: a `should` with an accepted waiver in `docs/decisoes/` is written `met (waiver)`
