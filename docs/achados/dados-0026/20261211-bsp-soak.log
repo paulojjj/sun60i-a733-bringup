@@ -1,0 +1,13 @@
+2026-12-11 16:51:12 == BSP soak 2 h
+==> logs em /home/paulo/IA/cubie-a7a/sun60i-a733-bringup/lab/../logs/20261211-165112-semtx-soak-mixed
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+==> religando na entrada 1
+==> teste soak-mixed por SSH, TX em break (até 9000s)
