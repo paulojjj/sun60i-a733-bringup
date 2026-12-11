@@ -3,14 +3,17 @@
 # writes WITH verify (each job writes, then reads back and checks crc32c in the same job), plus
 # sequential/random reads for throughput, repeated until FIO_SECONDS; 0 verify errors, 0 new mmc
 # errors. Settings (env or /root/a733-testes/fio-sd.conf): FIO_SECONDS (3600),
-# FIO_DIR (/var/tmp/a733-fio), FIO_SIZE (1G, sequential), FIO_RAND_SIZE (256M). Needs fio.
+# FIO_DIR (/var/tmp/a733-fio), FIO_SIZE (1G, sequential), FIO_RAND_SIZE (256M),
+# FIO_ERR_RE (dmesg device pattern, default 'mmc[0-9]'; e.g. 'sd [0-9:]+|usb|xhci|uas' for a
+# USB disk, DOD-USB-02), FIO_ERR_NAME (result name, default mmc_errors). Needs fio.
 D=$(dirname "$0"); [ -f "$D/fio-sd.conf" ] && . "$D/fio-sd.conf"
 DUR=${FIO_SECONDS:-3600}; DIR=${FIO_DIR:-/var/tmp/a733-fio}
 SIZE=${FIO_SIZE:-1G}; RSIZE=${FIO_RAND_SIZE:-256M}
 r() { echo "RESULT $1 $2 ${3:-}"; }
 command -v fio >/dev/null || { r fio_installed FAIL "apt install fio"; exit 1; }
 mkdir -p "$DIR" || { r fio_dir FAIL "$DIR"; exit 1; }
-mmcerr() { dmesg | grep -E 'mmc[0-9]' | grep -ciE 'error|timeout|crc|retry'; }
+ERR_RE=${FIO_ERR_RE:-mmc[0-9]}; ERR_NAME=${FIO_ERR_NAME:-mmc_errors}
+mmcerr() { dmesg | grep -E "$ERR_RE" | grep -ciE 'error|timeout|crc|retry'; }
 # fio terse v3: $5 = error, $7 = read KiB/s, $48 = write KiB/s.
 job() {  # name rw bs size [extra fio args...] -> prints "<error> <read MiB/s> <write MiB/s>"
     n=$1 rw=$2 bs=$3 sz=$4; shift 4
@@ -44,4 +47,4 @@ echo "METRIC cycles $c"
 echo "METRIC fio_seq_write_min $min_sw MiB/s"; echo "METRIC fio_seq_read_min $min_sr MiB/s"
 echo "METRIC fio_rand4k_write_min $min_rw MiB/s"; echo "METRIC fio_rand4k_read_min $min_rr MiB/s"
 [ "$c" -gt 0 ] && [ "$bad" -eq 0 ] && r fio_verify PASS "$c cycles" || r fio_verify FAIL "$bad error(s) in $c cycles"
-[ "$M1" = "$M0" ] && r mmc_errors PASS || r mmc_errors FAIL "$((M1 - M0)) new"
+[ "$M1" = "$M0" ] && r "$ERR_NAME" PASS || r "$ERR_NAME" FAIL "$((M1 - M0)) new"

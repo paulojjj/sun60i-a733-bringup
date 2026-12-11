@@ -1,0 +1,2 @@
+METRIC wifi_iperf_placa_rx 0 Mbit/s
+METRIC wifi_iperf_placa_tx 0 Mbit/s

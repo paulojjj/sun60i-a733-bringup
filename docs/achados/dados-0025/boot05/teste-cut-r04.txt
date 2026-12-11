@@ -1,0 +1,6 @@
+METRIC cut_after_s 46
+FALHA: comando não terminou no tempo limite
+METRIC ext4_recovery_lines 2
+RESULT ext4_no_errors PASS 
+METRIC closed_files 10
+RESULT fio_closed_verify PASS 10 files

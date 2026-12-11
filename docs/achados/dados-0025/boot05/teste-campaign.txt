@@ -1,0 +1,2 @@
+RESULT powercut_boots PASS 20/20
+RESULT powercut_checks PASS 20/20

@@ -1,0 +1,12 @@
+== fio on /dev/sda1 vfat, 3600s, 7.4.0-rc6-a733bringup-r10+
+CYCLE 1 up=2135.58 seq_w=37 seq_r=127 rand_w=0 rand_r=4 MiB/s err=0/0
+CYCLE 2 up=3359.62 seq_w=37 seq_r=125 rand_w=0 rand_r=3 MiB/s err=0/0
+CYCLE 3 up=4609.67 seq_w=37 seq_r=126 rand_w=0 rand_r=3 MiB/s err=0/0
+CYCLE 4 up=5856.36 seq_w=38 seq_r=126 rand_w=0 rand_r=3 MiB/s err=0/0
+METRIC cycles 4
+METRIC fio_seq_write_min 37 MiB/s
+METRIC fio_seq_read_min 125 MiB/s
+METRIC fio_rand4k_write_min 0 MiB/s
+METRIC fio_rand4k_read_min 3 MiB/s
+RESULT fio_verify PASS 4 cycles
+RESULT usb_errors PASS 

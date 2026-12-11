@@ -1,0 +1,6 @@
+METRIC cut_after_s 18
+sh: 0: cannot open /root/a733-ts/boot-check.sh: No such file
+METRIC ext4_recovery_lines 2
+RESULT ext4_no_errors PASS 
+METRIC closed_files 4
+RESULT fio_closed_verify PASS 4 files
