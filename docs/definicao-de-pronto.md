@@ -140,11 +140,11 @@ armbian/build #11572.
 Counts: **29 must, 17 should, 3 nice** (49 criteria): 27/16/3 for the trixie release plus 2 must
 and 1 should for M6.
 
-## 4. Gap matrix (2026-12-09, r10, BOOT-01 run)
+## 4. Gap matrix (2026-12-11, r10, night campaign and 24 h soak)
 
 No criterion is `met` unless a manager-approved PR or result exists. Logs are `logs/<dir>` in this
 repository. Results were taken on the release kernels `7.4.0-rc6-a733bringup-r4+` (repo `cd55a39`) and
-`-r6+` (repo `04667ef`, eldo1 0.9 V per decision 0018, HYM8563 RTC patch 0037). Note: the release patch with the human's SoB is 0020 (USB-A DT); the CPU PLL driver is 0035 (LAB-only, decision 0016). Before the release, REG-01 is rerun once on the release tag (REG-02); a `met` that
+`-r6+` (repo `04667ef`, eldo1 0.9 V per decision 0018, HYM8563 RTC patch 0037); the 2026-12-10/11 night campaign and 24 h soak ran on `-r10+` (repo `6a329e3`, the `trixie-rc1` build; finding 0025). Note: the release patch with the human's SoB is 0020 (USB-A DT); the CPU PLL driver is 0035 (LAB-only, decision 0016). Before the release, REG-01 is rerun once on the release tag (REG-02); a `met` that
 fails there goes back to `partial`.
 
 Short names: *battery* = `logs/20261207-202842-cd55a3940952` (`--profile trixie`, one boot, all
@@ -164,7 +164,7 @@ tests; `wifi-bsp` failed on a scan check fixed in #98); *20 boots* =
 | DOD-KERN-04 | should | met (waiver) | waiver decision 0018: the prebuilt `aic8800-usb-modules` package per kernel replaces DKMS (#83, guide §5 #110); installed with r4, r5, r6 and `wifi-link` PASS on each | #61 |
 | DOD-KERN-05 | should | met | `checkpatch.pl --strict` on the 12 upstream-bound patches: clean except `BAD_SIGN_OFF` on `Assisted-by` (expected, decision 0009; 0002 is Andre's code); `dtbs_check`: no warning from upstream-bound patches (`docs/achados/dados-kern05-20261208/`, #136, #137) | #20 |
 | DOD-STAB-01 | must | met | 24 h soak-mixed on r10 (trixie-rc1 build): 144/144 iperf chunks, no oops/panic/lockup, stress_ng PASS, fio verify 1203 card / 25 USB loops with 0 errors, temperatures logged (finding 0025, `docs/achados/dados-0025/soak/`) | #55 |
-| DOD-STAB-02 | must | met | Ethernet share of the 24 h soak on r10: 144 x 600 s iperf3 --bidir chunks, error/drop counters PASS, carrier_changes unchanged, GMAC dmesg clean; min 551 tx / 669 rx Mbit/s under full CPU load (finding 0025) | #55 |
+| DOD-STAB-02 | must | met | Ethernet share of the 24 h soak on r10 (`soak-mixed.sh` runs the same `eth-soak.sh` chunk loop, under full load, on r10, which carries the stmmac fix that replaced `patches/0007`: `series.txt` item 10, net 686b5f47f8cc): 144 x 600 s iperf3 --bidir chunks, error/drop counters PASS, carrier_changes unchanged, GMAC dmesg clean; 0 drops, so no BSP drop-rate comparison is needed; min 551 tx / 669 rx Mbit/s under full CPU load (finding 0025) | #55 |
 | DOD-STAB-03 | must | met | r7: 3 × `wifi-memtester` PASS (`logs/20261208-162512-seguro-wifi-memtester`, `logs/20261208-164132-seguro-wifi-memtester`, `logs/20261208-165851-seguro-wifi-memtester`) and radio-off memtester PASS (`logs/20261208-171459-2039efc198a2`); 0 failures, 0 oops | #55 |
 | DOD-STAB-04 | must | partial | 24 h soak on r10: no critical-trip shutdown, but temp_peak 90.6 C > 83.8 C (BSP CPU-only peak, finding 0010) under the mixed load; big cores throttled to 416 MHz (finding 0025). FAIL as written; the limit compares unlike loads | #55 |
 | DOD-STAB-05 | should | partial | 100 alternating cycles on r10: 97/100 by the runner; the 3 misses are `systemctl reboot` lost on the serial shell (harness), 0 missing BOOT0, 0 retries; ext4 journal replay on 46/50 power-cycle boots, 0/47 reboots, no EXT4 error (finding 0025) | #43 |
@@ -187,7 +187,7 @@ tests; `wifi-bsp` failed on a scan check fixed in #98); *20 boots* =
 | DOD-THERM-01 | must | met | 5 THS zones + `sensors` on r6, idle 44.5-45.9 °C (#118); same-night BSP idle 45.9-47.7 °C, within ~2 °C (#129, finding 0010) | #54 |
 | DOD-THERM-02 | nice | blocked | needs an A733 PWM driver: the sun20i/sun8i PWM series (v13) is not merged; a BSP port is a human gate | #111 |
 | DOD-CPU-01 | should | met | 8 cores online; md5 1 GiB BSP 5.08/3.64 s vs r6 4.86/2.78 s (#125, method per section 3); ratio in DOC-02 (`docs/limitations.md`, #122) | #59 |
-| DOD-RTC-01 | should | met | No battery fitted: after 10 min powered off the clock was 12 min behind at login (restored from the last saved time); timesyncd set it by NTP within 2 min (finding 0025); HYM8563 `rtc0` and `rtc_rw` as before (PR #109) | #106 |
+| DOD-RTC-01 | should | met | No battery fitted. Deviations: the board had network at boot, and `hwclock` is not in the trixie image (the safe kernel could not read `/dev/rtc0`). After 10 min powered off the clock was 12 min behind at login (restored from the last saved time); timesyncd set it by NTP within 2 min (finding 0025); HYM8563 `rtc0` and `rtc_rw` as before (PR #109) | #106 |
 | DOD-SER-01 | must | met | *20 boots*: `DOD-SER-01 pass` (lab image); the user image has no autologin (#91) | #54 |
 | DOD-GPIO-01 | nice | missing | — | — |
 | DOD-REG-01 | must | met | r10: one unattended `--profile trixie` run, 18 tests, `pass: true`, 1938 s (≤ 2 h) (`logs/20261209-141731-6a329e39a779`, `docs/achados/dados-rc-r10/`) | #54, #160 |
@@ -224,11 +224,11 @@ first, test later"); steps marked *test* wait for the human to allow tests again
 
 | # | Step | Role | Milestone | Moves |
 |---|---|---|---|---|
-| 1 | [H] 24 h mixed soak on r10 (human: "not yet") | `papel:lab` | M2 | STAB-01, STAB-02, STAB-04, WIFI-02 |
+| 1 | [H] STAB-04: the human decides the temperature limit (24 h soak peak 90.6 C vs the BSP CPU-only 83.8 C, finding 0025): keep it and cool the board, or re-measure the BSP under the same mixed load | human | M2 | STAB-04 |
 | 2 | M6: build the Armbian edge image (no board); boot its kernel + rootfs from a p6 extlinux entry under our U-Boot and run REG-01 (tests the Armbian kernel and rootfs, not their U-Boot/TF-A) | `papel:lab` | M6 | ARM-01 (partial) |
 | 3 | [H] full Armbian image on a second card (their U-Boot/TF-A); writing other boot media is a human gate | `papel:lab` | M6 | ARM-01 |
 | 4 | PR lab job runs the REG-01 battery; [H] branch protection | `papel:lab`, human | M2 | REG-02 |
-| 5 | *test* NTP after a cold boot; USB 3 fio 1 h; 20 power cuts; 100-cycle campaign | `papel:lab` | M2 | RTC-01, USB-02, BOOT-05, STAB-05 |
+| 5 | STAB-05: fix the lost `systemctl reboot` on the serial shell (send it over SSH) and rerun the 100 cycles | `papel:lab` | M2 | STAB-05 |
 | 6 | [H] community report; armbian/build PR and Tested-by posts (each with authorization) | human | M4, M6 | DOC-03, ARM-02, ARM-03 |
 | 7 | NVMe (deferred by the human) | human, then `papel:kernel-dev` | M5 | NVME-01, NVME-02 |
 
@@ -238,9 +238,9 @@ The trixie release is **done** when every `must` is `met` and every `should` is 
 accepted waiver in `docs/decisoes/`. Decision 0012 waives, for this release only, DOD-NVME-01,
 DOD-NVME-02 (no adapter) and DOD-UP-02 (maintainer reply); they stay project goals, and
 DOD-UP-01 (upstream state known) still gates. The product role says so on the pinned status issue (#8). Today
-(2026-12-09, tag `trixie-rc1` = r10): **not done**. 20 of 27 `must` are `met` and 3 are waived
-(NVME-01, NVME-02, UP-02); 4 remain: STAB-01, STAB-02, STAB-04, WIFI-02, all closed by the 24 h mixed soak (STAB-01, which
-also carries the Wi-Fi share of WIFI-02). M6 (DOD-ARM-*) is tracked separately and does not gate this release.
+(2026-12-11, tag `trixie-rc1` = r10, after the 24 h soak): **not done**. 23 of 27 `must` are `met`
+and 3 are waived (NVME-01, NVME-02, UP-02); 1 remains: STAB-04 (temperature peak above the BSP
+figure, finding 0025), which waits for the human's decision on the limit. M6 (DOD-ARM-*) is tracked separately and does not gate this release.
 
 ## 7. Decisions of the human (first version)
 
