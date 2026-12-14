@@ -63,9 +63,17 @@ REBOOT_SEND="systemctl reboot"
 [ -n "${REBOOT_AT:-}" ] && REBOOT_SEND="sh /root/a733-testes/reboot-at.sh $REBOOT_AT"
 retries() { grep -c 'BOOT0 não apareceu (tentativa' "$SER" 2>/dev/null || true; }
 
-echo "==> first boot of the test entry (power cycle)"
-CON boot --entry "$TEST_ENTRY" --power "$LAB/power.sh cycle" --log "$SER" > "$OUT/boot-00.txt" \
-    || { echo "FAIL: first boot: $(cat "$OUT/boot-00.txt")"; N=0; }
+# SOFT=1: no power plug unless a boot fails (memory rule "evitar tomada"): the first boot is a
+# software reboot from the running board, and the board stays on the test entry at the end.
+if [ "${SOFT:-0}" = 1 ]; then
+    echo "==> first boot of the test entry (software reboot)"
+    CON boot --entry "$TEST_ENTRY" --send "$REBOOT_SEND" --log "$SER" > "$OUT/boot-00.txt" \
+        || { echo "FAIL: first boot: $(cat "$OUT/boot-00.txt")"; N=0; }
+else
+    echo "==> first boot of the test entry (power cycle)"
+    CON boot --entry "$TEST_ENTRY" --power "$LAB/power.sh cycle" --log "$SER" > "$OUT/boot-00.txt" \
+        || { echo "FAIL: first boot: $(cat "$OUT/boot-00.txt")"; N=0; }
+fi
 OK=0; NO_BOOT0=0; OTHER=0; RETRY=0; NOT_SENT=0
 for i in $(seq 1 "$N"); do
     echo "==> $MODE $i/$N"
@@ -97,9 +105,13 @@ for i in $(seq 1 "$N"); do
     esac
 done
 
-echo "==> back to the safe kernel"
 SAFE=FALHA
-CON boot --entry "$SAFE_ENTRY" --power "$LAB/power.sh cycle" --log "$SER" > "$OUT/volta-seguro.txt" && SAFE=OK
+if [ "${SOFT:-0}" = 1 ] && [ "$N" -gt 0 ] && [ "$OTHER" -eq 0 ]; then
+    echo "==> SOFT=1: the board stays on the test entry"; SAFE=OK
+else
+    echo "==> back to the safe kernel"
+    CON boot --entry "$SAFE_ENTRY" --power "$LAB/power.sh cycle" --log "$SER" > "$OUT/volta-seguro.txt" && SAFE=OK
+fi
 {
     echo "RESULT ${MODE}_ok $([ "$OK" -eq "$N" ] && [ "$N" -gt 0 ] && echo PASS || echo FAIL) $OK/$N"
     echo "METRIC no_boot0 $NO_BOOT0"
