@@ -1,6 +1,6 @@
 # Draft 0004: Tested-by for "phy: sun4i-usb: A733 USB PHY binding and OTG bus clock" v4
 
-Status: **DRAFT, not sent.** It goes out only after the human reviews this exact e-mail and gives
+Status: **NOT TO BE SENT** (human decision 2026-12-14: no Tested-by without reproducing the failure; see finding 0028).
 an express authorization for it (CLAUDE.md rule 4, decision 0013).
 
 ## Duplicate check (CLAUDE.md global rule), 2026-12-14
