@@ -71,6 +71,10 @@ check_boot() {  # $1 = run number; writes teste-boot-rNN.txt with RESULT lines
 REBOOT_SEND="systemctl reboot"
 [ -n "${REBOOT_AT:-}" ] && REBOOT_SEND="sh /root/a733-testes/reboot-at.sh $REBOOT_AT"
 retries() { grep -c 'BOOT0 não apareceu (tentativa' "$SER" 2>/dev/null || true; }
+# REBOOT_VIA=ssh (STAB-05, finding 0025): send the reboot command over SSH to the running test system
+# instead of the serial shell, where 3 of 50 commands were lost on r10. console.py then only waits
+# for BOOT0 and picks the entry. Default: serial (as before).
+SSH_TEST() { ssh $SSH_OPTS -o ConnectTimeout=10 "$BOARD_USER@${TEST_BOARD_HOST:-$BOARD_HOST}" "$@"; }
 
 # SOFT=1: no power plug unless a boot fails (memory rule "evitar tomada"): the first boot is a
 # software reboot from the running board, and the board stays on the test entry at the end.
@@ -94,7 +98,12 @@ for i in $(seq 1 "$N"); do
         CON boot --entry "$E" --power "$LAB/power.sh cycle" --log "$SER" > "$OUT/boot-$i.txt"; rc=$?
     elif [ "$m" = reboot ]; then
         # REBOOT_AT=max|min holds the CPUs at that frequency for the reboot (#43); default: as is.
-        CON boot --entry "$E" --send "$REBOOT_SEND" ${UBOOT_CMD:+--uboot "$UBOOT_CMD"} --log "$SER" > "$OUT/boot-$i.txt"; rc=$?
+        if [ "${REBOOT_VIA:-serial}" = ssh ]; then
+            (sleep 3; SSH_TEST "$REBOOT_SEND") > /dev/null 2>&1 &
+            CON boot --entry "$E" ${UBOOT_CMD:+--uboot "$UBOOT_CMD"} --log "$SER" > "$OUT/boot-$i.txt"; rc=$?
+        else
+            CON boot --entry "$E" --send "$REBOOT_SEND" ${UBOOT_CMD:+--uboot "$UBOOT_CMD"} --log "$SER" > "$OUT/boot-$i.txt"; rc=$?
+        fi
     else
         CON boot --entry "$E" --send "systemctl poweroff" --send-wait "reboot: Power down" \
             --power "$LAB/power.sh cycle" --log "$SER" > "$OUT/boot-$i.txt"; rc=$?
