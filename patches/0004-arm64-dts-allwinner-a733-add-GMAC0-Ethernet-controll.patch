@@ -25,7 +25,7 @@ Assisted-by: Claude:claude-opus-5-5 [Claude Code]
  1 file changed, 59 insertions(+)
 
 diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
-index e062b0800..01373602e 100644
+index db082883e..30d2ce300 100644
 --- a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
 +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
 @@ -165,6 +165,18 @@ pio: pinctrl@2000000 {
@@ -47,7 +47,7 @@ index e062b0800..01373602e 100644
  			/omit-if-no-ref/
  			i2c0_pg_pins: i2c0-pg-pins {
  				pins = "PG8", "PG9";
-@@ -546,6 +558,53 @@ mmc2: mmc@4022000 {
+@@ -628,6 +640,53 @@ ohci1: usb@4200400 {
  			status = "disabled";
  		};
  

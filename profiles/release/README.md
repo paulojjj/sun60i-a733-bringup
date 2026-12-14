@@ -22,9 +22,9 @@ is left out.
 |---|---|---|---|
 | 0001–0005 | Combo PHY binding/driver, A733 PCIe host, PCIe + combo PHY nodes | Alastair D'Silva PCIe **v1**, `20261125062948.1234677-1-alastair@d-silva.org` (board enables not taken) | v2 under review (Bjorn Helgaas asks for a multi-Root-Port binding; v3 likely, #72); `CONFIG_PCIE_SUNXI` off (does not build on this base, M5 #62) |
 | 0006–0013 | USB 2.0 PHY binding/driver, USB2 clocks, DWC3 binding/glue, xHCI W1C quirk, USB 3.0 nodes | Alastair D'Silva USB 3.0 **v1**, `20261127073231.1776847-1-alastair@d-silva.org` (combo PHY USB 3 mode and board enables not taken) | v2 under review (Greg Kroah-Hartman asks for a per-subsystem split, #72) |
-| 0014–0018 | sun4i-usb PHY + EHCI/OHCI bindings, mbus-msi-lite2 critical, sun4i-usb A733 support, USB 2.0 host nodes | Alastair D'Silva USB 2.0 host **v1**, `20261127100808.2292229-1-alastair@d-silva.org` (board enables not taken); 0016 = `20261127100808.2292229-4-alastair@d-silva.org` (3/6) | 0016 was **dropped in v2** (clock passed explicitly instead, at Daniel Golle's request): it works on the board and stays for the release, but will not go upstream |
+| ~~0014–0018~~ | (removed) sun4i-usb PHY + EHCI/OHCI bindings, mbus-msi-lite2 critical, sun4i-usb A733 support, USB 2.0 host nodes | Alastair D'Silva USB 2.0 host **v1**, `20261127100808.2292229-1-alastair@d-silva.org` | 0014/0017 replaced by `series.txt` item 11 (sun4i-usb v4, M7 step 2); 0015/0016/0018 replaced by `series.txt` item 12 (USB 2.0 host **v3** 1-4, `20261213013127.3204917-1-alastair@d-silva.org`; 0016 was dropped upstream in v2) |
 | 0019 | **LAB-ONLY** serdes label between the USB 3.0 and PCIe series | ours | LAB-only (series glue) |
-| 0020 | Cubie A7A USB-A VBUS (PL2/PM5) and EHCI1 | ours, decision 0008, finding 0009 | candidate for upstream (human review pending) |
+| ~~0020~~ | (removed) Cubie A7A USB-A VBUS (PL2/PM5) and EHCI1 | ours, decision 0008, finding 0009 | PL2 + EHCI1/OHCI1 part replaced by USB 2.0 host v3 6/8 (`series.txt` item 12, same GPIO and polarity); the PM5 part is LAB 0042 |
 | 0021–0022 | A733 watchdog binding + node | ours, finding 0009 | candidate for upstream |
 | 0023–0027 | A523 THS v6 | Mikhail Kalashnikov, `20260913145527.18148-2-iuncuim@gmail.com` (series of 5) | under review; v7 exists with **identical code** (`git patch-id --stable` equal for all five, only the 1/5 message changed; #72), so no change needed. A review bot flags `sun55i_a523_ths_calibrate()`; the A733 uses its own `sun60i_a733_ths_calibrate()` (0030) |
 | 0028–0031 | A733 SID + THS | ours, decision 0010, finding 0010 | candidate for upstream |
@@ -38,6 +38,7 @@ is left out.
 | 0039 | **LAB-ONLY** combo PHY: `lab_golden=` selects when the PR 10712 golden table is written (default unchanged) | ours, diagnostic, #155 | LAB-only (diagnostic) |
 | 0040 | **LAB-ONLY** DWC3: `lab_u2rst=` keeps the U2P0 PHY in reset while SIDDQ is cleared (Armbian sun60iw2-7.3 0213 order) | ours, #155 | LAB-only |
 | 0041 | **LAB-ONLY** DWC3: `lab_u2rst` on by default: xhci HCRST 0.2 ms as on the BSP | ours, finding 0021, #155 | LAB-only (the clean fix belongs in the U2 PHY driver) |
+| 0042 | **LAB-ONLY** cubie-a7a: PM5 switch (upper USB-A and J4 VBUS, behind the hub on the DWC3) always on | ours (from 0020), finding 0009 (schematic V1.10 p. 14) | not part of the USB 2.0 host series; goes upstream with the DWC3/hub board enable, if ever |
 
 ## LAB-only changes in the release kernel (DOD-KERN-02)
 

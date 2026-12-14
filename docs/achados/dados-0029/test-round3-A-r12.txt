@@ -1,0 +1,100 @@
+== uname
+7.4.0-rc6-a733bringup-r12+
+== cmdline
+root=PARTUUID=18ecec53-0398-e049-a411-f8aa93d460f2 rootwait rw console=ttyS0,115200 earlycon panic=10 net.ifnames=0
+RESULT no_clk_ignore_unused PASS
+== clocks
+CLK     bus-msi-lite2                    1       1        0        26000000    0          0     50000      Y      usb@6a00000                     no_connection_id         
+CLK           usb-ohci1                  2       2        0        12000000    0          0     50000      Y            usb@4200400                     no_connection_id         
+CLK           usb-ohci0                  0       0        0        12000000    0          0     50000      N            deviceless                      no_connection_id         
+CLK                    mbus-msi-lite2    1       1        0        600000000   0          0     50000      Y                     deviceless                      no_connection_id         
+CLK                    bus-ehci1         1       1        0        200000000   0          0     50000      Y                     usb@4200000                     no_connection_id         
+CLK                    bus-ohci1         2       2        0        200000000   0          0     50000      Y                     usb@4200400                     no_connection_id         
+CLK                    bus-otg           1       1        0        200000000   0          0     50000      Y                     4100400.phy                     bus                      
+CLK                    ahb-usb-sys       4       4        0        200000000   0          0     50000      Y                     usb@4200400                     no_connection_id         
+CLK           usb01-ref                  1       1        0        24000000    0          0     50000      Y            4100400.phy                     usb1_phy                 
+METRIC msi_lite2_enable_cnt 1
+== regulators
+REG vcc-pl-usb enabled users=3
+REG vdd-cpus-usb enabled users=1
+REG vcc-io-sd-emmc-ph-usb enabled users=4
+REG vcc5v0-usb20 enabled users=1
+REG vcc5v0-usb30-otg enabled users=1
+== pins
+PIN PL2 mux=1 data=1
+PIN PM5 mux=1 data=1
+== boot dmesg (EHCI1/OHCI1/PHY)
+[    1.343205] ehci-platform 4200000.usb: EHCI Host Controller
+[    1.343216] ehci-platform 4200000.usb: new USB bus registered, assigned bus number 3
+[    1.343257] ohci-platform 4200400.usb: Generic Platform OHCI controller
+[    1.343265] ohci-platform 4200400.usb: new USB bus registered, assigned bus number 4
+[    1.343278] ehci-platform 4200000.usb: irq 449, io mem 0x04200000
+[    1.343316] ohci-platform 4200400.usb: irq 450, io mem 0x04200400
+[    1.359447] ehci-platform 4200000.usb: USB 2.0 started, EHCI 1.00
+[    1.359628] usb usb3: Product: EHCI Host Controller
+[    1.359633] usb usb3: Manufacturer: Linux 7.4.0-rc6-a733bringup-r12+ ehci_hcd
+[    1.359637] usb usb3: SerialNumber: 4200000.usb
+[    1.406026] usb usb4: Product: Generic Platform OHCI controller
+[    1.406027] usb usb4: Manufacturer: Linux 7.4.0-rc6-a733bringup-r12+ ohci_hcd
+[    1.406029] usb usb4: SerialNumber: 4200400.usb
+[    1.618653] usb 3-1: new high-speed USB device number 2 using ehci-platform
+METRIC boot_enum_errors 0
+DEVICE 3-1 480
+RESULT dev_on_ehci1_480 PASS
+== read
+READ 1 134217728 bytes (134 MB, 128 MiB) copied, 11.8487 s, 11.3 MB/s
+READ 2 134217728 bytes (134 MB, 128 MiB) copied, 11.871 s, 11.3 MB/s
+READ 3 134217728 bytes (134 MB, 128 MiB) copied, 11.7709 s, 11.4 MB/s
+== rebind cycles
+CYCLE 1 dev=3-1 480 errors=0 ok
+CYCLE 2 dev=3-1 480 errors=0 ok
+CYCLE 3 dev=3-1 480 errors=0 ok
+CYCLE 4 dev=3-1 480 errors=0 ok
+CYCLE 5 dev=3-1 480 errors=0 ok
+CYCLE 6 dev=3-1 480 errors=0 ok
+CYCLE 7 dev=3-1 480 errors=0 ok
+CYCLE 8 dev=3-1 480 errors=0 ok
+CYCLE 9 dev=3-1 480 errors=0 ok
+CYCLE 10 dev=3-1 480 errors=0 ok
+CYCLE 11 dev=3-1 480 errors=0 ok
+CYCLE 12 dev=3-1 480 errors=0 ok
+CYCLE 13 dev=3-1 480 errors=0 ok
+CYCLE 14 dev=3-1 480 errors=0 ok
+CYCLE 15 dev=3-1 480 errors=0 ok
+CYCLE 16 dev=3-1 480 errors=0 ok
+CYCLE 17 dev=3-1 480 errors=0 ok
+CYCLE 18 dev=3-1 480 errors=0 ok
+CYCLE 19 dev=3-1 480 errors=0 ok
+CYCLE 20 dev=3-1 480 errors=0 ok
+CYCLE 21 dev=3-1 480 errors=0 ok
+CYCLE 22 dev=3-1 480 errors=0 ok
+CYCLE 23 dev=3-1 480 errors=0 ok
+CYCLE 24 dev=3-1 480 errors=0 ok
+CYCLE 25 dev=3-1 480 errors=0 ok
+CYCLE 26 dev=3-1 480 errors=0 ok
+CYCLE 27 dev=3-1 480 errors=0 ok
+CYCLE 28 dev=3-1 480 errors=0 ok
+CYCLE 29 dev=3-1 480 errors=0 ok
+CYCLE 30 dev=3-1 480 errors=0 ok
+CYCLE 31 dev=3-1 480 errors=0 ok
+CYCLE 32 dev=3-1 480 errors=0 ok
+CYCLE 33 dev=3-1 480 errors=0 ok
+CYCLE 34 dev=3-1 480 errors=0 ok
+CYCLE 35 dev=3-1 480 errors=0 ok
+CYCLE 36 dev=3-1 480 errors=0 ok
+CYCLE 37 dev=3-1 480 errors=0 ok
+CYCLE 38 dev=3-1 480 errors=0 ok
+CYCLE 39 dev=3-1 480 errors=0 ok
+CYCLE 40 dev=3-1 480 errors=0 ok
+CYCLE 41 dev=3-1 480 errors=0 ok
+CYCLE 42 dev=3-1 480 errors=0 ok
+CYCLE 43 dev=3-1 480 errors=0 ok
+CYCLE 44 dev=3-1 480 errors=0 ok
+CYCLE 45 dev=3-1 480 errors=0 ok
+CYCLE 46 dev=3-1 480 errors=0 ok
+CYCLE 47 dev=3-1 480 errors=0 ok
+CYCLE 48 dev=3-1 480 errors=0 ok
+CYCLE 49 dev=3-1 480 errors=0 ok
+CYCLE 50 dev=3-1 480 errors=0 ok
+METRIC rebind ok=50 bad=0
+RESULT rebind PASS

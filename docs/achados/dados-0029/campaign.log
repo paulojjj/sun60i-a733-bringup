@@ -1,0 +1,13 @@
+START round1-A-r12 19:35:31
+DONE round1-A-r12 METRIC msi_lite2_enable_cnt 1 METRIC boot_enum_errors 0 METRIC rebind ok=50 bad=0 RESULT rebind PASS 
+START round1-B-r13 19:39:25
+DONE round1-B-r13 METRIC msi_lite2_enable_cnt 2 METRIC boot_enum_errors 0 METRIC rebind ok=50 bad=0 RESULT rebind PASS 
+START round2-A-r12 19:43:21
+DONE round2-A-r12 METRIC msi_lite2_enable_cnt 1 METRIC boot_enum_errors 0 METRIC rebind ok=50 bad=0 RESULT rebind PASS 
+START round2-B-r13 19:47:15
+DONE round2-B-r13 METRIC msi_lite2_enable_cnt 2 METRIC boot_enum_errors 0 METRIC rebind ok=50 bad=0 RESULT rebind PASS 
+START round3-A-r12 19:51:09
+DONE round3-A-r12 METRIC msi_lite2_enable_cnt 1 METRIC boot_enum_errors 0 METRIC rebind ok=50 bad=0 RESULT rebind PASS 
+START round3-B-r13 19:55:05
+DONE round3-B-r13 METRIC msi_lite2_enable_cnt 2 METRIC boot_enum_errors 0 METRIC rebind ok=50 bad=0 RESULT rebind PASS 
+END
