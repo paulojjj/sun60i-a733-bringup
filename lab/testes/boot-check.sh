@@ -22,3 +22,6 @@ for hc in 4200000 4200400; do
     done
     echo "METRIC usb_${hc}_errors $(dmesg | grep -cE "usb $n-.*(error -(62|71|110)|unable to enumerate|not accepting address|device descriptor read)")"
 done
+# LAB A/B switch of M7 step 2 (absent on kernels without the LAB patch).
+P=/sys/module/phy_sun4i_usb/parameters/lab_siddq_late
+[ -r "$P" ] && echo "METRIC lab_siddq_late $(cat "$P")"

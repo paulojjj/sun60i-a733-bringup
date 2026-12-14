@@ -47,6 +47,12 @@ if [ -n "$TEST_ENTRY_LABEL" ]; then
     TEST_ENTRY=$(SSH_SAFE "awk '/^label /{n++} \$0==\"label $TEST_ENTRY_LABEL\"{print n; exit}' $EXTLINUX")
     [ -n "$TEST_ENTRY" ] || { echo "ERROR: no entry 'label $TEST_ENTRY_LABEL'" >&2; exit 1; }
 fi
+# ENTRY_B_LABEL: A/B runs, even-numbered boots use this entry instead (e.g. a LAB command-line switch).
+ENTRY_B=""
+if [ -n "${ENTRY_B_LABEL:-}" ]; then
+    ENTRY_B=$(SSH_SAFE "awk '/^label /{n++} \$0==\"label $ENTRY_B_LABEL\"{print n; exit}' $EXTLINUX")
+    [ -n "$ENTRY_B" ] || { echo "ERROR: no entry 'label $ENTRY_B_LABEL'" >&2; exit 1; }
+fi
 # The tests run from /root/a733-testes (p3; trixie sees it through its symlink).
 # shellcheck disable=SC2086
 scp $SSH_OPTS "$LAB"/testes/boot.sh "$LAB"/testes/boot-check.sh "$LAB"/testes/reboot-at.sh \
@@ -82,14 +88,15 @@ for i in $(seq 1 "$N"); do
     echo "==> $MODE $i/$N"
     r0=$(retries); pos=$(wc -c < "$SER" 2>/dev/null || echo 0)
     m=$MODE
+    E=$TEST_ENTRY; [ -n "$ENTRY_B" ] && [ $((i % 2)) -eq 0 ] && E=$ENTRY_B
     [ "$MODE" = alternate ] && { [ $((i % 2)) -eq 1 ] && m=cycle || m=reboot; }
     if [ "$m" = cycle ]; then
-        CON boot --entry "$TEST_ENTRY" --power "$LAB/power.sh cycle" --log "$SER" > "$OUT/boot-$i.txt"; rc=$?
+        CON boot --entry "$E" --power "$LAB/power.sh cycle" --log "$SER" > "$OUT/boot-$i.txt"; rc=$?
     elif [ "$m" = reboot ]; then
         # REBOOT_AT=max|min holds the CPUs at that frequency for the reboot (#43); default: as is.
-        CON boot --entry "$TEST_ENTRY" --send "$REBOOT_SEND" --log "$SER" > "$OUT/boot-$i.txt"; rc=$?
+        CON boot --entry "$E" --send "$REBOOT_SEND" --log "$SER" > "$OUT/boot-$i.txt"; rc=$?
     else
-        CON boot --entry "$TEST_ENTRY" --send "systemctl poweroff" --send-wait "reboot: Power down" \
+        CON boot --entry "$E" --send "systemctl poweroff" --send-wait "reboot: Power down" \
             --power "$LAB/power.sh cycle" --log "$SER" > "$OUT/boot-$i.txt"; rc=$?
     fi
     RETRY=$((RETRY + $(retries) - r0))

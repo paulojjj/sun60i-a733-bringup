@@ -1,0 +1,50 @@
+From 1c96876408ea2e400b4a2be08b1539f4923b7437 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Paulo=20Jos=C3=A9=20Rolim=20Braga=20Filho?=
+ <paulojjj@gmail.com>
+Date: Mon, 14 Dec 2026 01:14:03 -0300
+Subject: [PATCH] LAB-ONLY: phy: sun4i-usb: lab_siddq_late= restores the old
+ SIDDQ order (A/B control)
+
+---
+ drivers/phy/allwinner/phy-sun4i-usb.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/phy/allwinner/phy-sun4i-usb.c b/drivers/phy/allwinner/phy-sun4i-usb.c
+index c41d4bde4..05d6ae826 100644
+--- a/drivers/phy/allwinner/phy-sun4i-usb.c
++++ b/drivers/phy/allwinner/phy-sun4i-usb.c
+@@ -268,6 +268,13 @@ static void sun4i_usb_phy_clear_hci_phy_ctl(struct sun4i_usb_phy *phy)
+ 	writel(val, phy->pmu + REG_HCI_PHY_CTL);
+ }
+ 
++/*
++ * LAB-ONLY (M7 step 2 control): lab_siddq_late=1 restores the old order on SoCs with
++ * siddq_before_reset (SIDDQ cleared after the PHY reset), for A/B runs on one kernel.
++ */
++static bool lab_siddq_late;
++module_param(lab_siddq_late, bool, 0644);
++
+ static int sun4i_usb_phy_init(struct phy *_phy)
+ {
+ 	struct sun4i_usb_phy *phy = phy_get_drvdata(_phy);
+@@ -286,7 +293,7 @@ static int sun4i_usb_phy_init(struct phy *_phy)
+ 	}
+ 
+ 	/* Some SoCs want SIDDQ cleared while the PHY is still in reset. */
+-	if (data->cfg->siddq_before_reset)
++	if (data->cfg->siddq_before_reset && !lab_siddq_late)
+ 		sun4i_usb_phy_clear_hci_phy_ctl(phy);
+ 
+ 	ret = reset_control_deassert(phy->reset);
+@@ -340,7 +347,7 @@ static int sun4i_usb_phy_init(struct phy *_phy)
+ 		clk_disable_unprepare(phy->clk2);
+ 	}
+ 
+-	if (!data->cfg->siddq_before_reset)
++	if (!data->cfg->siddq_before_reset || lab_siddq_late)
+ 		sun4i_usb_phy_clear_hci_phy_ctl(phy);
+ 
+ 	if (data->cfg->siddq_in_base) {
+-- 
+2.54.1
+
