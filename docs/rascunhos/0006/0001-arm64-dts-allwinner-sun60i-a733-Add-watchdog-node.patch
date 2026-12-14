@@ -1,0 +1,75 @@
+From 48cefab6470d0c7499f253ef6d17b24fb128bbbd Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Paulo=20Jos=C3=A9=20Rolim=20Braga=20Filho?=
+ <paulojjj@gmail.com>
+Date: Mon, 14 Dec 2026 18:54:18 -0300
+Subject: [PATCH] arm64: dts: allwinner: sun60i-a733: Add watchdog node
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+To: Chen-Yu Tsai <wens@kernel.org>,
+    Jernej Skrabec <jernej.skrabec@gmail.com>,
+    Samuel Holland <samuel@sholland.org>
+Cc: Rob Herring <robh@kernel.org>,
+    Krzysztof Kozlowski <krzk+dt@kernel.org>,
+    Conor Dooley <conor+dt@kernel.org>,
+    Andre Przywara <andre.przywara@arm.com>,
+    Enzo Adriano <enzo.adriano.code@gmail.com>,
+    Alastair D'Silva <alastair@d-silva.org>,
+    Nguyen Minh Tien <tien.nguyenminh@embeddedlinux.blog>,
+    devicetree@vger.kernel.org,
+    linux-arm-kernel@lists.infradead.org,
+    linux-sunxi@lists.linux.dev,
+    linux-kernel@vger.kernel.org
+
+Add the watchdog at 0x02050000. The address and interrupt (SPI 106) come
+from the vendor BSP device tree. The vendor driver programs this block
+with the same register layout as the A523 watchdog (control 0x0c, config
+0x10, mode 0x14, key 0x16aa), so the A523 compatible is the fallback.
+
+Tested on a Radxa Cubie A7A: systemd's runtime watchdog drives it, the
+board keeps running while the watchdog is pinged with a 10 s timeout,
+and it resets 9-10 s after the pings stop.
+
+Signed-off-by: Paulo José Rolim Braga Filho <paulojjj@gmail.com>
+Assisted-by: Claude:claude-opus-5-5 [Claude Code]
+---
+The compatible was added to the binding by Nguyen Minh Tien's patch,
+applied by Guenter Roeck for the watchdog tree:
+https://lore.kernel.org/r/20261129162118.4157045-1-tien.nguyenminh@embeddedlinux.blog
+Without it, dtbs_check reports the compatible as undocumented; with it
+applied locally, dtbs_check shows no warning for this node.
+
+The same node (address, interrupt, clocks) is in the A733 dtsi of
+Alastair's U-Boot series, so Cc'ing him in case he planned to post it.
+
+Tested on v7.4-rc6 + sunxi/for-next (c9700803), with the A733 series
+this board needs. Patch based on sunxi/dt-for-7.5.
+
+ arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
+index e22223797..1bb30bd6d 100644
+--- a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
++++ b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
+@@ -214,6 +214,15 @@ ccu: clock-controller@2002000 {
+ 			#reset-cells = <1>;
+ 		};
+ 
++		wdt: watchdog@2050000 {
++			compatible = "allwinner,sun60i-a733-wdt",
++				     "allwinner,sun55i-a523-wdt";
++			reg = <0x02050000 0x20>;
++			interrupts = <GIC_SPI 106 IRQ_TYPE_LEVEL_HIGH 0>;
++			clocks = <&hosc>, <&rtc CLK_OSC32K>;
++			clock-names = "hosc", "losc";
++		};
++
+ 		uart0: serial@2500000 {
+ 			compatible = "allwinner,sun60i-a733-uart",
+ 				     "snps,dw-apb-uart";
+
+base-commit: 2f8e02bf2c902f1cd995dbd770c6c13ee8e65349
+-- 
+2.54.1
+
