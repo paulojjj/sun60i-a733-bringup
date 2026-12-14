@@ -46,9 +46,9 @@ jobs:
             grep -q '^Assisted-by:' "$p" || { echo "::error file=$p::falta Assisted-by"; exit 1; }
           done
 
-  # DOD-REG-02: a PR that changes the kernel inputs must run the lab battery (REG-01). The lab job of
-  # build-lab.yml runs only with the `teste:pedido` label and fails unless resultado.json says
-  # pass == true (#68), so this job fails until the label is on.
+  # DOD-REG-02 / decision 0024: a PR that changes the kernel inputs is flagged here, but the lab
+  # battery is no longer required on every such PR. It runs on tags and important builds (label
+  # `teste:pedido` or workflow_dispatch), so this job only warns.
   kernel-change-needs-lab:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
@@ -66,5 +66,5 @@ jobs:
           if [ -z "$CH" ]; then echo "no kernel input changed"; exit 0; fi
           echo "kernel inputs changed:"; echo "$CH"
           if echo "$LABELS" | grep -qE '"teste:(pedido|bateria)"'; then echo "label teste:pedido present: the lab job validates this PR"; exit 0; fi
-          echo "::error::this PR changes the kernel: add the label teste:pedido so the lab battery (REG-01) runs (DOD-REG-02)"
-          exit 1
+          echo "::warning::this PR changes the kernel; the lab battery runs on tags and important builds (decision 0024), or add teste:pedido"
+          exit 0
