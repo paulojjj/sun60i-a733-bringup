@@ -58,6 +58,7 @@ A manager rejection goes back to `em-desenvolvimento` with a reason. 3rd rejecti
 | M4 Community | Armbian post, `Tested-by`, our series | human reviews, signs, and sends or authorizes the send (decision 0013) |
 | M5 PCIe/NVMe | investigation; BSP port only if approved | human decision to port |
 | M6 Armbian edge image | the Armbian `radxa-cubie-a7a` board (armbian/build #11572, family `sun60iw2`, `edge`) built and tested with our battery; our fixes missing there sent as an armbian/build PR; `Tested-by` on their PRs (decision 0021) | the armbian/build image passes the REG-01 subset; the PR is posted by the human or with their per-post authorization |
+| M7 Help sunxi/for-next | test, review and `Tested-by` on the A733 / Cubie A7A series of others first; then our own patches, one at a time, after a recorded duplicate search; kernel process and courtesy (decision 0025, plan `docs/planos/m7-sunxi-upstream.md`) | DOD-UP2-01..06 in the plan; every e-mail reviewed and authorized by the human (decision 0013) |
 
 ## 7. Upstream
 
