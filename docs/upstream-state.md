@@ -237,3 +237,17 @@ carried as `series.txt` item 11 in r12 (r11 + v4, instead of profile `0014`/`001
 | LAB `0040`/`0041` (`dwc3.lab_u2rst`) | unchanged: they act on the DWC3 U2P0 PHY (`0x06b00000`), v4 on sun4i-usb (`0x04100400`) |
 | Upstream action | **none sent**. Human decision (2026-12-14): no Tested-by without reproducing the failure; draft 0004 stays unsent. Alastair D'Silva already gave a Tested-by on 2026-12-13 |
 
+## M7 step 5 (part): USB 2.0 host v3 on the Cubie A7A, 2026-12-14 (finding 0029, #181)
+
+Alastair D'Silva's "Add Allwinner A733 USB 2.0 host support" v3
+([msgid](https://lore.kernel.org/r/20261213013127.3204917-1-alastair@d-silva.org)), patches 1-4
+and 6/8, carried as `series.txt` item 12 in r13 instead of profile 0015/0016/0018/0020.
+
+| Item | Result |
+|---|---|
+| 6/8 (A7A enable) on hardware | first boot on an A7A: EHCI1 at 480M, 0 enumeration errors, no `clk_ignore_unused`, 3/3 boots, 150/150 rebind cycles (r12 v1 control: same) |
+| Clock and VBUS ownership | with EHCI1/OHCI1 unbound `mbus-msi-lite2` drops to 0 and `usb1-vbus`/PL2 switch off; back on rebind (v1 kept the clock critical) |
+| Schematic | PL2 matches V1.10 p. 14 (finding 0009) |
+| Our profile 0020 (human SoB, never posted) | **drop** in favour of 6/8 (DOD-UP2-03); its PM5 part stays LAB 0042 |
+| Upstream action | Tested-by draft 0005, **not sent** (needs the human's authorization of the exact e-mail) |
+

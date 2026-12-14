@@ -24,11 +24,11 @@ Assisted-by: Claude:claude-opus-5-5 [Claude Code]
  create mode 100644 drivers/phy/allwinner/sunxi-cadence-combophy.c
 
 diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
-index b7c1895d5..6153be160 100644
+index 5404a9a86..56edd2f48 100644
 --- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
 +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
-@@ -462,3 +462,108 @@ &usbphy {
- 	usb1_vbus-supply = <&reg_usb_vbus_otg>;
+@@ -443,3 +443,108 @@ &usbphy {
+ 	usb1_vbus-supply = <&reg_usb1_vbus>;
  	status = "okay";
  };
 +
@@ -5901,7 +5901,7 @@ index 000000000..4051fa7f6
 +MODULE_LICENSE("GPL v2");
 +MODULE_AUTHOR("Allwinnertech");
 diff --git a/drivers/usb/dwc3/core.c b/drivers/usb/dwc3/core.c
-index 84f8beb08..d0da0cff7 100644
+index 3fe68d085..88a322e8c 100644
 --- a/drivers/usb/dwc3/core.c
 +++ b/drivers/usb/dwc3/core.c
 @@ -44,6 +44,17 @@
@@ -5966,6 +5966,3 @@ index 84f8beb08..d0da0cff7 100644
  	dwc->ip = DWC3_GSNPS_ID(reg);
  	if (dwc->ip == DWC4_IP)
  		dwc->ip = DWC32_IP;
--- 
-2.54.1
-

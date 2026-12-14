@@ -1,0 +1,140 @@
+b63ac32a0 arm64: dts: allwinner: a133: add ethernet aliases
+2b02d8172 arm64: dts: allwinner: h616: Add CPU cooling map
+53785756a arm64: dts: allwinner: a64: olinuxino: Fix phy-mode
+4d054ea68 ARM: dts: sun8i: r40: bananapi-m2-ultra: Limit eMMC clock to 37.5 MHz
+c0492f6f6 arm64: dts: allwinner: h616: Cover the codec RAMP register
+4eea12b91 arm64: dts: allwinner: orangepi-zero2: Let the PHY add the RX delay
+ee00158f3 arm64: dts: allwinner: h616: Add GPU OPP table
+d9b2d935e arm64: dts: allwinner: h616: Throttle the GPU from the GPU thermal zone
+a4b30f8c4 arm64: dts: allwinner: orangepi-zero2: Describe the SPI NOR supply
+c1dd20669 arm64: dts: allwinner: h6: orangepi: Add regulator ramp delays
+7755fa1c7 arm64: dts: allwinner: h6: Add GPU OPP table to all boards
+dbe0bbe5b arm64: dts: allwinner: h6: orangepi: Enable CPU frequency scaling
+c30cc5f53 arm64: dts: allwinner: yuzukihd-chameleon: Enable the GPU
+323f22c8c arm64: dts: allwinner: h6: orangepi: Raise CPU regulator max voltage
+fa12f6a26 arm64: dts: allwinner: sun50i-h6: Add AC200 companion chip
+9847a0015 arm64: dts: allwinner: tanix: Enable Ethernet
+5e760bfa0 dt-bindings: arm: sunxi: Add Orange Pi 3 LTS board
+dd714e9a6 arm64: dts: allwinner: h6: Add Orange Pi 3 LTS
+fc3956d81 arm64: dts: allwinner: a100: Add CPU thermal trips and cooling maps
+ed0c0ac64 arm64: dts: allwinner: h5: orangepi-zero-plus2: Add LPO clock for AP6212
+93066f483 arm64: dts: allwinner: h5: orangepi-zero-plus2: Disable USB hosts
+d3fca8d71 arm64: dts: allwinner: a523: drop redundant status=okay
+e7650c1b1 arm64: dts: allwinner: h6: taiqicat-a01: Enable Ethernet
+8a060408f arm64: dts: allwinner: t527: orangepi-4a: Add PHY enable delay
+0b4ce3cfb arm64: dts: allwinner: orangepi-zero2/zero3: Set the SPI NOR supply by label
+38ada6dc5 arm64: dts: allwinner: orangepi-zero2/zero3: Read the SPI NOR over two lines
+da4504187 ARM: dts: allwinner: orangepi-zero-plus2: Add LPO clock for AP6212
+2e1a1570e ARM: dts: allwinner: orangepi-zero-plus2: Disable USB hosts
+57a66276b ARM: dts: allwinner: orangepi-zero-plus2: Share common board parts
+c8b56fd17 ARM: dts: allwinner: orangepi-zero-plus2: Add AP6212 Bluetooth
+73d5b971c ARM: dts: sun8i: a33: Add the Cortex-A7 PMU
+328770007 clk: sunxi-ng: h6: Let the SPDIF clock set the audio PLL rate
+cde7c1a1c clk: sunxi-ng: nkm: avoid 32-bit overflow in rate calculations
+75016efba clk: sunxi-ng: h6: Keep both parents running while switching VP9 clock
+08406cbee clk: sunxi-ng: h616: register CPU PLL notifier before mux notifier
+a7b0e809d clk: sunxi-ng: h616: Fix the EMAC 25 MHz clock parent and divider
+00c37fabe clk: sunxi-ng: h616: Let the S/PDIF clock set the audio PLL rate
+d4adc9822 dt-bindings: clk: sun60i-a733-ccu: Add Allwinner A733 support
+91fea70f9 clk: sunxi-ng: sdm: Add dual patterns support
+5c82ec8ea clk: sunxi-ng: a733: Add PRCM CCU
+a6127a03a clk: sunxi-ng: a733: Add PLL clocks support
+8c0dc4213 clk: sunxi-ng: a733: Add bus clocks support
+73c9e44a3 clk: sunxi-ng: a733: Add mod clocks support
+756d4a3ca clk: sunxi-ng: a733: Add bus clock gates
+a246a9502 clk: sunxi-ng: a733: Add reset lines
+cb2fed76a clk: sunxi-ng: de2: Fix Display Engine 3.3 definitions
+8cd9f7527 clk: sunxi-ng: de2: Export register regmap for DE33
+1e37599cf clk: sunxi-ng: h616: Gate the PLLs with their output enable bit
+3998958dd clk: sunxi-ng: h616: Register GPU PLL notifier before mux notifier
+b66700eee clk: sunxi-ng: r40: select REGMAP_MMIO
+9d6d64c67 clk: sunxi-ng: sun6i-a31: Fix LCD CH0 and IEP clock mux widths
+d6df630ed clk: sunxi-ng: a523: export the MCU CCU OF module alias
+b964d8fba clk: sunxi-ng: a523: export the main CCU OF module alias
+cb98c9eb3 ARM: dts: allwinner: nanopi-neo-air: Add LPO clock to WiFi pwrseq
+30068091d arm64: dts: allwinner: rg35xx: keep RTL8821CS powered during suspend
+155118afe soc: sunxi: sram: Release node references when claims fail
+560fc0ccb arm64: dts: allwinner: h6: orangepi-3: Use common sun50i-h6-orangepi.dtsi
+3b29132fa arm64: dts: allwinner: h6: orangepi: Move CLDO2/CLDO3 to Lite 2
+33d34631c arm64: dts: allwinner: h6: orangepi: Fix VCC-PG supply in common dtsi
+0c5aeb1ba arm64: dts: allwinner: h6: orangepi: Move HDMI hvcc-supply to common dtsi
+6705f95ea arm64: dts: allwinner: h6: orangepi: Move LED pinctrl to common dtsi
+b8844a1bc arm64: dts: allwinner: h6: orangepi: Add cpu-supply to all CPU cores
+c0255f342 arm64: dts: allwinner: h6: orangepi: Drop unused usb0_id_det-gpios
+98a9810a2 arm64: dts: allwinner: h6: orangepi: Drop board model and compatible from dtsi
+cae798108 arm64: dts: allwinner: h6: orangepi: Move ALDO3 to Orange Pi 3 and 3 LTS
+dd6c46b54 dt-bindings: serial: snps-dw-apb-uart: Add Allwinner A733
+63258be9c dt-bindings: arm: sunxi: document Radxa Cubie A7A, A7S and A7Z
+657aacc50 arm64: dts: allwinner: add A733 SoC description
+3a36c1cd8 arm64: dts: allwinner: add Radxa Cubie A7S board
+35e1ce685 arm64: dts: allwinner: add Radxa Cubie A7Z board
+cb435375b arm64: dts: allwinner: add Radxa Cubie A7A board
+912b72c5e arm64: dts: allwinner: sun60i-a733: Add PCK-600 power domain controller
+078554ea3 pinctrl: sunxi: use automatic voltage detection on A733
+036bf4486 clk: sunxi-ng: a733: Keep SCP firmware bus clocks enabled
+a5c2163d9 clk: sunxi-ng: a733: Mark msi-lite0 clocks as critical
+01c2cba26 mfd: axp20x: Constify axp313 and axp717 cells
+d97393396 mfd: axp20x-i2c: Fix i2c instantiation
+d5e769dc6 dt-bindings: mfd: x-powers,axp152: Document AXP318W
+f0cbf93f3 mfd: axp20x: Add support for AXP318W PMIC
+29ecd1de9 serial: 8250_dw: Keep the BUSY-safe divisor hook when DLF is present
+0737d5300 serial: 8250_dw: Only accept a contiguous DLF readback
+258f4bf28 serial: 8250_dw: Add Allwinner A733 UART
+ca0b951d1 net: stmmac: sun55i: Add per-compatible match data
+f1004520f net: stmmac: sun55i: Make the delay step configurable
+5636bef0a net: stmmac: sun55i: Support TX delay extension bits
+869d6df19 net: stmmac: sun55i: Add support for Allwinner A733 GMAC210
+91934cc98 dt-bindings: pinctrl: sun55i-a523: one interrupt per implemented bank
+58bfa2dd7 arm64: dts: allwinner: a523: drop the PA GPIO interrupt
+3268efcd2 dt-bindings: phy: document Allwinner A733 USB-2.0 PHY
+7e90c41ce phy: sun4i-usb: clear SIDDQ before the PHY reset on A733
+80edac802 phy: sun4i-usb: hold the OTG bus clock for PHY0 on A733
+c1147533c dt-bindings: usb: Add Allwinner A733 EHCI and OHCI
+b634697f3 usb: ehci-platform: Add Allwinner A733 support
+647bd2cf9 usb: ohci-platform: Add Allwinner A733 support
+29850dd33 arm64: dts: allwinner: sun60i-a733: Add USB 2.0 host nodes
+f536ff11b arm64: dts: allwinner: sun60i-a733-cubie-a7a: Enable USB 2.0 host
+8cd3e2501 pinctrl: sunxi: dt: number the IRQ banks from the first one that has IRQs
+fbb4e7add regulator: axp20x: add support for the AXP318W
+d21c6e4cc dt-bindings: net: sun8i-emac: Add A733 GMAC210 compatible
+e0f40357e arm64: dts: allwinner: a733: add GMAC0 Ethernet controller
+4e9eb3fc1 arm64: dts: allwinner: cubie-a7a: enable GMAC0 Ethernet
+47e19e9a1 LAB-ONLY: arm64: dts: allwinner: cubie-a7a: keep eldo1 at 1.075 V
+3c7a25020 dt-bindings: phy: allwinner,sun60i-a733-combophy: Add binding
+20a75d768 phy: allwinner: Add Allwinner A733 Cadence Combo PHY driver
+343f324dc dt-bindings: PCI: allwinner,sun60i-a733-pcie: Add binding
+9cf350af7 PCI: sunxi: Add Allwinner A733 DesignWare PCIe host controller driver
+f62b89713 arm64: dts: allwinner: sun60i-a733: Add PCIe and Combo PHY nodes
+8aa738af9 dt-bindings: phy: allwinner,sun60i-a733-u2phy: Add Allwinner A733 USB 2.0 PHY
+46b5e9ead dt-bindings: clock: sun60i-a733: Add USB2 bus and sys clock IDs
+182a04461 clk: sunxi-ng: sun60i-a733: Add USB2 bus and sys clocks
+db57e0eaa dt-bindings: usb: allwinner,sun60i-a733-dwc3: Add Allwinner A733 DWC3
+00f6c1ca9 phy: allwinner: Add Allwinner A733 USB 2.0 PHY driver
+122880df5 usb: dwc3: Add Allwinner A733 DWC3 support
+822fef58e usb: host: xhci: Add W1C port change quirk for Allwinner A733
+411f9cd6d arm64: dts: allwinner: sun60i-a733: Add USB 3.0 controller and PHYs
+8a9a2972e LAB-ONLY: arm64: dts: allwinner: sun60i-a733: fix serdes label between the USB 3.0 and PCIe series
+9284a886f dt-bindings: watchdog: sunxi: Add Allwinner A733 compatible
+08a9c54a1 arm64: dts: allwinner: sun60i-a733: Add watchdog node
+909d45f38 dt-bindings: thermal: sun8i: Add A523 THS0/1 controllers
+be2e639cd thermal/drivers/sun8i: replace devm_reset_control_get to devm_reset_control_get_shared_deasserted
+0a729c368 thermal/drivers/sun8i: get calibration data from two nvmem cells
+3bdb3fc88 thermal/drivers/sun8i: Add support for A523 THS0/1 controllers
+c672dae8d arm64: dts: allwinner: sun55i: add thermal sensors
+5a7c9c39c dt-bindings: nvmem: sunxi-sid: Add Allwinner A733 compatible
+f54d0d673 dt-bindings: thermal: sun8i: Add Allwinner A733 THS
+2806f4ebb thermal/drivers/sun8i: Add support for the A733 THS
+63200ccfa arm64: dts: allwinner: sun60i-a733: Add SID and thermal sensor
+4fe72deac LAB-ONLY: cubie-a7a: DWC3 host + Wi-Fi enables + Armbian combo PHY, switchable dwc3 hacks
+5521610b0 LAB-ONLY: phy: sunxi-cadence-combophy: use dev_err_probe() for parse_dt failures
+f1ade7dc8 LAB-ONLY: arm64: dts: allwinner: cubie-a7a: restore the reg_dcdc1 label
+8b352c7b7 LAB-ONLY: clk: sunxi-ng: add the A733 CPU PLL clocks
+058645ee7 LAB-ONLY: arm64: dts: allwinner: a733: CPU clocks, OPPs and CPU cooling
+79588db7f LAB-ONLY: arm64: dts: allwinner: cubie-a7a: make the HYM8563 rtc0
+b9c6b22ef LAB-ONLY: phy: sunxi-cadence-combophy: USB3 SerDes clock at 100 MHz as in the BSP
+3a3c1effa LAB-ONLY: phy: sunxi-cadence-combophy: lab_golden= selects when the golden table is written
+8a83b80ac LAB-ONLY: usb: dwc3: lab_u2rst= keeps the U2P0 PHY in reset while SIDDQ is cleared
+efff4749f LAB-ONLY: usb: dwc3: lab_u2rst defaults to on
+b337925ad LAB-ONLY: phy: sun4i-usb: lab_siddq_late= restores the old SIDDQ order (A/B control)
+9235014b9 LAB-ONLY: phy: sun4i-usb: log HCI_PHY_CTL at init, lab_siddq_por= restores the power-on state
+867fa7836 LAB-ONLY: arm64: dts: allwinner: cubie-a7a: keep the PM5 USB-A/J4 VBUS switch on

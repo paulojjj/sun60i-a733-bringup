@@ -26,11 +26,11 @@ Assisted-by: Claude:claude-opus-5-5 [Claude Code]
  2 files changed, 232 insertions(+)
 
 diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
-index d2f8105a7..59df3339f 100644
+index 2e9706492..6b95594fb 100644
 --- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
 +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
-@@ -92,38 +92,188 @@ reg_usb_vbus_otg: regulator-usb-vbus-otg {
- 		gpio = <&r_pio 0 2 GPIO_ACTIVE_HIGH>; /* PL2 */
+@@ -79,38 +79,188 @@ reg_usb1_vbus: regulator-usb1-vbus {
+ 		gpios = <&r_pio 0 2 GPIO_ACTIVE_HIGH>; /* PL2 */
  		enable-active-high;
  	};
 +
@@ -219,7 +219,7 @@ index d2f8105a7..59df3339f 100644
  
  &ehci1 {
 diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
-index bd4f664fd..cbe9abd01 100644
+index 494838c01..503b970a5 100644
 --- a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
 +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
 @@ -3,6 +3,7 @@
@@ -318,7 +318,7 @@ index bd4f664fd..cbe9abd01 100644
  		};
  	};
  
-@@ -806,6 +839,15 @@ ohci1: usb@4200400 {
+@@ -806,6 +839,15 @@ combophy1: phy@6ca0000 {
  			status = "disabled";
  		};
  
@@ -334,7 +334,7 @@ index bd4f664fd..cbe9abd01 100644
  		r_ccu: clock-controller@7010000 {
  			compatible = "allwinner,sun60i-a733-r-ccu";
  			reg = <0x07010000 0x250>;
-@@ -993,14 +1035,34 @@ cpul-thermal {
+@@ -991,14 +1033,34 @@ cpul-thermal {
  			polling-delay-passive = <100>;
  			polling-delay = <1000>;
  			thermal-sensors = <&ths 0>;
@@ -369,7 +369,7 @@ index bd4f664fd..cbe9abd01 100644
  		};
  
  		ddr-thermal {
-@@ -1035,14 +1097,34 @@ cpub-thermal {
+@@ -1033,14 +1095,34 @@ cpub-thermal {
  			polling-delay-passive = <100>;
  			polling-delay = <1000>;
  			thermal-sensors = <&ths 3>;
@@ -404,6 +404,3 @@ index bd4f664fd..cbe9abd01 100644
  		};
  
  		gpu-thermal {
--- 
-2.54.1
-

@@ -18,6 +18,23 @@ for line in "${SERIES[@]}"; do
     read -r -a parts <<< "$line"
     s=${parts[0]}
     opts=("${parts[@]:1}")
+    # "--no-prereqs" (ours, not a b4 option): b4 shazam also applies the prerequisite series named
+    # in the cover letter, even when the base already has them (#181: USB 2.0 host v3 lists the A733
+    # DT v7, already in sunxi/for-next). For such a line use "b4 am" (no prerequisites) + "git am".
+    noprereq=0; rest=()
+    for o in ${opts[@]+"${opts[@]}"}; do
+        if [ "$o" = --no-prereqs ]; then noprereq=1; else rest+=("$o"); fi
+    done
+    if [ "$noprereq" = 1 ]; then
+        echo "--> b4 am ${rest[*]} $s (no prerequisites) + git am"
+        T=$(mktemp -d)
+        b4 am --add-link -o "$T" ${rest[@]+"${rest[@]}"} "$s"
+        M=("$T"/*.mbx)
+        [ ${#M[@]} -eq 1 ] || { echo "ERRO: b4 am did not produce one mbox for $s" >&2; exit 1; }
+        git -c user.name="a733-bringup-build" -c user.email="build@localhost" -C "$SRC" am --3way "${M[0]}"
+        rm -rf "$T"
+        continue
+    fi
     echo "--> b4 shazam ${opts[*]} $s"
     (
         cd "$SRC"

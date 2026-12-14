@@ -1,0 +1,41 @@
+From 867fa783647f4a854c6e7daf1dc7b39afaa4e51e Mon Sep 17 00:00:00 2001
+From: a733-bringup <build@localhost>
+Date: Mon, 14 Dec 2026 15:48:16 -0300
+Subject: [PATCH] LAB-ONLY: arm64: dts: allwinner: cubie-a7a: keep the PM5
+ USB-A/J4 VBUS switch on
+
+Alastair D'Silva's USB 2.0 host v3 6/8 only describes the PL2 switch
+(USB1 VBUS). The upper USB-A port and J4 sit behind the on-board hub on
+the DWC3 and need the PM5 switch (schematic V1.10 p. 14, finding 0009).
+Taken from our profile 0020, which v3 6/8 replaces.
+---
+ .../boot/dts/allwinner/sun60i-a733-cubie-a7a.dts | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
+diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
+index 67faa0141..55365827a 100644
+--- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
++++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
+@@ -71,6 +71,22 @@ reg_vcc5v: regulator-5v {
+ 		regulator-max-microvolt = <5000000>;
+ 	};
+ 
++	/*
++	 * LAB-ONLY (from our profile 0020): SGM2576 switch for the upper USB-A port
++	 * and J4 (PM5, USB_HOST_EN, schematic V1.10 p. 14). Not part of the USB 2.0
++	 * host series: these ports sit behind the on-board hub on the DWC3.
++	 */
++	reg_usb_vbus_host: regulator-usb-vbus-host {
++		compatible = "regulator-fixed";
++		regulator-name = "vcc5v0-usb20";
++		regulator-min-microvolt = <5000000>;
++		regulator-max-microvolt = <5000000>;
++		vin-supply = <&reg_vcc5v>;
++		gpio = <&r_pio 1 5 GPIO_ACTIVE_HIGH>; /* PM5 */
++		enable-active-high;
++		regulator-always-on;
++	};
++
+ 	/* SGM2576 current-limited VBUS switch for the USB-A 3.0 port */
+ 	reg_usb1_vbus: regulator-usb1-vbus {
+ 		compatible = "regulator-fixed";
