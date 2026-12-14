@@ -165,3 +165,57 @@ allwinner/sun60i-a733-cubie-a7a.dtb` (dtschema in `~/venv-dt`):
   clocks and the Armbian combo PHY of profile 0032, the serdes glue 0019, `allwinner,sun60i-a733-cpupll`
   of 0035, which has no binding) and from `allwinner,sun60i-a733-combophy0` of Alastair D'Silva's PCIe
   v1 (binding not in the tree).
+
+## M7 step 1: upstream state recheck, 2026-12-13
+
+Read-only. Source: **lore.kernel.org through `b4`** (`b4 mbox <msgid>` per thread, plus `b4`'s own
+lore search API for subjects containing a733/sun60i/8250_dw/sun55i/thermal/hym8563 etc.). Direct
+browser/`curl`/WebFetch access to lore, patchwork and git.kernel.org returns 403, so **no git.kernel.org
+tree logs were read**: "applied" below means the maintainer said so in the thread. Our base
+is v7.4-rc6 + sunxi/for-next c9700803. Reference lists: `series.txt` and the table above.
+Message-ids are the lore links (`https://lore.kernel.org/r/<id>`).
+
+| # | Series | Newest version (date) | Review tags | Applied? | Open items for the author |
+|---|---|---|---|---|---|
+| S2 | pinctrl A733 auto voltage (Enzo Adriano) | v4 (2026-11-26), still the newest | R-b Alastair D'Silva, Andre Przywara; T-b Vinicius Pedrosa, Norman Herms, Alastair | **Yes, for pinctrl `fixes`**: Linus Walleij "Patch applied for fixes!" 2026-12-05 ([`20261125-a733-pinctrl-v4@gmail.com`](https://lore.kernel.org/r/20261125-a733-pinctrl-v4@gmail.com)); push not verified | none |
+| S3 | clk a733 SCP bus clocks (Enzo Adriano) | v2 (2026-11-12), no v3 | none | No | **Blocking objection**: Chen-Yu Tsai (2026-11-18) is "not a fan" of `CLK_IS_CRITICAL` (can never be turned off, would hurt a future remoteproc driver); Andre Przywara (2026-11-17): mainline does not support vendor SCP firmware, commit text wrong; suggested `CLK_IGNORE_UNUSED` or a bootloader-provided DT hint. Enzo (2026-11-19) says it is only for the BSP firmware. Unlikely to be merged as is ([thread](https://lore.kernel.org/r/20261112-a733-fwclk-v2@gmail.com)) |
+| S5 | AXP318W v9 (Jerome Brunet; 5/5 Andre Przywara) | v9 (2026-11-27), no v10 | 1-2 A-b Chen-Yu; 3 R-b Chen-Yu, A-b Conor Dooley; 4 R-b Chen-Yu; 5 R-b Chen-Yu, Mark Brown; T-b Alastair, Norman Herms | **Yes**: Lee Jones applied 1-4 (MFD) on 2026-12-08, made immutable branch `ib-mfd-regulator-7.5` (pull request 2026-12-09); Mark Brown applied 5/5 (regulator) on 2026-12-09 ([thread](https://lore.kernel.org/r/20261127-axp318-regulator-v9-0-986b68f3c4a0@baylibre.com)) | none; lands in v7.5 |
+| S6 | 8250_dw A733 UART (Vinicius Pedrosa) | driver v2 (2026-10-19); binding split out as v3 (2026-12-01, [msgid](https://lore.kernel.org/r/20261201105034.19895-1-vinicius.eduardo.pedrosa@gmail.com)); **no newer driver revision seen** | binding: A-b Conor Dooley, R-b Andre Przywara; v2 1-4 R-b/T-b Alastair D'Silva | No | Andy Shevchenko / Ilpo Jarvinen / Jiri Slaby review of 1/4, 2/4 (2026-10-20/21) was long; author said next revision carries a divisor fix. **Overlap**: James Hilliard's [`serial: 8250_dw: preserve BUSY-safe fractional divisor programming` v5](https://lore.kernel.org/r/20261204-submit-serial-8250-dw-divisor-v1-v5-1-722389dea6aa@gmail.com) (2026-12-04, R-b Andy Shevchenko) and Rui Wang's `Handle fractional divisor rounding carry` v4 (2026-12-11) touch the same divisor code as Vinicius 1/4-2/4; his H616/A523 UART v12 series (2026-12-11) restructures 8250_dw platform data. Expect rebase work |
+| S7 | stmmac A733 GMAC210 net-next (Jerome Brunet) | v3 (2026-09-23); **no v4 yet** (searched through 2026-12-13) | 1/5 R-b Rob Herring | No (not in net-next per thread) | Andrew Lunn's v3 review (Sep) answered by Jerome; Alastair D'Silva (2026-11-26) reports Orange Pi 4 Pro needs external RGMII TX clock (ETCS_EXT_GMII) and RX clock inversion (BIT(4)), says he will do follow-ups on top of v3 |
+| S8 | pinctrl IRQ banks (Pablo Mazzini) | **v5 RESEND (2026-12-10)**, rebased on pinctrl `fixes` at Andre's request (v5 earlier the same day) | 1/3 T-b Norman, Alastair, Andre; R-b Alastair, Andre; 2/3 A-b Rob Herring, R-b Alastair/Andre; 3/3 A-b Chen-Yu Tsai, R-b Alastair/Andre | **Yes, for `fixes`**: Linus Walleij 2026-12-11 "This v5 version applied for fixes", also queued 3/3 (DTS) ([thread](https://lore.kernel.org/r/20261210182619.377618-1-pmazzini@gmail.com)) | Sasha Levin (2026-12-13) reports a bad merge in linusw `for-next` (`88af039582e5`, merge of `devel`): `sunxi_irq_base_reg()` adds `IRQ_REGS_OFFSET` twice (IRQ registers 0x200 too high on non-A733 SoCs) and conflict markers left in `allwinner,sun55i-a523-pinctrl.yaml`. Linus's tree issue, not ours, but watch it. Our `patches/0001` is the rebased v4 1/3: **v5 differs (rebased)**, re-diff before the next base bump |
+| S9 (ref) | A733 + Cubie A7 DT (Enzo Adriano) | v7 (2026-12-03) | R-b Andre, A-b Rob, T-b Vinicius/Norman/Alastair | **Yes**: Chen-Yu Tsai 2026-12-13 "Applied to sunxi/dt-for-7.5" ([thread](https://lore.kernel.org/r/20261203-a733-cubie-a7s-dt-v7-0@gmail.com)) | none; our base c9700803 already has it |
+| PCIe | Alastair D'Silva "A733 (sun60i) PCIe and Combo PHY" | **v2 0/9 (2026-11-30)**, no v3 yet ([msgid](https://lore.kernel.org/r/20261130052450.177136-1-alastair@d-silva.org)) | none | No | Bjorn Helgaas (11-30): Kconfig sort order, use `FIELD_GET()`, binding should allow several Root Ports (Rob Herring 12-07 disagrees: not needed until a second RP exists). Philipp Zabel (12-01) on 2/9. **Jernej Skrabec (12-10): the PHY is a Cadence Torrent, so reuse `phy-cadence-torrent.c` plus a small `allwinner,sun60i-a733-serdes` glue (his `a733-serdes` branch); INTx irqchip driver must be `bool`, drop reset-value register writes.** Alastair (12-11) agreed to rework. A v3 will change binding names/DT nodes, so our `profiles/release/patches/0001-0005` will be obsolete |
+| USB3 | Alastair D'Silva "A733 USB 3.0" | **v2 0/14 (2026-11-30)**, no v3 ([msgid](https://lore.kernel.org/r/20261130053428.253765-1-alastair@d-silva.org)) | none | No | Greg KH replied to the cover (11-30); Philipp Zabel (12-01) on 6/14; Vinicius (12-08) on 6/14. Jernej's combophy0 architecture remark applies to 2/14 and 7/14 as well |
+| USB2 host | Alastair D'Silva "A733 USB 2.0 host" | **v3 0/8 (2026-12-13)** ([msgid](https://lore.kernel.org/r/20261213013127.3204917-1-alastair@d-silva.org)) | none yet | No | new, only bot review so far; includes `cubie-a7a: Enable USB 2.0 host` (6/8) |
+
+### New series since 2026-12-06 that matter to us
+
+| Series | Date | State | Overlap with our local work |
+|---|---|---|---|
+| Vinicius Pedrosa `phy: sun4i-usb: A733 USB PHY binding and OTG bus clock` v3 (12-09) and **v4 (2026-12-10)**, [msgid](https://lore.kernel.org/r/20261210112557.36960-1-vinicius.eduardo.pedrosa@gmail.com) | 2026-12-10 | 2/3 `clear SIDDQ before the PHY reset on A733` has R-b Manivannan Sadhasivam and Alastair, 3/3 holds the OTG bus clock for PHY0; Alastair T-b on the series 2026-12-13 (Orange Pi 4 Pro, 15 ehci1/ohci1 rebind cycles OK, no `clk_ignore_unused`); sashiko: missing readback flush, duplicated `REG_HCI_PHY_CTL` clear (Low). Not applied yet | **Direct overlap with the USB2 PHY reset order** (finding 0020/0021, profile `0040`/`0041` `dwc3.lab_u2rst`, Armbian patch 0213). Upstream does it in the PHY driver, not in DWC3. Candidate to replace our LAB-only pokes: test it and send Tested-by |
+| Nguyen Minh Tien `dt-bindings: watchdog: sunxi: add Allwinner A733 compatible string` | 2026-11-29 | **Applied** by Guenter Roeck (watchdog) 2026-12-08, A-b Rob Herring ([msgid](https://lore.kernel.org/r/20261129162118.4157045-1-tien.nguyenminh@embeddedlinux.blog)) | **Duplicate of our profile `0021`** (watchdog binding); `0022` (node) is still ours |
+| Nguyen Minh Tien `dt-bindings: nvmem: SID: Add binding for A733 SID controller` | 2026-11-29 | **Applied** by Srinivas Kandagatla 2026-12-01 (in his "nvmem patches for v7.5") ([msgid](https://lore.kernel.org/r/20261129162136.4157306-1-tien.nguyenminh@embeddedlinux.blog)) | **Duplicate of our profile `0028`** (SID binding); SID DT node (our `0031`) not posted by anyone |
+| Mikhail Kalashnikov A523 THS0/1 v7 | 2026-12-04 | under review (see profile table row `0023-0027`) | Our A733 THS `0029-0031` build on it; **no A733 THS series from anyone** found (subject searches thermal/ths + a733/sun60i) |
+| Alastair D'Silva `dwmac-sun55i: Enable Orange Pi 4 Pro GMAC0 Ethernet` v2 0/7 ([msgid](https://lore.kernel.org/r/20261130013002.3513695-1-alastair@d-silva.org)) | 2026-11-30 | Rob Herring reviewed 1/7 and 2/7 (12-07), Willem de Bruijn commented on cover (12-08), Daniel Golle on 7/7 (12-09); no tags | **Overlaps our `patches/0004` (GMAC0 node, his 6/7) and replaces S4 by explicit MSI-Lite0 clocks (2/7, 5/7)**. He builds on Jerome's v3, so both wait for Jerome's v4. No Cubie A7A GMAC DT node posted by anyone |
+| Alastair D'Silva `sunxi: dram: a733: ... LPDDR5 ARC PMU firmware` v2 | 2026-12-13 | U-Boot, new | none for the kernel; relevant to U-Boot M-tasks only |
+| Vinicius Pedrosa "A733 CPU CCU: one clock per CPU domain?" (RFC question) | 2026-12-05 | discussion | Related to our LAB-only `0035` CPU PLL; no patch |
+| Enzo's A733 CCU/clk driver | in sunxi tree | `sunxi/clk-for-7.5` already has `ccu-sun60i-a733*.c` (lkp sparse reports 2026-12-03) | already in our base |
+
+Not found on lore (subject search, 2026-12-01..13): any RTC (`rtc` + a733) or HYM8563 series for
+the A733, any A733 THS series, any Cubie A7A Ethernet (GMAC0) DT node series, any A733 DMA v3.
+So **HYM8563 rtc0 and GMAC0 on the A7A are still ours**; A733 THS/SID **driver and DT** are still
+ours, but the SID and watchdog **bindings** are already taken by others.
+
+### Notes and suggestions (not facts)
+
+- Drop-candidates once the base moves past the merge of these (v7.5-rc1): S2, S5 (all five), S8
+  and our `patches/0001`, S9 (already in base), profile `0021` and `0028` (bindings already applied
+  elsewhere; the driver/DT parts of 0022/0030/0031 stay).
+- S3 is unlikely to be merged as posted; if we keep depending on it, we carry it as a local patch
+  and should not count on upstream.
+- Alastair's PCIe/USB3 combophy will be redone around `phy-cadence-torrent`; do not invest in
+  polishing our copy of v1/v2 PHY patches.
+- Possible Tested-by contribution (human gate, nothing sent): Vinicius's USB PHY v4 (SIDDQ before reset),
+  if the Lab confirms it removes the 180 ms xhci HCRST on the Cubie A7A without `dwc3.lab_u2rst`.
+- Not verified here: tree contents on git.kernel.org (403), and whether S2/S8 reached the `fixes` branch
+  push itself.
