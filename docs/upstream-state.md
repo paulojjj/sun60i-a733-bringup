@@ -249,5 +249,5 @@ and 6/8, carried as `series.txt` item 12 in r13 instead of profile 0015/0016/001
 | Clock and VBUS ownership | with EHCI1/OHCI1 unbound `mbus-msi-lite2` drops to 0 and `usb1-vbus`/PL2 switch off; back on rebind (v1 kept the clock critical) |
 | Schematic | PL2 matches V1.10 p. 14 (finding 0009) |
 | Our profile 0020 (human SoB, never posted) | **drop** in favour of 6/8 (DOD-UP2-03); its PM5 part stays LAB 0042 |
-| Upstream action | Tested-by draft 0005, **not sent** (needs the human's authorization of the exact e-mail) |
+| Upstream action | Tested-by **sent** 2026-12-14 with the human's authorization ([lore](https://lore.kernel.org/r/20261214212513.6929-1-paulojjj@gmail.com)), draft 0005 |
 

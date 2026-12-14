@@ -79,7 +79,7 @@ campaign ran from r12 with software reboots only. Logs in `dados-0029/aborted/`.
 
 ## Upstream
 
-Tested-by draft: `docs/rascunhos/0005-tested-by-usb2-host-v3.md`. Not sent: needs the human's
-review and express authorization of that exact e-mail (rule 4).
+Tested-by (draft 0005) sent on 2026-12-14 after the human reviewed and expressly authorized that
+e-mail (rule 4): `<20261214212513.6929-1-paulojjj@gmail.com>`.
 Our profile 0020 (human SoB, never posted) is superseded by 6/8 for PL2/EHCI1/OHCI1; the PM5 part
 stays LAB (0042). DOD-UP2-03 decision for 0020: drop in favour of 6/8.
