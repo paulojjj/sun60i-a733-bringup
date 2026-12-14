@@ -1,0 +1,481 @@
+==> logs in /home/paulo/IA/cubie-a7a/wt-r12/lab/../logs/20261214-102912-reboot-reboot (entry 14, mode reboot, N=120)
+==> first boot of the test entry (software reboot)
+==> reboot 1/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 2/120
+    OK
+==> reboot 3/120
+    reboot command did not run (serial shell): reboot over SSH
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 4/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 5/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 6/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 7/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 8/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 9/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 10/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 11/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 12/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 13/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 14/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 15/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 16/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 17/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 18/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 19/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 20/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 21/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 22/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 23/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 24/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 25/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 26/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 27/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 28/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 29/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 30/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 31/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 32/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 33/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 34/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 35/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 36/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 37/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 38/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 39/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 40/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 41/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 42/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 43/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 44/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 45/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 46/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 47/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 48/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 49/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 50/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 51/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 52/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 53/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 54/120
+    OK
+==> reboot 55/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 56/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 57/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 58/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 59/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 60/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 61/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 62/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 63/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 64/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 65/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 66/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 67/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 68/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 69/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 70/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 71/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 72/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 73/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 74/120
+    OK
+==> reboot 75/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 76/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 77/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 78/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 79/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 80/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 81/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 82/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 83/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 84/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 85/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 86/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 87/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 88/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 89/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 90/120
+    OK
+==> reboot 91/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 92/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 93/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 94/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 95/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 96/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 97/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 98/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 99/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 100/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 101/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 102/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 103/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 104/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 105/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 106/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 107/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 108/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 109/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 110/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 111/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 112/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 113/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 114/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 115/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 116/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 117/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 118/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 119/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> reboot 120/120
+    OK
+    METRIC dmesg_errors 1
+    METRIC dmesg_errors_unknown 0
+==> SOFT=1: the board stays on the test entry
+RESULT reboot_ok FAIL 119/120
+METRIC no_boot0 0
+METRIC boot0_retries 0
+RESULT boot0_first_try PASS no_boot0=0 retries=0
+METRIC other_failures 0
+METRIC reboot_not_run 1
