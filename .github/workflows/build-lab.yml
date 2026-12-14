@@ -116,7 +116,9 @@ jobs:
         with:
           name: logs-${{ github.sha }}
           path: logs/
-          retention-days: 30
+          retention-days: 14
+        # The account-wide artifact quota (#179) must not turn a finished lab run red.
+        continue-on-error: true
       - name: Comentar no PR
         if: always() && github.event_name == 'pull_request'
         env:
