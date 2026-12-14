@@ -1,0 +1,53 @@
+From 6a4a2495cabe38ec5540ede76fdd2fccccbc098e Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Paulo=20Jos=C3=A9=20Rolim=20Braga=20Filho?=
+ <paulojjj@gmail.com>
+Date: Mon, 14 Dec 2026 09:49:58 -0300
+Subject: [PATCH 2/2] LAB-ONLY: phy: sun4i-usb: log HCI_PHY_CTL at init,
+ lab_siddq_por= restores the power-on state
+
+---
+ drivers/phy/allwinner/phy-sun4i-usb.c | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
+
+diff --git a/drivers/phy/allwinner/phy-sun4i-usb.c b/drivers/phy/allwinner/phy-sun4i-usb.c
+index 05d6ae826..729fb2143 100644
+--- a/drivers/phy/allwinner/phy-sun4i-usb.c
++++ b/drivers/phy/allwinner/phy-sun4i-usb.c
+@@ -274,6 +274,13 @@ static void sun4i_usb_phy_clear_hci_phy_ctl(struct sun4i_usb_phy *phy)
+  */
+ static bool lab_siddq_late;
+ module_param(lab_siddq_late, bool, 0644);
++/*
++ * LAB-ONLY: lab_siddq_por=1 puts PHY1+ back in the power-on state (SIDDQ set, PHY reset asserted)
++ * at the start of phy_init, so the order matters even when the bootloader or a previous init
++ * already cleared SIDDQ. The value found is always logged.
++ */
++static bool lab_siddq_por;
++module_param(lab_siddq_por, bool, 0644);
+ 
+ static int sun4i_usb_phy_init(struct phy *_phy)
+ {
+@@ -292,6 +299,20 @@ static int sun4i_usb_phy_init(struct phy *_phy)
+ 		return ret;
+ 	}
+ 
++	if (phy->pmu && data->cfg->hci_phy_ctl_clear) {
++		u32 lv = readl(phy->pmu + REG_HCI_PHY_CTL);
++
++		dev_info(&_phy->dev, "LAB: phy%d HCI_PHY_CTL %#x at init (late=%d por=%d)\n",
++			 phy->index, lv, lab_siddq_late, lab_siddq_por);
++		if (lab_siddq_por) {
++			reset_control_assert(phy->reset);
++			writel(lv | data->cfg->hci_phy_ctl_clear, phy->pmu + REG_HCI_PHY_CTL);
++			udelay(10);
++			dev_info(&_phy->dev, "LAB: phy%d por: HCI_PHY_CTL %#x\n", phy->index,
++				 readl(phy->pmu + REG_HCI_PHY_CTL));
++		}
++	}
++
+ 	/* Some SoCs want SIDDQ cleared while the PHY is still in reset. */
+ 	if (data->cfg->siddq_before_reset && !lab_siddq_late)
+ 		sun4i_usb_phy_clear_hci_phy_ctl(phy);
+-- 
+2.54.1
+

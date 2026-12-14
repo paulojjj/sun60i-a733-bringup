@@ -129,6 +129,23 @@ def cmd_boot(args, conf):
             con.note("FALHA: BOOT0 não apareceu em nenhuma tentativa")
             print("FALHA: placa não iniciou (sem BOOT0 na serial)")
             return 2
+    if args.uboot:
+        # Stop autoboot (bootdelay=0) with Ctrl-C, only after the U-Boot banner so BOOT0 is not
+        # disturbed (finding 0003, lab/uboot.py), then run commands that last for this boot only
+        # (e.g. "setenv boot_targets mmc0; boot": no USB init in U-Boot). Nothing is saved.
+        if not con.expect(r"U-Boot 20\d\d", 120):
+            con.note("FALHA: banner do U-Boot não apareceu"); print("FALHA: sem banner do U-Boot"); return 6
+        end = time.time() + 60
+        while time.time() < end and not con.expect(r"Hit any key", 0.05):
+            con.send("\x03")
+        for _ in range(40):
+            con.send("\x03"); time.sleep(0.05)
+        con.buf = b""
+        con.send("\r")
+        if not con.expect(r"\r?\n[A-Za-z0-9_-]*\s?[#>=]+ ?$", 10):
+            con.note("FALHA: sem prompt do U-Boot"); print("FALHA: sem prompt do U-Boot"); return 6
+        con.send(args.uboot + "\r")
+        con.note(f"U-Boot: {args.uboot}")
     # The vendor U-Boot tries usb0 before mmc0 (boot_targets, finding 0003) and its EHCI scan of the
     # USB 2 hub disks sometimes times out ~38 times (~95 s, and over 240 s in a CI run, 2026-12-09) before the menu: wait longer.
     if not con.expect(r"Enter choice:", int(conf.get("MENU_TIMEOUT", 600))):
@@ -204,6 +221,7 @@ def main():
     b.add_argument("--send", help="command sent to the running shell first (e.g. 'systemctl reboot')")
     b.add_argument("--send-wait", help="regex to wait for after --send (e.g. 'reboot: Power down')")
     b.add_argument("--send-timeout", type=int, default=120)
+    b.add_argument("--uboot", help="stop autoboot with Ctrl-C and run these U-Boot commands (this boot only)")
     e = sub.add_parser("exec")
     e.add_argument("--log", required=True)
     e.add_argument("--timeout", type=int, default=120)

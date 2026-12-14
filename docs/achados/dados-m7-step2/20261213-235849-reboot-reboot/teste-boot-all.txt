@@ -1,0 +1,1185 @@
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r12+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+DMESG_ERR [    0.945078] rtc-hym8563 1-0051: hctosys: unable to read the hardware clock
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 58 C
+METRIC temp_thermal_zone1 57 C
+METRIC temp_thermal_zone2 56 C
+METRIC temp_thermal_zone3 58 C
+METRIC temp_thermal_zone4 57 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+METRIC usb_4200000_dev 4-1 480M 13fe:1d00
+METRIC usb_4200000_errors 0
+METRIC usb_4200400_errors 0
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r12+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+DMESG_ERR [    0.938397] rtc-hym8563 1-0051: hctosys: unable to read the hardware clock
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 59 C
+METRIC temp_thermal_zone1 56 C
+METRIC temp_thermal_zone2 54 C
+METRIC temp_thermal_zone3 57 C
+METRIC temp_thermal_zone4 57 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+METRIC usb_4200000_dev 4-1 480M 13fe:1d00
+METRIC usb_4200000_errors 0
+METRIC usb_4200400_errors 0
+Bluetooth: RFCOMM TTY layer initialized
+Bluetooth: RFCOMM socket layer initialized
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r12+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+DMESG_ERR [    0.938980] rtc-hym8563 1-0051: hctosys: unable to read the hardware clock
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 57 C
+METRIC temp_thermal_zone1 56 C
+METRIC temp_thermal_zone2 54 C
+METRIC temp_thermal_zone3 58 C
+METRIC temp_thermal_zone4 57 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+METRIC usb_4200000_dev 4-1 480M 13fe:1d00
+METRIC usb_4200000_errors 0
+METRIC usb_4200400_errors 0
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r12+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+DMESG_ERR [    0.944763] rtc-hym8563 1-0051: hctosys: unable to read the hardware clock
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 57 C
+METRIC temp_thermal_zone1 56 C
+METRIC temp_thermal_zone2 55 C
+METRIC temp_thermal_zone3 56 C
+METRIC temp_thermal_zone4 56 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+METRIC usb_4200000_dev 4-1 480M 13fe:1d00
+METRIC usb_4200000_errors 0
+METRIC usb_4200400_errors 0
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r12+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+DMESG_ERR [    0.944593] rtc-hym8563 1-0051: hctosys: unable to read the hardware clock
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 57 C
+METRIC temp_thermal_zone1 55 C
+METRIC temp_thermal_zone2 54 C
+METRIC temp_thermal_zone3 56 C
+METRIC temp_thermal_zone4 56 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+METRIC usb_4200000_dev 4-1 480M 13fe:1d00
+METRIC usb_4200000_errors 0
+METRIC usb_4200400_errors 0
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r12+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+DMESG_ERR [    0.938965] rtc-hym8563 1-0051: hctosys: unable to read the hardware clock
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 56 C
+METRIC temp_thermal_zone1 56 C
+METRIC temp_thermal_zone2 54 C
+METRIC temp_thermal_zone3 57 C
+METRIC temp_thermal_zone4 56 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+METRIC usb_4200000_dev 4-1 480M 13fe:1d00
+METRIC usb_4200000_errors 0
+METRIC usb_4200400_errors 0
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r12+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+DMESG_ERR [    0.938766] rtc-hym8563 1-0051: hctosys: unable to read the hardware clock
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 56 C
+METRIC temp_thermal_zone1 55 C
+METRIC temp_thermal_zone2 53 C
+METRIC temp_thermal_zone3 56 C
+METRIC temp_thermal_zone4 54 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+METRIC usb_4200000_dev 4-1 480M 13fe:1d00
+METRIC usb_4200000_errors 0
+METRIC usb_4200400_errors 0
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r12+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+DMESG_ERR [    0.938551] rtc-hym8563 1-0051: hctosys: unable to read the hardware clock
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 55 C
+METRIC temp_thermal_zone1 55 C
+METRIC temp_thermal_zone2 53 C
+METRIC temp_thermal_zone3 56 C
+METRIC temp_thermal_zone4 54 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+METRIC usb_4200000_dev 4-1 480M 13fe:1d00
+METRIC usb_4200000_errors 0
+METRIC usb_4200400_errors 0
+FALHA: comando não terminou no tempo limite
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r12+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+DMESG_ERR [    0.945773] rtc-hym8563 1-0051: hctosys: unable to read the hardware clock
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 57 C
+METRIC temp_thermal_zone1 56 C
+METRIC temp_thermal_zone2 55 C
+METRIC temp_thermal_zone3 58 C
+METRIC temp_thermal_zone4 56 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+METRIC usb_4200000_dev 4-1 480M 13fe:1d00
+METRIC usb_4200000_errors 0
+METRIC usb_4200400_errors 0
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r12+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+DMESG_ERR [    0.939984] rtc-hym8563 1-0051: hctosys: unable to read the hardware clock
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 56 C
+METRIC temp_thermal_zone1 56 C
+METRIC temp_thermal_zone2 54 C
+METRIC temp_thermal_zone3 58 C
+METRIC temp_thermal_zone4 55 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+METRIC usb_4200000_dev 4-1 480M 13fe:1d00
+METRIC usb_4200000_errors 0
+METRIC usb_4200400_errors 0
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r12+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+DMESG_ERR [    0.938528] rtc-hym8563 1-0051: hctosys: unable to read the hardware clock
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 56 C
+METRIC temp_thermal_zone1 55 C
+METRIC temp_thermal_zone2 54 C
+METRIC temp_thermal_zone3 56 C
+METRIC temp_thermal_zone4 55 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+METRIC usb_4200000_dev 3-1 480M 13fe:1d00
+METRIC usb_4200000_errors 0
+METRIC usb_4200400_errors 0
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r12+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+DMESG_ERR [    0.938900] rtc-hym8563 1-0051: hctosys: unable to read the hardware clock
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 55 C
+METRIC temp_thermal_zone1 55 C
+METRIC temp_thermal_zone2 54 C
+METRIC temp_thermal_zone3 56 C
+METRIC temp_thermal_zone4 56 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+METRIC usb_4200000_dev 4-1 480M 13fe:1d00
+METRIC usb_4200000_errors 0
+METRIC usb_4200400_errors 0
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r12+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+DMESG_ERR [    0.944865] rtc-hym8563 1-0051: hctosys: unable to read the hardware clock
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 54 C
+METRIC temp_thermal_zone1 54 C
+METRIC temp_thermal_zone2 53 C
+METRIC temp_thermal_zone3 57 C
+METRIC temp_thermal_zone4 55 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+METRIC usb_4200000_dev 4-1 480M 13fe:1d00
+METRIC usb_4200000_errors 0
+METRIC usb_4200400_errors 0
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r12+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+DMESG_ERR [    0.944948] rtc-hym8563 1-0051: hctosys: unable to read the hardware clock
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 55 C
+METRIC temp_thermal_zone1 54 C
+METRIC temp_thermal_zone2 53 C
+METRIC temp_thermal_zone3 57 C
+METRIC temp_thermal_zone4 55 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+METRIC usb_4200000_dev 4-1 480M 13fe:1d00
+METRIC usb_4200000_errors 0
+METRIC usb_4200400_errors 0
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r12+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+DMESG_ERR [    0.939523] rtc-hym8563 1-0051: hctosys: unable to read the hardware clock
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 55 C
+METRIC temp_thermal_zone1 54 C
+METRIC temp_thermal_zone2 53 C
+METRIC temp_thermal_zone3 55 C
+METRIC temp_thermal_zone4 54 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+METRIC usb_4200000_dev 4-1 480M 13fe:1d00
+METRIC usb_4200000_errors 0
+METRIC usb_4200400_errors 0
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r12+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+DMESG_ERR [    0.945242] rtc-hym8563 1-0051: hctosys: unable to read the hardware clock
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 54 C
+METRIC temp_thermal_zone1 54 C
+METRIC temp_thermal_zone2 52 C
+METRIC temp_thermal_zone3 55 C
+METRIC temp_thermal_zone4 54 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+METRIC usb_4200000_dev 4-1 480M 13fe:1d00
+METRIC usb_4200000_errors 0
+METRIC usb_4200400_errors 0
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r12+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+DMESG_ERR [    0.945107] rtc-hym8563 1-0051: hctosys: unable to read the hardware clock
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 53 C
+METRIC temp_thermal_zone1 53 C
+METRIC temp_thermal_zone2 52 C
+METRIC temp_thermal_zone3 55 C
+METRIC temp_thermal_zone4 53 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+METRIC usb_4200000_dev 4-1 480M 13fe:1d00
+METRIC usb_4200000_errors 0
+METRIC usb_4200400_errors 0
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r12+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+DMESG_ERR [    0.939269] rtc-hym8563 1-0051: hctosys: unable to read the hardware clock
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 54 C
+METRIC temp_thermal_zone1 54 C
+METRIC temp_thermal_zone2 51 C
+METRIC temp_thermal_zone3 54 C
+METRIC temp_thermal_zone4 52 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+METRIC usb_4200000_dev 4-1 480M 13fe:1d00
+METRIC usb_4200000_errors 0
+METRIC usb_4200400_errors 0
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r12+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+DMESG_ERR [    0.940714] rtc-hym8563 1-0051: hctosys: unable to read the hardware clock
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 54 C
+METRIC temp_thermal_zone1 53 C
+METRIC temp_thermal_zone2 52 C
+METRIC temp_thermal_zone3 54 C
+METRIC temp_thermal_zone4 52 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+METRIC usb_4200000_dev 4-1 480M 13fe:1d00
+METRIC usb_4200000_errors 0
+METRIC usb_4200400_errors 0
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r12+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+DMESG_ERR [    0.944561] rtc-hym8563 1-0051: hctosys: unable to read the hardware clock
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 53 C
+METRIC temp_thermal_zone1 52 C
+METRIC temp_thermal_zone2 51 C
+METRIC temp_thermal_zone3 55 C
+METRIC temp_thermal_zone4 53 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+METRIC usb_4200000_dev 4-1 480M 13fe:1d00
+METRIC usb_4200000_errors 0
+METRIC usb_4200400_errors 0
+Bluetooth: RFCOMM TTY layer initialized
+Bluetooth: RFCOMM socket layer initialized
+Bluetooth: RFCOMM ver 1.11
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r12+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+DMESG_ERR [    0.944907] rtc-hym8563 1-0051: hctosys: unable to read the hardware clock
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 53 C
+METRIC temp_thermal_zone1 52 C
+METRIC temp_thermal_zone2 52 C
+METRIC temp_thermal_zone3 54 C
+METRIC temp_thermal_zone4 52 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+METRIC usb_4200000_dev 3-1 480M 13fe:1d00
+METRIC usb_4200000_errors 0
+METRIC usb_4200400_errors 0
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r12+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+DMESG_ERR [    0.944361] rtc-hym8563 1-0051: hctosys: unable to read the hardware clock
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 54 C
+METRIC temp_thermal_zone1 53 C
+METRIC temp_thermal_zone2 52 C
+METRIC temp_thermal_zone3 53 C
+METRIC temp_thermal_zone4 53 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+METRIC usb_4200000_dev 4-1 480M 13fe:1d00
+METRIC usb_4200000_errors 0
+METRIC usb_4200400_errors 0
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r12+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+DMESG_ERR [    0.940547] rtc-hym8563 1-0051: hctosys: unable to read the hardware clock
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 53 C
+METRIC temp_thermal_zone1 52 C
+METRIC temp_thermal_zone2 51 C
+METRIC temp_thermal_zone3 55 C
+METRIC temp_thermal_zone4 53 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+METRIC usb_4200000_dev 4-1 480M 13fe:1d00
+METRIC usb_4200000_errors 0
+METRIC usb_4200400_errors 0
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r12+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+DMESG_ERR [    0.939611] rtc-hym8563 1-0051: hctosys: unable to read the hardware clock
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 54 C
+METRIC temp_thermal_zone1 52 C
+METRIC temp_thermal_zone2 52 C
+METRIC temp_thermal_zone3 54 C
+METRIC temp_thermal_zone4 54 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+METRIC usb_4200000_dev 4-1 480M 13fe:1d00
+METRIC usb_4200000_errors 0
+METRIC usb_4200400_errors 0
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r12+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+DMESG_ERR [    0.932918] rtc-hym8563 1-0051: hctosys: unable to read the hardware clock
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 54 C
+METRIC temp_thermal_zone1 53 C
+METRIC temp_thermal_zone2 52 C
+METRIC temp_thermal_zone3 54 C
+METRIC temp_thermal_zone4 53 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+METRIC usb_4200000_dev 3-1 480M 13fe:1d00
+METRIC usb_4200000_errors 0
+METRIC usb_4200400_errors 0
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r12+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+DMESG_ERR [    0.938983] rtc-hym8563 1-0051: hctosys: unable to read the hardware clock
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 54 C
+METRIC temp_thermal_zone1 53 C
+METRIC temp_thermal_zone2 51 C
+METRIC temp_thermal_zone3 54 C
+METRIC temp_thermal_zone4 53 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+METRIC usb_4200000_dev 4-1 480M 13fe:1d00
+METRIC usb_4200000_errors 0
+METRIC usb_4200400_errors 0
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r12+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+DMESG_ERR [    0.944075] rtc-hym8563 1-0051: hctosys: unable to read the hardware clock
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 53 C
+METRIC temp_thermal_zone1 53 C
+METRIC temp_thermal_zone2 51 C
+METRIC temp_thermal_zone3 53 C
+METRIC temp_thermal_zone4 53 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+METRIC usb_4200000_dev 4-1 480M 13fe:1d00
+METRIC usb_4200000_errors 0
+METRIC usb_4200400_errors 0
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r12+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+DMESG_ERR [    0.944583] rtc-hym8563 1-0051: hctosys: unable to read the hardware clock
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 53 C
+METRIC temp_thermal_zone1 52 C
+METRIC temp_thermal_zone2 51 C
+METRIC temp_thermal_zone3 54 C
+METRIC temp_thermal_zone4 53 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+METRIC usb_4200000_dev 4-1 480M 13fe:1d00
+METRIC usb_4200000_errors 0
+METRIC usb_4200400_errors 0
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r12+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+DMESG_ERR [    0.944997] rtc-hym8563 1-0051: hctosys: unable to read the hardware clock
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 53 C
+METRIC temp_thermal_zone1 52 C
+METRIC temp_thermal_zone2 50 C
+METRIC temp_thermal_zone3 54 C
+METRIC temp_thermal_zone4 52 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+METRIC usb_4200000_dev 4-1 480M 13fe:1d00
+METRIC usb_4200000_errors 0
+METRIC usb_4200400_errors 0
+Bluetooth: MGMT ver 1.23
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r12+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+DMESG_ERR [    0.944811] rtc-hym8563 1-0051: hctosys: unable to read the hardware clock
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 53 C
+METRIC temp_thermal_zone1 54 C
+METRIC temp_thermal_zone2 52 C
+METRIC temp_thermal_zone3 53 C
+METRIC temp_thermal_zone4 53 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+METRIC usb_4200000_dev 4-1 480M 13fe:1d00
+METRIC usb_4200000_errors 0
+METRIC usb_4200400_errors 0
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r12+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+DMESG_ERR [    0.941149] rtc-hym8563 1-0051: hctosys: unable to read the hardware clock
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 53 C
+METRIC temp_thermal_zone1 53 C
+METRIC temp_thermal_zone2 51 C
+METRIC temp_thermal_zone3 54 C
+METRIC temp_thermal_zone4 53 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+METRIC usb_4200000_dev 4-1 480M 13fe:1d00
+METRIC usb_4200000_errors 0
+METRIC usb_4200400_errors 0
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r12+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+DMESG_ERR [    0.939171] rtc-hym8563 1-0051: hctosys: unable to read the hardware clock
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 53 C
+METRIC temp_thermal_zone1 52 C
+METRIC temp_thermal_zone2 51 C
+METRIC temp_thermal_zone3 53 C
+METRIC temp_thermal_zone4 51 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+METRIC usb_4200000_dev 4-1 480M 13fe:1d00
+METRIC usb_4200000_errors 0
+METRIC usb_4200400_errors 0
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r12+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+DMESG_ERR [    0.944151] rtc-hym8563 1-0051: hctosys: unable to read the hardware clock
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 52 C
+METRIC temp_thermal_zone1 52 C
+METRIC temp_thermal_zone2 49 C
+METRIC temp_thermal_zone3 54 C
+METRIC temp_thermal_zone4 52 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+METRIC usb_4200000_dev 4-1 480M 13fe:1d00
+METRIC usb_4200000_errors 0
+METRIC usb_4200400_errors 0
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r12+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+DMESG_ERR [    0.939087] rtc-hym8563 1-0051: hctosys: unable to read the hardware clock
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 52 C
+METRIC temp_thermal_zone1 52 C
+METRIC temp_thermal_zone2 51 C
+METRIC temp_thermal_zone3 54 C
+METRIC temp_thermal_zone4 53 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+METRIC usb_4200000_dev 4-1 480M 13fe:1d00
+METRIC usb_4200000_errors 0
+METRIC usb_4200400_errors 0
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r12+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+DMESG_ERR [    0.945165] rtc-hym8563 1-0051: hctosys: unable to read the hardware clock
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 52 C
+METRIC temp_thermal_zone1 52 C
+METRIC temp_thermal_zone2 50 C
+METRIC temp_thermal_zone3 53 C
+METRIC temp_thermal_zone4 52 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+METRIC usb_4200000_dev 4-1 480M 13fe:1d00
+METRIC usb_4200000_errors 0
+METRIC usb_4200400_errors 0
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r12+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+DMESG_ERR [    0.944927] rtc-hym8563 1-0051: hctosys: unable to read the hardware clock
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 52 C
+METRIC temp_thermal_zone1 52 C
+METRIC temp_thermal_zone2 50 C
+METRIC temp_thermal_zone3 53 C
+METRIC temp_thermal_zone4 52 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+METRIC usb_4200000_dev 4-1 480M 13fe:1d00
+METRIC usb_4200000_errors 0
+METRIC usb_4200400_errors 0
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r12+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+DMESG_ERR [    0.944264] rtc-hym8563 1-0051: hctosys: unable to read the hardware clock
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 52 C
+METRIC temp_thermal_zone1 52 C
+METRIC temp_thermal_zone2 51 C
+METRIC temp_thermal_zone3 53 C
+METRIC temp_thermal_zone4 52 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+METRIC usb_4200000_dev 4-1 480M 13fe:1d00
+METRIC usb_4200000_errors 0
+METRIC usb_4200400_errors 0
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r12+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+DMESG_ERR [    0.938971] rtc-hym8563 1-0051: hctosys: unable to read the hardware clock
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 53 C
+METRIC temp_thermal_zone1 52 C
+METRIC temp_thermal_zone2 50 C
+METRIC temp_thermal_zone3 52 C
+METRIC temp_thermal_zone4 51 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+METRIC usb_4200000_dev 4-1 480M 13fe:1d00
+METRIC usb_4200000_errors 0
+METRIC usb_4200400_errors 0
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r12+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+DMESG_ERR [    0.945387] rtc-hym8563 1-0051: hctosys: unable to read the hardware clock
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 52 C
+METRIC temp_thermal_zone1 51 C
+METRIC temp_thermal_zone2 49 C
+METRIC temp_thermal_zone3 54 C
+METRIC temp_thermal_zone4 52 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+METRIC usb_4200000_dev 4-1 480M 13fe:1d00
+METRIC usb_4200000_errors 0
+METRIC usb_4200400_errors 0
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r12+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+DMESG_ERR [    0.941728] rtc-hym8563 1-0051: hctosys: unable to read the hardware clock
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 52 C
+METRIC temp_thermal_zone1 52 C
+METRIC temp_thermal_zone2 50 C
+METRIC temp_thermal_zone3 53 C
+METRIC temp_thermal_zone4 51 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+METRIC usb_4200000_dev 4-1 480M 13fe:1d00
+METRIC usb_4200000_errors 0
+METRIC usb_4200400_errors 0
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r12+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+DMESG_ERR [    0.978057] rtc-hym8563 1-0051: hctosys: unable to read the hardware clock
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 52 C
+METRIC temp_thermal_zone1 52 C
+METRIC temp_thermal_zone2 50 C
+METRIC temp_thermal_zone3 52 C
+METRIC temp_thermal_zone4 52 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+METRIC usb_4200000_dev 4-1 480M 13fe:1d00
+METRIC usb_4200000_errors 0
+METRIC usb_4200400_errors 0
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r12+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+DMESG_ERR [    0.980839] rtc-hym8563 1-0051: hctosys: unable to read the hardware clock
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 53 C
+METRIC temp_thermal_zone1 52 C
+METRIC temp_thermal_zone2 50 C
+METRIC temp_thermal_zone3 53 C
+METRIC temp_thermal_zone4 52 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+METRIC usb_4200000_dev 4-1 480M 13fe:1d00
+METRIC usb_4200000_errors 0
+METRIC usb_4200400_errors 0
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r12+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+DMESG_ERR [    0.933695] rtc-hym8563 1-0051: hctosys: unable to read the hardware clock
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 53 C
+METRIC temp_thermal_zone1 52 C
+METRIC temp_thermal_zone2 49 C
+METRIC temp_thermal_zone3 53 C
+METRIC temp_thermal_zone4 52 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+METRIC usb_4200000_dev 4-1 480M 13fe:1d00
+METRIC usb_4200000_errors 0
+METRIC usb_4200400_errors 0
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r12+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+DMESG_ERR [    0.986187] rtc-hym8563 1-0051: hctosys: unable to read the hardware clock
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 52 C
+METRIC temp_thermal_zone1 52 C
+METRIC temp_thermal_zone2 51 C
+METRIC temp_thermal_zone3 53 C
+METRIC temp_thermal_zone4 52 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+METRIC usb_4200000_dev 4-1 480M 13fe:1d00
+METRIC usb_4200000_errors 0
+METRIC usb_4200400_errors 0
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r12+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+DMESG_ERR [    0.940630] rtc-hym8563 1-0051: hctosys: unable to read the hardware clock
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 53 C
+METRIC temp_thermal_zone1 52 C
+METRIC temp_thermal_zone2 51 C
+METRIC temp_thermal_zone3 53 C
+METRIC temp_thermal_zone4 52 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+METRIC usb_4200000_dev 4-1 480M 13fe:1d00
+METRIC usb_4200000_errors 0
+METRIC usb_4200400_errors 0
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r12+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+DMESG_ERR [    0.978928] rtc-hym8563 1-0051: hctosys: unable to read the hardware clock
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 52 C
+METRIC temp_thermal_zone1 52 C
+METRIC temp_thermal_zone2 52 C
+METRIC temp_thermal_zone3 53 C
+METRIC temp_thermal_zone4 51 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+METRIC usb_4200000_dev 4-1 480M 13fe:1d00
+METRIC usb_4200000_errors 0
+METRIC usb_4200400_errors 0
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r12+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+DMESG_ERR [    0.944982] rtc-hym8563 1-0051: hctosys: unable to read the hardware clock
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 52 C
+METRIC temp_thermal_zone1 52 C
+METRIC temp_thermal_zone2 50 C
+METRIC temp_thermal_zone3 54 C
+METRIC temp_thermal_zone4 52 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+METRIC usb_4200000_dev 3-1 480M 13fe:1d00
+METRIC usb_4200000_errors 0
+METRIC usb_4200400_errors 0
+sh: 0: cannot open /733-testes/boot-check.sh: No such file
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r12+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+DMESG_ERR [    0.945224] rtc-hym8563 1-0051: hctosys: unable to read the hardware clock
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 52 C
+METRIC temp_thermal_zone1 52 C
+METRIC temp_thermal_zone2 51 C
+METRIC temp_thermal_zone3 53 C
+METRIC temp_thermal_zone4 51 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+METRIC usb_4200000_dev 4-1 480M 13fe:1d00
+METRIC usb_4200000_errors 0
+METRIC usb_4200400_errors 0
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r12+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+DMESG_ERR [    0.938218] rtc-hym8563 1-0051: hctosys: unable to read the hardware clock
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 52 C
+METRIC temp_thermal_zone1 52 C
+METRIC temp_thermal_zone2 51 C
+METRIC temp_thermal_zone3 52 C
+METRIC temp_thermal_zone4 52 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+METRIC usb_4200000_dev 3-1 480M 13fe:1d00
+METRIC usb_4200000_errors 0
+METRIC usb_4200400_errors 0
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r12+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+DMESG_ERR [    0.944986] rtc-hym8563 1-0051: hctosys: unable to read the hardware clock
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 52 C
+METRIC temp_thermal_zone1 52 C
+METRIC temp_thermal_zone2 51 C
+METRIC temp_thermal_zone3 53 C
+METRIC temp_thermal_zone4 51 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+METRIC usb_4200000_dev 4-1 480M 13fe:1d00
+METRIC usb_4200000_errors 0
+METRIC usb_4200400_errors 0
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r12+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+DMESG_ERR [    0.945040] rtc-hym8563 1-0051: hctosys: unable to read the hardware clock
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 52 C
+METRIC temp_thermal_zone1 52 C
+METRIC temp_thermal_zone2 50 C
+METRIC temp_thermal_zone3 53 C
+METRIC temp_thermal_zone4 52 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+METRIC usb_4200000_dev 4-1 480M 13fe:1d00
+METRIC usb_4200000_errors 0
+METRIC usb_4200400_errors 0
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r12+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+DMESG_ERR [    0.938526] rtc-hym8563 1-0051: hctosys: unable to read the hardware clock
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 52 C
+METRIC temp_thermal_zone1 52 C
+METRIC temp_thermal_zone2 51 C
+METRIC temp_thermal_zone3 54 C
+METRIC temp_thermal_zone4 52 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+METRIC usb_4200000_dev 4-1 480M 13fe:1d00
+METRIC usb_4200000_errors 0
+METRIC usb_4200400_errors 0
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r12+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+DMESG_ERR [    0.944750] rtc-hym8563 1-0051: hctosys: unable to read the hardware clock
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 52 C
+METRIC temp_thermal_zone1 52 C
+METRIC temp_thermal_zone2 50 C
+METRIC temp_thermal_zone3 54 C
+METRIC temp_thermal_zone4 52 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+METRIC usb_4200000_dev 4-1 480M 13fe:1d00
+METRIC usb_4200000_errors 0
+METRIC usb_4200400_errors 0
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r12+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+DMESG_ERR [    0.983533] rtc-hym8563 1-0051: hctosys: unable to read the hardware clock
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 52 C
+METRIC temp_thermal_zone1 52 C
+METRIC temp_thermal_zone2 51 C
+METRIC temp_thermal_zone3 53 C
+METRIC temp_thermal_zone4 52 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+METRIC usb_4200000_dev 4-1 480M 13fe:1d00
+METRIC usb_4200000_errors 0
+METRIC usb_4200400_errors 0
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r12+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+DMESG_ERR [    0.938372] rtc-hym8563 1-0051: hctosys: unable to read the hardware clock
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 53 C
+METRIC temp_thermal_zone1 52 C
+METRIC temp_thermal_zone2 51 C
+METRIC temp_thermal_zone3 52 C
+METRIC temp_thermal_zone4 51 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+METRIC usb_4200000_dev 4-1 480M 13fe:1d00
+METRIC usb_4200000_errors 0
+METRIC usb_4200400_errors 0
+Bluetooth: MGMT ver 1.23
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r12+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+DMESG_ERR [    0.945286] rtc-hym8563 1-0051: hctosys: unable to read the hardware clock
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 52 C
+METRIC temp_thermal_zone1 51 C
+METRIC temp_thermal_zone2 50 C
+METRIC temp_thermal_zone3 53 C
+METRIC temp_thermal_zone4 52 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean PASS
+METRIC usb_4200000_dev 4-1 480M 13fe:1d00
+METRIC usb_4200000_errors 0
+METRIC usb_4200400_errors 0

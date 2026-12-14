@@ -217,5 +217,23 @@ ours, but the SID and watchdog **bindings** are already taken by others.
   polishing our copy of v1/v2 PHY patches.
 - Possible Tested-by contribution (human gate, nothing sent): Vinicius's USB PHY v4 (SIDDQ before reset),
   if the Lab confirms it removes the 180 ms xhci HCRST on the Cubie A7A without `dwc3.lab_u2rst`.
+  **Superseded by M7 step 2 below**: v4 acts on the sun4i-usb PHY, not on the DWC3 U2P0 PHY of
+  the xhci HCRST, so it does not replace `0040`/`0041`.
 - Not verified here: tree contents on git.kernel.org (403), and whether S2/S8 reached the `fixes` branch
   push itself.
+
+## M7 step 2: sun4i-usb v4 on the Cubie A7A, 2026-12-14 (finding 0028, PR #178)
+
+Vinicius Pedrosa's `phy: sun4i-usb: A733 USB PHY binding and OTG bus clock` v4
+([msgid](https://lore.kernel.org/r/20261210112557.36960-1-vinicius.eduardo.pedrosa@gmail.com)) is
+carried as `series.txt` item 11 in r12 (r11 + v4, instead of profile `0014`/`0017`).
+
+| Item | Result |
+|---|---|
+| Regression | none: EHCI1 at 480M with 0 enumeration errors and no OHCI1 fallback on every run |
+| Failure fixed by 2/3 (USB1 device falling back to OHCI, -62) | **not reproduced** with the old order (LAB switch `lab_siddq_late`): 56/56 warm reboots and 200/200 rebind cycles from SIDDQ = 1, vs v4 60/60 and 200/200 |
+| Control validity | the vendor U-Boot `usb start` clears SIDDQ; valid runs boot with `boot_targets mmc0` (no USB in U-Boot) and read `HCI_PHY_CTL = 0x34818` (SIDDQ = 1) at `phy_init` |
+| Not covered | 3/3 (PHY0 OTG bus clock: EHCI0/OHCI0 disabled on the A7A), cold boots, Wi-Fi as the USB1 device |
+| LAB `0040`/`0041` (`dwc3.lab_u2rst`) | unchanged: they act on the DWC3 U2P0 PHY (`0x06b00000`), v4 on sun4i-usb (`0x04100400`) |
+| Upstream action | **none sent**. Human decision (2026-12-14): no Tested-by without reproducing the failure; draft 0004 stays unsent. Alastair D'Silva already gave a Tested-by on 2026-12-13 |
+

@@ -76,3 +76,10 @@ cover.1792439398.git.vinicius.eduardo.pedrosa@gmail.com -P 1-2,4
 #   (entram com o M5, quando houver adaptador NVMe).
 # - PHY Maxio MAE0621A v3 (Andre Przywara): 20260926225625.25969-1-andre.przywara@arm.com
 #   (o Generic PHY basta para o link; entra se o M3 precisar).
+
+# 11. "phy: sun4i-usb: A733 USB PHY binding and OTG bus clock" v4 (Vinicius Pedrosa, 2026-12-10).
+#    Clears SIDDQ before the PHY reset and holds CLK_BUS_OTG for PHY0 on the A733 (sun4i-usb PHY
+#    at 0x04100400, EHCI/OHCI). Replaces profile 0014/0017 (Alastair D'Silva USB 2.0 host v1, same
+#    binding/driver entry). Not related to LAB 0040/0041, which act on the DWC3 U2P0 PHY at
+#    0x06b00000 (finding 0021). Under test for a Tested-by (M7 step 2).
+20261210112557.36960-1-vinicius.eduardo.pedrosa@gmail.com -v 4
