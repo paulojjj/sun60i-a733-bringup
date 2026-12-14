@@ -38,10 +38,13 @@ mkdir -p "$OUT"; cp "$ART/manifest.json" "$OUT/"
 SER="$OUT/serial.log"
 CON() { python3 "$LAB/console.py" "$@"; }
 # shellcheck disable=SC2086
+# SOFT=1 starts from the running test system (e.g. trixie), whose root sees p3 on /mnt/p3.
+EXTLINUX=/boot/extlinux/extlinux.conf
+[ "${SOFT:-0}" = 1 ] && { BOARD_HOST=$TEST_BOARD_HOST; EXTLINUX=/mnt/p3/boot/extlinux/extlinux.conf; }
 SSH_SAFE() { ssh $SSH_OPTS "$BOARD_USER@$BOARD_HOST" "$@"; }
 
 if [ -n "$TEST_ENTRY_LABEL" ]; then
-    TEST_ENTRY=$(SSH_SAFE "awk '/^label /{n++} \$0==\"label $TEST_ENTRY_LABEL\"{print n; exit}' /boot/extlinux/extlinux.conf")
+    TEST_ENTRY=$(SSH_SAFE "awk '/^label /{n++} \$0==\"label $TEST_ENTRY_LABEL\"{print n; exit}' $EXTLINUX")
     [ -n "$TEST_ENTRY" ] || { echo "ERROR: no entry 'label $TEST_ENTRY_LABEL'" >&2; exit 1; }
 fi
 # The tests run from /root/a733-testes (p3; trixie sees it through its symlink).
