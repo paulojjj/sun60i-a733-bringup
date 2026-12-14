@@ -1,0 +1,6 @@
+RESULT reboot_ok PASS 60/60
+METRIC no_boot0 0
+METRIC boot0_retries 0
+RESULT boot0_first_try PASS no_boot0=0 retries=0
+METRIC other_failures 0
+METRIC reboot_not_run 0
