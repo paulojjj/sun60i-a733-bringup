@@ -1,7 +1,6 @@
 # Draft 0005: Tested-by for "Add Allwinner A733 USB 2.0 host support" v3 (Cubie A7A)
 
-Status: **DRAFT, NOT SENT.** Needs the human's review of this exact e-mail and an express
-authorization for it (CLAUDE.md rule 4, decision 0013). Evidence: finding 0029, issue #181.
+Status: **SENT** 2026-12-14 after the human reviewed this exact e-mail and authorized it in chat (rule 4): Message-ID `<20261214212513.6929-1-paulojjj@gmail.com>`, https://lore.kernel.org/r/20261214212513.6929-1-paulojjj@gmail.com (issue #181).
 
 ## Duplicate check (global rule), 2026-12-14
 
