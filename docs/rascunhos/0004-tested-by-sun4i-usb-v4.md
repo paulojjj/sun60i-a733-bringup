@@ -37,6 +37,21 @@ on r11 (Alastair's v1 driver). Unbinding EHCI1/OHCI1 drops `usb01-ref` to 0 but 
 at 1, so the extra reference is not from this series' PHY1 path. `clk_summary` lists only
 `4100400.phy` (`bus`) as consumer. Not traced yet.
 
+## Control (2026-12-14): the failure did not reproduce on this board
+
+Same r12 kernel with a LAB switch `phy_sun4i_usb.lab_siddq_late` (`patches-lab/m7-step2/`) that
+restores the old order (SIDDQ cleared after the PHY reset). Interleaved A/B, same device and port.
+
+| Run | v4 order | old order | Log |
+|---|---|---|---|
+| EHCI1/OHCI1 unbind/rebind, alternating | 200/200 at 480M, 0 errors | 200/200 at 480M, 0 errors | `dados-m7-step2/20261214-ehci1-ab` |
+| warm reboots, alternating entries `trixie-pkg` / `trixie-pkg-late` | 58/58 checked boots at 480M on EHCI1, 0 errors | 57/57 | `dados-m7-step2/20261214-014527-reboot-reboot` |
+
+In the reboot run, 4 boots have no record (serial harness, #159) and 1 reboot command was lost on
+the serial shell, so the script power-cycled the board (one cold boot, counted in neither column).
+`xhci1_hcrst_ms` 0.2 on all checked boots. Conclusion: no failure with either order, so this is a
+no-regression report, not evidence that the new order fixes anything on the A7A.
+
 ## E-mail (reply to the cover letter)
 
 ```
@@ -59,14 +74,19 @@ sunxi/for-next (c9700803) and the pending A733 DT/USB series. The USB
 PHY node uses the A733 compatible alone with the three clocks; EHCI1
 and OHCI1 are enabled, EHCI0/OHCI0 are not.
 
-With a USB 2.0 flash drive (13fe:1d00) on the EHCI1/OHCI1 port:
+With a USB 2.0 flash drive (13fe:1d00) on the EHCI1/OHCI1 port, the
+drive enumerated on EHCI1 at 480 Mbps with no enumeration errors and
+no fallback to OHCI1 in all of these runs:
 
-- 60 consecutive warm reboots: the drive enumerated on EHCI1 at
-  480 Mbps on all 56 boots that were checked (the check did not run
-  on 4 boots because of our test harness), with no enumeration errors
-  on EHCI1 or OHCI1 and no fallback to OHCI1.
-- One ehci1/ohci1 unbind/rebind: the drive came back at 480 Mbps.
+- 56 checked boots out of 60 consecutive warm reboots.
+- 58 warm reboots, interleaved with 57 warm reboots of the same kernel
+  with a local switch that restores the old order (SIDDQ cleared after
+  the reset).
+- 200 ehci1/ohci1 unbind/rebind cycles, interleaved with 200 using the
+  old order.
 
+I could not reproduce the failure on this board with the old order
+either, so this only shows that the series causes no regression here.
 I did not do cold boots, and PHY0 is not used on this board.
 
 Tested-by: Paulo José Rolim Braga Filho <paulojjj@gmail.com> # Radxa Cubie A7A
