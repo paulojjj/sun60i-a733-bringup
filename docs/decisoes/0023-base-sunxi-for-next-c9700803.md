@@ -17,4 +17,11 @@ Radxa Cubie A7A/A7S/A7Z DTs and bindings, the A733 UART binding and the PCK-600 
 - series.txt item 6 (8250_dw A733 UART) keeps patches 1, 2 and 4; the binding (3/4) is upstream.
 - `patches/0006` (LAB-ONLY eldo1 1.075 V, decision 0019): context rebased only, same voltage.
 - `profiles/release/patches/0013` (USB 3.0 DT): no longer adds the pck600 node (upstream now).
-- The release kernel built on this base is r11 (finding 0027).
+- The release kernel built on this base is r11 (finding 0027). It also takes the upstream `vcc-dram` range (see below).
+
+## DRAM supply range (found after the build)
+The only difference between the r10 and r11 board DTBs is `dcdc7` (`vcc-dram`)
+`regulator-max-microvolt`: 1.10 V in the v7 series, 1.12 V in the sunxi/for-next version (min
+1.05 V in both). The voltage the board runs at does not change (1.08 V, set by boot0, no consumer
+requests another). The human chose to follow sunxi (chat, 2026-12-13: "pode usar da sunxi"):
+the upstream range is kept, no local override.
