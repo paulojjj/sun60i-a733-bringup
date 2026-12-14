@@ -42,7 +42,9 @@ jobs:
         with:
           name: kernel-${{ github.sha }}
           path: out/
-          retention-days: 14
+          # Artifact storage is an account-wide quota for private repos (it filled up on
+          # 2026-12-11). The lab job downloads the kernel in the same run; tags keep it longer.
+          retention-days: ${{ startsWith(github.ref, 'refs/tags/') && 90 || 3 }}
 
   # Without the serial adapter run.sh cannot boot the test entry nor power-cycle the board safely
   # (#10). The probe runs on the lab runner so that `lab` shows as skipped, not green (#68).
@@ -100,7 +102,7 @@ jobs:
         with:
           name: logs-${{ github.sha }}
           path: logs/
-          retention-days: 30
+          retention-days: 14
       - name: Comentar no PR
         if: always() && github.event_name == 'pull_request'
         env:
