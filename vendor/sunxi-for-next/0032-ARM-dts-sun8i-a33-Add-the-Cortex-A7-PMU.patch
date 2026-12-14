@@ -1,0 +1,43 @@
+From 75daf142cf8aa18158eb2919c7d256e89ed1cbd0 Mon Sep 17 00:00:00 2001
+From: Tim Douglas <me@timdoug.com>
+Date: Mon, 30 Nov 2026 21:57:41 -0500
+Subject: [PATCH 32/73] ARM: dts: sun8i: a33: Add the Cortex-A7 PMU
+
+Add the Cortex-A7 PMU with one interrupt per core, GIC SPI 120-123.
+These match the arm-pmu IRQ resource (152-155) in the vendor 3.4 kernel
+and the PMU node in sun8i-h3.dtsi.
+
+Tested on a Miyoo A30 (R16) with perf stat.
+
+Signed-off-by: Tim Douglas <me@timdoug.com>
+Reviewed-by: Jernej Skrabec <jernej.skrabec@gmail.com>
+Reviewed-by: Andre Przywara <andre.przywara@arm.com>
+Link: https://patch.msgid.link/20261201025741.74939-1-me@timdoug.com
+Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
+---
+ arch/arm/boot/dts/allwinner/sun8i-a33.dtsi | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/arch/arm/boot/dts/allwinner/sun8i-a33.dtsi b/arch/arm/boot/dts/allwinner/sun8i-a33.dtsi
+index 36b2d78cda..7348fb1104 100644
+--- a/arch/arm/boot/dts/allwinner/sun8i-a33.dtsi
++++ b/arch/arm/boot/dts/allwinner/sun8i-a33.dtsi
+@@ -180,6 +180,15 @@ opp-384000000 {
+ 		};
+ 	};
+ 
++	pmu {
++		compatible = "arm,cortex-a7-pmu";
++		interrupts = <GIC_SPI 120 IRQ_TYPE_LEVEL_HIGH>,
++			     <GIC_SPI 121 IRQ_TYPE_LEVEL_HIGH>,
++			     <GIC_SPI 122 IRQ_TYPE_LEVEL_HIGH>,
++			     <GIC_SPI 123 IRQ_TYPE_LEVEL_HIGH>;
++		interrupt-affinity = <&cpu0>, <&cpu1>, <&cpu2>, <&cpu3>;
++	};
++
+ 	sound: sound {
+ 		compatible = "simple-audio-card";
+ 		simple-audio-card,name = "sun8i-a33-audio";
+-- 
+2.54.1
+

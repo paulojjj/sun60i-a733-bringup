@@ -37,7 +37,8 @@
 # 6. "serial: 8250_dw: Allwinner A733 UART support" v2 (Vinicius Pedrosa, 19/10/2026).
 #    Console: sem ele, a UART para de gerar interrupções na primeira mudança de termios e pode
 #    corromper caracteres. Traz também o binding de allwinner,sun60i-a733-uart, que o dtsi usa.
-cover.1792439398.git.vinicius.eduardo.pedrosa@gmail.com
+#    2026-12-13: the binding (3/4) is in sunxi/for-next c9700803 (vendor queue), so only 1, 2 and 4.
+cover.1792439398.git.vinicius.eduardo.pedrosa@gmail.com -P 1-2,4
 
 # 7. "net: stmmac: Add support for Allwinner A733 GMAC210" net-next v3 (Jerome Brunet, 23/09/2026),
 #    patches 2-5 (driver dwmac-sun55i). Testado pelo autor na Cubie A7A. O 1/5 (binding) vem
@@ -58,7 +59,8 @@ cover.1792439398.git.vinicius.eduardo.pedrosa@gmail.com
 #    v6 -> v7 adopted by human decision (#51, decision 0014): new PMIC constraints, VCC-PK from
 #    bldo1 (1.8 V, as the schematic), regulator-always-on removed from swout2/vcc-5v/vcc-2v4.
 #    patches/0005 and 0006 are rebased on v7. See docs/achados/0014-series-v7-v4.md
-20261203-a733-cubie-a7s-dt-v7-0@gmail.com -v 7
+# merged in sunxi/for-next c9700803 (dt-for-7.5), now in vendor/sunxi-for-next 0069-0073:
+# 20261203-a733-cubie-a7s-dt-v7-0@gmail.com -v 7
 
 # 10. "net: stmmac: Clear DMA errors for multi-channel interrupts" v3 (Maxime Chevallier,
 #    13/11/2026). Applied in net on 2026-11-18 as 686b5f47f8cc; not in our base (v7.4-rc1).

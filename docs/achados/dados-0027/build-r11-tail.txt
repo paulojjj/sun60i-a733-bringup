@@ -1,0 +1,4 @@
+BUILD_RC=0
+==> Empacotando em /home/paulo/IA/cubie-a7a/wt-rebase/out-r11
+==> Pronto: 7.4.0-rc6-a733bringup-r11+
+BUILD_RC=0

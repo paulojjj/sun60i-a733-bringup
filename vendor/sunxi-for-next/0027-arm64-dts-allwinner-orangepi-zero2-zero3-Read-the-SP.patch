@@ -1,0 +1,33 @@
+From 7b78b5603bb6fa10848aa607d4298c7558765b1f Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Fri, 20 Nov 2026 06:30:09 +0000
+Subject: [PATCH 27/73] arm64: dts: allwinner: orangepi-zero2/zero3: Read the
+ SPI NOR over two lines
+
+WP# and HOLD# are tied to VCC on the Zero2 (schematic v1.3), so read over
+two lines. Andre Przywara pointed out that the Zero3 is the same.
+
+Reviewed-by: Andre Przywara <andre.przywara@arm.com>
+Tested-by: Andre Przywara <andre.przywara@arm.com>
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+Link: https://patch.msgid.link/20261120-zero2-spi-nor-dual-read-v3-2-1cbb0caaed91@gmail.com
+Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
+---
+ arch/arm64/boot/dts/allwinner/sun50i-h616-orangepi-zero.dtsi | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h616-orangepi-zero.dtsi b/arch/arm64/boot/dts/allwinner/sun50i-h616-orangepi-zero.dtsi
+index cd1f67ad7c..de05cbbd2c 100644
+--- a/arch/arm64/boot/dts/allwinner/sun50i-h616-orangepi-zero.dtsi
++++ b/arch/arm64/boot/dts/allwinner/sun50i-h616-orangepi-zero.dtsi
+@@ -110,6 +110,7 @@ spi_flash: flash@0 {
+ 		compatible = "jedec,spi-nor";
+ 		reg = <0>;
+ 		spi-max-frequency = <40000000>;
++		spi-rx-bus-width = <2>;
+ 	};
+ };
+ 
+-- 
+2.54.1
+

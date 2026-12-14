@@ -41,7 +41,7 @@ approach), **local-only** (ours, not posted yet), **lab-only** (never goes upstr
 Not in mainline nor in any maintainer tree (git.kernel.org log search, 2026-12-06): S3-S9 and P0001-P0006.
 Mainline: S1 (v7.4-rc6) and S10 (v7.4-rc4). S2 announced as applied for pinctrl fixes (2026-12-05), not pushed yet.
 **Update 2026-12-07 (#93, decision 0017):** the base is now v7.4-rc6 (292ac9b693fa) plus
-`vendor/sunxi-for-next` (sunxi/for-next 4ea3d6cc, 56 commits after v7.4-rc1). S1 and S10 are dropped
+`vendor/sunxi-for-next` (sunxi/for-next c9700803, 72 commits after v7.4-rc1, decision 0023; was 4ea3d6cc with 56). S1 and S10 are dropped
 from `series.txt` (in rc6). P0002 got a context refresh (rc6 `devm_kzalloc_obj`); code lines and the
 human's Signed-off-by are unchanged, but the human must re-check it before any resend. S2 is still
 not in the base.

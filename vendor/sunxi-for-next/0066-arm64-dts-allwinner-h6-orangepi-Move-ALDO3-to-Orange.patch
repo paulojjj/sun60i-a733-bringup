@@ -1,0 +1,93 @@
+From 36f8ec4c77f60c9303e96a8063d55ac467697648 Mon Sep 17 00:00:00 2001
+From: Chen-Yu Tsai <wens@kernel.org>
+Date: Sat, 5 Dec 2026 01:12:59 +0800
+Subject: [PATCH 66/73] arm64: dts: allwinner: h6: orangepi: Move ALDO3 to
+ Orange Pi 3 and 3 LTS
+
+On the Orange Pi One Plus and Lite 2 schematics, AXP805 ALDO3 is only
+connected to an unused DDR4 VCC25-DRAM net (both boards use LPDDR3).
+On the Orange Pi 3 and 3 LTS, ALDO3 is shorted directly to CLDO1 to
+share the 3.3 V I/O rail.
+
+Mark aldo3 as unused in sun50i-h6-orangepi.dtsi and define it (3.3 V,
+always-on, named "vcc-3v3-2") in sun50i-h6-orangepi-3.dts and
+sun50i-h6-orangepi-3-lts.dts.
+
+Verified by comparing compiled DTBs for all four Orange Pi H6 boards:
+One Plus and Lite 2 drop the unused aldo3 regulator properties, and
+Orange Pi 3 and 3 LTS only change aldo3 regulator-name from vcc25-dram
+to vcc-3v3-2.
+
+This patch and commit message were drafted by Antigravity (AI coding
+assistant) based on the board schematics and user direction.
+
+Reviewed-by: Jernej Skrabec <jernej.skrabec@gmail.com>
+Link: https://patch.msgid.link/20261204171319.745792-10-wens@kernel.org
+Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
+---
+ .../boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts      | 9 ++++++++-
+ arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3.dts   | 8 ++++++++
+ arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi    | 7 ++-----
+ 3 files changed, 18 insertions(+), 6 deletions(-)
+
+diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts
+index a571fb1adf..67fe3adc47 100644
+--- a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts
++++ b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts
+@@ -46,8 +46,15 @@ wifi_pwrseq: wifi-pwrseq {
+ };
+ 
+ &axp805 {
+-	/* ALDO3 is shorted to CLDO1; both inherit regulator-always-on. */
+ 	regulators {
++		/* ALDO3 is shorted to CLDO1. */
++		reg_aldo3: aldo3 {
++			regulator-always-on;
++			regulator-min-microvolt = <3300000>;
++			regulator-max-microvolt = <3300000>;
++			regulator-name = "vcc-3v3-2";
++		};
++
+ 		/* DCDCB is polyphased with DCDCA. */
+ 		dcdca {
+ 			regulator-min-microvolt = <800000>;
+diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3.dts b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3.dts
+index 27bba04550..435460af17 100644
+--- a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3.dts
++++ b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3.dts
+@@ -42,6 +42,14 @@ wifi_pwrseq: wifi-pwrseq {
+ 
+ &axp805 {
+ 	regulators {
++		/* ALDO3 is shorted to CLDO1. */
++		reg_aldo3: aldo3 {
++			regulator-always-on;
++			regulator-min-microvolt = <3300000>;
++			regulator-max-microvolt = <3300000>;
++			regulator-name = "vcc-3v3-2";
++		};
++
+ 		/delete-node/ bldo3;
+ 
+ 		bldo3 {
+diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
+index de8f570249..668fe0f4fd 100644
+--- a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
++++ b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
+@@ -167,11 +167,8 @@ reg_aldo2: aldo2 {
+ 				regulator-name = "vcc-ac200";
+ 			};
+ 
+-			reg_aldo3: aldo3 {
+-				regulator-always-on;
+-				regulator-min-microvolt = <3300000>;
+-				regulator-max-microvolt = <3300000>;
+-				regulator-name = "vcc25-dram";
++			aldo3 {
++				/* unused */
+ 			};
+ 
+ 			reg_bldo1: bldo1 {
+-- 
+2.54.1
+

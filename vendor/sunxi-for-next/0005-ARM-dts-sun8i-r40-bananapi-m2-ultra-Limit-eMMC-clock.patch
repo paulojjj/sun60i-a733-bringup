@@ -1,8 +1,8 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From 160738a3721c33809b829e1f4998b0cd7d938c8a Mon Sep 17 00:00:00 2001
 From: Jernej Skrabec <jernej.skrabec@gmail.com>
 Date: Wed, 4 Nov 2026 19:51:48 +0100
-Subject: [PATCH] ARM: dts: sun8i: r40: bananapi-m2-ultra: Limit eMMC clock to
- 37.5 MHz
+Subject: [PATCH 05/73] ARM: dts: sun8i: r40: bananapi-m2-ultra: Limit eMMC
+ clock to 37.5 MHz
 
 The Samsung eMMC on Banana Pi M2 Ultra fails with "data error, sending
 stop command" within a second of sustained reads in DDR52 mode at
@@ -21,7 +21,7 @@ Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
  1 file changed, 2 insertions(+)
 
 diff --git a/arch/arm/boot/dts/allwinner/sun8i-r40-bananapi-m2-ultra.dts b/arch/arm/boot/dts/allwinner/sun8i-r40-bananapi-m2-ultra.dts
-index cd2351acc..ddb70af25 100644
+index cd2351acc3..ddb70af258 100644
 --- a/arch/arm/boot/dts/allwinner/sun8i-r40-bananapi-m2-ultra.dts
 +++ b/arch/arm/boot/dts/allwinner/sun8i-r40-bananapi-m2-ultra.dts
 @@ -195,6 +195,8 @@ &mmc2 {

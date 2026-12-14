@@ -1,7 +1,7 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From 5f30c467fb36e4f707cd90d69af26acd89ba7913 Mon Sep 17 00:00:00 2001
 From: Roman Riabenko <roman@riabenko.com>
 Date: Sat, 22 Aug 2026 08:23:53 +0300
-Subject: [PATCH] arm64: dts: allwinner: a64: olinuxino: Fix phy-mode
+Subject: [PATCH 04/73] arm64: dts: allwinner: a64: olinuxino: Fix phy-mode
 
 The 'rgmii' mode does not appear to describe the RGMII timing in Olimex
 A64-OlinuXino boards. The PCB layout shows that the clock and data
@@ -29,7 +29,7 @@ Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
  1 file changed, 1 insertion(+), 2 deletions(-)
 
 diff --git a/arch/arm64/boot/dts/allwinner/sun50i-a64-olinuxino.dts b/arch/arm64/boot/dts/allwinner/sun50i-a64-olinuxino.dts
-index fd3794678..8cb2381e2 100644
+index fd3794678c..8cb2381e21 100644
 --- a/arch/arm64/boot/dts/allwinner/sun50i-a64-olinuxino.dts
 +++ b/arch/arm64/boot/dts/allwinner/sun50i-a64-olinuxino.dts
 @@ -102,10 +102,9 @@ &ehci1 {

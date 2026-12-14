@@ -1,0 +1,57 @@
+From 448e61bf216d6c3beb00e031cc13ea741f90a935 Mon Sep 17 00:00:00 2001
+From: Chen-Yu Tsai <wens@kernel.org>
+Date: Sat, 5 Dec 2026 01:12:54 +0800
+Subject: [PATCH 61/73] arm64: dts: allwinner: h6: orangepi: Move HDMI
+ hvcc-supply to common dtsi
+
+All four Orange Pi H6 boards (One Plus, Lite 2, 3, and 3 LTS) power
+VCC18-HDMI from AXP805 BLDO2.
+
+Move hvcc-supply into sun50i-h6-orangepi.dtsi and drop the now
+redundant override from sun50i-h6-orangepi-3-lts.dts.
+
+Verified by comparing compiled DTBs for all four Orange Pi H6 boards:
+3 LTS DTB is identical, and One Plus, Lite 2, and Orange Pi 3 only add
+hvcc-supply referencing bldo2 on the hdmi node.
+
+This patch and commit message were drafted by Antigravity (AI coding
+assistant) based on the board schematics and user direction.
+
+Reviewed-by: Jernej Skrabec <jernej.skrabec@gmail.com>
+Link: https://patch.msgid.link/20261204171319.745792-5-wens@kernel.org
+Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
+---
+ arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts | 4 ----
+ arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi      | 1 +
+ 2 files changed, 1 insertion(+), 4 deletions(-)
+
+diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts
+index 4c500ccc34..7e3c8e88d5 100644
+--- a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts
++++ b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts
+@@ -82,10 +82,6 @@ &emac {
+ 	status = "okay";
+ };
+ 
+-&hdmi {
+-	hvcc-supply = <&reg_bldo2>;
+-};
+-
+ &mdio {
+ 	reset-gpios = <&pio 3 14 GPIO_ACTIVE_LOW>; /* PD14 */
+ 	reset-delay-us = <15000>;
+diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
+index 0fe3e417f1..f1ce38fb3e 100644
+--- a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
++++ b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
+@@ -88,6 +88,7 @@ &gpu {
+ };
+ 
+ &hdmi {
++	hvcc-supply = <&reg_bldo2>;
+ 	status = "okay";
+ };
+ 
+-- 
+2.54.1
+
