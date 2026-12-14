@@ -1,6 +1,6 @@
 # Draft 0006: [PATCH] arm64: dts: allwinner: sun60i-a733: Add watchdog node
 
-Status: **DRAFT, NOT SENT.** Needs the human's review of the exact e-mail
+Status: **SENT** 2026-12-14 after the human reviewed the exact e-mail and expressly authorized it (rule 4): `<20261214221138.17409-1-paulojjj@gmail.com>`, https://lore.kernel.org/r/20261214221138.17409-1-paulojjj@gmail.com. Original note: the human had to review the exact e-mail
 (`0006/0001-arm64-dts-allwinner-sun60i-a733-Add-watchdog-node.patch`) and an express
 authorization for it (CLAUDE.md rule 4). Issue #186. Human decision to post it: chat, 2026-12-14.
 
