@@ -38,11 +38,24 @@ jobs:
           # `teste:bateria` (DOD-REG-02): build the release profile so the lab job can run REG-01.
           PROFILE: ${{ inputs.profile || (contains(github.event.pull_request.labels.*.name, 'teste:bateria') && 'release') || '' }}
         run: scripts/build.sh
+      # build and lab run on the same self-hosted runner (lab-vm-alpine), so the kernel is handed
+      # over on its disk instead of the account-wide artifact storage, which filled up (#179).
+      - name: Store build on the runner disk
+        run: |
+          BUILDS="$HOME/a733-builds"
+          DEST="$BUILDS/${{ github.sha }}"
+          rm -rf "$DEST"
+          mkdir -p "$DEST"
+          cp -a out/. "$DEST/"
+          # Keep 3 days of builds; runs are serialized by the lab-placa concurrency group.
+          find "$BUILDS" -mindepth 1 -maxdepth 1 -type d -mtime +3 -exec rm -rf {} \;
+      # Release builds (workflow_dispatch on a tag) still publish the kernel as an artifact.
       - uses: actions/upload-artifact@v4
+        if: startsWith(github.ref, 'refs/tags/')
         with:
           name: kernel-${{ github.sha }}
           path: out/
-          retention-days: 14
+          retention-days: 90
 
   # Without the serial adapter run.sh cannot boot the test entry nor power-cycle the board safely
   # (#10). The probe runs on the lab runner so that `lab` shows as skipped, not green (#68).
@@ -74,10 +87,13 @@ jobs:
     timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with:
-          name: kernel-${{ github.sha }}
-          path: out
+      - name: Fetch build from the runner disk
+        run: |
+          SRC="$HOME/a733-builds/${{ github.sha }}"
+          [ -d "$SRC" ] || { echo "::error::build not found in $SRC (pruned or built on another runner): re-run the build job (#179)"; exit 1; }
+          rm -rf out
+          mkdir -p out
+          cp -a "$SRC/." out/
       - name: Preparar lab.conf
         run: cp "$HOME/a733-lab.conf" lab/lab.conf
       - name: Rodar testes
@@ -100,7 +116,9 @@ jobs:
         with:
           name: logs-${{ github.sha }}
           path: logs/
-          retention-days: 30
+          retention-days: 14
+        # The account-wide artifact quota (#179) must not turn a finished lab run red.
+        continue-on-error: true
       - name: Comentar no PR
         if: always() && github.event_name == 'pull_request'
         env:

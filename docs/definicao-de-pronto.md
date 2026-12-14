@@ -79,9 +79,9 @@ Common evidence for every row: `resultado.json` and the log directory from `lab/
 | ID | Capability | Prio | Test | Pass threshold | Ref |
 |---|---|---|---|---|---|
 | DOD-STAB-01 | Runs 24 h under mixed load | must | 24 h: `stress-ng --cpu 8 --vm 2 --vm-bytes 50%` + `iperf3 --bidir` (eth) + `fio` verify on microSD and a USB disk + Wi-Fi traffic; temperature logged every 60 s | no hang, oops, panic or watchdog reset; dmesg rule; fio verify 0 errors; temperatures recorded (see STAB-04) | R1 ("24 h without hanging"), R8, R10 |
-| DOD-STAB-02 | Ethernet 24 h soak | must | `lab/testes/eth-soak.sh`, `SOAK_SECONDS=86400 CHUNK=600`, kernel with `patches/0007` | 0 errors; drops ≤ the BSP rate measured with the same test (decision 0012, D5); `carrier_changes` stays at the initial value; GMAC dmesg clean | R1 |
+| DOD-STAB-02 | Ethernet 24 h soak | must | `lab/testes/eth-soak.sh`, `SOAK_SECONDS=86400 CHUNK=600` (or the same chunk loop inside `soak-mixed.sh`), kernel with the stmmac fix (net 686b5f47f8cc, in the v7.4-rc6 base; it replaced `patches/0007`) | 0 errors; drops ≤ the BSP rate measured with the same test (decision 0012, D5); `carrier_changes` stays at the initial value; GMAC dmesg clean | R1 |
 | DOD-STAB-03 | RAM is reliable with the radio on | must | `lab/testes/wifi-memtester.sh` (memtester while Wi-Fi transmits), 3 consecutive runs, plus memtester with the radio off | 0 memtester failures, 0 oops in all runs | R11; finding 0008 (RF coupling into DRAM DQ16/DQ18) |
-| DOD-STAB-04 | Temperature stays safe without cpufreq | must | THS zones logged during STAB-01 | no critical-trip shutdown; peak ≤ the BSP peak under CPU load (83.8 °C, finding 0010) | R17 (finding 0010) |
+| DOD-STAB-04 | Temperature stays safe without cpufreq | must | THS zones logged during STAB-01 | no critical-trip shutdown; peak ≤ the BSP peak measured under the same load (decision 0022; finding 0026: 91.3 °C; the CPU-only 83.8 °C of finding 0010 is a reference only) | R17 (finding 0010) |
 | DOD-STAB-05 | Long reboot campaign | should | 100 cycles, alternating cold power cycle and `systemctl reboot` | 100/100 reach login with the BOOT-02 checks | project choice (5 × the SPEC sample) |
 | DOD-STAB-06 | A hung board recovers by itself | should | `RuntimeWatchdogSec` enabled in the trixie image; `lab/testes/watchdog.sh` | reset within 2 × the timeout and the board boots back to login | R15; finding 0011 (E4: reset 9.0 s after feeding stopped) |
 | DOD-SAFE-01 | Only factory voltages | must | `lab/testes/retrato.sh` on the release kernel vs the BSP (`lab/retrato-compara.py`) | every AXP318W rail at the BSP voltage; differences only on/off and explained | SPEC section 1 (out of scope: non-factory voltages); finding 0009 |
@@ -166,7 +166,7 @@ tests; `wifi-bsp` failed on a scan check fixed in #98); *20 boots* =
 | DOD-STAB-01 | must | met | 24 h soak-mixed on r10 (trixie-rc1 build): 144/144 iperf chunks, no oops/panic/lockup, stress_ng PASS, fio verify 1203 card / 25 USB loops with 0 errors, temperatures logged (finding 0025, `docs/achados/dados-0025/soak/`) | #55 |
 | DOD-STAB-02 | must | met | Ethernet share of the 24 h soak on r10 (`soak-mixed.sh` runs the same `eth-soak.sh` chunk loop, under full load, on r10, whose v7.4-rc6 base contains the stmmac fix net 686b5f47f8cc that replaced `patches/0007`): 144 x 600 s iperf3 --bidir chunks, error/drop counters PASS, carrier_changes unchanged, GMAC dmesg clean; 0 drops, so no BSP drop-rate comparison is needed; min 551 tx / 669 rx Mbit/s under full CPU load (finding 0025) | #55 |
 | DOD-STAB-03 | must | met | r7: 3 × `wifi-memtester` PASS (`logs/20261208-162512-seguro-wifi-memtester`, `logs/20261208-164132-seguro-wifi-memtester`, `logs/20261208-165851-seguro-wifi-memtester`) and radio-off memtester PASS (`logs/20261208-171459-2039efc198a2`); 0 failures, 0 oops | #55 |
-| DOD-STAB-04 | must | partial | 24 h soak on r10: no critical-trip shutdown, but temp_peak 90.6 C > 83.8 C (BSP CPU-only peak, finding 0010) under the mixed load; big cores throttled to 416 MHz (finding 0025). FAIL as written; the limit compares unlike loads | #55 |
+| DOD-STAB-04 | must | met | 24 h soak on r10: no critical-trip shutdown, peak 90.6 °C (finding 0025) ≤ BSP peak under the same mixed load 91.3 °C, which also hung after ~80 min (finding 0026, decision 0022) | #55 |
 | DOD-STAB-05 | should | partial | 100 alternating cycles on r10: 97/100 by the runner; the 3 misses are `systemctl reboot` lost on the serial shell (harness), 0 missing BOOT0, 0 retries; ext4 journal replay on 46/50 power-cycle boots, 0/47 reboots, no EXT4 error (finding 0025) | #43 |
 | DOD-STAB-06 | should | met | `watchdog` reset PASS (*battery*); `RuntimeWatchdogSec=15s` in the image, `watchdog_systemd` PASS (`logs/20261208-002725-cd55a3940952`, PR #105) | #104 |
 | DOD-SAFE-01 | must | met | r7 (2039efc) eldo1 back to the factory 1.075 V (decision 0019): `eldo1_read PASS 1075 mV`, every AXP318W voltage = BSP, differences on/off only and explained (finding 0009, `logs/20261208-100221-2039efc198a2`); CPU rail follows the LAB DVFS (decision 0016) | #58 |
@@ -205,10 +205,10 @@ tests; `wifi-bsp` failed on a scan check fixed in #98); *20 boots* =
 
 | Priority | met | partial | missing | blocked | total |
 |---|---|---|---|---|---|
-| must | 23 | 2 | 0 | 2 | 27 |
+| must | 24 | 1 | 0 | 2 | 27 |
 | should | 12 | 3 | 1 | 0 | 16 |
 | nice | 0 | 0 | 2 | 1 | 3 |
-| **total** | **35** | **5** | **3** | **3** | **46** |
+| **total** | **36** | **4** | **3** | **3** | **46** |
 | M6 (must 2, should 1) | 0 | 1 | 2 | 0 | 3 |
 
 Waiver convention: a `should` with an accepted waiver in `docs/decisoes/` is written `met (waiver)`
@@ -224,13 +224,12 @@ first, test later"); steps marked *test* wait for the human to allow tests again
 
 | # | Step | Role | Milestone | Moves |
 |---|---|---|---|---|
-| 1 | [H] STAB-04: the human decides the temperature limit (24 h soak peak 90.6 C vs the BSP CPU-only 83.8 C, finding 0025): keep it and cool the board, or re-measure the BSP under the same mixed load | human | M2 | STAB-04 |
-| 2 | M6: build the Armbian edge image (no board); boot its kernel + rootfs from a p6 extlinux entry under our U-Boot and run REG-01 (tests the Armbian kernel and rootfs, not their U-Boot/TF-A) | `papel:lab` | M6 | ARM-01 (partial) |
-| 3 | [H] full Armbian image on a second card (their U-Boot/TF-A); writing other boot media is a human gate | `papel:lab` | M6 | ARM-01 |
-| 4 | PR lab job runs the REG-01 battery; [H] branch protection | `papel:lab`, human | M2 | REG-02 |
-| 5 | STAB-05: fix the lost `systemctl reboot` on the serial shell (send it over SSH) and rerun the 100 cycles | `papel:lab` | M2 | STAB-05 |
-| 6 | [H] community report; armbian/build PR and Tested-by posts (each with authorization) | human | M4, M6 | DOC-03, ARM-02, ARM-03 |
-| 7 | NVMe (deferred by the human) | human, then `papel:kernel-dev` | M5 | NVME-01, NVME-02 |
+| 1 | M6: Armbian edge image built and booted from p6 (findings 0023, 0024; ARM-01 partial); further M6 work postponed by the human (2026-12-10) | `papel:lab` | M6 | ARM-01 (partial) |
+| 2 | [H] full Armbian image on a second card (their U-Boot/TF-A); writing other boot media is a human gate | `papel:lab` | M6 | ARM-01 |
+| 3 | PR lab job runs the REG-01 battery; [H] branch protection | `papel:lab`, human | M2 | REG-02 |
+| 4 | STAB-05: fix the lost `systemctl reboot` on the serial shell (send it over SSH) and rerun the 100 cycles | `papel:lab` | M2 | STAB-05 |
+| 5 | [H] community report; armbian/build PR and Tested-by posts (each with authorization) | human | M4, M6 | DOC-03, ARM-02, ARM-03 |
+| 6 | NVMe (deferred by the human) | human, then `papel:kernel-dev` | M5 | NVME-01, NVME-02 |
 
 ## 6. Release decision
 
@@ -238,9 +237,10 @@ The trixie release is **done** when every `must` is `met` and every `should` is 
 accepted waiver in `docs/decisoes/`. Decision 0012 waives, for this release only, DOD-NVME-01,
 DOD-NVME-02 (no adapter) and DOD-UP-02 (maintainer reply); they stay project goals, and
 DOD-UP-01 (upstream state known) still gates. The product role says so on the pinned status issue (#8). Today
-(2026-12-11, tag `trixie-rc1` = r10, after the 24 h soak): **not done**. 23 of 27 `must` are `met`
-and 3 are waived (NVME-01, NVME-02, UP-02); 1 remains: STAB-04 (temperature peak above the BSP
-figure, finding 0025), which waits for the human's decision on the limit. M6 (DOD-ARM-*) is tracked separately and does not gate this release.
+(2026-12-11, tag `trixie-rc1` = r10): **not done yet**. Every `must` is `met` (24 of 27) or waived
+(NVME-01, NVME-02, UP-02); STAB-04 is met under decision 0022. Four `should` are still open:
+REG-02 (partial), UP-03 (partial), STAB-05 (partial, 97/100) and DOC-03 (missing); each needs
+`met` or an accepted waiver. M6 (DOD-ARM-*) is tracked separately and does not gate this release.
 
 ## 7. Decisions of the human (first version)
 
