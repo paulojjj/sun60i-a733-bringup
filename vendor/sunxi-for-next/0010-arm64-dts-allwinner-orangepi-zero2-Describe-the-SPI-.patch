@@ -1,8 +1,8 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From e51eaff703b176f1ae2bedbc4f0a96a950370e5f Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 12 Nov 2026 09:22:37 +0000
-Subject: [PATCH] arm64: dts: allwinner: orangepi-zero2: Describe the SPI NOR
- supply
+Subject: [PATCH 10/73] arm64: dts: allwinner: orangepi-zero2: Describe the SPI
+ NOR supply
 
 The SPI NOR core requests a "vcc" supply for the flash. It is not
 described for the Orange Pi Zero2, so the core falls back to a dummy
@@ -22,7 +22,7 @@ Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
  1 file changed, 6 insertions(+)
 
 diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h616-orangepi-zero2.dts b/arch/arm64/boot/dts/allwinner/sun50i-h616-orangepi-zero2.dts
-index 1fdf2d3c1..90c25e12e 100644
+index 1fdf2d3c1a..90c25e12e1 100644
 --- a/arch/arm64/boot/dts/allwinner/sun50i-h616-orangepi-zero2.dts
 +++ b/arch/arm64/boot/dts/allwinner/sun50i-h616-orangepi-zero2.dts
 @@ -147,3 +147,9 @@ &pio {

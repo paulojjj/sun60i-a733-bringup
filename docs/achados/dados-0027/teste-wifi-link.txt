@@ -1,0 +1,15 @@
+METRIC wifi_present_s 0 s
+RESULT wifi_present PASS 
+IW Connected to b4:b2:e9:47:82:9c (on wlan0)
+IW 	SSID: casa
+IW 	freq: 5765.0
+IW 	RX: 905 bytes (5 packets)
+IW 	TX: 2358 bytes (30 packets)
+IW 	signal: -65 dBm
+IW 	rx bitrate: 324.2 MBit/s 80MHz HE-MCS 6 HE-NSS 1 HE-GI 0 HE-DCM 0
+IW 	tx bitrate: 72.0 MBit/s 80MHz HE-MCS 1 HE-NSS 1 HE-GI 0 HE-DCM 0
+METRIC wifi_ready_s 0 s
+METRIC wifi_freq 5765 MHz
+RESULT wifi_associated PASS casa
+RESULT wifi_5ghz PASS 5765 MHz
+RESULT wifi_ipv4 PASS 10.1.91.100/24

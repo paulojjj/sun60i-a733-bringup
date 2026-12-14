@@ -1,0 +1,61 @@
+From bfa27cff7430003e60b5cf346bef332877638fd2 Mon Sep 17 00:00:00 2001
+From: Ivan Pfarher <ipfarher@gmail.com>
+Date: Fri, 20 Nov 2026 12:40:45 +0100
+Subject: [PATCH 21/73] arm64: dts: allwinner: h5: orangepi-zero-plus2: Add LPO
+ clock for AP6212
+
+The AP6212 WiFi/BT module needs a 32.768 kHz low power oscillator (LPO)
+clock, which on this board comes from the RTC clock output (osc32k-out).
+Nothing in the device tree references that clock, so it is disabled as
+unused during late boot.
+
+WiFi keeps working without it, but the Bluetooth core does not: with the
+LPO gated, the BCM43430A1 ROM answers HCI_Reset and nothing else (no
+Read Local Version, no firmware download), so the controller can never
+be brought up. Turning the clock output on by hand (RTC LOSC_OUT_GATING)
+makes the controller answer normally.
+
+Reference the clock from the WiFi power sequence, as other boards using
+the same module do (e.g. sun8i-h2-plus-bananapi-m2-zero.dts).
+
+Tested on an Orange Pi Zero Plus2 (H5) running Linux 6.6.160 with this
+change applied: osc32k-out stays enabled and the Bluetooth controller
+answers HCI commands. Build-tested only against current mainline.
+
+This problem was investigated, and the patch drafted, in an interactive
+session with an AI coding assistant (Claude by Anthropic). The submitter
+reviewed the change and ran the tests described above.
+
+Fixes: cf8e19e1ec15 ("arm64: dts: orange-pi-zero-plus2: enable AP6212a WiFi/BT combo")
+Signed-off-by: Ivan Pfarher <ipfarher@gmail.com>
+Reviewed-by: Chen-Yu Tsai <wens@kernel.org>
+Link: https://patch.msgid.link/20261120-orangepi-zero-plus2-fixes-v1-1-ecd792189f27@gmail.com
+Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
+---
+ .../arm64/boot/dts/allwinner/sun50i-h5-orangepi-zero-plus2.dts | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h5-orangepi-zero-plus2.dts b/arch/arm64/boot/dts/allwinner/sun50i-h5-orangepi-zero-plus2.dts
+index 3eb986c354..34d6c14681 100644
+--- a/arch/arm64/boot/dts/allwinner/sun50i-h5-orangepi-zero-plus2.dts
++++ b/arch/arm64/boot/dts/allwinner/sun50i-h5-orangepi-zero-plus2.dts
+@@ -5,6 +5,7 @@
+ 
+ #include "sun50i-h5.dtsi"
+ 
++#include <dt-bindings/clock/sun6i-rtc.h>
+ #include <dt-bindings/gpio/gpio.h>
+ 
+ / {
+@@ -54,6 +55,8 @@ reg_vcc3v3: vcc3v3 {
+ 
+ 	wifi_pwrseq: pwrseq {
+ 		compatible = "mmc-pwrseq-simple";
++		clocks = <&rtc CLK_OSC32K_FANOUT>;
++		clock-names = "ext_clock";
+ 		reset-gpios = <&pio 0 9 GPIO_ACTIVE_LOW>; /* PA9 */
+ 		post-power-on-delay-ms = <200>;
+ 	};
+-- 
+2.54.1
+

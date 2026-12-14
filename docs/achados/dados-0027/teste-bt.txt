@@ -1,0 +1,15 @@
+RESULT bluez PASS bluetoothctl: 5.82
+aic_btusb              36864  0
+btusb                  69632  0
+bluetooth             733184  31 btrtl,aic_btusb,btmtk,btintel,btbcm,bnep,btusb,rfcomm
+RESULT bt_module PASS aic_btusb
+hci0
+RESULT hci0 PASS 
+Controller 18:CE:DF:6D:95:FF (public)
+	Name: a7a-trixie
+	Powered: yes
+Changing power on succeeded
+RESULT bt_power PASS 
+METRIC bt_scan_devices 16
+RESULT bt_scan PASS 16 devices in 20 s
+RESULT bt_dmesg PASS 

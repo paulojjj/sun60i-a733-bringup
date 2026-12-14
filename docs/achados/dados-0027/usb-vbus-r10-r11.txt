@@ -1,0 +1,19 @@
+2026-12-13, USB_PORTS=3 (bench: PNY USB 3.0 FD on the USB3 port, Flash Drive and DataTraveler 2.0 on the hub)
+r10 (7.4.0-rc6-a733bringup-r10+):
+RESULT usb_read_sda PASS
+METRIC usb_speed_sda 11 MB/s at 480M
+RESULT usb_read_sdb PASS
+METRIC usb_speed_sdb 31 MB/s at 480M
+RESULT usb_read_sdc PASS
+METRIC usb_speed_sdc 126 MB/s at 5000M
+RESULT usb_enumerate PASS 3 disks
+RESULT usb3_link PASS 1 SuperSpeed
+r11 (7.4.0-rc6-a733bringup-r11+):
+RESULT usb_read_sda PASS
+METRIC usb_speed_sda 107 MB/s at 5000M
+RESULT usb_read_sdb PASS
+METRIC usb_speed_sdb 11 MB/s at 480M
+RESULT usb_read_sdc PASS
+METRIC usb_speed_sdc 31 MB/s at 480M
+RESULT usb_enumerate PASS 3 disks
+RESULT usb3_link PASS 1 SuperSpeed
