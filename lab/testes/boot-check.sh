@@ -25,3 +25,4 @@ done
 # LAB A/B switch of M7 step 2 (absent on kernels without the LAB patch).
 P=/sys/module/phy_sun4i_usb/parameters/lab_siddq_late
 [ -r "$P" ] && echo "METRIC lab_siddq_late $(cat "$P")"
+dmesg | grep -o 'LAB: phy1 HCI_PHY_CTL 0x[0-9a-f]* at init' | head -n1 | awk '{print "METRIC phy1_hci_phy_ctl_at_init " $4}'

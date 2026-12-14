@@ -94,7 +94,7 @@ for i in $(seq 1 "$N"); do
         CON boot --entry "$E" --power "$LAB/power.sh cycle" --log "$SER" > "$OUT/boot-$i.txt"; rc=$?
     elif [ "$m" = reboot ]; then
         # REBOOT_AT=max|min holds the CPUs at that frequency for the reboot (#43); default: as is.
-        CON boot --entry "$E" --send "$REBOOT_SEND" --log "$SER" > "$OUT/boot-$i.txt"; rc=$?
+        CON boot --entry "$E" --send "$REBOOT_SEND" ${UBOOT_CMD:+--uboot "$UBOOT_CMD"} --log "$SER" > "$OUT/boot-$i.txt"; rc=$?
     else
         CON boot --entry "$E" --send "systemctl poweroff" --send-wait "reboot: Power down" \
             --power "$LAB/power.sh cycle" --log "$SER" > "$OUT/boot-$i.txt"; rc=$?
@@ -107,7 +107,15 @@ for i in $(seq 1 "$N"); do
            if tail -c +"$((pos + 1))" "$SER" | grep -aq 'reboot: Restarting system\|reboot: Power down'; then
                NO_BOOT0=$((NO_BOOT0 + 1)); echo "    no BOOT0 (issue #10): power-cycle recovery"
            else
-               NOT_SENT=$((NOT_SENT + 1)); echo "    reboot command did not run (serial shell): power-cycle recovery"
+               NOT_SENT=$((NOT_SENT + 1))
+               if [ "${SOFT:-0}" = 1 ]; then
+                   # The board is up: reboot it over SSH instead of the power plug (rule: plug only on a hang).
+                   echo "    reboot command did not run (serial shell): reboot over SSH"
+                   (sleep 3; SSH_SAFE "systemctl reboot") > /dev/null 2>&1 &
+                   CON boot --entry "$E" ${UBOOT_CMD:+--uboot "$UBOOT_CMD"} --log "$SER" >> "$OUT/boot-$i.txt" && { check_boot "$i"; continue; }
+               else
+                   echo "    reboot command did not run (serial shell): power-cycle recovery"
+               fi
            fi
            CON boot --entry "$TEST_ENTRY" --power "$LAB/power.sh cycle" --log "$SER" >> "$OUT/boot-$i.txt" || break ;;
         *) OTHER=$((OTHER + 1)); echo "    FAIL rc=$rc: $(tail -n1 "$OUT/boot-$i.txt")"
