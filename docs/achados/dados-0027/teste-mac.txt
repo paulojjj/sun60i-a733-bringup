@@ -1,0 +1,6 @@
+kernel probe MAC: f2:a9:7a:81:3d:9a
+eth0 now: b6:9f:3e:9c:0c:51 addr_assign_type=3 (0 perm, 1 random, 3 set)
+Parsed configuration file "/usr/lib/systemd/network/73-usb-net-by-mac.link"
+Network interface NamePolicy= disabled on kernel command line.
+METRIC eth0_mac b6:9f:3e:9c:0c:51
+RESULT eth_mac_stable PASS b6:9f:3e:9c:0c:51 (type 3)

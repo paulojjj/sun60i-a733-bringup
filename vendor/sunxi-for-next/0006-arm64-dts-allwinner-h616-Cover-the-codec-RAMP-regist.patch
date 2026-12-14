@@ -1,7 +1,8 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From 7d86907c33fbdeffd5b3206e91f16390a429ef1f Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 12 Nov 2026 09:22:31 +0000
-Subject: [PATCH] arm64: dts: allwinner: h616: Cover the codec RAMP register
+Subject: [PATCH 06/73] arm64: dts: allwinner: h616: Cover the codec RAMP
+ register
 
 The codec node maps 0x31c bytes, but the H616 codec has its DAC
 RAMP control register at offset 0x31c (H616 user manual v1.0,
@@ -20,7 +21,7 @@ Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h616.dtsi b/arch/arm64/boot/dts/allwinner/sun50i-h616.dtsi
-index e4e0b9994..68bd6137c 100644
+index e4e0b99947..68bd6137c3 100644
 --- a/arch/arm64/boot/dts/allwinner/sun50i-h616.dtsi
 +++ b/arch/arm64/boot/dts/allwinner/sun50i-h616.dtsi
 @@ -806,7 +806,7 @@ spdif: spdif@5093000 {

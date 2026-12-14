@@ -1,0 +1,8 @@
+7.4.0-rc6-a733bringup-r11+
+METRIC nproc 8
+RESULT cpus_online PASS 8
+/sys/devices/system/cpu/cpufreq/policy0/scaling_governor=performance max=1794000
+/sys/devices/system/cpu/cpufreq/policy6/scaling_governor=performance max=2002000
+METRIC md5_1g_cpu0 4.86 s
+METRIC md5_1g_cpu7 2.80 s
+RESULT cpu_ratio_run PASS 

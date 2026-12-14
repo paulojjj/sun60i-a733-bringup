@@ -1,8 +1,8 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From ce0fd2bf573273496b258729519e48a1136c8a39 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 12 Nov 2026 09:22:34 +0000
-Subject: [PATCH] arm64: dts: allwinner: h616: Throttle the GPU from the GPU
- thermal zone
+Subject: [PATCH 09/73] arm64: dts: allwinner: h616: Throttle the GPU from the
+ GPU thermal zone
 
 The gpu-thermal zone only has the 110 C critical trip point, and the
 GPU node is not a cooling device. Once a board describes GPU operating
@@ -26,7 +26,7 @@ Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
  1 file changed, 14 insertions(+), 1 deletion(-)
 
 diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h616.dtsi b/arch/arm64/boot/dts/allwinner/sun50i-h616.dtsi
-index 68bd6137c..93c3b8279 100644
+index 68bd6137c3..93c3b82792 100644
 --- a/arch/arm64/boot/dts/allwinner/sun50i-h616.dtsi
 +++ b/arch/arm64/boot/dts/allwinner/sun50i-h616.dtsi
 @@ -162,6 +162,7 @@ gpu: gpu@1800000 {

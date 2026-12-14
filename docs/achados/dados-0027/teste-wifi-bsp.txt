@@ -1,0 +1,115 @@
+ETAPA 0 estado inicial (97.51 s)
+7.4.0-rc6-a733bringup-r11+
+(cmdline sem blacklist)
+Bus 001 Device 006: ID a69c:8d81 AICSemi AIC 8800D80
+aic_btusb              36864  0
+aic8800_fdrv          561152  0
+bluetooth             733184  31 btrtl,aic_btusb,btmtk,btintel,btbcm,bnep,btusb,rfcomm
+cfg80211              946176  1 aic8800_fdrv
+rfkill                 24576  6 bluetooth,cfg80211
+aic_load_fw            73728  1 aic8800_fdrv
+/lib/modules/7.4.0-rc6-a733bringup-r11+/updates/aic8800/aic_load_fw.ko
+/lib/modules/7.4.0-rc6-a733bringup-r11+/updates/aic8800/aic8800_fdrv.ko
+aic8800_fw
+wpa_supplicant=/usr/sbin/wpa_supplicant dhclient=- udhcpc=- iw=/usr/sbin/iw nmcli=/usr/bin/nmcli 
+parâmetros do fdrv: (nenhum)
+ETAPA 1 cfg80211 (98.08 s)
+ETAPA 2 aic_load_fw_usb (100.14 s)
+aic_load_fw já carregado (udev)
+insmod rc=0
+Bus 001 Device 006: ID a69c:8d81 AICSemi AIC 8800D80
+RESULT load_fw PASS
+ETAPA 3 aic8800_fdrv_usb (115.20 s)
+aic8800_fdrv já carregado (udev)
+insmod rc=0
+RESULT wlan_iface PASS wlan0
+	txpower 18.00 dBm
+ETAPA 4 scan (133.27 s)
+redes vistas: 23
+BSS 50:88:11:af:43:13(on wlan0)
+	freq: 2412.0
+	signal: -20.00 dBm
+	SSID: BE5000-teste
+BSS 34:fc:a1:dc:59:1f(on wlan0)
+	freq: 2412.0
+	signal: -65.00 dBm
+	SSID: Arivaldo_2.4G
+BSS 08:c7:f5:05:3d:ca(on wlan0)
+	freq: 2412.0
+	signal: -65.00 dBm
+	SSID: Claro_301
+BSS 78:dd:33:3f:fd:34(on wlan0)
+	freq: 2427.0
+	signal: -68.00 dBm
+	SSID: NERI_VIRTUAL NET
+BSS d8:36:5f:37:bf:74(on wlan0)
+	freq: 2432.0
+	signal: -64.00 dBm
+	SSID: MENYTECH ACC SALAO
+BSS 56:3d:d1:77:b0:76(on wlan0)
+	freq: 2437.0
+	signal: -85.00 dBm
+BSS e8:6e:44:da:62:86(on wlan0)
+	freq: 2447.0
+	signal: -48.00 dBm
+	SSID: Breno
+BSS 1c:61:b4:75:68:a1(on wlan0)
+	freq: 2457.0
+	signal: -61.00 dBm
+	SSID: brisa-2991425
+BSS b4:b2:e9:47:82:90(on wlan0)
+	freq: 2462.0
+	signal: -48.00 dBm
+	SSID: casa
+BSS b4:b2:e9:47:82:91(on wlan0)
+	freq: 2462.0
+	signal: -48.00 dBm
+	SSID: casa-iot
+BSS b4:b2:e9:47:82:92(on wlan0)
+	freq: 2462.0
+	signal: -49.00 dBm
+	SSID: casa2
+BSS 32:63:34:47:90:a2(on wlan0)
+	freq: 2462.0
+	signal: -80.00 dBm
+BSS 78:dd:33:3f:fd:38(on wlan0)
+	freq: 5180.0
+	signal: -78.00 dBm
+	SSID: NERI_VIRTUAL NET-5G
+BSS 50:88:11:af:43:14(on wlan0)
+	freq: 5180.0
+	signal: -21.00 dBm
+	SSID: BE5000-teste
+BSS 32:63:34:37:90:a2(on wlan0)
+	freq: 5220.0
+	signal: -87.00 dBm
+	SSID: StarlinkE&L
+BSS b4:b2:e9:47:82:9b(on wlan0)
+	freq: 5765.0
+RESULT scan PASS
+ETAPA 5 conexão (136.06 s)
+Error: 802-11-wireless-security.key-mgmt: property is missing.
+Connected to b4:b2:e9:47:82:9c (on wlan0)
+	SSID: casa
+	freq: 5765.0
+	RX: 1807 bytes (11 packets)
+	TX: 2542 bytes (33 packets)
+	signal: -65 dBm
+	rx bitrate: 324.2 MBit/s 80MHz HE-MCS 6 HE-NSS 1 HE-GI 0 HE-DCM 0
+	tx bitrate: 72.0 MBit/s 80MHz HE-MCS 1 HE-NSS 1 HE-GI 0 HE-DCM 0
+wlan0            UP             10.1.91.100/24 fd8f:3ede:ca5a:1f1:50b9:549f:cfc1:c132/64 fe80::f4cf:7125:9620:8490/64 
+RESULT conexao PASS ip=10.1.91.100 gw=10.1.91.254
+ETAPA 6 vazão (136.19 s)
+5 packets transmitted, 5 received, 0% packet loss, time 4007ms
+rtt min/avg/max/mdev = 2.901/6.250/17.887/5.826 ms
+METRIC wifi_download_internet 61 Mbit/s
+IPERF_SERVIDOR 10.1.91.100 30
+Server listening on 5201 (test #1)
+-----------------------------------------------------------
+iperf3: interrupt - the server has terminated
+ETAPA 7 estabilidade 600s (223.57 s)
+RESULT estabilidade PASS 600s
+	signal: -63 dBm
+	rx bitrate: 288.2 MBit/s 80MHz HE-MCS 5 HE-NSS 1 HE-GI 0 HE-DCM 0
+	tx bitrate: 324.2 MBit/s 80MHz HE-MCS 6 HE-NSS 1 HE-GI 0 HE-DCM 0
+ETAPA 8 fim (824.81 s)

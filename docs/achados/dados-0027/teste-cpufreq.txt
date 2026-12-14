@@ -1,0 +1,50 @@
+RESULT cpufreq_policies PASS cpufreq-dt
+METRIC opp policy0 416000 kHz cur=416000 uV=800000 md5_256M=5029ms
+METRIC opp policy0 780000 kHz cur=780000 uV=800000 md5_256M=2700ms
+METRIC opp policy0 1014000 kHz cur=1014000 uV=800000 md5_256M=2089ms
+METRIC opp policy0 1196000 kHz cur=1196000 uV=800000 md5_256M=1779ms
+METRIC opp policy0 1404000 kHz cur=1404000 uV=840000 md5_256M=1529ms
+METRIC opp policy0 1508000 kHz cur=1508000 uV=880000 md5_256M=1429ms
+METRIC opp policy0 1612000 kHz cur=1612000 uV=920000 md5_256M=1339ms
+METRIC opp policy0 1716000 kHz cur=1716000 uV=960000 md5_256M=1269ms
+METRIC opp policy0 1794000 kHz cur=1794000 uV=1000000 md5_256M=1200ms
+METRIC opp policy6 416000 kHz cur=416000 uV=800000 md5_256M=3159ms
+METRIC opp policy6 780000 kHz cur=780000 uV=800000 md5_256M=1700ms
+METRIC opp policy6 1014000 kHz cur=1014000 uV=800000 md5_256M=1320ms
+METRIC opp policy6 1196000 kHz cur=1196000 uV=800000 md5_256M=1130ms
+METRIC opp policy6 1404000 kHz cur=1404000 uV=800000 md5_256M=990ms
+METRIC opp policy6 1508000 kHz cur=1508000 uV=820000 md5_256M=910ms
+METRIC opp policy6 1612000 kHz cur=1612000 uV=840000 md5_256M=860ms
+METRIC opp policy6 1716000 kHz cur=1716000 uV=870000 md5_256M=810ms
+METRIC opp policy6 1794000 kHz cur=1794000 uV=920000 md5_256M=779ms
+METRIC opp policy6 1898000 kHz cur=1898000 uV=970000 md5_256M=750ms
+METRIC opp policy6 1950000 kHz cur=1950000 uV=1000000 md5_256M=730ms
+METRIC opp policy6 2002000 kHz cur=2002000 uV=1050000 md5_256M=710ms
+RESULT cpufreq_opps PASS 
+STRESS t=5s f0=1612000 f6=1794000 cpul-thermal=79 ddr-thermal=73 npu-thermal=70 cpub-thermal=80 gpu-thermal=73
+STRESS t=10s f0=1794000 f6=1794000 cpul-thermal=81 ddr-thermal=75 npu-thermal=72 cpub-thermal=83 gpu-thermal=77
+STRESS t=15s f0=1508000 f6=1612000 cpul-thermal=82 ddr-thermal=75 npu-thermal=71 cpub-thermal=83 gpu-thermal=75
+STRESS t=20s f0=1508000 f6=1612000 cpul-thermal=83 ddr-thermal=75 npu-thermal=74 cpub-thermal=84 gpu-thermal=77
+STRESS t=25s f0=1508000 f6=1612000 cpul-thermal=83 ddr-thermal=74 npu-thermal=75 cpub-thermal=83 gpu-thermal=78
+STRESS t=30s f0=1508000 f6=1794000 cpul-thermal=83 ddr-thermal=76 npu-thermal=75 cpub-thermal=83 gpu-thermal=77
+STRESS t=35s f0=1508000 f6=1612000 cpul-thermal=83 ddr-thermal=75 npu-thermal=74 cpub-thermal=83 gpu-thermal=76
+STRESS t=40s f0=1612000 f6=1716000 cpul-thermal=81 ddr-thermal=75 npu-thermal=74 cpub-thermal=82 gpu-thermal=77
+STRESS t=45s f0=1612000 f6=1716000 cpul-thermal=82 ddr-thermal=75 npu-thermal=74 cpub-thermal=83 gpu-thermal=77
+STRESS t=50s f0=1508000 f6=1508000 cpul-thermal=84 ddr-thermal=77 npu-thermal=74 cpub-thermal=85 gpu-thermal=78
+STRESS t=55s f0=1508000 f6=1612000 cpul-thermal=83 ddr-thermal=75 npu-thermal=75 cpub-thermal=83 gpu-thermal=79
+STRESS t=60s f0=1508000 f6=1612000 cpul-thermal=83 ddr-thermal=76 npu-thermal=75 cpub-thermal=83 gpu-thermal=78
+STRESS t=65s f0=1508000 f6=1950000 cpul-thermal=82 ddr-thermal=77 npu-thermal=74 cpub-thermal=84 gpu-thermal=79
+STRESS t=70s f0=1612000 f6=1716000 cpul-thermal=85 ddr-thermal=76 npu-thermal=74 cpub-thermal=83 gpu-thermal=79
+STRESS t=75s f0=1508000 f6=1508000 cpul-thermal=83 ddr-thermal=77 npu-thermal=75 cpub-thermal=85 gpu-thermal=79
+STRESS t=80s f0=1508000 f6=1716000 cpul-thermal=84 ddr-thermal=77 npu-thermal=75 cpub-thermal=82 gpu-thermal=79
+STRESS t=85s f0=1508000 f6=1612000 cpul-thermal=85 ddr-thermal=78 npu-thermal=76 cpub-thermal=85 gpu-thermal=79
+STRESS t=90s f0=1508000 f6=2002000 cpul-thermal=83 ddr-thermal=78 npu-thermal=75 cpub-thermal=85 gpu-thermal=79
+STRESS t=95s f0=1508000 f6=1612000 cpul-thermal=83 ddr-thermal=78 npu-thermal=76 cpub-thermal=84 gpu-thermal=79
+STRESS t=100s f0=1508000 f6=1508000 cpul-thermal=84 ddr-thermal=79 npu-thermal=76 cpub-thermal=85 gpu-thermal=79
+STRESS t=105s f0=1508000 f6=1612000 cpul-thermal=84 ddr-thermal=78 npu-thermal=75 cpub-thermal=83 gpu-thermal=80
+STRESS t=110s f0=1508000 f6=1508000 cpul-thermal=85 ddr-thermal=77 npu-thermal=76 cpub-thermal=85 gpu-thermal=80
+STRESS t=115s f0=1404000 f6=1612000 cpul-thermal=85 ddr-thermal=78 npu-thermal=75 cpub-thermal=83 gpu-thermal=79
+STRESS t=120s f0=1508000 f6=1612000 cpul-thermal=83 ddr-thermal=77 npu-thermal=77 cpub-thermal=85 gpu-thermal=78
+METRIC stress_tmax_c 85 C
+RESULT cpufreq_stress PASS 120s, max 85 C
+RESULT cpufreq_dmesg PASS 

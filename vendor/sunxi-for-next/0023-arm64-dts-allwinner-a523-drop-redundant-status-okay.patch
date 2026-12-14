@@ -1,0 +1,82 @@
+From b1ec3dde51852a3e0efa57e668f7a5d5d1e3acc8 Mon Sep 17 00:00:00 2001
+From: Chukun Pan <amadeus@jmu.edu.cn>
+Date: Sun, 1 Nov 2026 18:00:00 +0800
+Subject: [PATCH 23/73] arm64: dts: allwinner: a523: drop redundant status=okay
+
+Device nodes are enabled by default, so no need for
+status="okay" property.
+
+Signed-off-by: Chukun Pan <amadeus@jmu.edu.cn>
+Link: https://patch.msgid.link/20261101100000.725282-1-amadeus@jmu.edu.cn
+Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
+---
+ arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi            | 1 -
+ arch/arm64/boot/dts/allwinner/sun55i-a527-cubie-a5e.dts   | 1 -
+ arch/arm64/boot/dts/allwinner/sun55i-h728-x96qpro+.dts    | 1 -
+ arch/arm64/boot/dts/allwinner/sun55i-t527-avaota-a1.dts   | 1 -
+ arch/arm64/boot/dts/allwinner/sun55i-t527-orangepi-4a.dts | 1 -
+ 5 files changed, 5 deletions(-)
+
+diff --git a/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi b/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi
+index 85ef492ffe..aa23d9062a 100644
+--- a/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi
++++ b/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi
+@@ -386,7 +386,6 @@ wdt: watchdog@2050000 {
+ 			interrupts = <GIC_SPI 63 IRQ_TYPE_LEVEL_HIGH>;
+ 			clocks = <&osc24M>, <&rtc CLK_OSC32K>;
+ 			clock-names = "hosc", "losc";
+-			status = "okay";
+ 		};
+ 
+ 		uart0: serial@2500000 {
+diff --git a/arch/arm64/boot/dts/allwinner/sun55i-a527-cubie-a5e.dts b/arch/arm64/boot/dts/allwinner/sun55i-a527-cubie-a5e.dts
+index bfdf1728cd..384a6174de 100644
+--- a/arch/arm64/boot/dts/allwinner/sun55i-a527-cubie-a5e.dts
++++ b/arch/arm64/boot/dts/allwinner/sun55i-a527-cubie-a5e.dts
+@@ -297,7 +297,6 @@ axp323: pmic@36 {
+ 		interrupt-controller;
+ 		interrupt-parent = <&nmi_intc>;
+ 		interrupts = <0 IRQ_TYPE_LEVEL_LOW>;
+-		status = "okay";
+ 
+ 		vin1-supply = <&reg_vcc5v>;
+ 		vin2-supply = <&reg_vcc5v>;
+diff --git a/arch/arm64/boot/dts/allwinner/sun55i-h728-x96qpro+.dts b/arch/arm64/boot/dts/allwinner/sun55i-h728-x96qpro+.dts
+index eb9fd0a65b..ff772dfd5c 100644
+--- a/arch/arm64/boot/dts/allwinner/sun55i-h728-x96qpro+.dts
++++ b/arch/arm64/boot/dts/allwinner/sun55i-h728-x96qpro+.dts
+@@ -249,7 +249,6 @@ axp323: pmic@36 {
+ 		interrupt-controller;
+ 		interrupt-parent = <&nmi_intc>;
+ 		interrupts = <0 IRQ_TYPE_LEVEL_LOW>;
+-		status = "okay";
+ 
+ 		vin1-supply = <&reg_vcc5v>;
+ 		vin2-supply = <&reg_vcc5v>;
+diff --git a/arch/arm64/boot/dts/allwinner/sun55i-t527-avaota-a1.dts b/arch/arm64/boot/dts/allwinner/sun55i-t527-avaota-a1.dts
+index 8524718646..e6c24e925a 100644
+--- a/arch/arm64/boot/dts/allwinner/sun55i-t527-avaota-a1.dts
++++ b/arch/arm64/boot/dts/allwinner/sun55i-t527-avaota-a1.dts
+@@ -356,7 +356,6 @@ axp323: pmic@36 {
+ 		interrupt-controller;
+ 		interrupt-parent = <&nmi_intc>;
+ 		interrupts = <0 IRQ_TYPE_LEVEL_LOW>;
+-		status = "okay";
+ 
+ 		vin1-supply = <&reg_vcc5v>;
+ 		vin2-supply = <&reg_vcc5v>;
+diff --git a/arch/arm64/boot/dts/allwinner/sun55i-t527-orangepi-4a.dts b/arch/arm64/boot/dts/allwinner/sun55i-t527-orangepi-4a.dts
+index 26ce579b42..7d056d555e 100644
+--- a/arch/arm64/boot/dts/allwinner/sun55i-t527-orangepi-4a.dts
++++ b/arch/arm64/boot/dts/allwinner/sun55i-t527-orangepi-4a.dts
+@@ -341,7 +341,6 @@ axp323: pmic@36 {
+ 		reg = <0x36>;
+ 		#interrupt-cells = <1>;
+ 		interrupt-controller;
+-		status = "okay";
+ 
+ 		vin1-supply = <&reg_vcc5v>;
+ 		vin2-supply = <&reg_vcc5v>;
+-- 
+2.54.1
+

@@ -1,0 +1,5 @@
+rtc0: rtc-hym8563 1-0051
+rtc1: sun6i-rtc 7090000.rtc
+RESULT rtc0_hym8563 PASS rtc-hym8563 1-0051
+rtc0 since_epoch=1797206698 system=1797206698
+RESULT rtc_rw PASS write+read within 3 s

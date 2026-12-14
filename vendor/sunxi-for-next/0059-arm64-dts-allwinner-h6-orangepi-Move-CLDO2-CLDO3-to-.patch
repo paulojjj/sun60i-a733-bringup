@@ -1,0 +1,174 @@
+From ac0b7f75f1ebb489ccd8cca645aec0271e6b4cd7 Mon Sep 17 00:00:00 2001
+From: Chen-Yu Tsai <wens@kernel.org>
+Date: Sat, 5 Dec 2026 01:12:52 +0800
+Subject: [PATCH 59/73] arm64: dts: allwinner: h6: orangepi: Move CLDO2/CLDO3
+ to Lite 2
+
+Among the Allwinner H6 Orange Pi boards using sun50i-h6-orangepi.dtsi,
+only the Orange Pi Lite 2 actually uses AXP805 CLDO2 and CLDO3 (shorted
+together for Wi-Fi 3.3 V). The One Plus has no Wi-Fi, while the 3 and
+3 LTS use a dedicated SY8089A buck regulator instead.
+
+Mark cldo2 and cldo3 as unused in sun50i-h6-orangepi.dtsi, move their
+definitions into sun50i-h6-orangepi-lite2.dts, and drop the now
+unnecessary node/property deletions from the Orange Pi 3 and 3 LTS
+device trees.
+
+Verified by comparing compiled DTBs for all four Orange Pi H6 boards:
+Lite 2 and Orange Pi 3 DTBs are identical, One Plus drops the unused
+cldo2/cldo3 regulator properties, and 3 LTS drops the leftover
+vcc-wifi-1/vcc-wifi-2 names.
+
+This patch and commit message were drafted by Antigravity (AI coding
+assistant) based on the board schematics and user direction.
+
+Reviewed-by: Andre Przywara <andre.przywara@arm.com>
+Link: https://patch.msgid.link/20261204171319.745792-3-wens@kernel.org
+Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
+---
+ .../allwinner/sun50i-h6-orangepi-3-lts.dts    | 12 -----
+ .../dts/allwinner/sun50i-h6-orangepi-3.dts    | 10 ----
+ .../allwinner/sun50i-h6-orangepi-lite2.dts    | 46 +++++++++++--------
+ .../dts/allwinner/sun50i-h6-orangepi.dtsi     | 12 ++---
+ 4 files changed, 32 insertions(+), 48 deletions(-)
+
+diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts
+index 6dbdba4a8a..06d872a78e 100644
+--- a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts
++++ b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts
+@@ -60,18 +60,6 @@ wifi_pwrseq: wifi-pwrseq {
+ &axp805 {
+ 	/* ALDO3 is shorted to CLDO1; both inherit regulator-always-on. */
+ 	regulators {
+-		cldo2 {
+-			/* unused */
+-			/delete-property/ regulator-min-microvolt;
+-			/delete-property/ regulator-max-microvolt;
+-		};
+-
+-		cldo3 {
+-			/* unused */
+-			/delete-property/ regulator-min-microvolt;
+-			/delete-property/ regulator-max-microvolt;
+-		};
+-
+ 		/* DCDCB is polyphased with DCDCA. */
+ 		dcdca {
+ 			regulator-min-microvolt = <800000>;
+diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3.dts b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3.dts
+index 61ca60614d..1b2181ce60 100644
+--- a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3.dts
++++ b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3.dts
+@@ -43,20 +43,10 @@ wifi_pwrseq: wifi-pwrseq {
+ &axp805 {
+ 	regulators {
+ 		/delete-node/ bldo3;
+-		/delete-node/ cldo2;
+-		/delete-node/ cldo3;
+ 
+ 		bldo3 {
+ 			/* unused */
+ 		};
+-
+-		cldo2 {
+-			/* unused */
+-		};
+-
+-		cldo3 {
+-			/* unused */
+-		};
+ 	};
+ };
+ 
+diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-lite2.dts b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-lite2.dts
+index 0911c537cc..c301371744 100644
+--- a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-lite2.dts
++++ b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-lite2.dts
+@@ -20,6 +20,34 @@ wifi_pwrseq: pwrseq {
+ 	};
+ };
+ 
++&axp805 {
++	regulators {
++		reg_cldo2: cldo2 {
++			/*
++			 * This regulator is connected with CLDO3.
++			 * Before the kernel can support synchronized
++			 * enable of coupled regulators, keep them
++			 * both always on as a ugly hack.
++			 */
++			regulator-always-on;
++			regulator-min-microvolt = <3300000>;
++			regulator-max-microvolt = <3300000>;
++			regulator-name = "vcc-wifi-1";
++		};
++
++		reg_cldo3: cldo3 {
++			/*
++			 * This regulator is connected with CLDO2.
++			 * See the comments for CLDO2.
++			 */
++			regulator-always-on;
++			regulator-min-microvolt = <3300000>;
++			regulator-max-microvolt = <3300000>;
++			regulator-name = "vcc-wifi-2";
++		};
++	};
++};
++
+ &mmc1 {
+ 	vmmc-supply = <&reg_cldo2>;
+ 	vqmmc-supply = <&reg_bldo3>;
+@@ -37,24 +65,6 @@ brcm: wifi@1 {
+ 	};
+ };
+ 
+-&reg_cldo2 {
+-	/*
+-	 * This regulator is connected with CLDO3.
+-	 * Before the kernel can support synchronized
+-	 * enable of coupled regulators, keep them
+-	 * both always on as a ugly hack.
+-	 */
+-	regulator-always-on;
+-};
+-
+-&reg_cldo3 {
+-	/*
+-	 * This regulator is connected with CLDO2.
+-	 * See the comments for CLDO2.
+-	 */
+-	regulator-always-on;
+-};
+-
+ /* There's the BT part of the AP6255 connected to that UART */
+ &uart1 {
+ 	pinctrl-names = "default";
+diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
+index 57b1377552..a6e9731b4e 100644
+--- a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
++++ b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
+@@ -192,16 +192,12 @@ reg_cldo1: cldo1 {
+ 				regulator-name = "vcc-3v3";
+ 			};
+ 
+-			reg_cldo2: cldo2 {
+-				regulator-min-microvolt = <3300000>;
+-				regulator-max-microvolt = <3300000>;
+-				regulator-name = "vcc-wifi-1";
++			cldo2 {
++				/* unused */
+ 			};
+ 
+-			reg_cldo3: cldo3 {
+-				regulator-min-microvolt = <3300000>;
+-				regulator-max-microvolt = <3300000>;
+-				regulator-name = "vcc-wifi-2";
++			cldo3 {
++				/* unused */
+ 			};
+ 
+ 			reg_dcdca: dcdca {
+-- 
+2.54.1
+

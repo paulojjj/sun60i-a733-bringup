@@ -1,7 +1,7 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From e39ccc7f7493f6e46e199e575ae13ba7deeb12b3 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 12 Nov 2026 09:22:33 +0000
-Subject: [PATCH] arm64: dts: allwinner: h616: Add GPU OPP table
+Subject: [PATCH 08/73] arm64: dts: allwinner: h616: Add GPU OPP table
 
 Add the operating points of the H616/H618 Mali-G31, so that boards can
 enable GPU DVFS through panfrost devfreq: 306 to 600 MHz at 810 to
@@ -28,7 +28,7 @@ Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
 
 diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h616-gpu-opp.dtsi b/arch/arm64/boot/dts/allwinner/sun50i-h616-gpu-opp.dtsi
 new file mode 100644
-index 000000000..18989d11c
+index 0000000000..18989d11c8
 --- /dev/null
 +++ b/arch/arm64/boot/dts/allwinner/sun50i-h616-gpu-opp.dtsi
 @@ -0,0 +1,62 @@

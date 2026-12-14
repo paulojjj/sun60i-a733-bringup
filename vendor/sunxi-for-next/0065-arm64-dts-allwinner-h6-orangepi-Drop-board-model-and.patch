@@ -1,0 +1,40 @@
+From be721d2776e886b4514873b22194da42370f95d6 Mon Sep 17 00:00:00 2001
+From: Chen-Yu Tsai <wens@kernel.org>
+Date: Sat, 5 Dec 2026 01:12:58 +0800
+Subject: [PATCH 65/73] arm64: dts: allwinner: h6: orangepi: Drop board model
+ and compatible from dtsi
+
+Every board DTS including sun50i-h6-orangepi.dtsi sets its own model
+and compatible properties. Remove the leftover OrangePi One Plus
+model and compatible from the common .dtsi file.
+
+Verified by comparing compiled DTBs for all four Orange Pi H6 boards:
+all four DTBs are identical.
+
+This patch and commit message were drafted by Antigravity (AI coding
+assistant) based on the board schematics and user direction.
+
+Reviewed-by: Andre Przywara <andre.przywara@arm.com>
+Link: https://patch.msgid.link/20261204171319.745792-9-wens@kernel.org
+Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
+---
+ arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi | 3 ---
+ 1 file changed, 3 deletions(-)
+
+diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
+index 7e97d72a7b..de8f570249 100644
+--- a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
++++ b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
+@@ -11,9 +11,6 @@
+ #include <dt-bindings/gpio/gpio.h>
+ 
+ / {
+-	model = "OrangePi One Plus";
+-	compatible = "xunlong,orangepi-one-plus", "allwinner,sun50i-h6";
+-
+ 	aliases {
+ 		serial0 = &uart0;
+ 	};
+-- 
+2.54.1
+

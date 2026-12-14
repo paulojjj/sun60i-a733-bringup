@@ -1,8 +1,8 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From 05006ae708030527c2654f59a305bf21f08c9faf Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 12 Nov 2026 09:22:32 +0000
-Subject: [PATCH] arm64: dts: allwinner: orangepi-zero2: Let the PHY add the RX
- delay
+Subject: [PATCH 07/73] arm64: dts: allwinner: orangepi-zero2: Let the PHY add
+ the RX delay
 
 The Orange Pi Zero2 describes its RTL8211F link as "rgmii", with the
 whole RX clock delay (3100 ps, the maximum the H616 EMAC syscon can
@@ -33,7 +33,7 @@ Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h616-orangepi-zero2.dts b/arch/arm64/boot/dts/allwinner/sun50i-h616-orangepi-zero2.dts
-index f2e3300e0..1fdf2d3c1 100644
+index f2e3300e07..1fdf2d3c1a 100644
 --- a/arch/arm64/boot/dts/allwinner/sun50i-h616-orangepi-zero2.dts
 +++ b/arch/arm64/boot/dts/allwinner/sun50i-h616-orangepi-zero2.dts
 @@ -18,9 +18,9 @@ &cpu0 {

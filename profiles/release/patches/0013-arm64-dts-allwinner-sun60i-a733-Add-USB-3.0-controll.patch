@@ -7,6 +7,9 @@ Subject: [PATCH 13/32] arm64: dts: allwinner: sun60i-a733: Add USB 3.0
 Add dwc3, u2phy, and combophy0 nodes to sun60i-a733.dtsi.
 
 Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
+
+2026-12-13: the pck600 node now comes from sunxi/for-next c9700803
+("Add PCK-600 power domain controller"); this copy no longer adds it.
 ---
  .../arm64/boot/dts/allwinner/sun60i-a733.dtsi | 69 +++++++++++++++++++
  1 file changed, 69 insertions(+)
@@ -82,22 +85,6 @@ index 95633c823..caa4b2d99 100644
  		serdes: syscon@6c00000 {
  			compatible = "allwinner,sun60i-a733-serdes-syscon",
  				     "syscon";
-@@ -654,6 +714,15 @@ nmi_intc: interrupt-controller@7010320 {
- 			#interrupt-cells = <2>;
- 		};
- 
-+		/* LAB: nó do PCK-600 (pré-requisito não publicado da série USB3 do Alastair).
-+		 * reg do DT do BSP (pck-600@7060000, 0xb000); clock: único gate PPU do r_ccu. */
-+		pck600: power-controller@7060000 {
-+			compatible = "allwinner,sun60i-a733-pck-600";
-+			reg = <0x07060000 0xb000>;
-+			clocks = <&r_ccu CLK_BUS_R_PPU>;
-+			#power-domain-cells = <1>;
-+		};
-+
- 		r_pio: pinctrl@7025000 {
- 			compatible = "allwinner,sun60i-a733-r-pinctrl";
- 			reg = <0x07025000 0x800>;
 -- 
 2.54.1
 

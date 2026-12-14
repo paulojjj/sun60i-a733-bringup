@@ -1,0 +1,62 @@
+From 66d9ebe24b2d0510bcdd95d0a27226bbecb04f55 Mon Sep 17 00:00:00 2001
+From: Chen-Yu Tsai <wens@kernel.org>
+Date: Sat, 5 Dec 2026 01:12:53 +0800
+Subject: [PATCH 60/73] arm64: dts: allwinner: h6: orangepi: Fix VCC-PG supply
+ in common dtsi
+
+According to the schematics, the Orange Pi One Plus, Lite 2, and 3 LTS
+all power VCC-PG (alongside VCC-PM) from AXP805 BLDO3 (1.8 V) rather
+than ALDO1 (3.3 V), while the Orange Pi 3 overrides it to its own 1.8 V
+vcc-wifi-io regulator.
+
+Point pio vcc-pg-supply in sun50i-h6-orangepi.dtsi to BLDO3 so Lite 2
+and One Plus configure Port G for the correct 1.8 V bias, and drop the
+now redundant override from sun50i-h6-orangepi-3-lts.dts.
+
+Verified by comparing compiled DTBs for all four Orange Pi H6 boards:
+Orange Pi 3 and 3 LTS DTBs are identical, and One Plus and Lite 2 only
+change pio vcc-pg-supply from aldo1 to bldo3.
+
+This patch and commit message were drafted by Antigravity (AI coding
+assistant) based on the board schematics and user direction.
+
+Reviewed-by: Jernej Skrabec <jernej.skrabec@gmail.com>
+Fixes: b928fd4674fe ("arm64: dts: allwinner: h6: orangepi: Add gpio power supply")
+Link: https://patch.msgid.link/20261204171319.745792-4-wens@kernel.org
+Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
+---
+ arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts | 4 ----
+ arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi      | 2 +-
+ 2 files changed, 1 insertion(+), 5 deletions(-)
+
+diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts
+index 06d872a78e..4c500ccc34 100644
+--- a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts
++++ b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts
+@@ -125,10 +125,6 @@ &mmc2 {
+ 	status = "okay";
+ };
+ 
+-&pio {
+-	vcc-pg-supply = <&reg_bldo3>;
+-};
+-
+ &r_pio {
+ 	led_green_pin: led-green-pin {
+ 		pins = "PL7";
+diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
+index a6e9731b4e..0fe3e417f1 100644
+--- a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
++++ b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
+@@ -116,7 +116,7 @@ &ohci3 {
+ &pio {
+ 	vcc-pc-supply = <&reg_bldo2>;
+ 	vcc-pd-supply = <&reg_cldo1>;
+-	vcc-pg-supply = <&reg_aldo1>;
++	vcc-pg-supply = <&reg_bldo3>;
+ };
+ 
+ &r_i2c {
+-- 
+2.54.1
+

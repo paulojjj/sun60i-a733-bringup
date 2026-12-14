@@ -1,0 +1,52 @@
+== uname
+7.4.0-rc6-a733bringup-r11+
+== sysfs
+identity=sunxi-wdt
+timeout=16
+max_timeout=16
+min_timeout=1
+state=active
+bootstatus=0
+status=0x8200
+Device:        /dev/watchdog0
+Identity:      sunxi-wdt [version 0]
+Timeout:       16 seconds
+Timeleft:      10 seconds
+Pre-timeout:    0 seconds
+Pre-timeout governor: panic
+Available pre-timeout governors: panic noop dump
+FLAG           DESCRIPTION               STATUS BOOT-STATUS
+KEEPALIVEPING  Keep alive ping reply          0           0
+MAGICCLOSE     Supports magic close char      0           0
+SETTIMEOUT     Set timeout (in seconds)       0           0
+[    0.748360] sunxi-wdt 2050000.watchdog: Watchdog enabled (timeout=16 sec, nowayout=0)
+[    1.066260] dwmac-sun55i 4500000.ethernet: Enable RX Mitigation via HW Watchdog Timer
+[    2.755431] systemd[1]: Using hardware watchdog 'sunxi-wdt', version 0, device /dev/watchdog0
+[    2.755441] systemd[1]: Watchdog running with a hardware timeout of 16s.
+RESULT watchdog_probe PASS
+systemd: RuntimeWatchdogUSec=15s
+RESULT watchdog_systemd PASS RuntimeWatchdogUSec=15s
+systemd depois: RuntimeWatchdogUSec=0 state=inactive
+WDT armado timeout=10
+WDT alimentado 20 s sem reset: ok
+RESULT watchdog_keepalive PASS
+WDT sem_alimentar=0.0
+WDT sem_alimentar=0.5
+WDT sem_alimentar=1.0
+WDT sem_alimentar=1.5
+WDT sem_alimentar=2.0
+WDT sem_alimentar=2.5
+WDT sem_alimentar=3.0
+WDT sem_alimentar=3.5
+WDT sem_alimentar=4.0
+WDT sem_alimentar=4.5
+WDT sem_alimentar=5.0
+WDT sem_alimentar=5.5
+WDT sem_alimentar=6.0
+WDT sem_alimentar=6.5
+WDT sem_alimentar=7.0
+WDT sem_alimentar=7.5
+WDT sem_alimentar=8.0
+WDT sem_alimentar=8.5
+WDT sem_alimentar=9.0
+Timeout, server 10.1.50.116 not responding.

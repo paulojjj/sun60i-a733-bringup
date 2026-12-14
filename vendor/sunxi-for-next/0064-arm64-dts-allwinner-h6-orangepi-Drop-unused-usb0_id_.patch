@@ -1,0 +1,91 @@
+From c2b868e6f3c393c820b416f6627ec17ec91d62d0 Mon Sep 17 00:00:00 2001
+From: Chen-Yu Tsai <wens@kernel.org>
+Date: Sat, 5 Dec 2026 01:12:57 +0800
+Subject: [PATCH 64/73] arm64: dts: allwinner: h6: orangepi: Drop unused
+ usb0_id_det-gpios
+
+All Orange Pi H6 boards force usb2otg to host-only mode because USB0
+VBUS is hardwired to 5 V. In host mode, phy-sun4i-usb never reads
+usb0_id_det-gpios, and because H6 Port C has no interrupt support,
+specifying PC6 or PC15 only forces unnecessary periodic polling (in
+addition to conflicting with eMMC on PC6 for boards with eMMC).
+
+Drop usb0_id_det-gpios from sun50i-h6-orangepi.dtsi and remove the
+board-specific override and deletion from Orange Pi 3 and 3 LTS.
+
+Verified by comparing compiled DTBs for all four Orange Pi H6 boards:
+3 LTS DTB is identical, and One Plus, Lite 2, and Orange Pi 3 only drop
+usb0_id_det-gpios from usb2phy.
+
+This patch and commit message were drafted by Antigravity (AI coding
+assistant) based on the board schematics and user direction.
+
+Reviewed-by: Andre Przywara <andre.przywara@arm.com>
+Link: https://patch.msgid.link/20261204171319.745792-8-wens@kernel.org
+Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
+---
+ .../boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts      | 4 ----
+ arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3.dts   | 4 ----
+ arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi    | 9 ++++++---
+ 3 files changed, 6 insertions(+), 11 deletions(-)
+
+diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts
+index 0d1a899a74..a571fb1adf 100644
+--- a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts
++++ b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts
+@@ -109,10 +109,6 @@ &mmc2 {
+ 	status = "okay";
+ };
+ 
+-&usb2phy {
+-	/delete-property/ usb0_id_det-gpios;
+-};
+-
+ &usb3phy {
+ 	status = "okay";
+ };
+diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3.dts b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3.dts
+index 1b2181ce60..27bba04550 100644
+--- a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3.dts
++++ b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3.dts
+@@ -106,10 +106,6 @@ bluetooth {
+ 	};
+ };
+ 
+-&usb2phy {
+-	usb0_id_det-gpios = <&pio 2 15 GPIO_ACTIVE_HIGH>; /* PC15 */
+-};
+-
+ &usb3phy {
+ 	status = "okay";
+ };
+diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
+index f77a6c496a..7e97d72a7b 100644
+--- a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
++++ b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
+@@ -286,8 +286,7 @@ &uart0 {
+ 
+ &usb2otg {
+ 	/*
+-	 * OrangePi Lite 2 and One Plus, where this DT is used, don't
+-	 * have a controllable VBUS even though they do have an ID pin.
++	 * OrangePi H6 boards don't have a controllable VBUS on USB0.
+ 	 * Using it as anything but a USB host is unsafe.
+ 	 */
+ 	dr_mode = "host";
+@@ -295,7 +294,11 @@ &usb2otg {
+ };
+ 
+ &usb2phy {
+-	usb0_id_det-gpios = <&pio 2 6 GPIO_ACTIVE_HIGH>; /* PC6 */
++	/*
++	 * USB0 ID detect (PC6 on One Plus and Lite 2, PC15 on Orange Pi 3;
++	 * absent on 3 LTS) is not assigned because usb2otg is forced to
++	 * host-only mode and Port C has no IRQ support (causing polling).
++	 */
+ 	usb0_vbus-supply = <&reg_vcc5v>;
+ 	usb3_vbus-supply = <&reg_vcc5v>;
+ 	status = "okay";
+-- 
+2.54.1
+
