@@ -1,6 +1,6 @@
 # 0028 — We never distribute the AIC8800 firmware
 
-Date: 2026-12-15. Status: **proposed**; accepted when the human approves this PR (chat).
+Date: 2026-12-15. Status: **accepted** (human, chat, 2026-12-15, with the `wifi-link` floors RX 50 / TX 100 Mbit/s).
 Decided by: the human (session of 2026-12-14, item "register the decision: we never distribute the
 firmware"). Context: #61, #193, draft 0002, `packaging/README.md`.
 

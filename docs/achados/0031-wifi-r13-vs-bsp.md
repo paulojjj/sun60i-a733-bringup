@@ -65,7 +65,7 @@ mainline.
 `lab/wifi-iperf.sh` runs on the VM after `wifi-link` (hooked in `lab/run.sh`): 10 s TCP per
 direction, one retry, `METRIC wifi_iperf_rx/tx`, and `RESULT wifi_rx_floor` / `wifi_tx_floor`.
 
-- Proposed floors: **RX ≥ 50, TX ≥ 100 Mbit/s** (`WIFI_RX_FLOOR`, `WIFI_TX_FLOOR`). The lowest
+- Floors (accepted by the human 2026-12-15): **RX ≥ 50, TX ≥ 100 Mbit/s** (`WIFI_RX_FLOOR`, `WIFI_TX_FLOOR`). The lowest
   readings in this session were RX 79 and TX 204, on both kernels. The floors are well below those
   and well above what real breakage gives (USB at full speed 12 Mbit/s, a 2.4 GHz/20 MHz fallback,
   a stalled RX path), so radio noise does not fail the battery.
