@@ -204,7 +204,7 @@ tests; `wifi-bsp` failed on a scan check fixed in #98); *20 boots* =
 | DOD-UP-03 | should | met (waiver) | waiver decision 0027: our `[PATCH net]` (sent, withdrawn) duplicated net 686b5f47f8cc, in mainline since v7.4-rc4 and in our base; upstream work continues under M7 (#181, #186) | #67 |
 | DOD-DOC-01 | must | met | BOOT-01 passed with the guide alone (guide `d8faddf`, `docs/achados/dados-boot01-20261209/`) | #57, #163 |
 | DOD-DOC-02 | must | met | `docs/limitations.md`, manager-approved with #160: every item of the criterion plus LAB 0038-0041 (#155 fix), the xhci timeout, the Wi-Fi RX gap and finding 0019; UP-01 table referenced | #57, #160 |
-| DOD-DOC-03 | should | partial | posted by the human from draft 0007 ([topic 63529](https://forum.armbian.com/topic/63529-radxa-cubie-a7a-allwinner-a733-on-a-mainline-based-74-kernel-status-report/)); on 2026-12-15 it still waits for forum moderation (the link answers 404 to a logged-out visitor). Becomes `met` when the post is public | #57 |
+| DOD-DOC-03 | should | met | posted by the human from draft 0007: [Armbian forum topic 63529](https://forum.armbian.com/topic/63529-radxa-cubie-a7a-allwinner-a733-on-a-mainline-based-74-kernel-status-report/); public since 2026-12-15 (moderation done; HTTP 200, post 245727) | #57 |
 | DOD-ARM-01 | must (M6) | partial | Armbian trixie edge `7.3.8-edge-sun60iw2` (armbian/build 91816c9, user-built minimal image) booted from p6 through our vendor U-Boot (extlinux entry `armbian`): Ethernet link, IPv6, Wi-Fi scan, Bluetooth, USB 2/3 and thermal work; DHCPv4 missed on the first boot, then 4/4 cold boots got a lease 2.5-3.0 s after carrier (cause of the first miss not logged); ~90 s initramfs delay on every boot from the USB 3 SD600Q; no cpufreq (expected, our CPU PLL is LAB-only, decision 0021) (finding 0023, `docs/achados/dados-0023/`, #167). REG-01 battery run (`resultado.json` with armbian/build SHA 91816c9): eth, link, mac, bt, wifi-link, usb-vbus, memtester, cpu-ratio pass; fails are config or tool gaps (dmesg allowlist: SSD cache and DRM/TCON clock lines; no cpufreq; rtc0 is sun6i-rtc; systemd watchdog off; no lm-sensors). 20/20 cold boots reached login with Ethernet and Wi-Fi links up; every boot fails only `dmesg_unknown` (finding 0024, `docs/achados/dados-0024/`, #169). Missing: the full image with Armbian's own U-Boot/TF-A (second card, human gate) | #167, #169 |
 | DOD-ARM-02 | must (M6) | missing | — | — |
 | DOD-ARM-03 | should (M6) | missing | — | — |
@@ -212,9 +212,9 @@ tests; `wifi-bsp` failed on a scan check fixed in #98); *20 boots* =
 | Priority | met | partial | missing | blocked | total |
 |---|---|---|---|---|---|
 | must | 24 | 1 | 0 | 2 | 27 |
-| should | 15 | 1 | 0 | 0 | 16 |
+| should | 16 | 0 | 0 | 0 | 16 |
 | nice | 0 | 0 | 2 | 1 | 3 |
-| **total** | **39** | **2** | **2** | **3** | **46** |
+| **total** | **40** | **1** | **2** | **3** | **46** |
 | M6 (must 2, should 1) | 0 | 1 | 2 | 0 | 3 |
 
 Waiver convention: a `should` with an accepted waiver in `docs/decisoes/` is written `met (waiver)`
