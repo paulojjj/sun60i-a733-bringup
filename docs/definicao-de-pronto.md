@@ -147,6 +147,12 @@ repository. Results were taken on the release kernels `7.4.0-rc6-a733bringup-r4+
 `-r6+` (repo `04667ef`, eldo1 0.9 V per decision 0018, HYM8563 RTC patch 0037); the 2026-12-10/11 night campaign and 24 h soak ran on `-r10+` (repo `6a329e3`, the `trixie-rc1` build; finding 0025). Note: the release patch with the human's SoB is 0020 (USB-A DT); the CPU PLL driver is 0035 (LAB-only, decision 0016). Before the release, REG-01 is rerun once on the release tag (REG-02); a `met` that
 fails there goes back to `partial`.
 
+**Update 2026-12-14 (not yet re-measured as a whole):** `main` now builds r13 (base v7.4-rc6 +
+sunxi/for-next c9700803, decision 0023; Alastair D'Silva's USB 2.0 host v3 instead of profile
+0015/0016/0018/0020, finding 0029; LAB 0042). The rows below keep their r6/r10 evidence; REG-01 on the
+next release tag re-checks them. Upstream: Tested-by sent for USB 2.0 host v3 and our A733 watchdog
+DT node patch sent (#181, #186), both with the human's authorization; no maintainer reply yet.
+
 Short names: *battery* = `logs/20261207-202842-cd55a3940952` (`--profile trixie`, one boot, all
 tests; `wifi-bsp` failed on a scan check fixed in #98); *20 boots* =
 `logs/20261207-210038-cd55a3940952` (PR #88, 20/20 boots on trixie).
@@ -194,7 +200,7 @@ tests; `wifi-bsp` failed on a scan check fixed in #98); *20 boots* =
 | DOD-REG-02 | should | partial | CI lab job fails on `pass != true` (#71); build identity check (#90); kernel-input PRs need label `teste:pedido` (#132, #133), but the PR lab job runs boot + labels, not the full REG-01 battery, and branch protection does not yet require the check (human) | #68 |
 | DOD-REG-03 | nice | missing | — | — |
 | DOD-UP-01 | must | met | `docs/upstream-state.md` matches the r6 `manifest.json` one to one: 121 patches, each merged/sent/local-only ([#56 check](https://github.com/paulojjj/sun60i-a733-bringup/issues/56#issuecomment-7507633973); #65, #79, #96, #119) | #56 |
-| DOD-UP-02 | must | partial | waived for this release (D3); stmmac patch withdrawn as a duplicate of net 686b5f47f8cc | #67 |
+| DOD-UP-02 | must | partial | waived for this release (D3); stmmac patch withdrawn as a duplicate of net 686b5f47f8cc. 2026-12-14: Tested-by on USB 2.0 host v3 (`<20261214212513.6929-1-paulojjj@gmail.com>`) and watchdog DT node patch (`<20261214221138.17409-1-paulojjj@gmail.com>`) sent; met when a maintainer replies | #67, #181, #186 |
 | DOD-UP-03 | should | partial | `[PATCH net]` sent and withdrawn (duplicate); `series.txt` item 10 is the upstream fix | #67 |
 | DOD-DOC-01 | must | met | BOOT-01 passed with the guide alone (guide `d8faddf`, `docs/achados/dados-boot01-20261209/`) | #57, #163 |
 | DOD-DOC-02 | must | met | `docs/limitations.md`, manager-approved with #160: every item of the criterion plus LAB 0038-0041 (#155 fix), the xhci timeout, the Wi-Fi RX gap and finding 0019; UP-01 table referenced | #57, #160 |
@@ -227,7 +233,7 @@ first, test later"); steps marked *test* wait for the human to allow tests again
 | 1 | M6: Armbian edge image built and booted from p6 (findings 0023, 0024; ARM-01 partial); further M6 work postponed by the human (2026-12-10) | `papel:lab` | M6 | ARM-01 (partial) |
 | 2 | [H] full Armbian image on a second card (their U-Boot/TF-A); writing other boot media is a human gate | `papel:lab` | M6 | ARM-01 |
 | 3 | PR lab job runs the REG-01 battery; [H] branch protection | `papel:lab`, human | M2 | REG-02 |
-| 4 | STAB-05: fix the lost `systemctl reboot` on the serial shell (send it over SSH) and rerun the 100 cycles | `papel:lab` | M2 | STAB-05 |
+| 4 | STAB-05: fix the lost `systemctl reboot` on the serial shell (send it over SSH) and rerun the 100 cycles (half of them are cold power cycles through the plug; the human allowed it on 2026-12-14) | `papel:lab` | M2 | STAB-05 |
 | 5 | [H] community report; armbian/build PR and Tested-by posts (each with authorization) | human | M4, M6 | DOC-03, ARM-02, ARM-03 |
 | 6 | NVMe (deferred by the human) | human, then `papel:kernel-dev` | M5 | NVME-01, NVME-02 |
 
