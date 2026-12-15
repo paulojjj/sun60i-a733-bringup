@@ -212,7 +212,7 @@ tests; `wifi-bsp` failed on a scan check fixed in #98); *20 boots* =
 | Priority | met | partial | missing | blocked | total |
 |---|---|---|---|---|---|
 | must | 24 | 1 | 0 | 2 | 27 |
-| should | 12 | 3 | 1 | 0 | 16 |
+| should | 15 | 0 | 1 | 0 | 16 |
 | nice | 0 | 0 | 2 | 1 | 3 |
 | **total** | **36** | **4** | **3** | **3** | **46** |
 | M6 (must 2, should 1) | 0 | 1 | 2 | 0 | 3 |
