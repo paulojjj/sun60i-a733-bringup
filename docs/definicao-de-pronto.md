@@ -173,7 +173,7 @@ tests; `wifi-bsp` failed on a scan check fixed in #98); *20 boots* =
 | DOD-STAB-02 | must | met | Ethernet share of the 24 h soak on r10 (`soak-mixed.sh` runs the same `eth-soak.sh` chunk loop, under full load, on r10, whose v7.4-rc6 base contains the stmmac fix net 686b5f47f8cc that replaced `patches/0007`): 144 x 600 s iperf3 --bidir chunks, error/drop counters PASS, carrier_changes unchanged, GMAC dmesg clean; 0 drops, so no BSP drop-rate comparison is needed; min 551 tx / 669 rx Mbit/s under full CPU load (finding 0025) | #55 |
 | DOD-STAB-03 | must | met | r7: 3 × `wifi-memtester` PASS (`logs/20261208-162512-seguro-wifi-memtester`, `logs/20261208-164132-seguro-wifi-memtester`, `logs/20261208-165851-seguro-wifi-memtester`) and radio-off memtester PASS (`logs/20261208-171459-2039efc198a2`); 0 failures, 0 oops | #55 |
 | DOD-STAB-04 | must | met | 24 h soak on r10: no critical-trip shutdown, peak 90.6 °C (finding 0025) ≤ BSP peak under the same mixed load 91.3 °C, which also hung after ~80 min (finding 0026, decision 0022) | #55 |
-| DOD-STAB-05 | should | partial | 100 alternating cycles on r10: 97/100 by the runner; the 3 misses are `systemctl reboot` lost on the serial shell (harness), 0 missing BOOT0, 0 retries; ext4 journal replay on 46/50 power-cycle boots, 0/47 reboots, no EXT4 error (finding 0025) | #43 |
+| DOD-STAB-05 | should | met | r13 (2026-12-14): 100 alternating cycles, reboot sent over SSH (`REBOOT_VIA=ssh`): 100/100 reach login, 0 missing BOOT0, 0 retries, 0 lost commands; BOOT-02 checks recorded on 97 (3 timed out on the serial console, harness), all PASS except the ext4 journal replay on 48 power-cut boots (accepted as on r10, no EXT4 error). Earlier r10: 97/100 (3 commands lost on the serial shell). Finding 0030, PR #190 (manager: met with this caveat) | #43 |
 | DOD-STAB-06 | should | met | `watchdog` reset PASS (*battery*); `RuntimeWatchdogSec=15s` in the image, `watchdog_systemd` PASS (`logs/20261208-002725-cd55a3940952`, PR #105) | #104 |
 | DOD-SAFE-01 | must | met | r7 (2039efc) eldo1 back to the factory 1.075 V (decision 0019): `eldo1_read PASS 1075 mV`, every AXP318W voltage = BSP, differences on/off only and explained (finding 0009, `logs/20261208-100221-2039efc198a2`); CPU rail follows the LAB DVFS (decision 0016) | #58 |
 | DOD-ETH-01 | must | met | *20 boots*: `DOD-ETH-01 pass` | #54 |
@@ -244,8 +244,8 @@ accepted waiver in `docs/decisoes/`. Decision 0012 waives, for this release only
 DOD-NVME-02 (no adapter) and DOD-UP-02 (maintainer reply); they stay project goals, and
 DOD-UP-01 (upstream state known) still gates. The product role says so on the pinned status issue (#8). Today
 (2026-12-11, tag `trixie-rc1` = r10): **not done yet**. Every `must` is `met` (24 of 27) or waived
-(NVME-01, NVME-02, UP-02); STAB-04 is met under decision 0022. Four `should` are still open:
-REG-02 (partial), UP-03 (partial), STAB-05 (partial, 97/100) and DOC-03 (missing); each needs
+(NVME-01, NVME-02, UP-02); STAB-04 is met under decision 0022. Four `should` were open on 2026-12-11:
+REG-02 (partial), UP-03 (partial), STAB-05 (partial, 97/100; met on r13 on 2026-12-14, finding 0030) and DOC-03 (missing); each needs
 `met` or an accepted waiver. M6 (DOD-ARM-*) is tracked separately and does not gate this release.
 
 ## 7. Decisions of the human (first version)
