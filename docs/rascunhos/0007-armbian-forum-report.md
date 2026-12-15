@@ -37,8 +37,12 @@ and a few local patches (GMAC0 node, A733 THS, watchdog, CPU PLL). [finding 0029
   EHCI1. [DOD-USB-01, finding 0029]
 - Wi-Fi/BT (AIC8800D80 on USB): out-of-tree driver built per kernel; 5 GHz association on 56/56 boots,
   1 h runs and a 24 h soak without hangs. [DOD-WIFI-01/02]
-- Temperature sensors (5 THS zones, within ~2 °C of the BSP) and CPU frequency scaling (LAB driver,
-  BSP voltages of this board). [DOD-THERM-01, finding 0016]
+- Temperature sensors: 5 THS zones, within ~2 °C of the BSP (A733 THS driver of ours, on top of the
+  A523 THS series). [DOD-THERM-01]
+- CPU frequency scaling: works with a local, not-yet-upstream A733 CPU PLL driver and OPP tables using
+  this board's BSP voltages (A55 up to 1794 MHz, A76 up to 2002 MHz), with thermal throttling.
+  [docs/limitations.md "CPU frequency scaling", decision 0016, #89; checked live on r13 2026-12-14:
+  cpufreq-dt policy0 max 1794000, policy6 max 2002000]
 - 24 h mixed soak (CPU, Ethernet, Wi-Fi, SD and USB I/O): no oops/hang, peak 90.6 °C; the BSP under
   the same load peaked at 91.3 °C and hung after ~80 min. [DOD-STAB-01/04, findings 0025/0026]
 - Boot: 20/20 cold boots and 20/20 warm reboots. [DOD-BOOT-02/03]
