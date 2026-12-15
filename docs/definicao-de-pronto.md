@@ -98,6 +98,7 @@ Common evidence for every row: `resultado.json` and the log directory from `lab/
 | DOD-WIFI-02 | Wi-Fi under load | must | `lab/testes/wifi-bsp.sh` with iperf3 both directions, 1 h on its own (decision 0012, D7), plus the Wi-Fi share of STAB-01 | no hang/oops; throughput recorded against the mainline baseline (RX 267 / TX 302 Mbit/s, finding 0011) | R17 |
 | DOD-WIFI-03 | The RF-DRAM coupling is under control | must | STAB-03 in the antenna position given in DOC-02 | STAB-03 passes; DOC-02 has the antenna placement with a photo | finding 0008 |
 | DOD-WIFI-04 | Regulatory domain per installation | should | set `country_code` as documented | `iw reg get` shows the chosen country | finding 0012 (human declined a driver default) |
+| DOD-WIFI-05 | Wi-Fi throughput close to the link rate | nice | same AP, channel and antenna position; A-B-A against the vendor kernel, N ≥ 5 runs of 20 s per direction, medians, interface packet counters | (i) mainline median TCP RX ≥ 90 % of the vendor median; (ii) median TCP RX ≥ 60 % of the PHY rx bitrate in the same run | decision 0029; finding 0031 |
 | DOD-BT-01 | Bluetooth (AIC8800 combo) | should | `bluetoothctl` scan and pair a device | device found and paired; no hang | `should` per decision 0012 (D8) |
 | DOD-USB-01 | USB-A ports work | must | `lab/testes/usb-vbus.sh` on all 4 ports, on mainline and on the BSP with the same devices in the same ports, same session | each port enumerates a disk; the USB 3 port links at 5000M; read ≥ 90 % of the BSP read with the same device and port (decision 0020; before it: absolute floors from finding 0011) | R17 |
 | DOD-USB-02 | USB storage under load | should | fio verify 1 h on a USB 3 disk | 0 I/O errors; dmesg rule | R10 |
@@ -184,6 +185,7 @@ tests; `wifi-bsp` failed on a scan check fixed in #98); *20 boots* =
 | DOD-WIFI-02 | must | met | 1 h on its own on r7 (RX 161 / TX 276 Mbit/s) and r10 (RX ~230 / TX ~250, finding 0022); Wi-Fi share of the 24 h soak on r10: no hang/oops, wifi_link PASS, 48 Mbit/s average over 24 h (finding 0025) | #55 |
 | DOD-WIFI-03 | must | met | STAB-03 passed on r7 with the antenna in the position photographed in DOC-02 and the guide (#146) | #57 |
 | DOD-WIFI-04 | should | met | LAB driver patch `patches-lab/aic8800/0002` makes `country_code` effective; `iw reg get` shows the chosen country (BR) (`logs/20261208-040119-04667ef60d33`, #141); guide updated | #57 |
+| DOD-WIFI-05 | nice | partial | (i) met: r13 TCP RX overlaps the vendor kernel (finding 0031); (ii) missing: TCP RX ~35 % of the PHY rate (111 of 288-324 Mbit/s) | #195 |
 | DOD-BT-01 | should | met (waiver) | `hci0` up, scan finds 9-10 devices (`logs/20261208-001720-cd55a3940952`, `logs/20261208-005619-ee6393f031b4`, #103); pairing waived by decision 0018 and listed in DOC-02 | #61 |
 | DOD-USB-01 | must | met | r7 vs BSP, same devices and ports, same session (decision 0020): 4 disks, USB 3 port at 5000M, reads 109–125 % of the BSP (SSD 207 vs 165 MB/s) (finding 0018, `logs/20261208-134201-2039efc198a2`, `logs/20261208-134350-seguro-usb-vbus`) | #54 |
 | DOD-USB-02 | should | met | 1 h fio verify on the USB 3.0 stick at 5000M on r10: 4 cycles, 0 verify errors, 0 USB/SCSI errors (finding 0025) | — |
@@ -213,8 +215,8 @@ tests; `wifi-bsp` failed on a scan check fixed in #98); *20 boots* =
 |---|---|---|---|---|---|
 | must | 24 | 1 | 0 | 2 | 27 |
 | should | 15 | 1 | 0 | 0 | 16 |
-| nice | 0 | 0 | 2 | 1 | 3 |
-| **total** | **39** | **2** | **2** | **3** | **46** |
+| nice | 0 | 1 | 2 | 1 | 4 |
+| **total** | **39** | **3** | **2** | **3** | **47** |
 | M6 (must 2, should 1) | 0 | 1 | 2 | 0 | 3 |
 
 Waiver convention: a `should` with an accepted waiver in `docs/decisoes/` is written `met (waiver)`
