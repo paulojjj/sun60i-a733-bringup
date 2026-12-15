@@ -22,8 +22,8 @@ $SSH "ip rule del from $IP lookup 91 2>/dev/null; ip rule add from $IP lookup 91
       ip route replace default via $GW dev $W table 91 && iperf3 -s -B $IP -D"
 sleep 1
 run() {  # $1 = '' (board receives) or -R (board sends); one retry, since a run sometimes fails to start
-    local v t
-    for t in 1 2; do
+    local v _
+    for _ in 1 2; do
         v=$(timeout $((S + 20)) iperf3 -c "$IP" -t "$S" -f m $1 2>/dev/null | awk '/receiver/ {print int($7)}')
         [ -n "$v" ] && { echo "$v"; return; }
         sleep 2
