@@ -242,11 +242,30 @@ first, test later"); steps marked *test* wait for the human to allow tests again
 The trixie release is **done** when every `must` is `met` and every `should` is `met` or has an
 accepted waiver in `docs/decisoes/`. Decision 0012 waives, for this release only, DOD-NVME-01,
 DOD-NVME-02 (no adapter) and DOD-UP-02 (maintainer reply); they stay project goals, and
-DOD-UP-01 (upstream state known) still gates. The product role says so on the pinned status issue (#8). Today
-(2026-12-11, tag `trixie-rc1` = r10): **not done yet**. Every `must` is `met` (24 of 27) or waived
+DOD-UP-01 (upstream state known) still gates. The product role says so on the pinned status issue (#8). On
+2026-12-11 (tag `trixie-rc1` = r10) it was **not done yet**; since 2026-12-15 the rule is satisfied,
+see "Release declaration" below. Every `must` is `met` (24 of 27) or waived
 (NVME-01, NVME-02, UP-02); STAB-04 is met under decision 0022. Four `should` were open on 2026-12-11:
 REG-02 (partial), UP-03 (partial), STAB-05 (partial, 97/100; met on r13 on 2026-12-14, finding 0030) and DOC-03 (missing); each needs
 `met` or an accepted waiver. M6 (DOD-ARM-*) is tracked separately and does not gate this release.
+
+### Release declaration (2026-12-15)
+
+**The trixie release rule is satisfied.** All 27 trixie `must` criteria are `met` (24) or waived
+(NVME-01, NVME-02, UP-02: decision 0012); all 16 `should` are `met`, three of them by waiver
+(KERN-04, BT-01: decision 0018; REG-02 and UP-03: decision 0027). STAB-05 (r13, finding 0030) and
+DOC-03 (Armbian forum topic 63529, public since 2026-12-15) closed the last open `should` items.
+DOD-WIFI-05 (`nice`) and the other `nice` items (THERM-02, GPIO-01, REG-03) do not gate.
+
+- **Release candidate:** tag `trixie-rc1` (r10, `main` 8815f98), whose evidence is in section 4. `main`
+  now builds r13 (decision 0023); the r13 kernel has been measured only for STAB-05, so per the
+  section 4 note and decision 0027 the full REG-01 battery must pass once on the final release tag
+  before it is cut. A `met` that fails there goes back to `partial` and reopens this declaration.
+- **Waived:** NVMe/PCIe (NVME-01, NVME-02), maintainer reply (UP-02), per-PR REG-01 (REG-02), the
+  stmmac `[PATCH net]` (UP-03, duplicate of net 686b5f47f8cc), DKMS (KERN-04), Bluetooth pairing (BT-01).
+- **Known-limited (listed in `docs/limitations.md`):** LAB-only patches (CPU PLL/DVFS, DWC3 pokes), no
+  cpufreq or fan control, out-of-tree AIC8800 Wi-Fi with its RX gap and RF-DRAM antenna placement, no
+  RTC battery, USB J4 port and xhci timeout, no autologin in the user image.
 
 ## 7. Decisions of the human (first version)
 
