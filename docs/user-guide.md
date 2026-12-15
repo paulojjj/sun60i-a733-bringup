@@ -152,6 +152,14 @@ IPv4) on every release kernel.
   # reboot (reloading the driver by hand is not enough), then:
   iw reg get                                  # phy#0 shows country XX (DOD-WIFI-04)
   ```
+
+  Without `country_code` the driver registers its own domain `00` (`iw reg get`: `phy#0
+  (self-managed) country 00`, 2380–2520 and 5140–5980 MHz). It enables every 2.4 and 5 GHz channel at
+  20 dBm and marks none of them DFS (radar detection), so it is not a world-safe setting: it is only
+  the driver's build default. As a client it connects to any AP; the lab AP on channel 153 worked
+  with both `00` and `BR`, at the same speed (finding 0031). With your country set, the channels,
+  their power limits (for example 27–30 dBm with `BR`) and the DFS marks follow that country. Set it
+  if you are going to run an access point or care about transmit power rules.
 - Connect: `nmcli device wifi connect <SSID> password <password>`.
 
 ## 8. Bluetooth

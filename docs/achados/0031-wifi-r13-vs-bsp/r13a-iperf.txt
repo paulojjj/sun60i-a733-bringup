@@ -1,0 +1,17 @@
+# r13 first round (A), 2026-12-14 ~23:28-23:33 BRT, /tmp/wifi-ab.sh output copied from the session
+# terminal (these runs were not written to a file). 20 s per run; empty = no receiver line (finding 0022).
+r13-ps_on run1 RX(board recv)=111 TX(board send)=217 Mbit/s
+r13-ps_on run2 RX(board recv)=112 TX(board send)=213 Mbit/s
+r13-ps_on run3 RX(board recv)=161 TX(board send)=213 Mbit/s
+	signal: -55 dBm
+	rx bitrate: 288.2 MBit/s 80MHz HE-MCS 5 HE-NSS 1 HE-GI 0 HE-DCM 0
+	tx bitrate: 360.3 MBit/s 80MHz HE-MCS 7 HE-NSS 1 HE-GI 0 HE-DCM 0
+# power save interleaved (iw dev wlan0 set power_save off|on)
+r13-ps_off run1 RX(board recv)=110 TX(board send)=204 Mbit/s
+r13-ps_off run2 RX(board recv)= TX(board send)=206 Mbit/s
+r13-ps_on run1 RX(board recv)=104 TX(board send)=206 Mbit/s
+r13-ps_on run2 RX(board recv)= TX(board send)=211 Mbit/s
+r13-ps_off run1 RX(board recv)=122 TX(board send)=216 Mbit/s
+r13-ps_off run2 RX(board recv)= TX(board send)=217 Mbit/s
+# UDP 250M, 8 s, 2 runs each: received Mbit/s (loss)
+base 203 (19%) / 214 (14%); performance 214 (14%) / 217 (13%); performance + xhci IRQ on CPU2 197 (21%) / 213 (15%); base again 213 (14%) / 209 (16%)
