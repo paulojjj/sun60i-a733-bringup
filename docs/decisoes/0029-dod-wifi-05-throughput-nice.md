@@ -6,7 +6,7 @@ Context: finding 0031 (r13 equals the vendor kernel; TCP RX ~35 % of the PHY rat
 ## Decision
 
 - Add **DOD-WIFI-05** as `nice`: a metric, not a release gate. DOD-WIFI-02 and the `wifi-link`
-  floors (RX 50 / TX 100 Mbit/s, decision 0028 session) do not change.
+  floors (RX 50 / TX 100 Mbit/s, finding 0031) do not change.
 - Method: same AP, channel and antenna position; A-B-A against the vendor kernel; N ≥ 5 runs of 20 s
   per direction; medians; interface packet counters next to iperf3 (finding 0031 showed iperf3 3.9
   hides UDP loss).
