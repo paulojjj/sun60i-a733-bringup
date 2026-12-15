@@ -4,9 +4,8 @@ Status: **DRAFT, NOT POSTED.** Posting is a human gate (CLAUDE.md rule 2): the h
 their own account, or authorizes this exact text. Issue #57.
 
 Open decisions for the human before posting:
-1. **Repository visibility.** `paulojjj/sun60i-a733-bringup` is private (SPEC open question "when to
-   make the repository public", suggestion M4). Without it public, the post can only describe the
-   results; the `<REPO LINK>` lines below would be removed.
+1. **Repository visibility:** made public by the human's decision on 2026-12-14 (fork PR workflows need
+   approval for all external contributors, because CI runs on the lab's self-hosted runner).
 2. **Where.** Suggested: the Armbian forum thread/board for the Radxa Cubie A7A (or the "Allwinner
    sunxi" board), as a reply if a Cubie A7A thread exists. To be checked by the human (agents do not
    browse or post on forums).
@@ -56,6 +55,6 @@ and a few local patches (GMAC0 node, A733 THS, watchdog, CPU PLL). [finding 0029
 **Upstream:** we sent a Tested-by for Alastair's USB 2.0 host v3 on the A7A and a small patch adding
 the A733 watchdog node; more (A733 THS) once the A523 THS series lands.
 
-<REPO LINK: scripts, patch queue, test logs>
+Scripts, the patch queue and the test logs: https://github.com/paulojjj/sun60i-a733-bringup
 
 Feedback and reports from other A7A/A7S/A7Z owners are welcome.
