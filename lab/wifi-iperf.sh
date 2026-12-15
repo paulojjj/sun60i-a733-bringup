@@ -16,6 +16,8 @@ GW=$($SSH "ip -4 route show dev $W | awk '/default/ {print \$3; exit}'")
 [ -n "$IP" ] && [ -n "$GW" ] || { r wifi_iperf FAIL "no IPv4/gateway on $W"; exit 0; }
 # The board is also on 10.1.50.0/24 through eth0: without this rule it answers the VM over the cable,
 # the firewall sees half of the connection and drops it. Replies from the Wi-Fi address leave by Wi-Fi.
+cleanup() { $SSH "pkill -x iperf3; ip rule del from $IP lookup 91; ip route flush table 91" 2>/dev/null; }
+trap 'cleanup; exit 130' INT TERM
 $SSH "ip rule del from $IP lookup 91 2>/dev/null; ip rule add from $IP lookup 91 &&
       ip route replace default via $GW dev $W table 91 && iperf3 -s -B $IP -D"
 sleep 1
@@ -29,8 +31,8 @@ run() {  # $1 = '' (board receives) or -R (board sends); one retry, since a run 
     echo 0
 }
 RX=$(run ""); sleep 2; TX=$(run -R)   # 2 s: the one-client server is still closing (finding 0022)
-$SSH "iw dev $W link | grep -E 'freq|signal|bitrate' | sed 's/^\s*/IW /'; pkill -x iperf3;
-      ip rule del from $IP lookup 91; ip route flush table 91"
+trap - INT TERM
+$SSH "iw dev $W link | grep -E 'freq|signal|bitrate' | sed 's/^\s*/IW /'"; cleanup
 echo "METRIC wifi_iperf_rx $RX Mbit/s"
 echo "METRIC wifi_iperf_tx $TX Mbit/s"
 [ "$RX" -ge "$RXF" ] && r wifi_rx_floor PASS "$RX >= $RXF Mbit/s" || r wifi_rx_floor FAIL "$RX < $RXF Mbit/s"

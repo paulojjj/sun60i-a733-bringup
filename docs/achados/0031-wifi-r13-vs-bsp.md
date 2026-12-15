@@ -9,7 +9,7 @@ Both run driver 6.4.3.0 (same Radxa source, git 5f7be68) and the same firmware f
 
 Method: the board is the iperf3 server, the VM the client (lab firewall, finding 0022); 20 s per run,
 `placa RX` = VM to board. Order A-B-A: r13, vendor kernel, r13 again, all within ~2 h, no change to
-the antenna or the AP. Data in `0031-wifi-r13-vs-bsp/`.
+the antenna or the AP. Data in `0031-wifi-r13-vs-bsp/` (`r13a-iperf.txt`: first r13 round, copied from the terminal).
 
 ## Result (Mbit/s)
 
