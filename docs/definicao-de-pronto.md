@@ -197,11 +197,11 @@ tests; `wifi-bsp` failed on a scan check fixed in #98); *20 boots* =
 | DOD-SER-01 | must | met | *20 boots*: `DOD-SER-01 pass` (lab image); the user image has no autologin (#91) | #54 |
 | DOD-GPIO-01 | nice | missing | — | — |
 | DOD-REG-01 | must | met | r10: one unattended `--profile trixie` run, 18 tests, `pass: true`, 1938 s (≤ 2 h) (`logs/20261209-141731-6a329e39a779`, `docs/achados/dados-rc-r10/`) | #54, #160 |
-| DOD-REG-02 | should | partial | CI lab job fails on `pass != true` (#71); build identity check (#90); kernel-input PRs need label `teste:pedido` (#132, #133), but the PR lab job runs boot + labels, not the full REG-01 battery, and branch protection does not yet require the check (human) | #68 |
+| DOD-REG-02 | should | met (waiver) | waiver decision 0027 (per decision 0024): the full REG-01 battery runs on every release tag (and on request), not on every kernel PR; the PR lab job builds and boots (#71, #90, #132, #133) | #54 |
 | DOD-REG-03 | nice | missing | — | — |
 | DOD-UP-01 | must | met | `docs/upstream-state.md` matches the r6 `manifest.json` one to one: 121 patches, each merged/sent/local-only ([#56 check](https://github.com/paulojjj/sun60i-a733-bringup/issues/56#issuecomment-7507633973); #65, #79, #96, #119) | #56 |
 | DOD-UP-02 | must | partial | waived for this release (D3); stmmac patch withdrawn as a duplicate of net 686b5f47f8cc. 2026-12-14: Tested-by on USB 2.0 host v3 (`<20261214212513.6929-1-paulojjj@gmail.com>`) and watchdog DT node patch (`<20261214221138.17409-1-paulojjj@gmail.com>`) sent; met when a maintainer replies | #67, #181, #186 |
-| DOD-UP-03 | should | partial | `[PATCH net]` sent and withdrawn (duplicate); `series.txt` item 10 is the upstream fix | #67 |
+| DOD-UP-03 | should | met (waiver) | waiver decision 0027: our `[PATCH net]` (sent, withdrawn) duplicated net 686b5f47f8cc, in mainline since v7.4-rc4 and in our base; upstream work continues under M7 (#181, #186) | #67 |
 | DOD-DOC-01 | must | met | BOOT-01 passed with the guide alone (guide `d8faddf`, `docs/achados/dados-boot01-20261209/`) | #57, #163 |
 | DOD-DOC-02 | must | met | `docs/limitations.md`, manager-approved with #160: every item of the criterion plus LAB 0038-0041 (#155 fix), the xhci timeout, the Wi-Fi RX gap and finding 0019; UP-01 table referenced | #57, #160 |
 | DOD-DOC-03 | should | missing | — | — |
