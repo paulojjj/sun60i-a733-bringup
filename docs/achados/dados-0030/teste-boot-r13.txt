@@ -1,0 +1,23 @@
+RESULT kernel PASS 7.4.0-rc6-a733bringup-r13+
+METRIC cpus 8
+RESULT cpus PASS 8
+METRIC mem_total 7940 MiB
+RESULT rootfs PASS 
+METRIC dmesg_errors 1
+DMESG_ERR [    0.984879] rtc-hym8563 1-0051: hctosys: unable to read the hardware clock
+METRIC dmesg_errors_unknown 0
+RESULT dmesg_unknown PASS 
+METRIC temp_thermal_zone0 52 C
+METRIC temp_thermal_zone1 51 C
+METRIC temp_thermal_zone2 50 C
+METRIC temp_thermal_zone3 53 C
+METRIC temp_thermal_zone4 51 C
+METRIC xhci1_hcrst_ms 0.2
+RESULT system_running PASS
+RESULT failed_units PASS
+RESULT root_fs_clean FAIL 2 ext4 recovery/orphan/error lines
+METRIC usb_4200000_dev 3-1 480M 13fe:1d00
+METRIC usb_4200000_errors 0
+METRIC usb_4200400_errors 0
+METRIC lab_siddq_late N
+METRIC phy1_hci_phy_ctl_at_init 0x34810

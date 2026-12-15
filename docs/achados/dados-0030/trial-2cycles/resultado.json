@@ -1,0 +1,293 @@
+{
+  "manifest": {
+    "repo_sha": "aaaf793986c2e520a199b21da38182e998f449cb",
+    "base_sha": "292ac9b693fa0ccb541abb54c60a8507507ce364",
+    "kernelrelease": "7.4.0-rc6-a733bringup-r13+",
+    "kernel_head": "867fa783647f4a854c6e7daf1dc7b39afaa4e51e",
+    "kernel_tree": "815870241dfc5b3d84f5c8226e61935b921ad52b",
+    "profile": "release",
+    "patch_count": 140,
+    "built_at": "2026-12-14T19:27:05Z",
+    "note": "hand-assembled r13 tree (r12 minus profile 0015/0016/0018/0020, plus USB2 host v3 1-4,6 and LAB PM5)"
+  },
+  "logdir": "20261214-205249-reboot-alternate",
+  "boots": {
+    "requested": 2,
+    "ok": 2
+  },
+  "returned_to_safe": true,
+  "tests": {
+    "boot-r01": {
+      "pass": false,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r13+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "system_running",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "failed_units",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "root_fs_clean",
+          "status": "FAIL",
+          "detail": "2 ext4 recovery/orphan/error lines"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "58",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "57",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "56",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "59",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "57",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        },
+        {
+          "name": "usb_4200000_dev",
+          "value": "3-1",
+          "unit": "480M 13fe:1d00"
+        },
+        {
+          "name": "usb_4200000_errors",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "usb_4200400_errors",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "lab_siddq_late",
+          "value": "N",
+          "unit": ""
+        },
+        {
+          "name": "phy1_hci_phy_ctl_at_init",
+          "value": "0x34810",
+          "unit": ""
+        }
+      ]
+    },
+    "boot-r02": {
+      "pass": true,
+      "results": [
+        {
+          "check": "kernel",
+          "status": "PASS",
+          "detail": "7.4.0-rc6-a733bringup-r13+"
+        },
+        {
+          "check": "cpus",
+          "status": "PASS",
+          "detail": "8"
+        },
+        {
+          "check": "rootfs",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "dmesg_unknown",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "system_running",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "failed_units",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "root_fs_clean",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "metrics": [
+        {
+          "name": "cpus",
+          "value": "8",
+          "unit": ""
+        },
+        {
+          "name": "mem_total",
+          "value": "7940",
+          "unit": "MiB"
+        },
+        {
+          "name": "dmesg_errors",
+          "value": "1",
+          "unit": ""
+        },
+        {
+          "name": "dmesg_errors_unknown",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "temp_thermal_zone0",
+          "value": "59",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone1",
+          "value": "57",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone2",
+          "value": "56",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone3",
+          "value": "57",
+          "unit": "C"
+        },
+        {
+          "name": "temp_thermal_zone4",
+          "value": "57",
+          "unit": "C"
+        },
+        {
+          "name": "xhci1_hcrst_ms",
+          "value": "0.2",
+          "unit": ""
+        },
+        {
+          "name": "usb_4200000_dev",
+          "value": "4-1",
+          "unit": "480M 13fe:1d00"
+        },
+        {
+          "name": "usb_4200000_errors",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "usb_4200400_errors",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "lab_siddq_late",
+          "value": "N",
+          "unit": ""
+        },
+        {
+          "name": "phy1_hci_phy_ctl_at_init",
+          "value": "0x34810",
+          "unit": ""
+        }
+      ]
+    },
+    "campaign": {
+      "pass": true,
+      "results": [
+        {
+          "check": "alternate_ok",
+          "status": "PASS",
+          "detail": "2/2"
+        },
+        {
+          "check": "boot0_first_try",
+          "status": "PASS",
+          "detail": "no_boot0=0 retries=0"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "no_boot0",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "boot0_retries",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "other_failures",
+          "value": "0",
+          "unit": ""
+        },
+        {
+          "name": "reboot_not_run",
+          "value": "0",
+          "unit": ""
+        }
+      ]
+    }
+  },
+  "pass": false
+}
