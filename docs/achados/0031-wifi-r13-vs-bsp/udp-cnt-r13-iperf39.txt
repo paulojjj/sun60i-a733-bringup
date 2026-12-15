@@ -1,0 +1,2 @@
+r13-iperf3.9 150M sent_pkts= iperf_recv=140 (0%) iface_rx_delta=125267
+r13-iperf3.9 250M sent_pkts= iperf_recv=211 (0%) iface_rx_delta=189845

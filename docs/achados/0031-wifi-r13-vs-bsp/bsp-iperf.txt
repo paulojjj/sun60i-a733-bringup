@@ -1,0 +1,5 @@
+bsp run1 RX(board recv)=139 TX(board send)=214 Mbit/s
+bsp run2 RX(board recv)=120 TX(board send)=212 Mbit/s
+bsp run3 RX(board recv)=97.4 TX(board send)=216 Mbit/s
+[  5]   0.00-10.07  sec   169 MBytes   141 Mbits/sec  0.210 ms  0/128876 (0%)  receiver
+[  5]   0.00-10.05  sec   260 MBytes   217 Mbits/sec  0.166 ms  0/215601 (0%)  receiver

@@ -1,0 +1,22 @@
+7.4.0-rc6-a733bringup-r13+
+BR
+aic8800-usb-modules-7.4.0-rc6-a733bringup-r13+	20261214192705+gaaaf793986c2
+phy#0 (self-managed)
+country BR: DFS-FCC
+	(2400 - 2483 @ 40), (N/A, 30), (N/A)
+	(5150 - 5250 @ 80), (N/A, 27), (N/A), NO-OUTDOOR, AUTO-BW
+	(5250 - 5350 @ 80), (N/A, 27), (0 ms), NO-OUTDOOR, DFS, AUTO-BW
+	(5470 - 5725 @ 160), (N/A, 27), (0 ms), DFS, AUTO-BW
+	(5725 - 5850 @ 80), (N/A, 30), (N/A), AUTO-BW
+	(5925 - 7125 @ 320), (N/A, 12), (N/A), NO-OUTDOOR, PASSIVE-SCAN
+	(57000 - 71000 @ 2160), (N/A, 40), (N/A)
+
+			* 2472.0 MHz [13] (30.0 dBm)
+			* 5180.0 MHz [36] (27.0 dBm)
+			* 5260.0 MHz [52] (27.0 dBm) (radar detection)
+			* 5500.0 MHz [100] (27.0 dBm) (radar detection)
+			* 5765.0 MHz [153] (30.0 dBm)
+			* 5825.0 MHz [165] (30.0 dBm)
+IW signal: -57 dBm
+METRIC wifi_iperf_rx 151 Mbit/s
+METRIC wifi_iperf_tx 225 Mbit/s

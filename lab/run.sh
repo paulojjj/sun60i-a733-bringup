@@ -135,6 +135,10 @@ PY
                 [ -n "$W" ] && echo "RESULT watchdog_reset PASS timeout=${W% *} s, last mark ${W#* } s" >> "$F"
             fi
         fi
+        # Wi-Fi throughput floor (#193, finding 0031): the client has to run on the VM (lab firewall).
+        if [ "$t" = wifi-link ] && grep -q '^RESULT wifi_ipv4 PASS' "$F"; then
+            SSH_OPTS="$SSH_OPTS" "$LAB/wifi-iperf.sh" "${TEST_BOARD_HOST:-$BOARD_HOST}" >> "$F" 2>&1
+        fi
         grep -E '^(RESULT|METRIC) ' "$F" || echo "    (sem linhas RESULT)"
     done
 fi

@@ -1,0 +1,5 @@
+r13b run1 RX(board recv)=79.3 TX(board send)=223 Mbit/s
+r13b run2 RX(board recv)= TX(board send)=222 Mbit/s
+r13b run3 RX(board recv)=108 TX(board send)=219 Mbit/s
+[  5]   0.00-10.00  sec   168 MBytes   141 Mbits/sec  0.063 ms  7692/129502 (5.9%)  receiver
+[  5]   0.00-10.01  sec   235 MBytes   197 Mbits/sec  0.043 ms  45402/215599 (21%)  receiver
