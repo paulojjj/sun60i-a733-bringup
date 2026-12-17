@@ -1,0 +1,15 @@
+# 2026-12-17 01:2x-01:53 BRT, /tmp/notrace-ab.sh on r13 (entry trixie-pkg-prev, software reboots): per boot = uname, md5 prefix of the loaded aic8800_fdrv.ko, count of "trace_printk() being used" in dmesg, /sys/kernel/tracing/buffer_total_size_kb, MemAvailable 90 s after ssh is up, wlan0 Connected (1/0), oops/BUG count. pkg = packaged module (md5 7b1fa754), notrace = same prepared source + radxa-pkg/aic8800 PR #106 (md5 715bf779). Last lines: original module restored.
+7b1fa754790f69a19de71cf9f4e191f8  /lib/modules/7.4.0-rc6-a733bringup-r13+/updates/aic8800/aic8800_fdrv.ko
+7b1fa754790f69a19de71cf9f4e191f8  /root/aic8800_fdrv-pkg.ko
+715bf7796da5ae1ed638cb2920d64ca1  /root/aic8800_fdrv-notrace.ko
+7b1fa754790f
+boot1 pkg: 7.4.0-rc6-a733bringup-r13+ 7b1fa754790f 1 11280 MemAvailable:    7908156 kB 1 0 
+715bf7796da5
+boot2 notrace: 7.4.0-rc6-a733bringup-r13+ 715bf7796da5 0 56 (expanded: 11264) MemAvailable:    7921768 kB 1 0 
+7b1fa754790f
+boot3 pkg: 7.4.0-rc6-a733bringup-r13+ 7b1fa754790f 1 11280 MemAvailable:    7913044 kB 1 0 
+715bf7796da5
+boot4 notrace: 7.4.0-rc6-a733bringup-r13+ 715bf7796da5 0 56 (expanded: 11264) MemAvailable:    7922488 kB 1 0 
+7b1fa754790f
+7b1fa754790f
+DONE

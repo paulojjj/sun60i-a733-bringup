@@ -1,0 +1,26 @@
+From: Pranav0-0Aggarwal <96537779+Pranav0-0Aggarwal@users.noreply.github.com>
+Subject: [PATCH] fix: usb: drop trace_printk from mgmt tx cfm
+
+trace_printk in rwnx_txdatacfm() prints a DEBUG kernel banner and
+allocates trace buffers when the module loads.
+
+LAB copy of radxa-pkg/aic8800 PR #106 (issue #105), open upstream since
+2026-10-11; paths made relative to drivers/aic8800/ like the other LAB
+patches. Tested on the Cubie A7A (issue #199, finding 0034).
+
+Signed-off-by: Pranav0-0Aggarwal <96537779+Pranav0-0Aggarwal@users.noreply.github.com>
+---
+diff --git a/aic8800_fdrv/rwnx_tx.c b/aic8800_fdrv/rwnx_tx.c
+index 8d2ab4a..9a8a97e 100644
+--- a/aic8800_fdrv/rwnx_tx.c
++++ b/aic8800_fdrv/rwnx_tx.c
+@@ -2376,9 +2376,6 @@ int rwnx_txdatacfm(void *pthis, void *host_id)
+ 
+     /* Update txq and HW queue credits */
+     if (sw_txhdr->desc.host.flags & TXU_CNTRL_MGMT) {
+-        trace_printk("done=%d retry_required=%d sw_retry_required=%d acknowledged=%d\n",
+-                     rwnx_txst.tx_done, rwnx_txst.retry_required,
+-                     rwnx_txst.sw_retry_required, rwnx_txst.acknowledged);
+ #ifdef CREATE_TRACE_POINTS
+         trace_mgmt_cfm(sw_txhdr->rwnx_vif->vif_index,
+                        (sw_txhdr->rwnx_sta) ? sw_txhdr->rwnx_sta->sta_idx : 0xFF,
