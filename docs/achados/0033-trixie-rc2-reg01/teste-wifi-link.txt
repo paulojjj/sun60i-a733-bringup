@@ -1,0 +1,23 @@
+METRIC wifi_present_s 0 s
+RESULT wifi_present PASS 
+IW Connected to <ap-bssid> (on wlan0)
+IW 	SSID: <ssid>
+IW 	freq: 5720.0
+IW 	RX: 625 bytes (3 packets)
+IW 	TX: 2202 bytes (29 packets)
+IW 	signal: -57 dBm
+IW 	rx bitrate: 324.2 MBit/s 80MHz HE-MCS 6 HE-NSS 1 HE-GI 0 HE-DCM 0
+IW 	tx bitrate: 51.6 MBit/s 40MHz HE-MCS 2 HE-NSS 1 HE-GI 0 HE-DCM 0
+METRIC wifi_ready_s 0 s
+METRIC wifi_freq 5720 MHz
+RESULT wifi_associated PASS <ssid>
+RESULT wifi_5ghz PASS 5720 MHz
+RESULT wifi_ipv4 PASS 10.1.91.100/24
+IW freq: 5720.0
+IW signal: -58 dBm
+IW rx bitrate: 432.4 MBit/s 80MHz HE-MCS 8 HE-NSS 1 HE-GI 0 HE-DCM 0
+IW tx bitrate: 480.3 MBit/s 80MHz HE-MCS 9 HE-NSS 1 HE-GI 0 HE-DCM 0
+METRIC wifi_iperf_rx 142 Mbit/s
+METRIC wifi_iperf_tx 272 Mbit/s
+RESULT wifi_rx_floor PASS 142 >= 50 Mbit/s
+RESULT wifi_tx_floor PASS 272 >= 100 Mbit/s

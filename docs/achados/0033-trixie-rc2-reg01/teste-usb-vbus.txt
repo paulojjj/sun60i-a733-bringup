@@ -1,0 +1,115 @@
+== uname
+7.4.0-rc6-a733bringup+
+== reguladores
+vcc-5v  users=14
+vcc-pl-usb enabled users=3
+vdd-cpus-usb enabled users=1
+vcc-io-sd-emmc-ph-usb enabled users=4
+vcc5v0-usb20 enabled users=1
+usb1-vbus enabled users=1
+== pinos
+PINO PL2 mux=1 dado=1
+PINO PM5 mux=1 dado=1
+== dmesg usb/phy
+[    1.694303] usb 1-1: Product: USB 2.0 Hub
+[    1.875240] usb 2-1: new SuperSpeed USB device number 2 using xhci-hcd
+[    1.891731] usb 2-1: New USB device found: idVendor=154b, idProduct=00ed, bcdDevice=1.10
+[    1.892371] usb 2-1: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+[    1.892374] usb 2-1: Product: USB 3.0 FD
+[    1.892376] usb 2-1: Manufacturer: PNY
+[    1.893259] scsi host0: usb-storage 2-1:1.0
+[    2.341177] scsi host1: usb-storage 1-1.1:1.0
+[    2.750316] scsi host2: usb-storage 1-1.2:1.0
+[    2.903987] scsi 0:0:0:0: Direct-Access     PNY      USB 3.0 FD       PMAP PQ: 0 ANSI: 6
+[    2.933205] sd 0:0:0:0: [sda] 121110528 512-byte logical blocks: (62.0 GB/57.8 GiB)
+[    2.933480] sd 0:0:0:0: [sda] Write Protect is off
+[    2.933488] sd 0:0:0:0: [sda] Mode Sense: 45 00 00 00
+[    2.933748] sd 0:0:0:0: [sda] Write cache: disabled, read cache: enabled, doesn't support DPO or FUA
+[    2.988465] sd 0:0:0:0: [sda] Attached SCSI removable disk
+[    3.114331] scsi host3: usb-storage 1-1.3:1.0
+[    3.355910] scsi 1:0:0:0: Direct-Access     PNY      USB 3.0 FD       PMAP PQ: 0 ANSI: 6
+[    3.488240] sd 1:0:0:0: [sdb] 30310400 512-byte logical blocks: (15.5 GB/14.5 GiB)
+[    3.489634] sd 1:0:0:0: [sdb] Write Protect is off
+[    3.489642] sd 1:0:0:0: [sdb] Mode Sense: 2b 00 00 08
+[    3.490633] sd 1:0:0:0: [sdb] Write cache: disabled, read cache: enabled, doesn't support DPO or FUA
+[    3.541567] sd 1:0:0:0: [sdb] Attached SCSI removable disk
+[    3.767954] scsi 2:0:0:0: Direct-Access     Kingston DataTraveler 2.0 PMAP PQ: 0 ANSI: 0 CCS
+[    4.006368] sd 2:0:0:0: [sdc] 1953792 512-byte logical blocks: (1.00 GB/954 MiB)
+[    4.006519] sd 2:0:0:0: [sdc] Write Protect is off
+[    4.006527] sd 2:0:0:0: [sdc] Mode Sense: 23 00 00 00
+[    4.006668] sd 2:0:0:0: [sdc] No Caching mode page found
+[    4.006674] sd 2:0:0:0: [sdc] Assuming drive cache: write through
+[    4.084777] sd 2:0:0:0: [sdc] Attached SCSI removable disk
+[    4.257304] scsi 3:0:0:0: Direct-Access     Lexar    USB Flash Drive  1100 PQ: 0 ANSI: 4
+[    4.265911] sd 3:0:0:0: [sdd] 31285248 512-byte logical blocks: (16.0 GB/14.9 GiB)
+[    4.266380] sd 3:0:0:0: [sdd] Write Protect is off
+[    4.266389] sd 3:0:0:0: [sdd] Mode Sense: 43 00 00 00
+[    4.266849] sd 3:0:0:0: [sdd] No Caching mode page found
+[    4.266856] sd 3:0:0:0: [sdd] Assuming drive cache: write through
+[    4.320591] sd 3:0:0:0: [sdd] Attached SCSI removable disk
+[    5.743274] sd 0:0:0:0: Attached scsi generic sg0 type 0
+[    5.743417] sd 1:0:0:0: Attached scsi generic sg1 type 0
+[    5.743536] sd 2:0:0:0: Attached scsi generic sg2 type 0
+[    5.743681] sd 3:0:0:0: Attached scsi generic sg3 type 0
+== lsusb
+Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 001 Device 002: ID 1a40:0101 Terminus Technology Inc. Hub
+Bus 001 Device 003: ID 154b:00ed PNY USB 3.0 FD
+Bus 001 Device 004: ID 13fe:1d00 Phison Electronics Corp. DataTraveler 2.0 1GB/4GB Flash Drive / Patriot Xporter 4GB Flash Drive
+Bus 001 Device 005: ID 05dc:a81d Lexar Media, Inc. LJDTT16G [JumpDrive 16GB]
+Bus 001 Device 007: ID a69c:8d81 AICSemi AIC 8800D80
+Bus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+Bus 002 Device 002: ID 154b:00ed PNY USB 3.0 FD
+Bus 003 Device 001: ID 1d6b:0001 Linux Foundation 1.1 root hub
+Bus 004 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+/:  Bus 001.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 480M
+    |__ Port 001: Dev 002, If 0, Class=Hub, Driver=hub/4p, 480M
+        |__ Port 001: Dev 003, If 0, Class=Mass Storage, Driver=usb-storage, 480M
+        |__ Port 002: Dev 004, If 0, Class=Mass Storage, Driver=usb-storage, 480M
+        |__ Port 003: Dev 005, If 0, Class=Mass Storage, Driver=usb-storage, 480M
+        |__ Port 004: Dev 007, If 0, Class=Wireless, Driver=btusb, 480M
+        |__ Port 004: Dev 007, If 1, Class=Wireless, Driver=btusb, 480M
+        |__ Port 004: Dev 007, If 2, Class=Vendor Specific Class, Driver=aic8800_fdrv, 480M
+/:  Bus 002.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 10000M
+    |__ Port 001: Dev 002, If 0, Class=Mass Storage, Driver=usb-storage, 5000M
+/:  Bus 003.Port 001: Dev 001, Class=root_hub, Driver=ohci-platform/1p, 12M
+/:  Bus 004.Port 001: Dev 001, Class=root_hub, Driver=ehci-platform/1p, 480M
+== discos
+NAME    TRAN  SIZE MODEL
+sda     usb  57.8G USB 3.0 FD
+sdb     usb  14.5G USB 3.0 FD
+sdc     usb   954M DataTraveler 2.0
+sdd     usb  14.9G USB Flash Drive
+mmcblk0 mmc  58.3G 
+-- /dev/sda (usb/)
+DEVICE sda port=2-1 id=154b:00ed serial=07009680F22B5233 size_mb=59136 model="PNY USB 3.0 FD" link=5000M
+134217728 bytes (134 MB, 128 MiB) copied, 1.05903 s, 127 MB/s
+METRIC leitura_sda 127 MB/s
+RESULT usb_read_sda PASS
+METRIC usb_link_sda 5000 Mbit/s
+METRIC usb_speed_sda 127 MB/s at 5000M
+-- /dev/sdb (usb/)
+DEVICE sdb port=1-1.1 id=154b:00ed serial=071997B80C2AAA07 size_mb=14800 model="PNY USB 3.0 FD" link=480M
+134217728 bytes (134 MB, 128 MiB) copied, 3.53256 s, 38.0 MB/s
+METRIC leitura_sdb 38.0 MB/s
+RESULT usb_read_sdb PASS
+METRIC usb_link_sdb 480 Mbit/s
+METRIC usb_speed_sdb 38 MB/s at 480M
+-- /dev/sdc (usb/)
+DEVICE sdc port=1-1.2 id=13fe:1d00 serial=5B6C0C921341 size_mb=954 model="Kingston DataTraveler 2.0" link=480M
+134217728 bytes (134 MB, 128 MiB) copied, 11.4967 s, 11.7 MB/s
+METRIC leitura_sdc 11.7 MB/s
+RESULT usb_read_sdc PASS
+METRIC usb_link_sdc 480 Mbit/s
+METRIC usb_speed_sdc 11 MB/s at 480M
+-- /dev/sdd (usb/)
+DEVICE sdd port=1-1.3 id=05dc:a81d serial=AA9US4D5QX34E7QB size_mb=15276 model="Lexar USB Flash Drive" link=480M
+134217728 bytes (134 MB, 128 MiB) copied, 4.23171 s, 31.7 MB/s
+METRIC leitura_sdd 31.7 MB/s
+RESULT usb_read_sdd PASS
+METRIC usb_link_sdd 480 Mbit/s
+METRIC usb_speed_sdd 31 MB/s at 480M
+METRIC discos_usb 4
+METRIC usb_superspeed_links 1
+RESULT usb_enumerate PASS 4 disks
+RESULT usb3_link PASS 1 SuperSpeed
