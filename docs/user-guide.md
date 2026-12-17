@@ -24,7 +24,9 @@ PROFILE=release scripts/build.sh          # artifacts in out/ (Image, dtbs/, mod
 
 `scripts/build.sh` clones the base of `base.conf` into `work/linux`, applies `series.txt`,
 `patches/` and the profile's patches, and **deletes and re-creates `out/`** (`OUT=<dir>` picks
-another directory). `KREL_SUFFIX=-rN` appends `-rN` to the kernel release (section 5).
+another directory). `KREL_SUFFIX=-rN` appends `-rN` to the kernel release (section 5). A CI build
+of a release tag gets the tag as suffix when `KREL_SUFFIX` is unset: tag `trixie-rc4` gives
+`7.4.0-rc6-a733bringup-trixie-rc4+` (#209).
 
 Profile `release` = the kernel tested on the board (`profiles/release/README.md`, PR #77). TODO (#52): tagged commit and toolchain to use for DOD-BOOT-01.
 
@@ -111,8 +113,9 @@ so run it right after `build.sh`. `mkdeb.py` makes the `aic8800-usb-modules` pac
 `out/aic8800/` exists. If apt says a package would be downgraded (e.g. reinstalling an older
 `a733-extlinux` or `aic8800-firmware`), add `--allow-downgrades`; `lab/deploy-deb.sh` always does.
 
-**Upgrading to a build with the same kernel release** (e.g. trixie-rc2 → trixie-rc3, both
-`7.4.0-rc6-a733bringup+`): `/boot` is FAT, which has no hard links, and dpkg fails with "unable to
+**Upgrading to a build with the same kernel release** (only trixie-rc2 → trixie-rc3, both
+`7.4.0-rc6-a733bringup+`; from trixie-rc4 on every tag has its own kernel release, #209, so a new
+release installs next to the old one and `apt remove linux-image-<old krel>` frees `/boot` later): `/boot` is FAT, which has no hard links, and dpkg fails with "unable to
 make backup link of './boot/vmlinuz-...'" (finding 0037). Boot another kernel entry first (for example
 `trixie-pkg-prev`), remove the old packages of that release, then install the new ones:
 
