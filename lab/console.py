@@ -82,6 +82,7 @@ def power_cycle(con, power_cmd, conf):
     reinicia direito: 0 de 9 BOOT0 depois de rodar Linux sem break, 5 de 5 com break (issue #10).
     Com POWER_OFF_CMD/POWER_ON_CMD no lab.conf, o ciclo é feito aqui; senão roda power_cmd.
     """
+    con.note("power cycle (plug)")   # counted by grep in the evidence of every run (#206)
     off, on = conf.get("POWER_OFF_CMD"), conf.get("POWER_ON_CMD")
     if not (off and on):
         subprocess.run(power_cmd, shell=True, check=True)
