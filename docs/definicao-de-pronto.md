@@ -185,7 +185,7 @@ tests; `wifi-bsp` failed on a scan check fixed in #98); *20 boots* =
 | DOD-WIFI-02 | must | met | 1 h on its own on r7 (RX 161 / TX 276 Mbit/s) and r10 (RX ~230 / TX ~250, finding 0022); Wi-Fi share of the 24 h soak on r10: no hang/oops, wifi_link PASS, 48 Mbit/s average over 24 h (finding 0025) | #55 |
 | DOD-WIFI-03 | must | met | STAB-03 passed on r7 with the antenna in the position photographed in DOC-02 and the guide (#146) | #57 |
 | DOD-WIFI-04 | should | met | LAB driver patch `patches-lab/aic8800/0002` makes `country_code` effective; `iw reg get` shows the chosen country (BR) (`logs/20261208-040119-04667ef60d33`, #141); guide updated | #57 |
-| DOD-WIFI-05 | nice | partial | (i) met: r13 TCP RX overlaps the vendor kernel (finding 0031); (ii) missing: TCP RX ~35 % of the PHY rate (111 of 288-324 Mbit/s) | #195 |
+| DOD-WIFI-05 | nice | partial | (i) met: r13 TCP RX overlaps the vendor kernel (finding 0031); (ii) missing: single-stream TCP RX ~46 % of the PHY rate (165 of 360 Mbit/s, channel 144); the link delivers ~300 Mbit/s UDP, 4 streams ~210; no driver change beat the noise (finding 0032) | #195 |
 | DOD-BT-01 | should | met (waiver) | `hci0` up, scan finds 9-10 devices (`logs/20261208-001720-cd55a3940952`, `logs/20261208-005619-ee6393f031b4`, #103); pairing waived by decision 0018 and listed in DOC-02 | #61 |
 | DOD-USB-01 | must | met | r7 vs BSP, same devices and ports, same session (decision 0020): 4 disks, USB 3 port at 5000M, reads 109–125 % of the BSP (SSD 207 vs 165 MB/s) (finding 0018, `logs/20261208-134201-2039efc198a2`, `logs/20261208-134350-seguro-usb-vbus`) | #54 |
 | DOD-USB-02 | should | met | 1 h fio verify on the USB 3.0 stick at 5000M on r10: 4 cycles, 0 verify errors, 0 USB/SCSI errors (finding 0025) | — |

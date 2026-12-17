@@ -1,0 +1,24 @@
+# r13, 2026-12-17, /tmp/urb-ab.sh: rmmod/insmod aic8800_fdrv-{stock,urb64}.ko (same prepared source, only AICWF_USB_RX_URBS 20 -> 64), interleaved, 3 x 20 s TCP RX + UDP 150M (interface counter) + 20 s TX per block. AP on channel 144.
+stock run1 RX=188 retr=145 phy=360.3
+stock run2 RX=177 retr=345 phy=360.3
+stock run3 RX=187 retr=127 phy=360.3
+stock udp150 iface_rx=133959 of ~133929 sent
+stock tx TX=283
+urb64 run1 RX=180 retr=271 phy=360.3
+urb64 run2 RX=182 retr=400 phy=360.3
+urb64 run3 RX=184 retr=65 phy=432.4
+urb64 udp150 iface_rx=133947 of ~133929 sent
+urb64 tx TX=289
+stock run1 RX=185 retr=260 phy=360.3
+stock run2 RX=173 retr=161 phy=360.3
+stock run3 RX=165 retr=348 phy=360.3
+stock udp150 iface_rx=133959 of ~133929 sent
+stock tx TX=285
+urb64 run1 RX=171 retr=133 phy=360.3
+urb64 run2 RX=182 retr=208 phy=360.3
+urb64 run3 RX=182 retr=78 phy=360.3
+urb64 udp150 iface_rx=131182 of ~133929 sent
+urb64 tx TX=267
+[  283.142515] ========== tcp ack debug tcp_ack_init 
+[  393.574808] ========== tcp ack debug tcp_ack_init 
+[  501.966393] ========== tcp ack debug tcp_ack_init 

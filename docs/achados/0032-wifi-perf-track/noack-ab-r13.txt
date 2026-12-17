@@ -1,0 +1,24 @@
+# r13, 2026-12-17, same script with aic8800_fdrv-{stock,noack}.ko (only CONFIG_FILTER_TCP_ACK y -> n). AP on channel 144.
+stock run1 RX=195 retr=55 phy=360.3
+stock run2 RX=175 retr=32 phy=360.3
+stock run3 RX=174 retr=46 phy=360.3
+stock udp150 iface_rx=133959 of ~133929 sent
+stock tx TX=293
+noack run1 RX=158 retr=37 phy=360.3
+noack run2 RX=154 retr=137 phy=360.3
+noack run3 RX=158 retr=144 phy=360.3
+noack udp150 iface_rx=133957 of ~133929 sent
+noack tx TX=294
+stock run1 RX=169 retr=89 phy=360.3
+stock run2 RX=183 retr=39 phy=360.3
+stock run3 RX=174 retr=819 phy=360.3
+stock udp150 iface_rx=133700 of ~133929 sent
+stock tx TX=285
+noack run1 RX=156 retr=162 phy=360.3
+noack run2 RX=157 retr=645 phy=360.3
+noack run3 RX=153 retr=215 phy=360.3
+noack udp150 iface_rx=133952 of ~133929 sent
+noack tx TX=293
+[  569.181967] ========== tcp ack debug tcp_ack_init 
+[  790.173828] ========== tcp ack debug tcp_ack_init 
+[ 1008.938150] ========== tcp ack debug tcp_ack_init 

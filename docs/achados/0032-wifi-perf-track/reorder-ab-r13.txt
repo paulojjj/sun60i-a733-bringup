@@ -1,0 +1,14 @@
+# r13, 2026-12-15, /tmp/reorder-ab.sh: reorder_timeout written at runtime (sysfs 0660), interleaved 50/6/50/6 ms, 3 x 20 s TCP RX each (VM -> board), same AP/position. retr = sender retransmits, phy = iw rx bitrate after the run.
+reorder=50 run1 RX=73.0 retr=24 phy=288.2
+reorder=50 run2 RX=74.4 retr=26 phy=114.7
+reorder=50 run3 RX=125 retr=48 phy=288.2
+reorder=6 run1 RX=122 retr=54 phy=288.2
+reorder=6 run2 RX=93.5 retr=39 phy=324.2
+reorder=6 run3 RX=104 retr=47 phy=288.2
+reorder=50 run1 RX=112 retr=50 phy=288.2
+reorder=50 run2 RX=125 retr=25 phy=324.2
+reorder=50 run3 RX=119 retr=65 phy=288.2
+reorder=6 run1 RX=135 retr=24 phy=324.2
+reorder=6 run2 RX=118 retr=90 phy=288.2
+reorder=6 run3 RX=128 retr=122 phy=288.2
+50
