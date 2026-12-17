@@ -1,0 +1,23 @@
+KREL 7.4.0-rc6-a733bringup+
+WARN_unbalanced 1
+WARN_traceprintk 1
+WARN_regdb_malformed 1
+TRACEBUF 11280
+MemAvailable:    7906820 kB
+reload_rc=195
+country 00: DFS-UNSET
+OOPS 0
+RESULT wifi_present PASS 
+RESULT wifi_associated PASS <ssid>
+RESULT wifi_5ghz PASS 5720 MHz
+RESULT wifi_ipv4 PASS 10.1.91.100/24
+RESULT usb_read_sda PASS
+RESULT usb_read_sdb PASS
+RESULT usb_read_sdc PASS
+RESULT usb_read_sdd PASS
+RESULT usb_enumerate PASS 4 disks
+RESULT usb3_link PASS 1 SuperSpeed
+METRIC wifi_iperf_rx 212 Mbit/s
+METRIC wifi_iperf_tx 299 Mbit/s
+RESULT wifi_rx_floor PASS 212 >= 50 Mbit/s
+RESULT wifi_tx_floor PASS 299 >= 100 Mbit/s
