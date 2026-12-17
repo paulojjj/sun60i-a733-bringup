@@ -49,6 +49,7 @@ DEPLOY_HOST=$BOARD_HOST; EXTLINUX=/boot/extlinux/extlinux.conf
 if [ "$SOFT" = 1 ]; then
     [ "$SKIP_KERNEL_DEPLOY" = 1 ] || { echo "ERROR: SOFT=1 needs a packaged kernel (--profile trixie)" >&2; exit 1; }
     DEPLOY_HOST=${TEST_BOARD_HOST:?SOFT=1 needs TEST_BOARD_HOST}; EXTLINUX=/mnt/p3/boot/extlinux/extlinux.conf
+    # shellcheck disable=SC2034  # read by vigiado() in vigia.sh (sourced)
     VIGIA_HOST=$DEPLOY_HOST   # the hang detector pings the running trixie, not the safe kernel
 fi
 # One boot of the test entry: software reboot over SSH (SOFT=1, power cycle only if it fails) or
