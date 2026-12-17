@@ -25,6 +25,14 @@ KREL=$("${KMAKE[@]}" -s kernelrelease)
 WANT=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["kernelrelease"])' "$ART/manifest.json")
 [ "$KREL" = "$WANT" ] || { echo "ERROR: tree in $WORK is $KREL, artifacts are $WANT" >&2; exit 1; }
 [ -f "$WORK/build/Module.symvers" ] || { echo "ERROR: no Module.symvers in $WORK/build" >&2; exit 1; }
+# Same name is not enough (#206): the kernel has no MODVERSIONS, so a module built against a tree
+# with another config loads and reads kernel structs at the wrong offsets (2026-12-17: a CI build
+# reconfigured the shared runner tree while trixie-rc3's modules were built; aic8800_fdrv read
+# bNumConfigurations=166 and no wlan0 came up). The config must be the artifacts' one.
+HAVE_CFG=$(grep -v '^CONFIG_LOCALVERSION=' "$WORK/build/.config" | sha256sum | cut -d' ' -f1)
+WANT_CFG=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get("config_sha256",""))' "$ART/manifest.json")
+[ -z "$WANT_CFG" ] || [ "$HAVE_CFG" = "$WANT_CFG" ] || {
+    echo "ERROR: tree config in $WORK ($HAVE_CFG) differs from the artifacts' ($WANT_CFG)" >&2; exit 1; }
 
 SRC=$WORK/aic8800
 rm -rf "$SRC"

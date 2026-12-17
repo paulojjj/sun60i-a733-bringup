@@ -40,15 +40,39 @@ mkdir -p "$OUT"; cp "$ART/manifest.json" "$OUT/"
 { git -C "$LAB/.." rev-parse HEAD; git -C "$LAB/.." status --porcelain -- lab | sed 's/^/dirty: /'; } > "$OUT/lab-sha.txt" 2>&1
 SER="$OUT/serial.log"
 CON() { python3 "$LAB/console.py" "$@"; }
+# SOFT=1 (#206; default of --profile trixie; human rule: software reboots, the plug only for a hang,
+# never leave from the vendor kernel): the board starts on the running test system (trixie), the
+# tests are copied to it over SSH, every boot is a `systemctl reboot` sent over SSH, the watchdog
+# reset picks the test entry again, and the board stays on the test entry at the end.
+SOFT=${SOFT:-0}
+DEPLOY_HOST=$BOARD_HOST; EXTLINUX=/boot/extlinux/extlinux.conf
+if [ "$SOFT" = 1 ]; then
+    [ "$SKIP_KERNEL_DEPLOY" = 1 ] || { echo "ERROR: SOFT=1 needs a packaged kernel (--profile trixie)" >&2; exit 1; }
+    DEPLOY_HOST=${TEST_BOARD_HOST:?SOFT=1 needs TEST_BOARD_HOST}; EXTLINUX=/mnt/p3/boot/extlinux/extlinux.conf
+    # shellcheck disable=SC2034  # read by vigiado() in vigia.sh (sourced)
+    VIGIA_HOST=$DEPLOY_HOST   # the hang detector pings the running trixie, not the safe kernel
+fi
+# One boot of the test entry: software reboot over SSH (SOFT=1, power cycle only if it fails) or
+# power cycle (default).
+boot_test() {
+    if [ "$SOFT" = 1 ]; then
+        # shellcheck disable=SC2086
+        (sleep 3; ssh $SSH_OPTS -o ConnectTimeout=10 "$BOARD_USER@$DEPLOY_HOST" systemctl reboot) > /dev/null 2>&1 &
+        CON boot --entry "$TEST_ENTRY" --log "$SER" > "$1" && return 0
+        echo "    soft reboot failed ($(tail -n1 "$1")): power cycle" | tee -a "$1"
+    fi
+    CON boot --entry "$TEST_ENTRY" --power "$LAB/power.sh cycle" --log "$SER" >> "$1"
+}
 
 echo "==> logs em $OUT"
 if [ "$SKIP_KERNEL_DEPLOY" = 1 ]; then
-    # Kernel installed as a package (#53): copy only the test scripts, through the safe kernel.
+    # Kernel installed as a package (#53): copy only the test scripts, through the safe kernel
+    # (SOFT=1: through the running trixie, whose /root/a733-testes is the same p3 directory).
     # shellcheck disable=SC2086
-    { ssh $SSH_OPTS "$BOARD_USER@$BOARD_HOST" 'mkdir -p /root/a733-testes' &&
-      scp $SSH_OPTS "$LAB"/testes/*.sh "$BOARD_USER@$BOARD_HOST:/root/a733-testes/" &&
-      # the next step power-cycles the board: flush, or the copy is lost (it was, 07/12)
-      ssh $SSH_OPTS "$BOARD_USER@$BOARD_HOST" sync; } > "$OUT/deploy.txt" 2>&1 \
+    { ssh $SSH_OPTS "$BOARD_USER@$DEPLOY_HOST" 'mkdir -p /root/a733-testes' &&
+      scp $SSH_OPTS "$LAB"/testes/*.sh "$BOARD_USER@$DEPLOY_HOST:/root/a733-testes/" &&
+      # the next step reboots the board: flush, or the copy is lost (it was, 07/12)
+      ssh $SSH_OPTS "$BOARD_USER@$DEPLOY_HOST" sync; } > "$OUT/deploy.txt" 2>&1 \
         || { echo "FALHA ao copiar os testes (placa no kernel seguro?)"; cat "$OUT/deploy.txt"; exit 1; }
 else
     "$LAB/deploy.sh" "$ART" > "$OUT/deploy.txt" 2>&1 || { echo "FALHA no deploy (placa no kernel seguro?)"; cat "$OUT/deploy.txt"; exit 1; }
@@ -56,8 +80,8 @@ fi
 if [ -n "$TEST_ENTRY_LABEL" ]; then
     # The menu number of a label (1-based, as console.py types it), read on the safe kernel.
     # shellcheck disable=SC2086
-    TEST_ENTRY=$(ssh $SSH_OPTS "$BOARD_USER@$BOARD_HOST" \
-        "awk '/^label /{n++} \$0==\"label $TEST_ENTRY_LABEL\"{print n; exit}' /boot/extlinux/extlinux.conf")
+    TEST_ENTRY=$(ssh $SSH_OPTS "$BOARD_USER@$DEPLOY_HOST" \
+        "awk '/^label /{n++} \$0==\"label $TEST_ENTRY_LABEL\"{print n; exit}' $EXTLINUX")
     [ -n "$TEST_ENTRY" ] || { echo "ERROR: no entry 'label $TEST_ENTRY_LABEL' in extlinux.conf" >&2; exit 1; }
     echo "==> entrada $TEST_ENTRY_LABEL = $TEST_ENTRY" | tee -a "$OUT/deploy.txt"
 fi
@@ -69,7 +93,7 @@ KVER=$(strings "$ART/Image" 2>/dev/null | grep -m1 -E '^#[0-9]+ SMP' || true)
 BOOT_OK=0
 for i in $(seq 1 "$BOOTS"); do
     echo "==> boot $i/$BOOTS no kernel de teste"
-    if CON boot --entry "$TEST_ENTRY" --power "$LAB/power.sh cycle" --log "$SER" > "$OUT/boot-$i.txt"; then
+    if boot_test "$OUT/boot-$i.txt"; then
         # The login match can come before the shell is ready (#159): retry an empty answer.
         for _try in 1 2 3; do
             GOT=$(CON exec --log "$SER" -- uname -rv | tr -d '\r')
@@ -122,7 +146,9 @@ PY
         # memtester of ~7 GB x3 takes ~540 s on the BSP kernel and more on mainline: own limit.
         TO=${TEST_TIMEOUT:-600}; [ "$t" = memtester ] && TO=${MEMT_TIMEOUT:-1800}
         POS=$(wc -c < "$SER")
-        vigiado "$SER" python3 "$LAB/console.py" exec --log "$SER" --timeout "$TO" -- \
+        # SOFT=1: the watchdog reset must come back to the test entry, not to the default (#206).
+        RESET_OPT=(); [ "$SOFT" = 1 ] && [ "$t" = watchdog ] && RESET_OPT=(--reset-entry "$TEST_ENTRY")
+        vigiado "$SER" python3 "$LAB/console.py" exec --log "$SER" --timeout "$TO" "${RESET_OPT[@]}" -- \
             "dmesg -n 4; (while sleep 20; do echo BATIMENTO \$(cut -d' ' -f1 /proc/uptime); done) & B=\$!; IPERF_SERVER=$IPERF_SERVER IPERF_SECONDS=$IPERF_SECONDS EXPECT_KREL=$KREL sh /root/a733-testes/$t.sh; kill \$B" \
             > "$F" 2>&1
         [ $? -eq 99 ] && { echo "RESULT placa_travou FAIL (vigia)" | tee -a "$F"; break; }
@@ -143,9 +169,14 @@ PY
     done
 fi
 
-echo "==> voltando ao kernel seguro"
 SAFE="FALHA"
-if CON boot --entry "$SAFE_ENTRY" --power "$LAB/power.sh cycle" --log "$SER" > "$OUT/volta-seguro.txt"; then SAFE="OK"; fi
+if [ "$SOFT" = 1 ] && [ "$BOOT_OK" -eq "$BOOTS" ] && ssh $SSH_OPTS -o ConnectTimeout=10 "$BOARD_USER@$DEPLOY_HOST" true 2>/dev/null; then
+    # SOFT=1 (#206): the board stays on the test entry (the next run starts from it).
+    echo "==> SOFT=1: a placa fica na entrada de teste"; SAFE="OK"
+else
+    echo "==> voltando ao kernel seguro"
+    if CON boot --entry "$SAFE_ENTRY" --power "$LAB/power.sh cycle" --log "$SER" > "$OUT/volta-seguro.txt"; then SAFE="OK"; fi
+fi
 
 DURATION_S=$(( $(date +%s) - RUN_START )) PROFILE="$PROFILE" DOD_MAP="$DOD_MAP" \
     python3 "$LAB/summarize.py" "$OUT" "$BOOTS" "$BOOT_OK" "$SAFE" > "$OUT/resultado.json"

@@ -82,6 +82,7 @@ def power_cycle(con, power_cmd, conf):
     reinicia direito: 0 de 9 BOOT0 depois de rodar Linux sem break, 5 de 5 com break (issue #10).
     Com POWER_OFF_CMD/POWER_ON_CMD no lab.conf, o ciclo é feito aqui; senão roda power_cmd.
     """
+    con.note("power cycle (plug)")   # counted by grep in the evidence of every run (#206)
     off, on = conf.get("POWER_OFF_CMD"), conf.get("POWER_ON_CMD")
     if not (off and on):
         subprocess.run(power_cmd, shell=True, check=True)
@@ -179,7 +180,24 @@ def cmd_exec(args, conf):
     con.note(f"exec: {cmd}")
     con.buf = b""
     con.send(f"echo {tag}BEGIN; {cmd}; echo {tag}RC=$?\r")
-    m = con.expect(rf"{tag}RC=(\d+)", args.timeout)
+    if args.reset_entry:
+        # A command that resets the board (watchdog test, #206): if BOOT0 shows up before the end
+        # marker, pick this extlinux entry in the menu instead of letting the default (the vendor
+        # kernel) boot, so the run never has to leave from the vendor kernel (#10).
+        m = con.expect(rf"{tag}RC=(\d+)|HELLO! BOOT0", args.timeout)
+        if m and m.group(0).startswith(b"HELLO! BOOT0"):
+            con.note(f"reset during exec: picking entry {args.reset_entry}")
+            if not con.expect(r"Enter choice:", int(conf.get("MENU_TIMEOUT", 600))):
+                print("FALHA: menu do extlinux não apareceu depois do reset", file=sys.stderr)
+                return 3
+            con.send(f"{args.reset_entry}\r")
+            if not con.expect(conf.get("BOOT_OK_REGEX", r"login:"), int(conf.get("BOOT_TIMEOUT", 240))):
+                print("FALHA: boot depois do reset não chegou ao login", file=sys.stderr)
+                return 4
+            con.note("boot OK after reset")
+            return 125
+    else:
+        m = con.expect(rf"{tag}RC=(\d+)", args.timeout)
     if not m:
         print("FALHA: comando não terminou no tempo limite", file=sys.stderr)
         return 124
@@ -225,6 +243,7 @@ def main():
     e = sub.add_parser("exec")
     e.add_argument("--log", required=True)
     e.add_argument("--timeout", type=int, default=120)
+    e.add_argument("--reset-entry", help="if the board resets during the command, boot this extlinux entry (exit 125)")
     e.add_argument("command", nargs=argparse.REMAINDER)
     w = sub.add_parser("escuta")
     w.add_argument("--log", required=True)

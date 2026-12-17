@@ -4,7 +4,10 @@
 # Usage: run-release.sh <artifacts of PROFILE=release scripts/build.sh> [test ...]
 #   WORK: kernel tree of those artifacts (for the AIC8800 modules), default <repo>/work.
 #   AIC_FW_DEB: Radxa's aic8800-firmware .deb (default ~/a733-downloads/aic8800-5.0/aic-debs/).
-# The board must be on the safe kernel. Exit status and resultado.json come from run.sh.
+# SOFT=1 (default, #206): the board must be RUNNING trixie (any trixie entry); the packages are
+# installed there and the battery reboots into trixie-pkg by software (the plug only if a boot
+# fails). SOFT=0: the old flow from the safe kernel, with power cycles.
+# Exit status and resultado.json come from run.sh.
 set -uo pipefail
 LAB=$(cd "$(dirname "$0")" && pwd); ROOT=$(cd "$LAB/.." && pwd)
 # shellcheck source=lab.conf.example
@@ -26,6 +29,15 @@ if [ ! -d "$ART/deb" ]; then
 fi
 ls "$ART/deb"
 
+SOFT=${SOFT:-1}
+if [ "$SOFT" = 1 ]; then
+    step "install the packages on the running trixie"
+    wait_ssh "$TRIXIE_HOST" || { echo "ERROR: board not on trixie ($TRIXIE_HOST); SOFT=0 starts from the safe kernel" >&2; exit 1; }
+    "$LAB/deploy-deb.sh" "$ART/deb" || exit 1
+    step "trixie battery (software reboots)"
+    SOFT=1 "$LAB/run.sh" --profile trixie "$ART" "$@"
+    exit $?
+fi
 step "boot the trixie root (packaged kernel entry) to install"
 # shellcheck disable=SC2086
 E=$(ssh ${SSH_OPTS:-} "$BOARD_USER@$BOARD_HOST" "awk '/^label /{n++} \$0==\"label trixie-pkg\"{print n; exit}' /boot/extlinux/extlinux.conf") \
