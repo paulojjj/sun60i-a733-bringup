@@ -1,0 +1,12 @@
+# r13, 2026-12-17, stock module: UDP 300M -l 1400 with interface counters, then TCP 1 stream vs -P 4, 20 s each. AP on channel 144.
+udp300 run1 iface_rx=267220 (~267857 sent) => 299 Mbit/s
+udp300 run2 iface_rx=260468 (~267857 sent) => 291 Mbit/s
+tcp P1 run1 RX=162
+tcp P4 run1 RX=202
+tcp P1 run2 RX=168
+tcp P4 run2 RX=214
+tcp P1 run3 RX=162
+tcp P4 run3 RX=216
+	signal: -56 dBm
+	rx bitrate: 360.3 MBit/s 80MHz HE-MCS 7 HE-NSS 1 HE-GI 0 HE-DCM 0
+	tx bitrate: 480.3 MBit/s 80MHz HE-MCS 9 HE-NSS 1 HE-GI 0 HE-DCM 0
