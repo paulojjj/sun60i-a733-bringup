@@ -24,7 +24,7 @@ The home AP moved from channel 153 to channel 144 (5720 MHz, 80 MHz) between 202
 
 | change | how | control (median, N=6) | change (median, N=6) | verdict |
 |---|---|---|---|---|
-| `reorder_timeout` 50 → 6 ms | sysfs at runtime (0660), channel 153 | 116 | 120 | noise |
+| `reorder_timeout` 50 → 6 ms | sysfs at runtime (0660), channel 153 | 116 | 120 | noise (weak: noisy block, one PHY dip to 115) |
 | `AICWF_USB_RX_URBS` 20 → 64 | rebuilt module, `rmmod`/`insmod`, channel 144 | 181 | 182 | noise; UDP 150M lossless on both |
 | `CONFIG_FILTER_TCP_ACK` y → n | rebuilt module, channel 144 | 175 | 157 | **worse** (-10 %): keep the filter |
 
@@ -44,7 +44,7 @@ IRQ placement were already ruled out (findings 0022, 0031).
 - The radio, the USB 2.0 path and the driver deliver ~300 Mbit/s to the stack, which is ~83 % of the PHY
   rate. The USB path is not the bottleneck.
 - One TCP stream reaches ~46–50 % of the PHY rate and four reach ~58 %. The sender sees retransmits in
-  every run (tens to hundreds per 20 s): TCP backs off on the 1–3 % air loss and shares airtime with
+  every run (tens to hundreds per 20 s). Interpretation (not measured directly): TCP backs off on the 1–3 % air loss and shares airtime with
   its own ACKs. This is the usual single-stream TCP behaviour over Wi-Fi, not a driver defect we can
   point at.
 
