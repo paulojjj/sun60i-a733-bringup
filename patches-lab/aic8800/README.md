@@ -21,3 +21,7 @@ The BSP kernel uses Radxa's `aic8800-usb-dkms` package and is not affected.
   (`"00"`) over the `country_code` module parameter, so `options aic8800_fdrv country_code=XX` did
   nothing. With the patch the parameter selects the regulatory domain; without it the default stays
   `"00"` (no driver default, finding 0012).
+- `0003-usb-drop-trace_printk-from-mgmt-tx-cfm.patch` (#199, finding 0034). Copy of radxa-pkg/aic8800
+  PR #106 by Pranav0-0Aggarwal (open upstream): removes the unconditional `trace_printk()` in
+  `rwnx_txdatacfm()`, which printed the "DEBUG kernel" banner on every boot and allocated ~11 MB of
+  trace buffers. Drop it when Radxa merges PR #106 and `AIC_TAG` moves past it.
