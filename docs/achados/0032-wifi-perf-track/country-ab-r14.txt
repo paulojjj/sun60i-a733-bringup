@@ -1,0 +1,28 @@
+# r14, 2026-12-17, /tmp/cc-ab.sh: boot A/B, no country_code (00) vs options aic8800_fdrv country_code=BR, software reboots. Columns of bootN: kernel, country param, txpower, signal. Empty RX/TX = Wi-Fi not associated. Control rc2+BR: logs/20261217-cc-ab/rc2-br.txt (copied below).
+boot1 00: 7.4.0-rc6-a733bringup-r14+ 00 18.00 dBm -55 
+00 run1 RX=205 retr=24 phy=360.3 txphy=480.3
+00 run2 RX=208 retr=70 phy=360.3 txphy=432.4
+00 run3 RX=200 retr=2 phy=432.4 txphy=480.3
+00 tx TX=298
+boot2 BR: 7.4.0-rc6-a733bringup-r14+ BR 18.00 dBm 
+BR run1 RX= retr= phy= txphy=
+BR run2 RX= retr= phy= txphy=
+BR run3 RX= retr= phy= txphy=
+BR tx TX=
+boot3 00: 7.4.0-rc6-a733bringup-r14+ 00 18.00 dBm -56 
+00 run1 RX=230 retr=300 phy=360.3 txphy=480.3
+00 run2 RX=229 retr=220 phy=360.3 txphy=480.3
+00 run3 RX=227 retr=417 phy=432.4 txphy=480.3
+00 tx TX=295
+boot4 BR: 7.4.0-rc6-a733bringup-r14+ BR 18.00 dBm 
+BR run1 RX= retr= phy= txphy=
+BR run2 RX= retr= phy= txphy=
+BR run3 RX= retr= phy= txphy=
+BR tx TX=
+DONE (country conf removed; next boot is 00)
+
+# control, rc2 + BR (one boot):
+rc2-BR: 7.4.0-rc6-a733bringup+ BR 167 0 country 00: DFS-UNSET 1 
+rc2-BR scan 5720 BSS: 0 ; 2462 BSS: 6
+back: 7.4.0-rc6-a733bringup-r14+ 00 1 
+DONE

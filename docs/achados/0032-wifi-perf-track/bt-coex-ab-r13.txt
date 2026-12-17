@@ -1,0 +1,23 @@
+# r13, 2026-12-17, /tmp/bt-ab.sh: Bluetooth radio soft-blocked via /sys/class/rfkill/rfkill1/soft (type bluetooth) vs unblocked, interleaved, 3 x 20 s TCP RX + 20 s TX per block, stock driver, AP on channel 144.
+bluetooth
+bton state: soft=0 hci=UP
+bton run1 RX=200 retr=101 phy=360.3
+bton run2 RX=204 retr=293 phy=360.3
+bton run3 RX=197 retr=132 phy=360.3
+bton tx TX=292
+btoff state: soft=1 hci=DOWN
+btoff run1 RX=197 retr=132 phy=360.3
+btoff run2 RX=200 retr=458 phy=324.2
+btoff run3 RX=201 retr=49 phy=360.3
+btoff tx TX=294
+bton state: soft=0 hci=UP
+bton run1 RX=205 retr=733 phy=360.3
+bton run2 RX=189 retr=151 phy=360.3
+bton run3 RX=196 retr=41 phy=324.2
+bton tx TX=277
+btoff state: soft=1 hci=DOWN
+btoff run1 RX=184 retr=161 phy=360.3
+btoff run2 RX=192 retr=91 phy=324.2
+btoff run3 RX=205 retr=90 phy=360.3
+btoff tx TX=293
+DONE
