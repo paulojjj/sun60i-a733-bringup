@@ -161,8 +161,9 @@ IPv4) on every release kernel.
   their power limits (for example 27–30 dBm with `BR`) and the DFS marks follow that country. Set it
   if you are going to run an access point or care about transmit power rules.
 
-  Caveat (finding 0032): with `country_code=BR` the board does not see an AP on channel 144
-  (5720 MHz) and does not connect to it; without a country it does. Setting the country does not
+  Caveat (finding 0032): in our tests with `country_code=BR` the board did not find the AP's 5 GHz
+  network on channel 144 (5720 MHz) and stayed unconnected for minutes; without a country it connected
+  at once. Setting the country does not
   raise the transmit power either (the driver stays at 18 dBm). If your AP uses channel 144, leave
   `country_code` unset or move the AP to another channel.
 - Connect: `nmcli device wifi connect <SSID> password <password>`.

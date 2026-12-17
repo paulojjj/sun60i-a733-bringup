@@ -1,0 +1,19 @@
+# r14, boot 4 (country_code=BR), 2026-12-17 ~04:10-04:25 BRT. Read-only commands over SSH; output
+# copied from the session terminal (not written to a file at the time). AP identifiers replaced.
+# 1) polling every 15 s from ~04:08 for 10 min: "iw dev wlan0 link" never reported Connected.
+# 2) at uptime 984 s:
+984
+BR
+Not connected.
+# NetworkManager journal for this boot: no "Activation: starting" for wlan0 (only the supplicant
+# state change at 9.56 s).
+# 3) scan (iw dev wlan0 scan, BSS of the home AP):
+<ap-5g-0>(on 2462
+<ap-5g-1>(on 2462
+<ap-5g-2>(on 2462
+total=19
+# -> only the AP's 2.4 GHz BSSs; no BSS on 5720 MHz. nmcli dev wifi list showed no row for the 5 GHz BSSID.
+# GENERAL.STATE: 30 (disconnected)
+# 4) the same session, boot 2 (BR): "iw dev wlan0 link" -> "Not connected." during the runs; NM logged
+#    wlan0 "activated" ~385 s after eth0 (journal monotonic), i.e. it joined late, after the runs.
+#    Not re-checked which band it joined.
