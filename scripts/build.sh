@@ -81,6 +81,17 @@ fi
 
 # KREL_SUFFIX (e.g. -r2) makes the kernel release unique, so that two packaged kernels can be
 # installed side by side (#53: newest + fallback boot entries).
+# A CI build of a release tag (GITHUB_REF_TYPE=tag) gets the tag as suffix when KREL_SUFFIX is
+# unset: every release then has its own kernel release, because dpkg cannot upgrade a package of
+# the same kernel release on the FAT /boot (#209, finding 0037). trixie-rc4 -> -trixie-rc4.
+# An explicit KREL_SUFFIX (even empty) wins, e.g. to rebuild modules for an older build.
+if [ -z "${KREL_SUFFIX+set}" ] && [ "${GITHUB_REF_TYPE:-}" = tag ]; then
+    # Debian package names allow only [a-z0-9+.-]; the kernel release is part of them.
+    TAG=$(printf '%s' "${GITHUB_REF_NAME:?GITHUB_REF_NAME unset on a tag build}" \
+        | tr 'A-Z' 'a-z' | tr -c 'a-z0-9.+-' '-')
+    KREL_SUFFIX="-$TAG"
+    echo "==> Tag build $GITHUB_REF_NAME: KREL_SUFFIX=$KREL_SUFFIX"
+fi
 echo "==> Configuração"
 mkdir -p "$BLD"
 if [ -n "${BASE_CONFIG:-}" ]; then
