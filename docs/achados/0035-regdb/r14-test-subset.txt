@@ -1,0 +1,34 @@
+== eth
+RESULT iface PASS eth0
+RESULT carrier PASS 
+RESULT link_1000_full PASS 
+RESULT ipv4 PASS 10.1.50.116/24
+RESULT ping PASS 
+RESULT iperf_tx_900 PASS 938
+RESULT iperf_rx_900 PASS 938
+RESULT if_errors PASS 
+== ths
+RESULT ths_sensors PASS (5 readings)
+RESULT ths_consistent PASS 63-65 C at idle (BSP idle ~58-59 C, finding 0010)
+RESULT ths_zones PASS (5 zones)
+== cpufreq
+RESULT cpufreq_policies PASS cpufreq-dt
+RESULT cpufreq_opps PASS 
+RESULT cpufreq_stress PASS 120s, max 87 C
+RESULT cpufreq_dmesg PASS 
+== cpu-ratio
+RESULT cpus_online PASS 8
+RESULT cpu_ratio_run PASS 
+== bt
+RESULT bluez PASS bluetoothctl: 5.82
+RESULT bt_module PASS aic_btusb
+RESULT hci0 PASS 
+RESULT bt_power PASS 
+RESULT bt_scan PASS 7 devices in 20 s
+RESULT bt_dmesg PASS 
+== rtc
+RESULT rtc0_hym8563 PASS rtc-hym8563 1-0051
+RESULT rtc_rw PASS write+read within 3 s
+== mac
+RESULT eth_mac_stable PASS b6:9f:3e:9c:0c:51 (type 3)
+RESULT memtester PASS 899M x3
