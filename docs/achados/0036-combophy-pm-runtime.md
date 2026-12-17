@@ -21,8 +21,8 @@ LAB profile patch 0044 keeps one block. Nothing else changes: the driver never c
 | boot | warning | `usb_enumerate` | `usb3_link` (USB 3 disk through this PHY) | oops |
 |---|---|---|---|---|
 | r14 #1 | 0 | PASS (4 disks) | PASS (1 SuperSpeed) | 0 |
-| rc2 (control) | 1 | — | — | 0 |
-| r14 #2 | 0 | — | — | 0 |
+| rc2 (control) | 1 | PASS (4 disks) | PASS (1 SuperSpeed) | 0 |
+| r14 #2 | 0 | PASS (4 disks) | PASS (1 SuperSpeed) | 0 |
 
 r14 also passed `eth`, `ths`, `cpufreq`, `bt`, `rtc`, `mac` and `memtester` (finding 0035).
 
