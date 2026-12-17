@@ -111,6 +111,19 @@ so run it right after `build.sh`. `mkdeb.py` makes the `aic8800-usb-modules` pac
 `out/aic8800/` exists. If apt says a package would be downgraded (e.g. reinstalling an older
 `a733-extlinux` or `aic8800-firmware`), add `--allow-downgrades`; `lab/deploy-deb.sh` always does.
 
+**Upgrading to a build with the same kernel release** (e.g. trixie-rc2 → trixie-rc3, both
+`7.4.0-rc6-a733bringup+`): `/boot` is FAT, which has no hard links, and dpkg fails with "unable to
+make backup link of './boot/vmlinuz-...'" (finding 0037). Boot another kernel entry first (for example
+`trixie-pkg-prev`), remove the old packages of that release, then install the new ones:
+
+```sh
+dpkg --purge aic8800-usb-modules-<krel> linux-image-<krel>
+apt install ./linux-image-<krel>_*_arm64.deb ./aic8800-usb-modules-<krel>_*_arm64.deb ./a733-extlinux_*_all.deb
+```
+
+Also `build-aic8800.sh` now refuses a `work/` tree whose config differs from `out/manifest.json`
+(`config_sha256`): without `MODVERSIONS` a module built against another config loads but misbehaves.
+
 The kernel package depends on `a733-extlinux`, so apt configures the hook first, and the hook also
 refreshes the menu when it is installed itself: the install order does not matter. The hook copies
 each installed kernel to `/mnt/p3/boot/trixie-pkg/<krel>/` and rewrites only its own block at the end

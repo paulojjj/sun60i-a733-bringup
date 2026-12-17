@@ -1,0 +1,6 @@
+[194]HELLO! BOOT0 is starting!
+Enter choice: 13
+[69]HELLO! BOOT0 is starting!
+[lab 07:23:45] reset during exec: picking entry 13
+Enter choice: 13
+[lab 07:24:06] boot OK after reset
