@@ -257,10 +257,12 @@ REG-02 (partial), UP-03 (partial), STAB-05 (partial, 97/100; met on r13 on 2026-
 DOC-03 (Armbian forum topic 63529, public since 2026-12-15) closed the last open `should` items.
 DOD-WIFI-05 (`nice`) and the other `nice` items (THERM-02, GPIO-01, REG-03) do not gate.
 
-- **Release candidate:** tag `trixie-rc1` (r10, `main` 8815f98), whose evidence is in section 4. `main`
-  now builds r13 (decision 0023); the r13 kernel has been measured only for STAB-05, so per the
-  section 4 note and decision 0027 the full REG-01 battery must pass once on the final release tag
-  before it is cut. A `met` that fails there goes back to `partial` and reopens this declaration.
+- **Release candidate:** tag `trixie-rc2` (`main` 7486b9c, repo-built `profile: release`, 138 patches;
+  not byte-identical to the hand-assembled r13). The condition "full REG-01 battery on the final tag"
+  is met (finding 0033): the battery failed only `wifi-link`/`wifi-bsp` (the AP moved to channel 144,
+  which trixie's NetworkManager 1.52.1 does not know; r13 fails the same) and `usb-vbus` (disks out of
+  the ports); after the profile workaround and the disks back, both pass on the same build
+  (2026-12-16). `trixie-rc1` (r10, `main` 8815f98) holds the section 4 evidence.
 - **Waived:** NVMe/PCIe (NVME-01, NVME-02), maintainer reply (UP-02), per-PR REG-01 (REG-02), the
   stmmac `[PATCH net]` (UP-03, duplicate of net 686b5f47f8cc), DKMS (KERN-04), Bluetooth pairing (BT-01).
 - **Known-limited (listed in `docs/limitations.md`):** LAB-only patches (CPU PLL/DVFS, DWC3 pokes), no
