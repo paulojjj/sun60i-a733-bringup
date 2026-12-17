@@ -56,6 +56,25 @@ channel, antenna placement), which the human cannot change on the AP. Nothing to
 the closest community proposal (PR #147) is either neutral or harmful on this board when tested one
 change at a time. That result is useful to others and can go in the Radxa forum status post.
 
+## Addendum 2026-12-17: Bluetooth coexistence and the country code
+
+- **Bluetooth** (`bt-coex-ab-r13.txt`): radio soft-blocked through `/sys/class/rfkill/rfkill1/soft`
+  vs unblocked, interleaved, N=6 per side: TCP RX median 198.5 vs 198.5 Mbit/s, TX 277-294 on both.
+  No effect. (A first attempt used the `rfkill` command, which the image does not have; that run was
+  discarded.)
+- **Country code** (`country-ab-r14.txt`, `country-br-r14-observations.txt`; r14, boots
+  00/BR/00/BR, software reboots): with `country_code=BR` the transmit power stays at 18 dBm (the
+  driver is built with `CONFIG_POWER_LIMIT = n`), so the country cannot raise throughput. With BR the
+  board was not associated during the runs in either BR boot; in boot 4 it was still not connected at
+  uptime 984 s and its scan listed only the AP's 2.4 GHz BSSs, none on 5720 MHz (channel 144). In boot
+  2 NetworkManager joined only ~385 s after boot, after the runs. With no country it connects at once
+  (RX 200-230, TX 295-298). Control on trixie-rc2 with BR (one boot, last lines of
+  `country-ab-r14.txt`; fields: kernel, param, uptime, Connected 0/1, ...): not connected at 167 s and
+  0 BSS on 5720 vs 6 on 2462, so it is not caused by the r14 changes. Not proven which part drops
+  channel 144: the driver's BR table splits 5470-5725 / 5725-5850 and channel 144 (5710-5730) sits on
+  that edge, and the driver source maps BR to the firmware region FCC (`rwnx_platform.c:249`, a source
+  reading, not a measurement).
+
 ## Not tested
 
 Moving the two idle USB sticks off the hub; another AP or a phone at the same spot; 2.4 GHz; TX-side

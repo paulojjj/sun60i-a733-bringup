@@ -160,6 +160,12 @@ IPv4) on every release kernel.
   with both `00` and `BR`, at the same speed (finding 0031). With your country set, the channels,
   their power limits (for example 27–30 dBm with `BR`) and the DFS marks follow that country. Set it
   if you are going to run an access point or care about transmit power rules.
+
+  Caveat (finding 0032): in our tests with `country_code=BR` the board did not find the AP's 5 GHz
+  network on channel 144 (5720 MHz) and stayed unconnected for minutes; without a country it connected
+  at once. Setting the country does not
+  raise the transmit power either (the driver stays at 18 dBm). If your AP uses channel 144, leave
+  `country_code` unset or move the AP to another channel.
 - Connect: `nmcli device wifi connect <SSID> password <password>`.
 - **AP on channel 144 (5720 MHz):** trixie's NetworkManager 1.52.1 does not know channel 144
   (fixed in NetworkManager 1.58, finding 0033). With the profile locked to 5 GHz
