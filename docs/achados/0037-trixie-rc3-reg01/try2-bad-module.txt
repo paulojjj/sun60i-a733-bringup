@@ -1,0 +1,7 @@
+DMESG_ERR [    0.975450] rtc-hym8563 1-0051: hctosys: unable to read the hardware clock
+DMESG_ERR [    8.066011] usb_err:<aicwf_parse_usb,2098>: Number of configurations: 166 not supported
+DMESG_ERR [    8.066023] usb_err:<aicwf_usb_probe,2520>: failed with errno -19
+DMESG_UNKNOWN [    8.066011] usb_err:<aicwf_parse_usb,2098>: Number of configurations: 166 not supported
+METRIC wifi_present_s 60 s
+RESULT wifi_present FAIL no wlan0 after 60s
+RESULT wlan_iface FAIL

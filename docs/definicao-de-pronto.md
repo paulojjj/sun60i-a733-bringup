@@ -259,7 +259,11 @@ REG-02 (partial), UP-03 (partial), STAB-05 (partial, 97/100; met on r13 on 2026-
 DOC-03 (Armbian forum topic 63529, public since 2026-12-15) closed the last open `should` items.
 DOD-WIFI-05 (`nice`) and the other `nice` items (THERM-02, GPIO-01, REG-03) do not gate.
 
-- **Release candidate:** tag `trixie-rc2` (`main` 7486b9c, repo-built `profile: release`, 138 patches;
+- **Release candidate (2026-12-17):** tag `trixie-rc3` (`main` 504060a = rc2 + findings 0034–0036; CI
+  release build, kernel tree f904a48b). Full REG-01 battery on that build: 64 PASS, 0 FAIL, with
+  software reboots only and no plug use (finding 0037). Upgrading from rc2 needs the purge-first step
+  of the guide §5 (same kernel release on a FAT `/boot`).
+- **Previous candidate:** tag `trixie-rc2` (`main` 7486b9c, repo-built `profile: release`, 138 patches;
   not byte-identical to the hand-assembled r13). The condition "full REG-01 battery on the final tag"
   is met (finding 0033): the battery failed only `wifi-link`/`wifi-bsp` (the AP moved to channel 144,
   which trixie's NetworkManager 1.52.1 does not know; r13 fails the same) and `usb-vbus` (disks out of
