@@ -161,6 +161,14 @@ IPv4) on every release kernel.
   their power limits (for example 27–30 dBm with `BR`) and the DFS marks follow that country. Set it
   if you are going to run an access point or care about transmit power rules.
 - Connect: `nmcli device wifi connect <SSID> password <password>`.
+- **AP on channel 144 (5720 MHz):** trixie's NetworkManager 1.52.1 does not know channel 144
+  (fixed in NetworkManager 1.58, finding 0033). With the profile locked to 5 GHz
+  (`802-11-wireless.band a`) it reports the network as not found. Leave the band unset; if the same
+  SSID is also on 2.4 GHz and you want 5 GHz, lock the profile to the AP's 5 GHz BSSID instead:
+
+  ```sh
+  nmcli connection modify <name> 802-11-wireless.band "" 802-11-wireless.bssid <5GHz-BSSID>
+  ```
 
 ## 8. Bluetooth
 
