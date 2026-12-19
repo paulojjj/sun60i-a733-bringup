@@ -89,3 +89,9 @@ cover.1792439398.git.vinicius.eduardo.pedrosa@gmail.com -P 1-2,4
 #    0015/0016/0018/0020 (USB 2.0 host v1 bindings, msi-lite2 critical, nodes, our A7A enable);
 #    the PM5 switch of our 0020 stays as LAB profile 0042. Under test for a Tested-by (M7, #181).
 20261213013127.3204917-1-alastair@d-silva.org -v 3 -P 1-4,6 --no-prereqs
+
+# 13. "arm64: dts: allwinner: a733: Add DMA and SPI support" v1 (Jerome Brunet, 2026-12-17):
+#    DMA controller and SPI controllers in the A733 dtsi, Cubie A7A SPI-NOR (W25Q64JW on spi0,
+#    vcc-supply cldo5). Base sunxi/for-next c9700803 (ours). Under read-only test for a Tested-by
+#    (#213); no write or erase on the flash.
+20261217-a733-dma-spi-v1-0-6c4db198b44e@baylibre.com -v 1 --no-prereqs
