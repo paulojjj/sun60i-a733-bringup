@@ -9,6 +9,21 @@ Before sending:
 2. Search lore again for a report of the same problem (`s:"spi-nor" AND s:a733`, `cubie a7a spi`),
    and check linux-next and sunxi/for-next for a later change to the Cubie A7A `flash@0` node.
 
+Not ready to send (review 2026-12-20). Open alternatives and gaps, each to close or state:
+- **Our patch queue**: the test kernel is trixie-rc3 (about 140 local patches, LAB clock/USB changes)
+  + the series, not sunxi/for-next + the series alone. Retest on a clean base before claiming the
+  series misbehaves.
+- **One board** (V1.10): could be board-specific; say so explicitly.
+- **Which read is right**: 8 MHz is stable, but its content was not checked against an independent
+  reference (e.g. reading the flash on the BSP kernel).
+- **One boot per frequency** for 24 and 8 MHz; repeat at least once.
+- **25-39 MHz untested** (same half-cycle mode as 40 MHz): a faster clean value may exist; asking
+  for 8 MHz (5x slower) without that data would be a weak proposal.
+- **Driver-side alternative**: the sample-mode thresholds in spi-sun6i might be the real issue on
+  this SoC; do not propose a DT value as the only fix.
+- **Consequences** of a wrong report: maintainers' time, a needless fix on an applied patch, and the
+  human's credibility (see the 2026-12-06 stmmac duplicate).
+
 Reply to: `<20261217-a733-dma-spi-v1-3-6c4db198b44e@baylibre.com>`
 To: Jerome Brunet; Cc: Chen-Yu Tsai, Jernej Skrabec, Samuel Holland, linux-sunxi, devicetree,
 linux-arm-kernel (the thread's list).
