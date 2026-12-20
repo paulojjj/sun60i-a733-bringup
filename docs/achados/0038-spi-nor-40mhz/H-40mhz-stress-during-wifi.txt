@@ -1,0 +1,13 @@
+18:17:10
+gov=ondemand spi0 parent=pll-periph0-200M rate=40000000 freq0=1794000 temp=62953
+bs=64k gov=ondemand: 0 of 10 reads differ from the 8 MHz reference
+bs=32 gov=ondemand: 0 of 10 reads differ from the 8 MHz reference
+18:21:40
+IW freq: 5720.0
+IW signal: -59 dBm
+IW rx bitrate: 360.3 MBit/s 80MHz HE-MCS 7 HE-NSS 1 HE-GI 0 HE-DCM 0
+IW tx bitrate: 360.3 MBit/s 80MHz HE-MCS 7 HE-NSS 1 HE-GI 0 HE-DCM 0
+METRIC wifi_iperf_rx 171 Mbit/s
+METRIC wifi_iperf_tx 234 Mbit/s
+RESULT wifi_rx_floor PASS 171 >= 50 Mbit/s
+RESULT wifi_tx_floor PASS 234 >= 100 Mbit/s
