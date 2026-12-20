@@ -1,7 +1,7 @@
 # Draft 0009: reply to "[PATCH 3/3] arm64: dts: allwinner: cubie a7a: add SPI-NOR support"
 
 Status: **WITHDRAWN, NOT SENT** (2026-12-20). The follow-up tests (finding 0038, boots 4-15) did not
-reproduce the 40 MHz errors in four more boots; the only reproducible failure is at 24 MHz, a value
+reproduce the 40 MHz errors in three more boots (78 full reads); the only reproducible failure is at 24 MHz, a value
 the series does not use. There is nothing reliable to report. Kept for the record.
 
 Original status: DRAFT, NOT SENT. Needs the human's review and an express authorization for this exact

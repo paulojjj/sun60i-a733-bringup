@@ -13,8 +13,8 @@ rc3, software reboots with the entry picked on the serial menu. Other frequencie
 `spi-max-frequency` of `flash@0` changed in the installed DTB (fdtput). The flash was **only read**
 (rule 2): no write, erase or partition change.
 
-**Summary.** The first boot at 40 MHz gave many read errors; four later boots at 40 MHz (52 full
-reads, with Wi-Fi traffic and with the CPU at its top frequency) gave none. 24 MHz fails the JEDEC
+**Summary.** The first boot at 40 MHz gave many read errors; three later boots at 40 MHz (78 full
+reads: 6 + 6 + 66, with Wi-Fi traffic and with the CPU at its top frequency) gave none. 24 MHz fails the JEDEC
 ID read in 2 of 2 boots. One isolated error at 20 MHz. The trigger of the 40 MHz errors is not
 known, so the first-boot result alone does not show that 40 MHz is unreliable on this board.
 
