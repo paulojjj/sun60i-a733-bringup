@@ -26,9 +26,9 @@ known, so the first-boot result alone does not show that 40 MHz is unreliable on
 | 1 (2026-12-20 16:20) | 40 MHz, parent not recorded | flash found (`winbond w25q64dw`, JEDEC `ef6017`, 8 MiB); **reads differ**: 4 reads with 64 KiB blocks differ by 467-979 bytes, 2 with 32-byte blocks by 29 bytes; the first 8 differences inspected are single-bit flips, the rest were not inspected (`B-…`, `E-…`) |
 | 2 | 24 MHz | **flash not found**: `unrecognized JEDEC id bytes: ff 60 1f 80 00 00` (`D-…`) |
 | 3 | 8 MHz | 6/6 reads identical, md5 `478bcbb2a78bbeb6dbb522eecf13550d` (`C-…`) |
-| 4-13 (sweep, `F-…`) | 40 (pll-periph0-200M), 32 (480M), 30 (300M), 25 (300M), 20 (300M), 16 (480M), 12 (sys-24M), 8 (sys-24M), 40 (200M), 8 (sys-24M) | all 6 reads identical and equal to `478bcbb2…` in every boot, **except 20 MHz**: one 32-byte-block read differed in 44 bytes (bits flipped per byte: 1 in 9, 2 in 24, 3 in 10, 4 in 1) |
+| 4-13 (sweep, `F-…`) | 40 (parent not recorded: the capture was added after this boot), 32 (480M), 30 (300M), 25 (300M), 20 (300M), 16 (480M), 12 (sys-24M), 8 (sys-24M), 40 (200M), 8 (sys-24M) | all 6 reads identical and equal to `478bcbb2…` in every boot, **except 20 MHz**: one 32-byte-block read differed in 44 bytes (bits flipped per byte: 1 in 9, 2 in 24, 3 in 10, 4 in 1) |
 | 14 (`G-…`) | 24 MHz, parent sys-24M (undivided) | **flash not found**, same ID bytes as boot 2 |
-| 15 (`G-…`, `H-…`) | 40 MHz, pll-periph0-200M | 6/6 identical; stress 10+10 reads under `ondemand` and 10+10 under `performance`: 0 differ from `478bcbb2…`; again 10+10 during Wi-Fi iperf (RX 171 / TX 234 Mbit/s): 0 differ |
+| 15 (`G-…`, `H-…`) | 40 MHz, pll-periph0-200M | 6/6 identical; stress 10+10 reads under `ondemand` and 10+10 under `performance`: 0 differ from `478bcbb2…`; again 10+10 while a Wi-Fi iperf run was active (iperf started about 8 s before the reads, 150 s each direction, RX 171 / TX 234 Mbit/s; overlap shown by timestamps only): 0 differ |
 
 Read speeds (64 KiB blocks): 40 MHz ~4.7 MB/s, 32 ~3.9, 30 ~3.6, 25 ~3.0, 20 ~2.4, 16 ~1.9,
 12 ~1.5, 8 ~0.97.
@@ -48,7 +48,7 @@ Notes:
   `allwinner,drive = <0x01>` (20 mA in mainline's reading) on PC2, PC3, PC4, PC12; the series uses the
   same pins with `drive-strength = <20>`. The BSP drive register was not checked.
 - Hypotheses tested and not supported: CPU frequency changes (same result with `performance`), Wi-Fi
-  traffic next to the flash. Not tested: a clean base (sunxi/for-next + the series only, without our
+  traffic next to the flash (timing consistent with overlap). Not tested: a clean base (sunxi/for-next + the series only, without our
   patch queue), other boards, writes, what differed in boot 1 (its clock parent was not recorded).
 
 The DMA controller (1/3) and the SPI controllers (2/3) work: `sun6i-dma` probes and serves the SPI
