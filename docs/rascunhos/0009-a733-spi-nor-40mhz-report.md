@@ -1,0 +1,43 @@
+# Draft 0009: reply to "[PATCH 3/3] arm64: dts: allwinner: cubie a7a: add SPI-NOR support"
+
+Status: **DRAFT, NOT SENT.** Needs the human's review and an express authorization for this exact
+e-mail (rule 4). Issue #213, finding 0038.
+
+Before sending:
+1. Check the version Chen-Yu Tsai applied to `sunxi/dt-for-7.6` ("with some tweaks", 2026-12-20).
+   If the frequency was already lowered, drop the proposal and keep only the data, or do not send.
+2. Search lore again for a report of the same problem (`s:"spi-nor" AND s:a733`, `cubie a7a spi`).
+
+Reply to: `<20261217-a733-dma-spi-v1-3-6c4db198b44e@baylibre.com>`
+To: Jerome Brunet; Cc: Chen-Yu Tsai, Jernej Skrabec, Samuel Holland, linux-sunxi, devicetree,
+linux-arm-kernel (the thread's list).
+
+---
+
+Hi Jerome, Chen-Yu,
+
+I tried this series on a Radxa Cubie A7A V1.10, on top of sunxi/for-next c9700803 (the base of
+the series), and only read the flash.
+
+The DMA controller probes and the flash is found (winbond w25q64dw, JEDEC ef6017, 8 MiB), but at
+spi-max-frequency = 40 MHz the reads are not stable. Four full reads of the 8 MiB through
+/dev/mtd0ro (64 KiB blocks) all have different md5 sums and differ from each other by 467 to 979
+bytes. Two reads with 32-byte blocks still differ by 29 bytes, so it is not the DMA. Every
+difference is a single flipped bit.
+
+With the same kernel and only spi-max-frequency changed in the DTB:
+- 24 MHz: the flash is not detected, "unrecognized JEDEC id bytes: ff 60 1f 80 00 00";
+- 8 MHz: six full reads are identical, about 970 kB/s.
+
+The Radxa BSP device tree runs this flash at 8 MHz (spi-max-frequency and the controller
+clock-frequency are both 0x7a1200), with the same 20 mA drive on PC2/PC3/PC4/PC12.
+
+Note that spi-sun6i uses the normal sample mode up to 24 MHz and the half-cycle delay mode up to
+40 MHz, which would explain why 24 MHz fails on ID read while 40 MHz mostly works. I have not
+tried other frequencies between 8 and 40 MHz.
+
+Would 8 MHz, as in the vendor DT, be acceptable for the Cubie A7A node? I can test another value
+if you have one in mind.
+
+Thanks,
+Paulo

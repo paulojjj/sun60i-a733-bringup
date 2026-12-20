@@ -1,0 +1,17 @@
+[1]+  Terminated              ( while sleep 20; do
+    echo BATIMENTO $(cut -d' ' -f1 /proc/uptime);
+done )
+[1] 494
+[    1.069174] sun6i-spi 2540000.spi: registered host spi0
+[    1.069265] spi spi0.0: setup mode 0, 8 bits/w, 40000000 Hz max --> 0
+[    1.083511] sun6i-spi 2540000.spi: registered child spi0.0
+RESULT dma_probe PASS sun6i-dma bound, 130 channels in /sys/class/dma
+spi-nor: /sys/bus/spi/devices/spi0.0/spi-nor manufacturer=winbond partname=w25q64dw jedec_id=ef6017
+RESULT spinor_probe PASS winbond w25q64dw, JEDEC ef6017
+dev:    size   erasesize  name
+mtd0: 00800000 00001000 "spi0.0"
+RESULT mtd_size PASS mtd0 8 MiB
+METRIC spinor_read_kBps 4762
+flash md5 482b6e315abd3a9a583690277b03fcd8 / e889e5c4afdfa1be4789ef8bb4340b61; bytes other than 0xff: 1043294
+RESULT spinor_read FAIL md5 482b6e315abd3a9a583690277b03fcd8 vs e889e5c4afdfa1be4789ef8bb4340b61
+RESULT spinor_dmesg PASS 

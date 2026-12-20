@@ -1,0 +1,23 @@
+Same kernel and DTB as B (40 MHz), 2026-12-20, read-only, files in /dev/shm:
+4 full reads with bs=64k, 2 with bs=32
+2e1d7dfdf17484b6b5b28b275c7ff81c  big1
+70d15bbb6a1aace4b8e735dc86ef67d3  big2
+d7906f3bbf5d17bcf7e6b441700ef91d  big3
+3a77aab19e153edbb1f960418535ac95  big4
+73f9c735a004025afd2937fddda27d96  small1
+478bcbb2a78bbeb6dbb522eecf13550d  small2
+big1 vs big2: 979 bytes differ
+big1 vs big3: 697 bytes differ
+big1 vs big4: 467 bytes differ
+small1 vs small2: 29 bytes differ
+big1 vs small1: 182 bytes differ
+first diffs big1/big2 (cmp -l: offset, octal byte in each read):
+    169 356 357
+    274 164 364
+    676 360 370
+   2370 357 377
+   2395 375 377
+   2412 327 367
+   2665 376 336
+   2753 375 377
+/proc/interrupts: 4601000.dma-controller 1145, sun6i-spi 1576322

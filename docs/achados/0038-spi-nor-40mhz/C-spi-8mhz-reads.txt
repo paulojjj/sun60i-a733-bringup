@@ -1,0 +1,14 @@
+[    1.069394] spi spi0.0: setup mode 0, 8 bits/w, 8000000 Hz max --> 0
+spi-max-frequency 8000000 kernel 7.4.0-rc6-a733bringup-spi+
+478bcbb2a78bbeb6dbb522eecf13550d  big1
+478bcbb2a78bbeb6dbb522eecf13550d  big2
+478bcbb2a78bbeb6dbb522eecf13550d  big3
+478bcbb2a78bbeb6dbb522eecf13550d  big4
+478bcbb2a78bbeb6dbb522eecf13550d  small1
+478bcbb2a78bbeb6dbb522eecf13550d  small2
+big1 vs big2: 0 bytes differ
+big1 vs big3: 0 bytes differ
+big1 vs big4: 0 bytes differ
+small1 vs small2: 0 bytes differ
+big1 vs small1: 0 bytes differ
+read speed 971 kB/s

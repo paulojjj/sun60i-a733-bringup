@@ -25,7 +25,7 @@ Assisted-by: Claude:claude-opus-5-5 [Claude Code]
  1 file changed, 59 insertions(+)
 
 diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
-index 9df04b77a..814c06bb3 100644
+index db082883e..30d2ce300 100644
 --- a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
 +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
 @@ -165,6 +165,18 @@ pio: pinctrl@2000000 {
@@ -47,8 +47,8 @@ index 9df04b77a..814c06bb3 100644
  			/omit-if-no-ref/
  			i2c0_pg_pins: i2c0-pg-pins {
  				pins = "PG8", "PG9";
-@@ -757,6 +769,53 @@ dma: dma-controller@4601000 {
- 			#dma-cells = <1>;
+@@ -628,6 +640,53 @@ ohci1: usb@4200400 {
+ 			status = "disabled";
  		};
  
 +		gmac0: ethernet@4500000 {
@@ -101,6 +101,3 @@ index 9df04b77a..814c06bb3 100644
  		r_ccu: clock-controller@7010000 {
  			compatible = "allwinner,sun60i-a733-r-ccu";
  			reg = <0x07010000 0x250>;
--- 
-2.54.1
-
