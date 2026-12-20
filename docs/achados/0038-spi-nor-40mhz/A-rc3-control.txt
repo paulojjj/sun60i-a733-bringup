@@ -1,0 +1,7 @@
+7.4.0-rc6-a733bringup+
+RESULT dma_probe FAIL no sun6i-dma device at 0x04601000
+RESULT spinor_probe FAIL no spi-nor device in /sys/bus/spi/devices
+dev:    size   erasesize  name
+RESULT mtd_size FAIL no mtd device
+RESULT spinor_read FAIL no /dev/mtdNro
+RESULT spinor_dmesg PASS 

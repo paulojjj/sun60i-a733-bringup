@@ -1,0 +1,4 @@
+spi-max-frequency 24000000 (same kernel, DTB edited with fdtput)
+[    1.063932] spi spi0.0: setup mode 0, 8 bits/w, 24000000 Hz max --> 0
+[    1.064175] spi-nor spi0.0: unrecognized JEDEC id bytes: ff 60 1f 80 00 00
+no mtd device: no reads possible
