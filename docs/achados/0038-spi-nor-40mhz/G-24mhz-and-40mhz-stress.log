@@ -1,0 +1,34 @@
+=== 24 MHz 18:06:29
+spi-max-frequency 24000000 kernel 7.4.0-rc6-a733bringup-spi+ boot ff4c619b-8afc-4fd2-832b-4717b0474bc5
+[    1.069290] spi spi0.0: setup mode 0, 8 bits/w, 24000000 Hz max --> 0
+[    1.069534] spi-nor spi0.0: unrecognized JEDEC id bytes: ff 60 1f 80 00 00
+spi0 clk: parent=sys-24M rate=24000000
+cpu: 1196000 1404000 temp 58962
+NO_MTD
+DONE 18:07:02
+=== 40 MHz 18:07:02
+spi-max-frequency 40000000 kernel 7.4.0-rc6-a733bringup-spi+ boot 8606ca59-6fa9-4c43-8303-281bf2d60ebf
+[    1.069880] spi spi0.0: setup mode 0, 8 bits/w, 40000000 Hz max --> 0
+spi0 clk: parent=pll-periph0-200M rate=40000000
+cpu: 1196000 1404000 temp 58962
+ef6017
+478bcbb2a78bbeb6dbb522eecf13550d  big1
+478bcbb2a78bbeb6dbb522eecf13550d  big2
+478bcbb2a78bbeb6dbb522eecf13550d  big3
+478bcbb2a78bbeb6dbb522eecf13550d  big4
+478bcbb2a78bbeb6dbb522eecf13550d  small1
+478bcbb2a78bbeb6dbb522eecf13550d  small2
+big1 vs big2: 0 bytes differ; bits per byte:
+big1 vs big3: 0 bytes differ; bits per byte:
+big1 vs big4: 0 bytes differ; bits per byte:
+small1 vs small2: 0 bytes differ; bits per byte:
+big1 vs small1: 0 bytes differ; bits per byte:
+read speed 4762 kB/s
+DONE 18:08:33
+gov=ondemand spi0 parent=pll-periph0-200M rate=40000000 freq0=1196000 temp=60140
+bs=64k gov=ondemand: 0 of 10 reads differ from the 8 MHz reference
+bs=32 gov=ondemand: 0 of 10 reads differ from the 8 MHz reference
+gov=performance spi0 parent=pll-periph0-200M rate=40000000 freq0=1794000 temp=64604
+bs=64k gov=performance: 0 of 10 reads differ from the 8 MHz reference
+bs=32 gov=performance: 0 of 10 reads differ from the 8 MHz reference
+ALL-DONE 18:16:40
