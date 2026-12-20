@@ -23,9 +23,11 @@ Notes:
 - `w25q64dw` is the spi-nor table name for JEDEC `ef6017`; the part on the board is marked
   W25Q64JW (same ID).
 - Errors with 32-byte reads (PIO) show the problem is the SPI link timing, not the DMA.
-- The Radxa BSP device tree uses 8 MHz for this flash (`spi-max-frequency = <0x7a1200>` and
-  `clock-frequency = <0x7a1200>` on spi0) and the same pin drive (level 1 = 20 mA; the series uses
-  `drive-strength = <20>`), so the drive strength is not the difference.
+- The Radxa BSP device tree (board file `/usr/lib/linux-image-5.15.147-10-a733/allwinner/sun60i-a733-cubie-a7a.dtb`
+  on the lab card, node `spi@2540000` and its `spidev@0` child, decompiled with dtc) uses 8 MHz for
+  this flash (`spi-max-frequency = <0x7a1200>`, `clock-frequency = <0x7a1200>`) and pins PC2, PC3,
+  PC4, PC12 with `allwinner,drive = <0x01>` (level 1 = 20 mA); the series uses the same pins with
+  `drive-strength = <20>`, so the drive strength is not the difference.
 - The 8 MHz image md5 equals one of the 40 MHz reads (`small2`), consistent with 8 MHz being correct.
 - Not tested: frequencies between 8 and 40 MHz other than 24, other boards, writes.
 

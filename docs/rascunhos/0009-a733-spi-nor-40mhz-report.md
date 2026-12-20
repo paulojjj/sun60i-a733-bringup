@@ -6,7 +6,8 @@ e-mail (rule 4). Issue #213, finding 0038.
 Before sending:
 1. Check the version Chen-Yu Tsai applied to `sunxi/dt-for-7.6` ("with some tweaks", 2026-12-20).
    If the frequency was already lowered, drop the proposal and keep only the data, or do not send.
-2. Search lore again for a report of the same problem (`s:"spi-nor" AND s:a733`, `cubie a7a spi`).
+2. Search lore again for a report of the same problem (`s:"spi-nor" AND s:a733`, `cubie a7a spi`),
+   and check linux-next and sunxi/for-next for a later change to the Cubie A7A `flash@0` node.
 
 Reply to: `<20261217-a733-dma-spi-v1-3-6c4db198b44e@baylibre.com>`
 To: Jerome Brunet; Cc: Chen-Yu Tsai, Jernej Skrabec, Samuel Holland, linux-sunxi, devicetree,
@@ -16,8 +17,8 @@ linux-arm-kernel (the thread's list).
 
 Hi Jerome, Chen-Yu,
 
-I tried this series on a Radxa Cubie A7A V1.10, on top of sunxi/for-next c9700803 (the base of
-the series), and only read the flash.
+I tried this series on a Radxa Cubie A7A V1.10, on our board kernel (v7.4-rc6 with sunxi/for-next
+c9700803, the base of the series, plus our local patches), and only read the flash.
 
 The DMA controller probes and the flash is found (winbond w25q64dw, JEDEC ef6017, 8 MiB), but at
 spi-max-frequency = 40 MHz the reads are not stable. Four full reads of the 8 MiB through
