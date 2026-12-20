@@ -15,19 +15,21 @@ equal to trixie-rc3, 143 patches; installed side by side with rc3, software rebo
 | Kernel / DT | Sample mode chosen by spi-sun6i | Result |
 |---|---|---|
 | rc3 (control, no series) | — | no DMA controller, no flash, no mtd (`A-rc3-control.txt`) |
-| series, 40 MHz (as posted) | delay half-cycle (≤ 40 MHz) | flash found (`winbond w25q64dw`, JEDEC `ef6017`, 8 MiB, `mtd0`), DMA probed; **two full reads differ**; repeat: 4 reads with 64 KiB blocks differ from each other by 467-979 bytes, 2 reads with 32-byte blocks (no DMA) by 29 bytes; every difference is a single flipped bit (`B-…`, `E-…`) |
+| series, 40 MHz (as posted) | delay half-cycle (≤ 40 MHz) | flash found (`winbond w25q64dw`, JEDEC `ef6017`, 8 MiB, `mtd0`), DMA probed; **two full reads differ**; repeat: 4 reads with 64 KiB blocks differ from each other by 467-979 bytes, 2 reads with 32-byte blocks (no DMA: spi-sun6i uses DMA only above its 64-byte FIFO) by 29 bytes; the first 8 differences inspected each differ by one bit, the others were not inspected (`B-…`, `E-…`) |
 | same kernel, DTB edited to 24 MHz | normal (≤ 24 MHz) | flash **not found**: `unrecognized JEDEC id bytes: ff 60 1f 80 00 00` (expected `ef 60 17`) (`D-…`) |
 | same kernel, DTB edited to 8 MHz (BSP value) | normal | 6/6 full reads identical (md5 `478bcbb2a78bbeb6dbb522eecf13550d`), ~970 kB/s (`C-…`) |
 
 Notes:
 - `w25q64dw` is the spi-nor table name for JEDEC `ef6017`; the part on the board is marked
   W25Q64JW (same ID).
-- Errors with 32-byte reads (PIO) show the problem is the SPI link timing, not the DMA.
+- Errors with 32-byte reads (PIO) show the problem is not only the DMA; it points at the SPI link
+  timing, without proving it.
 - The Radxa BSP device tree (board file `/usr/lib/linux-image-5.15.147-10-a733/allwinner/sun60i-a733-cubie-a7a.dtb`
   on the lab card, node `spi@2540000` and its `spidev@0` child, decompiled with dtc) uses 8 MHz for
   this flash (`spi-max-frequency = <0x7a1200>`, `clock-frequency = <0x7a1200>`) and pins PC2, PC3,
   PC4, PC12 with `allwinner,drive = <0x01>` (level 1 = 20 mA); the series uses the same pins with
-  `drive-strength = <20>`, so the drive strength is not the difference.
+  `drive-strength = <20>`. The nominal drive is the same (mainline maps `allwinner,drive = <1>` to
+  20 mA); the drive register the BSP actually writes was not checked.
 - The 8 MHz image md5 equals one of the 40 MHz reads (`small2`), consistent with 8 MHz being correct.
 - Not tested: frequencies between 8 and 40 MHz other than 24, other boards, writes.
 

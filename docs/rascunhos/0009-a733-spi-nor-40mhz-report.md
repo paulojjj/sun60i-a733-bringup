@@ -23,15 +23,15 @@ c9700803, the base of the series, plus our local patches), and only read the fla
 The DMA controller probes and the flash is found (winbond w25q64dw, JEDEC ef6017, 8 MiB), but at
 spi-max-frequency = 40 MHz the reads are not stable. Four full reads of the 8 MiB through
 /dev/mtd0ro (64 KiB blocks) all have different md5 sums and differ from each other by 467 to 979
-bytes. Two reads with 32-byte blocks still differ by 29 bytes, so it is not the DMA. Every
-difference is a single flipped bit.
+bytes. Two reads with 32-byte blocks (below the 64-byte FIFO, so without DMA) still differ by 29
+bytes. The differences I looked at are single flipped bits.
 
 With the same kernel and only spi-max-frequency changed in the DTB:
 - 24 MHz: the flash is not detected, "unrecognized JEDEC id bytes: ff 60 1f 80 00 00";
 - 8 MHz: six full reads are identical, about 970 kB/s.
 
 The Radxa BSP device tree runs this flash at 8 MHz (spi-max-frequency and the controller
-clock-frequency are both 0x7a1200), with the same 20 mA drive on PC2/PC3/PC4/PC12.
+clock-frequency are both 0x7a1200), with allwinner,drive = <1> (20 mA) on PC2/PC3/PC4/PC12, the same nominal drive as this series.
 
 Note that spi-sun6i uses the normal sample mode up to 24 MHz and the half-cycle delay mode up to
 40 MHz, which would explain why 24 MHz fails on ID read while 40 MHz mostly works. I have not
