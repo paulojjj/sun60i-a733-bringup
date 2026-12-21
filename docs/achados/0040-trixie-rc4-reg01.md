@@ -18,8 +18,10 @@ unreachable`, no `resultado.json`). As for rc3 (finding 0037), the battery was t
 `lab/run-release.sh <CI build>` (SOFT=1, `WORK` = the runner's kernel tree for the AIC8800
 modules), starting on the running trixie: **64 PASS, 0 FAIL, `pass: true`**, 2083 s, no power
 cycle. Same 64 result names as findings 0037 (rc3) and 0039 (v74).
-Highlights: Ethernet iperf3 938/938 Mbit/s; Wi-Fi floor RX 138 / TX 236 Mbit/s (floors 50/100; the
-RX value is inside the rc3 range measured in finding 0039, 151-190, minus normal radio variation);
+Highlights: Ethernet iperf3 938/938 Mbit/s; Wi-Fi floor RX 138 / TX 236 Mbit/s (floors 50/100). The RX
+value is below the 151-192 Mbit/s measured earlier the same day on v74 and rc3 (finding 0039); the
+kernel source is the same as v74, so this is most likely radio variation, but it was not
+investigated further (one 10 s run);
 memtester 902M x3; watchdog reset at 9.0 s (timeout 10 s); 4 USB disks; BT scan 8 devices; THS
 61-63 C idle; cpufreq stress 120 s, max 86 C.
 Files: `0040-trixie-rc4-reg01/battery-results.txt`, `battery-resultado.json`, `manifest.json`.
