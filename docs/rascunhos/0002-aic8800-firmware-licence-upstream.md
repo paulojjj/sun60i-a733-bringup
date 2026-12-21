@@ -47,7 +47,7 @@ Nothing is blocked meanwhile: users install `aic8800-firmware` from Radxa's repo
 | When | Step | Who posts |
 |---|---|---|
 | until 2026-12-21 | daily check only | — |
-| ~2026-12-21 | text A: reminder on #109 | agent, only with the human's express authorization of the exact text |
+| 2026-12-21 | text A: reminder on #109 — **posted** | agent, with the human's express authorization |
 | ~2027-01-10, if no reply | text B: new topic on the Radxa forum, Cubie A7A category | the human |
 | later, optional | text C: e-mail to Radxa support (address from radxa.com/about, to be confirmed by the human) | the human |
 
@@ -55,13 +55,16 @@ Before each step: re-read #109; if there is a reply, stop and report instead.
 
 ### Text A — reminder on #109
 
-> @RadxaYuntian, a gentle follow-up on this. In #54 you kindly checked with AIC that the driver
-> source is GPL-2.0. Could you ask them the same question for the firmware binaries in
-> `src/*/driver_fw/fw/` (SDIO and USB)?
+**Posted** 2026-12-21 with the human's express authorization of the exact text: https://github.com/radxa-pkg/aic8800/issues/109#issuecomment-7913715689 (no reply before posting). Revised from the 2026-12-10 version after checking that Radxa's `debian/copyright` lists `Files: src/*` as `License: GPL-2`, which literally includes the `fw/` binaries.
+
+> @RadxaYuntian, a gentle follow-up. In #54 you checked with AIC that the driver source is GPL-2.0, thank you for that.
 >
-> Even a short statement allowing redistribution in binary form (for example the usual
-> linux-firmware style terms) would be enough for distributions to package it. A "no" would also
-> help, so we can document it and stop asking.
+> One clarification would help: `debian/copyright` lists `Files: src/*` as `License: GPL-2`, which literally also covers the firmware binaries in `src/*/driver_fw/fw/`. Is that intended for the firmware too, or only for the driver source? Since there is no source for the firmware, distributions (and linux-firmware) would need a separate statement from AIC allowing redistribution in binary form.
+>
+> Any of these answers would help:
+> - a short redistribution statement from AIC for the `fw/` files;
+> - confirmation that it is not possible, so we can document it and stop asking;
+> - or a pointer to the right contact at AIC.
 >
 > Thank you!
 
