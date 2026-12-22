@@ -21,9 +21,10 @@ this exact e-mail (rules 2 and 4). Issue #61. Context: `docs/upstream-state.md`,
 - linux-firmware `main` (2026-12-22): `aic/aic8800d80/` and `aic/aic8800d80n/` present; no USB
   files; no open MR for USB files (MR search "aic8800": !1380 merged, !1301 merged, !1253 open draft
   for the BT files only).
-- linux-wireless v6 thread (8 messages, fetched with `b4 mbox`): no question about USB or about the
-  licence of other files. The v5 thread could not be fetched (`b4 mbox` did not save it); **re-check
-  v5 and the earlier versions on lore before sending.**
+- linux-wireless v6 thread (8 messages) and v5 thread (14 messages), both fetched with `b4 mbox`
+  on 2026-12-22: nobody asked about the licence of the USB firmware or about USB plans. In v5,
+  Louis-Rémi Babé reported a monitor-mode bug found on an AIC8800D80 USB dongle with the
+  out-of-tree USB driver; it is a code review point, not this question.
 - `radxa-pkg/aic8800` issues #25, #30, #54, #109: none answers this.
 
 ## Courtesy and good practice
@@ -89,5 +90,5 @@ A7A and report the results on the list.
 Thank you for your time.
 
 Best regards,
-<human's full name>
+Paulo José Rolim Braga Filho
 ```
