@@ -1,0 +1,64 @@
+RESULT kernel PASS 7.4.0-a733bringup-trixie-rc4+
+RESULT cpus PASS 8
+RESULT rootfs PASS 
+RESULT dmesg_unknown PASS 
+RESULT kernel PASS 7.4.0-a733bringup-trixie-rc4+
+RESULT cpus PASS 8
+RESULT rootfs PASS 
+RESULT dmesg_unknown PASS 
+RESULT bluez PASS bluetoothctl: 5.82
+RESULT bt_module PASS aic_btusb
+RESULT hci0 PASS 
+RESULT bt_power PASS 
+RESULT bt_scan PASS 8 devices in 20 s
+RESULT bt_dmesg PASS 
+RESULT cpus_online PASS 8
+RESULT cpu_ratio_run PASS 
+RESULT cpufreq_policies PASS cpufreq-dt
+RESULT cpufreq_opps PASS 
+RESULT cpufreq_stress PASS 120s, max 86 C
+RESULT cpufreq_dmesg PASS 
+RESULT iface PASS eth0
+RESULT carrier PASS 
+RESULT link_1000_full PASS 
+RESULT ipv4 PASS 10.1.50.116/24
+RESULT ping PASS 
+RESULT iperf_tx_900 PASS 938
+RESULT iperf_rx_900 PASS 938
+RESULT if_errors PASS 
+RESULT link_1000_full PASS 
+RESULT eth_dmesg_clean PASS 
+RESULT link_1000_full PASS 
+RESULT eth_dmesg_clean PASS 
+RESULT eth_mac_stable PASS b6:9f:3e:9c:0c:51 (type 3)
+RESULT manifest_match PASS d63d1c9c649f
+RESULT memtester PASS 902M x3
+RESULT rtc0_hym8563 PASS rtc-hym8563 1-0051
+RESULT rtc_rw PASS write+read within 3 s
+RESULT ths_sensors PASS (5 readings)
+RESULT ths_consistent PASS 61-63 C at idle (BSP idle ~58-59 C, finding 0010)
+RESULT ths_zones PASS (5 zones)
+RESULT usb_read_sda PASS
+RESULT usb_read_sdb PASS
+RESULT usb_read_sdc PASS
+RESULT usb_read_sdd PASS
+RESULT usb_enumerate PASS 4 disks
+RESULT usb3_link PASS 1 SuperSpeed
+RESULT watchdog_probe PASS
+RESULT watchdog_systemd PASS RuntimeWatchdogUSec=15s
+RESULT watchdog_keepalive PASS
+RESULT watchdog_reset PASS timeout=10 s, last mark 9.0 s
+RESULT load_fw PASS
+RESULT wlan_iface PASS wlan0
+RESULT scan PASS
+RESULT conexao PASS ip=10.1.91.100 gw=10.1.91.254
+RESULT wifi_present PASS 
+RESULT wifi_associated PASS casa
+RESULT wifi_5ghz PASS 5765 MHz
+RESULT wifi_ipv4 PASS 10.1.91.100/24
+RESULT wifi_present PASS 
+RESULT wifi_associated PASS casa
+RESULT wifi_5ghz PASS 5765 MHz
+RESULT wifi_ipv4 PASS 10.1.91.100/24
+RESULT wifi_rx_floor PASS 138 >= 50 Mbit/s
+RESULT wifi_tx_floor PASS 236 >= 100 Mbit/s
