@@ -20,8 +20,9 @@ modules), starting on the running trixie: **64 PASS, 0 FAIL, `pass: true`**, 208
 cycle. Same 64 result names as findings 0037 (rc3) and 0039 (v74).
 Highlights: Ethernet iperf3 938/938 Mbit/s; Wi-Fi floor RX 138 / TX 236 Mbit/s (floors 50/100). The RX
 value is below the 151-192 Mbit/s measured earlier the same day on v74 and rc3 (finding 0039); the
-kernel source is the same as v74, so this is most likely radio variation, but it was not
-investigated further (one 10 s run);
+kernel source is the same as v74. Remeasured the same evening on rc4 with `lab/wifi-iperf.sh`, 5
+runs of 10 s: RX 186, 190, 184, 197, 190 / TX 230, 234, 227, 229, 231 Mbit/s (same AP
+b4:b2:e9:47:82:9c, 5765 MHz, signal -57 dBm, HE-MCS 7-8 80 MHz), i.e. the 138 was a one-off;
 memtester 902M x3; watchdog reset at 9.0 s (timeout 10 s); 4 USB disks; BT scan 8 devices; THS
 61-63 C idle; cpufreq stress 120 s, max 86 C.
 Files: `0040-trixie-rc4-reg01/battery-results.txt`, `battery-resultado.json`, `manifest.json`.
