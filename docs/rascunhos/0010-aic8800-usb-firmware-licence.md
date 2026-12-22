@@ -1,6 +1,6 @@
 # Draft 0010: ask AIC whether LICENSE.aic also covers the AIC8800D80 USB firmware
 
-Status: **DRAFT, NOT SENT** (2026-12-22). Needs the human's review and an express authorization for
+Status: **SENT** 2026-12-22 20:01 -0300 (private e-mail, `git send-email`, SMTP 250), Message-ID `<20261222230129.28455-1-paulojjj@gmail.com>`, after the human reviewed the exact text and gave an express authorization in the chat. Waiting for a reply. Original status: draft; needed the human's review and an express authorization for
 this exact e-mail (rules 2 and 4). Issue #61. Context: `docs/upstream-state.md`, Wi-Fi section.
 
 ## Why this e-mail
