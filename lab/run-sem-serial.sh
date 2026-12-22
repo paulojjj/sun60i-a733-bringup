@@ -4,7 +4,7 @@
 # cycles, runs a command on the board over SSH and always puts "default seguro" back and returns to
 # the safe kernel. A freeze is detected by the SSH session dying and/or 6 failed pings (~60 s).
 # There is no serial log, so a freeze leaves no oops: use it only for yes/no questions.
-# Usage: ENTRY=trixie-lockup HOST=10.1.50.116 run-sem-serial.sh <name> <timeout_s> '<command on board>'
+# Usage: ENTRY=trixie-lockup HOST=10.1.91.112 run-sem-serial.sh <name> <timeout_s> '<command on board>'
 # Output: logs/<date>-semserial-<name>/{saida.txt,resultado.txt}
 set -uo pipefail
 LAB=$(cd "$(dirname "$0")" && pwd)
@@ -15,7 +15,7 @@ N=${1:?name}; TO=${2:?timeout_s}; CMD=${3:?command}
 # which holds TX during the cut. Guard restored from f59afbb (lost in the 2026-12-06 rewrite).
 [ -e "${SERIAL_DEV:-/dev/ttyUSB0}" ] && [ -z "${FORCA_SEM_SERIAL:-}" ] && {
 	echo "ERROR: serial adapter present (${SERIAL_DEV:-/dev/ttyUSB0}); use lab/run-sem-tx.sh (or FORCA_SEM_SERIAL=1)"; exit 1; }
-E=${ENTRY:-trixie-lockup}; H=${HOST:-${TEST_BOARD_HOST:-10.1.50.116}}; S=$BOARD_HOST
+E=${ENTRY:-trixie-lockup}; H=${HOST:-${TEST_BOARD_HOST:-10.1.91.112}}; S=$BOARD_HOST
 OUT="$LAB/../logs/$(date +%Y%m%d-%H%M%S)-semserial-$N"; mkdir -p "$OUT"
 SO=(-o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=accept-new)
 filt() { grep -v -i -E "post-quantum|store now|openssh.com/pq"; }

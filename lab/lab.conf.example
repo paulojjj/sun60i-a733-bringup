@@ -35,4 +35,4 @@ IPERF_SERVER=192.168.1.10   # a própria VM, com `iperf3 -s` rodando
 IPERF_SECONDS=30
 
 # IP da placa no kernel de teste (mainline), usado pelo vigia
-TEST_BOARD_HOST=10.1.50.114
+TEST_BOARD_HOST=10.1.91.114
