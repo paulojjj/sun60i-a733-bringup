@@ -101,5 +101,5 @@ cover.1792439398.git.vinicius.eduardo.pedrosa@gmail.com -P 1-2,4
 #    use power-domains = <&msi_lite2> instead of CLK_AHB_USB_SYS and CLK_MBUS_MSI_LITE2.
 #    Its Orange Pi 4 Pro prerequisite is only needed by 5/8, which we do not take. The PM5 switch
 #    stays as LAB profile 0042. v3 was tested in finding 0029; v5 is announced (generic
-#    EHCI/OHCI bindings, no driver patches), after v7.6-rc1 (#181).
+#    EHCI/OHCI bindings, no driver patches), after v7.5-rc1 (#181).
 20261220223254.3478569-1-alastair@d-silva.org -v 4 -P 1-4,6 --no-prereqs

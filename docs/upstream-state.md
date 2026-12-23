@@ -263,7 +263,7 @@ v4 ([msgid](https://lore.kernel.org/r/20261220223254.3478569-1-alastair@d-silva.
 | Base | posted on next-20261218; applies on our base (`base.conf` unchanged) |
 | Conflicts | S4 (`msi-lite0` critical, item 4) against prerequisite 1/4: carried rebased as `patches/0001`. Context refresh of `patches/0004`, profile 0005 and 0013 |
 | `dtbs_check` W=1, A7A DTB, release profile | the same 11 warnings with v3 and v4, all from LAB nodes |
-| Announced | v5 goes back to the generic EHCI/OHCI bindings and drops the driver patches; Andre Przywara asked to wait for v7.6-rc1. The prerequisite also gets a new revision |
+| Announced | v5 goes back to the generic EHCI/OHCI bindings and drops the driver patches; Andre Przywara asked to wait for the next -rc1 (v7.5-rc1). The prerequisite also gets a new revision |
 | Tags | `b4` copies our v3 Tested-by onto v4 3/8 and 6/8 in the local tree. It is not a v4 test |
 
 The GMAC0 node (`patches/0004`) could now use `power-domains = <&msi_lite0>` instead of S4. Not done
