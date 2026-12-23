@@ -1,8 +1,8 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Alastair D'Silva <alastair@d-silva.org>
 Date: Wed, 25 Nov 2026 17:29:48 +1100
-Subject: [PATCH 05/32] arm64: dts: allwinner: sun60i-a733: Add PCIe and Combo
- PHY nodes
+Subject: [PATCH] arm64: dts: allwinner: sun60i-a733: Add PCIe and Combo PHY
+ nodes
 
 Add SerDes syscon, Cadence Combo PHY, and DesignWare PCIe Root Complex
 nodes to sun60i-a733.dtsi.
@@ -19,7 +19,7 @@ Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
  1 file changed, 76 insertions(+)
 
 diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
-index 01373602e..95633c823 100644
+index 53d245254..14621d637 100644
 --- a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
 +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
 @@ -4,6 +4,8 @@
@@ -31,8 +31,8 @@ index 01373602e..95633c823 100644
  #include <dt-bindings/reset/allwinner,sun60i-a733-ccu.h>
  #include <dt-bindings/reset/allwinner,sun60i-a733-r-ccu.h>
  
-@@ -605,6 +607,30 @@ gmac0_mtl_tx_setup: tx-queues-config {
- 			};
+@@ -719,6 +721,30 @@ msi_lite0: power-controller@4600000 {
+ 			#power-domain-cells = <0>;
  		};
  
 +		serdes: syscon@6c00000 {
@@ -62,7 +62,7 @@ index 01373602e..95633c823 100644
  		r_ccu: clock-controller@7010000 {
  			compatible = "allwinner,sun60i-a733-r-ccu";
  			reg = <0x07010000 0x250>;
-@@ -727,4 +753,54 @@ rtc: rtc@7090000 {
+@@ -848,4 +874,54 @@ rtc: rtc@7090000 {
  			#clock-cells = <1>;
  		};
  	};

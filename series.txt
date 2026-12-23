@@ -30,7 +30,9 @@
 
 # 4. "clk: sunxi-ng: a733: Mark msi-lite0 clocks as critical" (Alastair D'Silva, 26/11/2026).
 #    Sem ele, o clk_disable_unused desliga o barramento MSI-Lite0 e quebra o link e o DMA do GMAC0.
-20261126071251.2671198-1-alastair@d-silva.org
+#    2026-12-23 (#181): conflicts on one context line with item 12 (clock reparenting), so it comes
+#    rebased in patches/0001, same change:
+# 20261126071251.2671198-1-alastair@d-silva.org
 
 # 5. "regulator: Add X-Powers AXP318W PMIC support" v9 (Jerome Brunet, 27/11/2026), patches 1-4.
 #    O DTS da A7A usa x-powers,axp318w. O 5/5 (regulator) vem rebaseado em patches/0002.
@@ -88,8 +90,16 @@ cover.1792439398.git.vinicius.eduardo.pedrosa@gmail.com -P 1-2,4
 #    0x06b00000 (finding 0021). Under test for a Tested-by (M7 step 2).
 20261210112557.36960-1-vinicius.eduardo.pedrosa@gmail.com -v 4
 
-# 12. "Add Allwinner A733 USB 2.0 host support" v3 (Alastair D'Silva, 2026-12-13), patches 1-4 and 6
-#    (6/8 = Cubie A7A: PL2 USB1 VBUS, ehci1/ohci1). Built on item 11. Replaces profile
-#    0015/0016/0018/0020 (USB 2.0 host v1 bindings, msi-lite2 critical, nodes, our A7A enable);
-#    the PM5 switch of our 0020 stays as LAB profile 0042. Under test for a Tested-by (M7, #181).
-20261213013127.3204917-1-alastair@d-silva.org -v 3 -P 1-4,6 --no-prereqs
+# 12. "Allwinner A733 AHB clock hierarchy and MSI-Lite MBUS power domains" v1 (Alastair D'Silva,
+#    2026-12-21), patches 1-4. Prerequisite of item 13: reparents the bus gates under their AHB
+#    subsystem gates and adds the MSI-Lite power domains (new driver, SUN60I_MSI_LITE). A new
+#    revision is expected (review by Uwe Kleine-König and Conor Dooley).
+20261220222937.3460442-1-alastair@d-silva.org -v 1 -P 1-4 --no-prereqs
+
+# 13. "Add Allwinner A733 USB 2.0 host support" v4 (Alastair D'Silva, 2026-12-21), patches 1-4 and 6
+#    (6/8 = Cubie A7A: PL2 USB1 VBUS, ehci1/ohci1). Built on items 11 and 12. v3 -> v4: EHCI/OHCI
+#    use power-domains = <&msi_lite2> instead of CLK_AHB_USB_SYS and CLK_MBUS_MSI_LITE2.
+#    Its Orange Pi 4 Pro prerequisite is only needed by 5/8, which we do not take. The PM5 switch
+#    stays as LAB profile 0042. v3 was tested in finding 0029; v5 is announced (generic
+#    EHCI/OHCI bindings, no driver patches), after v7.6-rc1 (#181).
+20261220223254.3478569-1-alastair@d-silva.org -v 4 -P 1-4,6 --no-prereqs

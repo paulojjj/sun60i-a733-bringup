@@ -1,8 +1,11 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-From: Paulo José Rolim Braga Filho <paulojjj@gmail.com>
+From: =?UTF-8?q?Paulo=20Jos=C3=A9=20Rolim=20Braga=20Filho?=
+ <paulojjj@gmail.com>
 Date: Sun, 29 Nov 2026 19:12:21 -0300
-Subject: [PATCH 4/5] arm64: dts: allwinner: a733: add GMAC0 Ethernet
- controller
+Subject: [PATCH] arm64: dts: allwinner: a733: add GMAC0 Ethernet controller
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
 The A733 has two GMAC210 Ethernet controllers, a DesignWare MAC 5.20
 with an Allwinner glue, supported by dwmac-sun55i. Add the first one,
@@ -25,7 +28,7 @@ Assisted-by: Claude:claude-opus-5-5 [Claude Code]
  1 file changed, 59 insertions(+)
 
 diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
-index db082883e..30d2ce300 100644
+index 97c968908..53d245254 100644
 --- a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
 +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
 @@ -165,6 +165,18 @@ pio: pinctrl@2000000 {
@@ -47,8 +50,8 @@ index db082883e..30d2ce300 100644
  			/omit-if-no-ref/
  			i2c0_pg_pins: i2c0-pg-pins {
  				pins = "PG8", "PG9";
-@@ -628,6 +640,53 @@ ohci1: usb@4200400 {
- 			status = "disabled";
+@@ -648,6 +660,53 @@ msi_lite2: power-controller@4400000 {
+ 			#power-domain-cells = <0>;
  		};
  
 +		gmac0: ethernet@4500000 {
@@ -98,6 +101,9 @@ index db082883e..30d2ce300 100644
 +			};
 +		};
 +
- 		r_ccu: clock-controller@7010000 {
- 			compatible = "allwinner,sun60i-a733-r-ccu";
- 			reg = <0x07010000 0x250>;
+ 		msi_lite0: power-controller@4600000 {
+ 			compatible = "allwinner,sun60i-a733-msi-lite";
+ 			reg = <0x04600000 0x1000>;
+-- 
+2.54.1
+
