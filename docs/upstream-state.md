@@ -251,6 +251,24 @@ and 6/8, carried as `series.txt` item 12 in r13 instead of profile 0015/0016/001
 | Our profile 0020 (human SoB, never posted) | **drop** in favour of 6/8 (DOD-UP2-03); its PM5 part stays LAB 0042 |
 | Upstream action | Tested-by **sent** 2026-12-14 with the human's authorization ([lore](https://lore.kernel.org/r/20261214212513.6929-1-paulojjj@gmail.com)), draft 0005 |
 
+## USB 2.0 host v4 in the queue, 2026-12-23 (#181), not booted yet
+
+v4 ([msgid](https://lore.kernel.org/r/20261220223254.3478569-1-alastair@d-silva.org), 2026-12-21) is
+`series.txt` item 13, patches 1-4 and 6/8. `b4 am -c` (2026-12-23): no newer revision.
+
+| Item | Result |
+|---|---|
+| v3 -> v4 | EHCI/OHCI nodes and bindings drop `CLK_AHB_USB_SYS` and `CLK_MBUS_MSI_LITE2` and use `power-domains = <&msi_lite2>`; `EHCI_MAX_CLKS` stays 4; 5/8 to 8/8 (board patches, A7A included) unchanged; the author dropped the v3 tags, ours included |
+| New prerequisite | "Allwinner A733 AHB clock hierarchy and MSI-Lite MBUS power domains" v1 ([msgid](https://lore.kernel.org/r/20261220222937.3460442-1-alastair@d-silva.org)), item 12. The Orange Pi 4 Pro DTS prerequisite is only needed by 5/8 (not taken); Vinicius Pedrosa's USB PHY v4 (item 11) is unchanged |
+| Base | posted on next-20261218; applies on our base (`base.conf` unchanged) |
+| Conflicts | S4 (`msi-lite0` critical, item 4) against prerequisite 1/4: carried rebased as `patches/0001`. Context refresh of `patches/0004`, profile 0005 and 0013 |
+| `dtbs_check` W=1, A7A DTB, release profile | the same 11 warnings with v3 and v4, all from LAB nodes |
+| Announced | v5 goes back to the generic EHCI/OHCI bindings and drops the driver patches; Andre Przywara asked to wait for v7.6-rc1. The prerequisite also gets a new revision |
+| Tags | `b4` copies our v3 Tested-by onto v4 3/8 and 6/8 in the local tree. It is not a v4 test |
+
+The GMAC0 node (`patches/0004`) could now use `power-domains = <&msi_lite0>` instead of S4. Not done
+here: it changes Ethernet and needs a board test.
+
 ## M7 step 6: duplicate search for our local-only patches, 2026-12-14 (#184)
 
 Source: lore.kernel.org full-text search through b4's search API (`get_pi_search_results`, queries
