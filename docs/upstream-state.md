@@ -251,7 +251,7 @@ and 6/8, carried as `series.txt` item 12 in r13 instead of profile 0015/0016/001
 | Our profile 0020 (human SoB, never posted) | **drop** in favour of 6/8 (DOD-UP2-03); its PM5 part stays LAB 0042 |
 | Upstream action | Tested-by **sent** 2026-12-14 with the human's authorization ([lore](https://lore.kernel.org/r/20261214212513.6929-1-paulojjj@gmail.com)), draft 0005 |
 
-## USB 2.0 host v4 in the queue, 2026-12-23 (#181), not booted yet
+## USB 2.0 host v4, 2026-12-23 (#181): boots, USB 2.0 data path not tested, not adopted
 
 v4 ([msgid](https://lore.kernel.org/r/20261220223254.3478569-1-alastair@d-silva.org), 2026-12-21) is
 `series.txt` item 13, patches 1-4 and 6/8. `b4 am -c` (2026-12-23): no newer revision.
@@ -263,6 +263,10 @@ v4 ([msgid](https://lore.kernel.org/r/20261220223254.3478569-1-alastair@d-silva.
 | Base | posted on next-20261218; applies on our base (`base.conf` unchanged) |
 | Conflicts | S4 (`msi-lite0` critical, item 4) against prerequisite 1/4: carried rebased as `patches/0001`. Context refresh of `patches/0004`, profile 0005 and 0013 |
 | `dtbs_check` W=1, A7A DTB, release profile | the same 11 warnings with v3 and v4, all from LAB nodes |
+| Board, v4 `7.4.0-a733bringup-usb2v4+` (branch commit 75164e9) against v3 `trixie-rc4` | 2/2 software reboots; Ethernet 938-939 Mbit/s both ways (v3: 939; idle VM); Wi-Fi RX 180-203, TX 267-284 Mbit/s (v3: 195-212, 268-286; 3 runs of 15 s each). A first Ethernet run with the VM loaded gave TX 914-924. No new kernel warning |
+| MSI-Lite2 domain | on with EHCI1/OHCI1 bound; 1 unbind/rebind cycle: `mbus-msi-lite2` 1 -> 0 -> 1, `usb1-vbus` off and on, Wi-Fi (DWC3) stayed up |
+| Not tested | **no USB 2.0 device was on EHCI1/OHCI1** (the lower USB-A held a USB 3.0 stick, which enumerates on the DWC3), so no enumeration and no DMA through MSI-Lite2; no cold boot |
+| Decision (human, 2026-12-23) | keep v3 on `main` and wait for v5; no Tested-by for v4. Data: `docs/achados/dados-usb2v4-20261223/` |
 | Announced | v5 goes back to the generic EHCI/OHCI bindings and drops the driver patches; Andre Przywara asked to wait for the next -rc1 (v7.5-rc1). The prerequisite also gets a new revision |
 | Tags | `b4` copies our v3 Tested-by onto v4 3/8 and 6/8 in the local tree. It is not a v4 test |
 

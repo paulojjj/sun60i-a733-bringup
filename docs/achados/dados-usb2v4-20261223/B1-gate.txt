@@ -1,0 +1,49 @@
+-- bound
+  mbus-msi-lite2 1
+  ahb-usb-sys 6
+  bus-ehci1 1
+  bus-ohci1 2
+  bus-msi-lite2 2
+4400000.power-controller        on                              0
+    4200000.usb                     unsupported                 0           SW
+    4200400.usb                     suspended                   0           SW
+  usb1-vbus enabled
+  usb3-host devs: 8  wlan: up
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+-- unbound
+  mbus-msi-lite2 0
+  ahb-usb-sys 4
+  bus-ehci1 0
+  bus-ohci1 0
+  bus-msi-lite2 1
+4400000.power-controller        off-0                           0
+4026000.power-controller        off-0                           0
+VO1                             off-0                           0
+  usb1-vbus disabled
+  usb3-host devs: 7  wlan: up
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+dd: failed to open '/dev/sda': No such file or directory
+-- rebound
+  mbus-msi-lite2 1
+  ahb-usb-sys 6
+  bus-ehci1 1
+  bus-ohci1 2
+  bus-msi-lite2 2
+4400000.power-controller        on                              0
+    4200000.usb                     unsupported                 0           SW
+    4200400.usb                     suspended                   0           SW
+  usb1-vbus enabled
+  usb3-host devs: 8  wlan: up
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+[  461.599955] usb 2-1: Manufacturer: PNY
+[  461.599960] usb 2-1: SerialNumber: (removed)
+[  461.600704] usb-storage 2-1:1.0: USB Mass Storage device detected
+[  461.601057] scsi host0: usb-storage 2-1:1.0
+[  462.631416] scsi 0:0:0:0: Direct-Access     PNY      USB 3.0 FD       PMAP PQ: 0 ANSI: 6
+[  462.632103] sd 0:0:0:0: Attached scsi generic sg0 type 0
+[  462.666230] sd 0:0:0:0: [sda] 121110528 512-byte logical blocks: (62.0 GB/57.8 GiB)
+[  462.666499] sd 0:0:0:0: [sda] Write Protect is off
+[  462.666503] sd 0:0:0:0: [sda] Mode Sense: 45 00 00 00
+[  462.666747] sd 0:0:0:0: [sda] Write cache: disabled, read cache: enabled, doesn't support DPO or FUA
+[  462.727593]  sda: sda1
+[  462.727870] sd 0:0:0:0: [sda] Attached SCSI removable disk

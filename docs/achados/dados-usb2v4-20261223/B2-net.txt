@@ -1,0 +1,13 @@
+load 0.01 0.21 2.70 1/441 4338
+v4 eth board-RX 1 939 Mbit/s retr=10
+v4 eth board-TX 1 939 Mbit/s retr=442
+v4 eth board-RX 2 939 Mbit/s retr=9
+v4 eth board-TX 2 938 Mbit/s retr=393
+v4 eth board-RX 3 939 Mbit/s retr=10
+v4 eth board-TX 3 938 Mbit/s retr=442
+[    0.778398] sunxi-wdt 2050000.watchdog: Watchdog enabled (timeout=16 sec, nowayout=0)
+[    1.101077] dwmac-sun55i 4500000.ethernet: Enable RX Mitigation via HW Watchdog Timer
+[    1.333819] dwc3-generic-plat 6a00000.usb: LAB: host-only soft reset (BSP style)
+[    2.715883] systemd[1]: Using hardware watchdog 'sunxi-wdt', version 0, device /dev/watchdog0
+[    2.715893] systemd[1]: Watchdog running with a hardware timeout of 16s.
+load 0.12 0.19 2.46 1/438 4824

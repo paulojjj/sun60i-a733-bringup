@@ -1,0 +1,7 @@
+load 3.74 2.42 6.49 9/483 18064
+v4 eth board-RX 1 936 Mbit/s retr=14
+v4 eth board-TX 1 914 Mbit/s retr=234
+v4 eth board-RX 2 938 Mbit/s retr=9
+v4 eth board-TX 2 924 Mbit/s retr=261
+v4 eth board-RX 3 939 Mbit/s retr=9
+v4 eth board-TX 3 920 Mbit/s retr=299

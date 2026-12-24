@@ -1,0 +1,100 @@
+7.4.0-a733bringup-usb2v4+
+ 20:43:52 up 2 min,  0 users,  load average: 0.23, 0.12, 0.04
+== clk
+mbus-gmac0 en=1 prep=1 rate=600000000
+mbus-dma1 en=0 prep=0 rate=600000000
+mbus-dma0 en=0 prep=0 rate=600000000
+mbus-msi-lite2 en=1 prep=1 rate=600000000
+mbus-store en=1 prep=1 rate=600000000
+mbus-msi-lite0 en=1 prep=1 rate=600000000
+ahb-store en=2 prep=2 rate=200000000
+bus-dma1 en=0 prep=0 rate=200000000
+bus-msi-lite1 en=1 prep=1 rate=200000000
+ahb-msi-lite0 en=2 prep=2 rate=200000000
+bus-gmac0 en=1 prep=1 rate=200000000
+bus-dma0 en=0 prep=0 rate=200000000
+bus-msi-lite0 en=0 prep=0 rate=200000000
+ahb-usb-sys en=6 prep=6 rate=200000000
+bus-ehci1 en=1 prep=1 rate=200000000
+bus-ohci1 en=2 prep=2 rate=200000000
+bus-ehci0 en=0 prep=0 rate=200000000
+bus-ohci0 en=0 prep=0 rate=200000000
+bus-msi-lite2 en=2 prep=2 rate=200000000
+== genpd
+domain                          status          children        performance
+    /device                         runtime status                  managed by
+------------------------------------------------------------------------------
+4600000.power-controller        off-0                           0
+4400000.power-controller        on                              0
+    4200000.usb                     unsupported                 0           SW
+    4200400.usb                     suspended                   0           SW
+4026000.power-controller        off-0                           0
+VO1                             off-0                           0
+VO                              off-0                           0
+USB2                            on                              0
+    6a00000.usb                     active                      0           SW
+PCIE                            on                              0
+    6c00000.serdes                  active                      0           SW
+GPU_CORE                        on                              0
+GPU_TOP                         off-0                           0
+NPU                             off-0                           0
+VE_ENC                          off-0                           0
+VE_DEC                          off-0                           0
+DE_SYS                          off-0                           0
+VI                              off-0                           0
+== net
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth0             UP             10.1.91.112/24 
+wlan0            UP             10.1.92.102/24 
+	Speed: 1000Mb/s
+	Link detected: yes
+3 packets transmitted, 3 received, 0% packet loss, time 2036ms
+rtt min/avg/max/mdev = 0.189/0.237/0.327/0.063 ms
+3 packets transmitted, 3 received, 0% packet loss, time 2004ms
+rtt min/avg/max/mdev = 2.570/2.624/2.693/0.051 ms
+	freq: 5320.0
+	signal: -54 dBm
+	rx bitrate: 432.4 MBit/s 80MHz HE-MCS 8 HE-NSS 1 HE-GI 0 HE-DCM 0
+	tx bitrate: 480.3 MBit/s 80MHz HE-MCS 9 HE-NSS 1 HE-GI 0 HE-DCM 0
+== usb
+Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 001 Device 002: ID 1a40:0101 Terminus Technology Inc. Hub
+Bus 001 Device 003: ID 154b:00ed PNY USB 3.0 FD
+Bus 001 Device 004: ID 13fe:1d00 Phison Electronics Corp. DataTraveler 2.0 1GB/4GB Flash Drive / Patriot Xporter 4GB Flash Drive
+Bus 001 Device 005: ID 05dc:a81d Lexar Media, Inc. LJDTT16G [JumpDrive 16GB]
+Bus 001 Device 007: ID a69c:8d81 AICSemi AIC 8800D80
+Bus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+Bus 002 Device 002: ID 154b:00ed PNY USB 3.0 FD
+Bus 003 Device 001: ID 1d6b:0001 Linux Foundation 1.1 root hub
+Bus 004 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+usb1 /sys/devices/platform/soc@0/6a00000.usb/xhci-hcd.1.auto/usb1
+usb2 /sys/devices/platform/soc@0/6a00000.usb/xhci-hcd.1.auto/usb2
+usb3 /sys/devices/platform/soc@0/4200400.usb/usb3
+usb4 /sys/devices/platform/soc@0/4200000.usb/usb4
+== dmesg
+[    0.000000] KASLR disabled due to lack of seed
+[    0.000000] ITS: No ITS available, not enabling LPIs
+[    0.892881] gpio gpiochip0: Static allocation of GPIO base is deprecated, use dynamic allocation.
+[    0.912839] sun55i-a523-r-pinctrl 7025000.pinctrl: supply vcc-pl not found, using dummy regulator
+[    0.960894] rtc-hym8563 1-0051: no valid clock/calendar values available
+[    0.971618] rtc-hym8563 1-0051: no valid clock/calendar values available
+[    0.977470] rtc-hym8563 1-0051: hctosys: unable to read the hardware clock
+[    0.984496] thermal thermal_zone1: power_allocator: sustainable_power will be estimated
+[    0.991864] thermal thermal_zone2: power_allocator: sustainable_power will be estimated
+[    0.999428] thermal thermal_zone4: power_allocator: sustainable_power will be estimated
+[    1.036651] gpio gpiochip1: Static allocation of GPIO base is deprecated, use dynamic allocation.
+[    4.007647] sd 2:0:0:0: [sdc] No Caching mode page found
+[    4.007652] sd 2:0:0:0: [sdc] Assuming drive cache: write through
+[    4.277742] sd 3:0:0:0: [sdd] No Caching mode page found
+[    4.277747] sd 3:0:0:0: [sdd] Assuming drive cache: write through
+[    6.205147] aic_load_fw: loading out-of-tree module taints kernel.
+[    1.338573] ohci-platform 4200400.usb: Generic Platform OHCI controller
+[    1.338585] ohci-platform 4200400.usb: new USB bus registered, assigned bus number 3
+[    1.338646] ohci-platform 4200400.usb: irq 448, io mem 0x04200400
+[    1.338683] ehci-platform 4200000.usb: EHCI Host Controller
+[    1.338700] ehci-platform 4200000.usb: new USB bus registered, assigned bus number 4
+[    1.338822] ehci-platform 4200000.usb: irq 449, io mem 0x04200000
+[    1.339620] PM: genpd: Disabling unused power domains
+[    1.354386] ehci-platform 4200000.usb: USB 2.0 started, EHCI 1.00
+[    1.354655] usb usb4: SerialNumber: 4200000.usb
+[    1.397882] usb usb3: SerialNumber: 4200400.usb

@@ -1,0 +1,18 @@
+IW freq: 5320.0
+IW signal: -56 dBm
+IW rx bitrate: 480.3 MBit/s 80MHz HE-MCS 9 HE-NSS 1 HE-GI 0 HE-DCM 0
+IW tx bitrate: 432.4 MBit/s 80MHz HE-MCS 8 HE-NSS 1 HE-GI 0 HE-DCM 0
+METRIC wifi_iperf_rx 182 Mbit/s
+METRIC wifi_iperf_tx 267 Mbit/s
+IW freq: 5320.0
+IW signal: -55 dBm
+IW rx bitrate: 324.2 MBit/s 80MHz HE-MCS 6 HE-NSS 1 HE-GI 0 HE-DCM 0
+IW tx bitrate: 480.3 MBit/s 80MHz HE-MCS 9 HE-NSS 1 HE-GI 0 HE-DCM 0
+METRIC wifi_iperf_rx 180 Mbit/s
+METRIC wifi_iperf_tx 271 Mbit/s
+IW freq: 5320.0
+IW signal: -55 dBm
+IW rx bitrate: 480.3 MBit/s 80MHz HE-MCS 9 HE-NSS 1 HE-GI 0 HE-DCM 0
+IW tx bitrate: 480.3 MBit/s 80MHz HE-MCS 9 HE-NSS 1 HE-GI 0 HE-DCM 0
+METRIC wifi_iperf_rx 203 Mbit/s
+METRIC wifi_iperf_tx 284 Mbit/s
