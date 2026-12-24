@@ -1,13 +1,14 @@
 # Draft 0011: Tested-by for "pinctrl: sunxi: Fix automatic voltage detection value on A733" (Cubie A7A)
 
-Status: **DRAFT, not sent**. Waits for the human's review and express authorization (rule 4, issue #228).
+Status: **SENT** 2026-12-24 after the human reviewed this exact e-mail and authorized it in chat (rule 4):
+Message-ID `<20261224150329.30461-1-paulojjj@gmail.com>`, https://lore.kernel.org/r/20261224150329.30461-1-paulojjj@gmail.com (issue #228).
 
 ## Duplicate check (global rule), 2026-12-24
 
 - `b4 mbox`: 1 message in the thread (the patch), no replies. `b4 am -c`: no newer revision.
 - `drivers/pinctrl/sunxi/pinctrl-sunxi.c` still has 0x55555555 in mainline, linux-next (newest tag
   next-20261221) and linux-pinctrl `fixes` and `for-next`: the fix is not visible in any of them.
-- Repeat the check right before sending.
+- Thread and revision check repeated right before sending: still no replies, no newer revision.
 
 ## Sending
 
