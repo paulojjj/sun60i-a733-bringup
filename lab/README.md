@@ -88,7 +88,7 @@ core on an image with `a7z-layout-test.sh`. A power loss during the shrink can d
 - `a7z-layout-initrd.sh`: builds the initramfs on the board; add its boot entry by hand, never as default.
 - `a7z-format.sh`: formats p4-p8, only if empty.
 
-`a733-rev.sh` reads the chip revision and pad voltage registers (#230).
+`a733-rev.sh` reads the chip revision and pad voltage registers (#230). It uses `/dev/mem`: human approval needed.
 
 ## 4. Usage
 
