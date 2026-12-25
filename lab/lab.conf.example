@@ -6,7 +6,9 @@ BOARD_USER=root
 SSH_OPTS="-o BatchMode=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=10"
 
 # Serial (adaptador USB-UART 3,3 V; TX/RX cruzados)
-SERIAL_DEV=/dev/ttyACM0   # A7A, CH343; /dev/ttyUSB0 is the A7Z on the lab VM (2026-12-25)
+# A7A: CH343 adapter. /dev/ttyUSB0 is the A7Z on the lab VM (2026-12-25). No comment on the line
+# itself: the CI probe takes everything after the equals sign.
+SERIAL_DEV=/dev/ttyACM0
 SERIAL_BAUD=115200
 
 # Entradas do menu extlinux do U-Boot (número que se digita em "Enter choice:")

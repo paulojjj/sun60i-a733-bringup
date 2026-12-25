@@ -77,6 +77,21 @@ cp lab/lab.conf.example lab/lab.conf   # and adjust
 - `console.py` and `uboot.py` do not check the board; they rely on `SERIAL_DEV`.
 - `prep-*.sh` run on the board itself, are written for the A7A's card and do not check the board.
 
+### Card layout of the A7Z
+
+`a7z-layout-*.sh` and `a7z-format.sh` were used once, on 2026-12-25, to shrink the Radxa root (p3) to
+10 GiB and add p4-p6 (10 GiB systems), p7 (`a7z-boot`, 2 GiB) and p8 (`a7z-data`, 8 GiB) on the board
+itself. The checks refuse a card that already has the layout. Before a new run, make a backup and test the
+core on an image with `a7z-layout-test.sh`. A power loss during the shrink can destroy the root.
+
+- `a7z-layout-core.sh`: the change itself. It checks neither the board nor whether p3 is mounted (only
+  `a7z-layout-initrd.sh` checks the model): never run it by hand on a live system. The rollback of the
+  table was never exercised.
+- `a7z-layout-initrd.sh`: builds the initramfs on the board; add its boot entry by hand, never as default.
+- `a7z-format.sh`: formats p4-p8, only if empty. Its handling of an e2fsck failure changed after the run.
+
+`a733-rev.sh` reads the chip revision and pad voltage registers (#230). It uses `/dev/mem`: human approval needed.
+
 ## 4. Usage
 
 ```

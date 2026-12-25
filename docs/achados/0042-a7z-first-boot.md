@@ -85,8 +85,27 @@ Fix used here: profile patch 0046 (LAB-only) resets the A7Z through the watchdog
 `7.4.0-a733bringup-a7z2+`: **14/14 software reboots** reached BOOT0 (10 consecutive ones in
 `reboots-a7z2.txt`, BOOT0 4 s after the command; the other 4 are only in the raw serial logs, not in git). Not tested: power-off, which is also a PSCI call.
 
+`lab/prep-a7z-trixie.sh` now drops `interface-name` from the Wi-Fi profile. That change was made after the
+only installation and has not been run on a new one.
+
 ## TCP send rate, continued (a7z2)
-Still 90-92 Mbit/s with: `tcp_pacing_shift` of the driver 5, 7, 8, 10; `ehci_hcd.log2_irq_thresh` 0 and 3
-(`tx-irq-thresh.txt`); Wi-Fi power save off; Bluetooth stopped and unloaded; fq_codel; TCP ECN and timestamps
-off. EHCI raises about 8,070 interrupts/s with TCP and with UDP, so that is not the limit. usbmon captured
+Still 89.5-92.5 Mbit/s with: `tcp_pacing_shift` of the driver 5, 7, 8, 10; `ehci_hcd.log2_irq_thresh` 0 and 3
+(`tx-irq-thresh.txt`). Then, on one boot and cumulatively, not one by one: Wi-Fi power save off, Bluetooth
+stopped and unloaded, fq_codel, TCP ECN and timestamps off. EHCI raises about 8,070 interrupts/s with TCP and with UDP, so that is not the limit. usbmon captured
 nothing on this kernel. Open.
+
+## Chip revision and pad voltage (#230)
+`lab/a733-rev.sh`, 2026-12-25, kernel a7z2 (with the 0xaaaaaaaa fix, `series.txt` item 13), about 3 min after
+boot, one read. No log file was kept; the output is transcribed in `session-transcript-layout-rev.txt`:
+
+| Register | A7Z | A7A (finding 0041, without the fix) |
+|---|---|---|
+| VER_REG 0x03000024 | 0x19038100 (bits [2:0] = 0: **Rev A**) | 0x19038100 |
+| GPIO_POW_MOD_SEL 0x02000040 | 0x0aaaaaaa | 0x05555555 |
+| GPIO_POW_VAL 0x02000048 | 0x01004400 | 0x01045440 |
+| SGPIO_POW_MOD_SEL 0x07025340 | 0x000aaaaa | 0x00055555 |
+| SGPIO_POW_VAL 0x07025348 | 0x00000005 | 0x00000005 |
+
+So item 13 has the right value for this board. GPIO_POW_VAL differs from the A7A. On the A7Z the kernel had
+already turned off the unused supplies of PC, PD, PE, PG, PJ and PK; whether that explains the difference
+was not checked.
