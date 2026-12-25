@@ -107,10 +107,10 @@ boot, one read. No log file was kept; the output is transcribed in `session-tran
 | SGPIO_POW_VAL 0x07025348 | 0x00000005 | 0x00000005 |
 
 So item 13 has the right value for this board. GPIO_POW_VAL differs from the A7A. On the A7Z the kernel had
-already turned off the unused supplies of PC, PD, PE, PG, PJ and PK; whether that explains the difference
-was not checked.
+already turned off the unused supplies of PC, PD, PE, PG, PJ and PK; see the second
+read below.
 
-Second read the same day, with `regulator_ignore_unused` on the command line, 47 s or more after boot (after
+Second read the same day, same kernel (a7z2), with `regulator_ignore_unused` on the command line, 47 s or more after boot (after
 the 31.8 s point). Output copied from the session, no log file kept. Only GPIO_POW_VAL changed: **0x01044440**.
 In sysfs `cldo5` (PC), `bldo1` (PE, PK) and `swout1` (PD, PJ) were enabled; `bldo5` (PG) was off: nothing had
 turned it on.
@@ -122,4 +122,20 @@ turned it on.
 | PC, PE, PK | 1.8 V, off / on | 00 | 00 |
 | PG | 1.8 V, off in both | 00 | 00 |
 
-So the difference from the A7A in PD and PJ came from the disabled supply. PG remains unknown.
+So the difference from the A7A in PD and PJ came from the disabled supply. PG remains unknown. The position of
+PB reads 00 in both reads although its supply (VCC-IO) is on: it says nothing about PB.
+
+## TCP send rate, third round (a7z2, 2026-12-25 evening)
+`tx-driver.txt`, `tx-queue-sample.txt`. Control in the same session: 92.4, 92.4 Mbit/s.
+- AIC8800 driver built without our three patches: 92.3, 91.8, 91.2. Our patches are not the cause.
+- UDP from the board with full-size packets (1472 bytes): 232; with 700 bytes: 201. TCP with a smaller MSS:
+  86-89. Not the packet size nor the packet rate.
+- UDP both ways at once: the send side carries 147 and 212 Mbit/s with 103 and 60 coming in. Not the
+  two-way traffic by itself.
+- Driver threads as SCHED_OTHER; interrupt on cpu6 and threads on cpu7; all on cpu0; RPS to the big cores:
+  92.1-92.3. Not the placement or priority. These were set one after the other on the same boot.
+- During a run cwnd is 215, but only 74-96 segments are in flight, with more than 1 MB waiting in the
+  socket; RTT goes from 1.7 to about 13 ms. The driver's own per-station queues are empty.
+
+Not tested: another kernel version, the kernel preemption model (`PREEMPT` here, `PREEMPT_VOLUNTARY` on the
+vendor kernel; it cannot be changed at run time in this build), tracing of the USB transfers. Open.
