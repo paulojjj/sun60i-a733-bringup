@@ -1,10 +1,12 @@
 # Draft 0013: A733 revision and pad voltage registers of our Cubie A7Z
 
-Status: **NOT SENT**. Needs the human's review of the exact e-mail and express authorization (rule 4).
+Status: **SENT** 2026-12-25 after the human reviewed this exact e-mail and authorized it in chat (rule 4):
+Message-ID `<20261225181426.16662-1-paulojjj@gmail.com>`,
+https://lore.kernel.org/r/20261225181426.16662-1-paulojjj@gmail.com (issue #230).
 
 Reply-all to `<CAGb2v66SPP4rKPT6H4hLwH3kPUSO8VeX8jDAZ1wS0xRUOBWtkw@mail.gmail.com>` (Chen-Yu Tsai,
-2026-12-26 00:34 +0900, "Please hold off on applying this"). Data: finding 0042. Thread read on 2026-12-25;
-recheck right before sending. Issue #230.
+2026-12-26 00:34 +0900, "Please hold off on applying this"). Data: finding 0042. Thread rechecked right before
+sending: no new messages.
 
 ## E-mail
 
