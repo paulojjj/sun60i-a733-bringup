@@ -27,16 +27,19 @@ Cubie A7Z (V1.10) as well, and unlike Vinicius's it is Rev A:
   SGPIO_POW_MOD_SEL 0x07025340  0x000aaaaa
   SGPIO_POW_VAL     0x07025348  0x00000005
 
-This is v7.4 with your patch and regulator_ignore_unused:
+Read once on v7.4 + sunxi/for-next with your patch and other A733 series,
+booted with regulator_ignore_unused:
 
   PD, PF, PH, PJ, VCC-IO  01  3.3 V
   PC, PE, PK              00  1.8 V
-  PG                      00  1.8 V rail (BLDO5), but it was off
+  PG                      00  supply (BLDO5, 1.8 V) was off
 
-Without regulator_ignore_unused, GPIO_POW_VAL is 0x01004400 once the
-unused supplies are off: PD and PJ (SWOUT1) then read 00.
+On another boot, without regulator_ignore_unused, GPIO_POW_VAL was
+0x01004400 after the regulator core had disabled the unused supplies: PD
+and PJ (SWOUT1, 3.3 V) then read 00. So on this board 00 can also mean
+that the bank has no supply.
 
-The root file system is on the SD card (PF), which works with your patch.
+The board runs from the SD card (PF) with your patch.
 
 I can test the new version on both boards, but both are Rev A.
 
