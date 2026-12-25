@@ -71,7 +71,7 @@ install -m 600 /etc/NetworkManager/system-connections/casa.nmconnection $MNT/etc
 # The interface is wlx<mac> here, not wlan0 as on the vendor kernel: do not tie the profile to a name.
 sed -i '/^interface-name=/d' $MNT/etc/NetworkManager/system-connections/casa.nmconnection
 echo 'LANG=C.UTF-8' > $MNT/etc/default/locale
-# No switchable plug: the SoC watchdog resets a hung board, and the default entry (Radxa) boots.
+# The SoC watchdog resets a hung board, and the default entry (Radxa) boots.
 install -d $MNT/etc/systemd/system.conf.d
 printf '[Manager]\nRuntimeWatchdogSec=15s\n' > $MNT/etc/systemd/system.conf.d/10-a733-watchdog.conf
 ln -sf /usr/share/zoneinfo/America/Sao_Paulo $MNT/etc/localtime

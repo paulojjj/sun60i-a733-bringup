@@ -13,11 +13,18 @@ the series we carry describes the two GPIOs that power the module.
   `wifi_chip_en`, 3.3 V, active high, always on, 1 ms.
 
 ## Approved
-Test kernel only: two always-on `regulator-fixed` nodes on PM0 and PM1, supplied by dcdc1
+Test kernel only: two always-on `regulator-fixed` nodes, PM0 supplied by dcdc1 and PM1 by the PM0 node
 (`profiles/release/patches/0045`). Same as the A7A (decision 0007). No PMIC voltage changes.
 
+## Booting (separate approvals, same day, in the chat)
+This approval did not cover booting. The human then approved, each time with the risk of a hang explained:
+1. the first boot of our kernel on the A7Z;
+2. a reboot to the vendor system and back, for the Wi-Fi comparison;
+3. after the plug was moved to the A7Z: power cuts through the plug and the reboots needed to find and fix
+   the reboot hang and to look into the Wi-Fi send rate.
+
 ## Not approved here
-Booting this kernel on the A7Z, CPU voltages/OPPs, any other rail, sending anything upstream.
+CPU voltages/OPPs, any other rail, sending anything upstream.
 
 ## Board under test
 PCB V1.10 (silkscreen, photo by the human, 2026-12-25). The upstream DTS describes V1.11: on V1.10

@@ -28,11 +28,12 @@ The Wi-Fi needs USB 2.0 host v3 8/8 (Alastair D'Silva) and the PM0/PM1 enables (
 - No cpufreq: no OPP table for the A7Z. The clock tree shows 1014 MHz for both clusters.
 
 ## Not tested
-Watchdog reset, soak, USB-C, HDMI, PCIe, Bluetooth traffic. No A/B run without
+Soak, USB-C, HDMI, PCIe, Bluetooth traffic. No A/B run without
 8/8 or without PM0/PM1, so this is not enough for a Tested-by. The low TCP TX rate is not explained (below).
 
 ## Wi-Fi send rate, same boot, 2026-12-25
-A7Z to VM (VM is on another subnet, through the lab firewall), 8-12 s runs:
+A7Z to VM (VM is on another subnet, through the lab firewall), 8-12 s runs. The raw iperf3 output was not
+kept; the values are transcribed in `tx-console-transcript.txt`:
 
 | Traffic | Mbit/s |
 |---|---|
@@ -40,7 +41,7 @@ A7Z to VM (VM is on another subnet, through the lab firewall), 8-12 s runs:
 | TCP from the board, 3 runs | 92, 92, 92 |
 | TCP from the board: 4 streams; reno; 1 MB window; pinned to cpu6 / cpu7; all cores kept busy | 93; 92; 92; 92 / 92; 92 |
 | TCP from the board, ssh on port 22, 3 runs | 87, 87, 87 |
-| UDP from the board, 300M / 400M offered | 245 / 244, loss < 0.1 % |
+| UDP from the board, 300M / 400M offered | 245 / 244, loss at most 0.02 % in these two runs; 5 % and 17 % in two later ones (`tx-irq-thresh.txt`) |
 
 - Not the radio rate, the CPU (cores 0-6 % busy), CPU idle, the congestion control or the window.
 - The human confirmed that the firewall rule has no limit.
@@ -55,7 +56,7 @@ module is behind a hub on the DWC3; here it is on EHCI1.
 
 ## Reboot from our kernel: the board hangs
 2026-12-25, 1 of 1 try, after 25 min of uptime. The log ends at `reboot: Restarting system`; no BOOT0, no
-answer for more than 2 min, and the watchdog did not recover it. The human replugged the board and the
+answer for about 2 min of listening, and the watchdog did not recover it. The human replugged the board and the
 vendor system came up. Do not reboot from this kernel without a way to cut the power.
 
 - The three software reboots from the vendor kernel or the layout initramfs the same day worked.
@@ -76,12 +77,13 @@ captured from U-Boot on, the vendor U-Boot prints:
     [SCP] ERROR: refusing to start ARISC without trained DRAM parameters
 
 and in every captured boot of the vendor kernel, whose DT has `/dram`, the SCP starts. So the likely cause
-is PSCI SYSTEM_RESET waiting for an SCP that is not running. BL31 source was not checked. The A7A has an
-older BL31/U-Boot that starts the SCP without that node.
+is PSCI SYSTEM_RESET waiting for an SCP that is not running. BL31 source was not checked. The A7A's
+logs show an older BL31 (built 2025-02-26; A7Z: 2026-04-20) and an SCP that starts with our kernel
+(`logs/20261208-023547-04667ef60d33/serial.log`, not in git).
 
 Fix used here: profile patch 0046 (LAB-only) resets the A7Z through the watchdog before PSCI. Kernel
 `7.4.0-a733bringup-a7z2+`: **14/14 software reboots** reached BOOT0 (10 consecutive ones in
-`reboots-a7z2.txt`, BOOT0 4 s after the command). Not tested: power-off, which is also a PSCI call.
+`reboots-a7z2.txt`, BOOT0 4 s after the command; the other 4 are only in the raw serial logs, not in git). Not tested: power-off, which is also a PSCI call.
 
 ## TCP send rate, continued (a7z2)
 Still 90-92 Mbit/s with: `tcp_pacing_shift` of the driver 5, 7, 8, 10; `ehci_hcd.log2_irq_thresh` 0 and 3
