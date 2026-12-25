@@ -109,3 +109,17 @@ boot, one read. No log file was kept; the output is transcribed in `session-tran
 So item 13 has the right value for this board. GPIO_POW_VAL differs from the A7A. On the A7Z the kernel had
 already turned off the unused supplies of PC, PD, PE, PG, PJ and PK; whether that explains the difference
 was not checked.
+
+Second read the same day, with `regulator_ignore_unused` on the command line, 47 s or more after boot (after
+the 31.8 s point). Output copied from the session, no log file kept. Only GPIO_POW_VAL changed: **0x01044440**.
+In sysfs `cldo5` (PC), `bldo1` (PE, PK) and `swout1` (PD, PJ) were enabled; `bldo5` (PG) was off: nothing had
+turned it on.
+
+| Banks | Supply | First read | Second read |
+|---|---|---|---|
+| PF, PH, VCC-IO | 3.3 V, on in both | 01 | 01 |
+| PD, PJ | 3.3 V, off / on | 00 | 01 |
+| PC, PE, PK | 1.8 V, off / on | 00 | 00 |
+| PG | 1.8 V, off in both | 00 | 00 |
+
+So the difference from the A7A in PD and PJ came from the disabled supply. PG remains unknown.
