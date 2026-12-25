@@ -1,0 +1,10 @@
+cycle 1: before: 7.4.0-a733bringup-a7z2+ running recov=0 up=17s; reboot rc=0 [4s] BOOT0 seen
+cycle 2: before: 7.4.0-a733bringup-a7z2+ running recov=0 up=13s; reboot rc=0 [4s] BOOT0 seen
+cycle 3: before: 7.4.0-a733bringup-a7z2+ running recov=0 up=12s; reboot rc=0 [4s] BOOT0 seen
+cycle 4: before: 7.4.0-a733bringup-a7z2+ running recov=0 up=13s; reboot rc=0 [4s] BOOT0 seen
+cycle 5: before: 7.4.0-a733bringup-a7z2+ running recov=0 up=12s; reboot rc=0 [4s] BOOT0 seen
+cycle 6: before: 7.4.0-a733bringup-a7z2+ running recov=0 up=12s; reboot rc=0 [4s] BOOT0 seen
+cycle 7: before: 7.4.0-a733bringup-a7z2+ running recov=0 up=13s; reboot rc=0 [4s] BOOT0 seen
+cycle 8: before: 7.4.0-a733bringup-a7z2+ running recov=0 up=13s; reboot rc=0 [4s] BOOT0 seen
+cycle 9: before: 7.4.0-a733bringup-a7z2+ running recov=0 up=12s; reboot rc=0 [4s] BOOT0 seen
+cycle 10: before: 7.4.0-a733bringup-a7z2+ running recov=0 up=12s; reboot rc=0 [4s] BOOT0 seen

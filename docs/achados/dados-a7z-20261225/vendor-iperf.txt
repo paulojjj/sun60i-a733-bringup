@@ -1,0 +1,9 @@
+vendor RX 1: [ 5] 0.00-10.01 sec 291 MBytes 244 Mbits/sec receiver
+vendor TX 1: [ 5] 0.00-10.00 sec 281 MBytes 236 Mbits/sec receiver
+vendor RX 2: [ 5] 0.00-10.08 sec 284 MBytes 236 Mbits/sec receiver
+vendor TX 2: [ 5] 0.00-10.00 sec 283 MBytes 237 Mbits/sec receiver
+vendor RX 3: [ 5] 0.00-10.04 sec 313 MBytes 261 Mbits/sec receiver
+vendor TX 3: [ 5] 0.00-10.00 sec 268 MBytes 224 Mbits/sec receiver
+vendor TX udp400: [ 5] 0.00-10.00 sec 315 MBytes 264 Mbits/sec 0.133 ms 0/228198 (0%) receiver
+vendor 1014MHz TX 1: [ 5] 0.00-10.00 sec 285 MBytes 239 Mbits/sec receiver
+vendor 1014MHz TX 2: [ 5] 0.00-10.00 sec 281 MBytes 236 Mbits/sec receiver
