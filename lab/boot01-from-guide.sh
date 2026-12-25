@@ -85,6 +85,10 @@ PROF=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get("prof
 KREL=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["kernelrelease"])' "$ART/manifest.json")
 [ "$PROF" = release ] || die "$ART is not a PROFILE=release build (profile=$PROF)"
 
+# The run ends with two power cycles: without a plug, stop before anything is written (#232).
+[ "$DRY" = 1 ] || { [ -n "${POWER_ON_CMD:-}" ] && [ -n "${POWER_OFF_CMD:-}" ]; } \
+    || die "no POWER_ON_CMD/POWER_OFF_CMD in $LAB_CONF: this run needs power control"
+
 # --- safety checks on the board (safe kernel) ---------------------------------------------------
 SSH true || die "board $BOARD_HOST not reachable over SSH (is it on the safe entry?)"
 [ "$(SSH 'findmnt -n -o SOURCE /')" = "${DISK}p3" ] || die "/ on the board is not ${DISK}p3 (not the safe entry?)"

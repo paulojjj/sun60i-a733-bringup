@@ -85,8 +85,11 @@ Fix used here: profile patch 0046 (LAB-only) resets the A7Z through the watchdog
 `7.4.0-a733bringup-a7z2+`: **14/14 software reboots** reached BOOT0 (10 consecutive ones in
 `reboots-a7z2.txt`, BOOT0 4 s after the command; the other 4 are only in the raw serial logs, not in git). Not tested: power-off, which is also a PSCI call.
 
+`lab/prep-a7z-trixie.sh` now drops `interface-name` from the Wi-Fi profile. That change was made after the
+only installation and has not been run on a new one.
+
 ## TCP send rate, continued (a7z2)
-Still 90-92 Mbit/s with: `tcp_pacing_shift` of the driver 5, 7, 8, 10; `ehci_hcd.log2_irq_thresh` 0 and 3
-(`tx-irq-thresh.txt`); Wi-Fi power save off; Bluetooth stopped and unloaded; fq_codel; TCP ECN and timestamps
-off. EHCI raises about 8,070 interrupts/s with TCP and with UDP, so that is not the limit. usbmon captured
+Still 89.5-92.5 Mbit/s with: `tcp_pacing_shift` of the driver 5, 7, 8, 10; `ehci_hcd.log2_irq_thresh` 0 and 3
+(`tx-irq-thresh.txt`). Then, on one boot and cumulatively, not one by one: Wi-Fi power save off, Bluetooth
+stopped and unloaded, fq_codel, TCP ECN and timestamps off. EHCI raises about 8,070 interrupts/s with TCP and with UDP, so that is not the limit. usbmon captured
 nothing on this kernel. Open.
