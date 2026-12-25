@@ -1,0 +1,22 @@
+Copied by hand from the console output of the agent session, 2026-12-25. The raw iperf3 output was not kept.
+iperf3 between the VM and the A7Z over Wi-Fi, 5680 MHz, 80 MHz. RX = to the board, TX = from the board. Mbit/s, receiver.
+
+Kernel a7z1, one boot
+12 s runs:  RX 246, 247, 254    TX 92, 92, 92    TX 4 streams 93    TX server pinned to cpu7 92, to cpu6 92
+            TX UDP 300M offered: 245, 0.02 % lost
+8 s runs:   TX cubic 92.4   mss 700: 87.5   reno 92.4   window 128K: 87.8   window 1M: 91.6
+            TX all cores kept busy 92.1   TX UDP 100M: 100, 0 lost   TX UDP 400M: 244, 0/168481 lost
+            TCP both ways at once: 82.4 and 88.4
+ssh, 60 MB from the board: 87, 87, 87
+CPU busy during the TX runs: at most 5 % on any core with TCP, 6 % with UDP
+
+Vendor kernel 6.6.98-8-aw2511 (iperf3 runs: vendor-iperf.txt)
+ssh, 60 MB from the board: 172, 199, 195
+
+Kernel a7z2
+TX 91.9, RX 273, TX 91.5
+tcp_pacing_shift 5: 91.2   7: 92.0   8: 92.0   10: 90.2
+EHCI interrupts per second: TCP TX 8071, UDP TX 8106
+next boot, settings changed one after the other: base 91.4   power save off 91.0   + Bluetooth unloaded 92.3
+            + fq_codel 92.5   + ECN and timestamps off 91.7
+ehci_hcd.log2_irq_thresh runs: tx-irq-thresh.txt

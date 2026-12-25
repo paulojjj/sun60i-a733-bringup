@@ -1,0 +1,14 @@
+thresh 3
+TX tcp: 87.5 MBytes 91.7 Mbits/sec receiver
+TX tcp: 87.5 MBytes 91.7 Mbits/sec receiver
+RX tcp: 258 MBytes 270 Mbits/sec receiver
+TX udp: 221 MBytes 232 Mbits/sec 0.033 ms 8329/168233 (5%) 
+thresh 0
+TX tcp: 86.2 MBytes 90.4 Mbits/sec receiver
+TX tcp: 85.4 MBytes 89.5 Mbits/sec receiver
+RX tcp: 222 MBytes 235 Mbits/sec receiver
+TX udp: 187 MBytes 196 Mbits/sec 0.053 ms 28219/163814 (17%
+TX tcp: ble to connect to server - server may have stopped 
+TX tcp: ble to connect to server - server may have stopped 
+RX tcp: ble to connect to server - server may have stopped 
+TX udp: ble to connect to server - server may have stopped 

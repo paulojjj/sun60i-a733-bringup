@@ -21,7 +21,10 @@ BOOT_TIMEOUT=240
 BOOT0_RETRIES=3
 BOOT0_TIMEOUT=20
 
-# Power: no switchable plug for the A7Z yet. power.sh refuses to run while these are empty.
+# Power: the lab's Tuya plug since 2026-12-25 (credentials in ~/.config/a733-lab/tuya.json).
+# power.sh refuses to run while these are empty.
+#POWER_ON_CMD="$HOME/venv-tuya/bin/python -I $LAB/power-tuya.py on"
+#POWER_OFF_CMD="$HOME/venv-tuya/bin/python -I $LAB/power-tuya.py off"
 POWER_ON_CMD=
 POWER_OFF_CMD=
 POWER_OFF_SECONDS=5

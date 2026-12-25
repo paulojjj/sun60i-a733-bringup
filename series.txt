@@ -88,14 +88,17 @@ cover.1792439398.git.vinicius.eduardo.pedrosa@gmail.com -P 1-2,4
 #    0x06b00000 (finding 0021). Under test for a Tested-by (M7 step 2).
 20261210112557.36960-1-vinicius.eduardo.pedrosa@gmail.com -v 4
 
-# 12. "Add Allwinner A733 USB 2.0 host support" v3 (Alastair D'Silva, 2026-12-13), patches 1-4 and 6
-#    (6/8 = Cubie A7A: PL2 USB1 VBUS, ehci1/ohci1). Built on item 11. Replaces profile
+# 12. "Add Allwinner A733 USB 2.0 host support" v3 (Alastair D'Silva, 2026-12-13), patches 1-4, 6 and 8
+#    (6/8 = Cubie A7A: PL2 USB1 VBUS, ehci1/ohci1; 8/8 = Cubie A7Z: ehci1/ohci1, Wi-Fi, #232).
+#    Built on item 11. Replaces profile
 #    0015/0016/0018/0020 (USB 2.0 host v1 bindings, msi-lite2 critical, nodes, our A7A enable);
 #    the PM5 switch of our 0020 stays as LAB profile 0042. Under test for a Tested-by (M7, #181).
-20261213013127.3204917-1-alastair@d-silva.org -v 3 -P 1-4,6 --no-prereqs
+20261213013127.3204917-1-alastair@d-silva.org -v 3 -P 1-4,6,8 --no-prereqs
 
 # 13. "pinctrl: sunxi: Fix automatic voltage detection value on A733" (Chen-Yu Tsai, 2026-12-21).
 #    Fixes 04b93ac5f082 (in v7.4): 0x55555555 in GPIO_POW_MOD_SEL forces 3.3 V mode on every bank,
 #    automatic detection is 0xaaaaaaaa. Matters for the 1.8 V bank PC (SPI-NOR, eMMC module).
 #    Drop when the base contains it.
+#    2026-12-25: right for A733 Rev A (our board); Rev B seems to need 0x55555555. Replace with the
+#    revision-aware version when posted (#230, finding 0041).
 20261221131357.2904549-1-wens@kernel.org

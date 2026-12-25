@@ -39,6 +39,8 @@ is left out.
 | 0040 | **LAB-ONLY** DWC3: `lab_u2rst=` keeps the U2P0 PHY in reset while SIDDQ is cleared (Armbian sun60iw2-7.3 0213 order) | ours, #155 | LAB-only |
 | 0041 | **LAB-ONLY** DWC3: `lab_u2rst` on by default: xhci HCRST 0.2 ms as on the BSP | ours, finding 0021, #155 | LAB-only (the clean fix belongs in the U2 PHY driver) |
 | 0042 | **LAB-ONLY** cubie-a7a: PM5 switch (upper USB-A and J4 VBUS, behind the hub on the DWC3) always on | ours (from 0020), finding 0009 (schematic V1.10 p. 14) | not part of the USB 2.0 host series; goes upstream with the DWC3/hub board enable, if ever |
+| 0045 | **LAB-ONLY** cubie-a7z: PM0/PM1 Wi-Fi enables (`regulator-fixed`), `reg_dcdc1` label | ours, decision 0031, #232 | LAB-only; does not touch the A7A device tree |
+| 0046 | **LAB-ONLY** watchdog: sunxi: restart the Cubie A7Z through the watchdog (PSCI reset hangs) | ours, finding 0042, #232 | LAB-only; other boards keep PSCI |
 
 ## LAB-only changes in the release kernel (DOD-KERN-02)
 

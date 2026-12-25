@@ -47,3 +47,21 @@ The POW_MOD_SEL register was not read back. No eMMC module is fitted. No writes 
 One reboot took 90 s longer: `serial-getty@ttyS0` (login + bash on the serial console) did not stop on
 SIGTERM and systemd killed it at its default limit. It is the only occurrence in the journal; why that
 shell did not exit is not known. The board now has a drop-in with `TimeoutStopSec=5` for that unit.
+
+## Update 2026-12-25: the right value depends on the chip revision (#230)
+On the list, Chen-Yu Tsai reports that A733 Rev A and Rev B appear to encode the field differently
+(https://lore.kernel.org/r/CAGb2v64589urv4Uwek-i_j_7ZZWysQRos6d2joO9-Bi0vN+G1Q@mail.gmail.com): automatic
+is 0b10 on Rev A and, to be confirmed, 0b01 on Rev B. Read on our board with his procedure (`devmem`,
+trixie-rc4, i.e. without the fix; VER_REG bit 15 set for the read, then restored):
+
+| Register | Value |
+|---|---|
+| VER_REG 0x03000024 | 0x19038100 (bits [2:0] = 0: **Rev A**) |
+| GPIO_POW_MOD_SEL 0x02000040 | 0x05555555 |
+| GPIO_POW_VAL 0x02000048 | 0x01045440 |
+| SGPIO_POW_MOD_SEL 0x07025340 | 0x00055555 |
+| SGPIO_POW_VAL 0x07025348 | 0x00000005 |
+
+VER_REG and both POW_VAL equal the values he posted for his Cubie A7A. The result of this finding
+therefore holds for Rev A only. **`series.txt` item 13 may be wrong on Rev B boards**: do not publish a
+release for other people with it before the revision-aware version is posted and adopted.

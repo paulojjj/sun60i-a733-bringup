@@ -27,7 +27,7 @@ log() { echo "[$(date +%T)] $*" | tee -a "$OUT/resultado.txt"; }
 restaura() { # board must be reachable at $1 with the card's p3 at path $2
 	ssh "${SO[@]}" "root@$1" "C=$2/boot/extlinux/extlinux.conf; cp \$C.bak-default-seguro \$C && grep '^default' \$C && sync" 2>&1 | filt
 }
-# 1. the board must be on the safe kernel
+# 1. the board must be on the safe kernel (only_a7a above; power.sh refuses without the A7A's own plug)
 ssh "${SO[@]}" "root@$S" true 2>/dev/null || { "$LAB/power.sh" cycle >/dev/null; espera "$S" || { log "ERROR: safe kernel unreachable"; exit 3; }; }
 check_board "root@$S" || exit 3
 ssh "${SO[@]}" "root@$S" "C=/boot/extlinux/extlinux.conf; grep -q '^label $E\$' \$C || exit 1; cp \$C \$C.bak-default-seguro && sed -i 's/^default seguro\$/default $E/' \$C && grep '^default' \$C && sync" 2>&1 | filt | grep -q "default $E" \

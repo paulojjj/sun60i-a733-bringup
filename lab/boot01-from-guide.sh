@@ -60,6 +60,7 @@ TGT=${DISK}p$PN
 T="$BOARD_USER@$BOARD_HOST"
 # shellcheck disable=SC2086
 SSH() { ssh $SSH_OPTS "$T" "$@"; }
+check_board "$T" || exit 1
 CON() { python3 "$LAB/console.py" "$@"; }
 
 OUT="$ROOT/logs/$(date +%Y%m%d-%H%M%S)-boot01"

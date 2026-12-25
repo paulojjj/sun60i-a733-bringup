@@ -6,7 +6,7 @@ BOARD_USER=root
 SSH_OPTS="-o BatchMode=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=10"
 
 # Serial (adaptador USB-UART 3,3 V; TX/RX cruzados)
-SERIAL_DEV=/dev/ttyUSB0
+SERIAL_DEV=/dev/ttyACM0   # A7A, CH343; /dev/ttyUSB0 is the A7Z on the lab VM (2026-12-25)
 SERIAL_BAUD=115200
 
 # Entradas do menu extlinux do U-Boot (número que se digita em "Enter choice:")
@@ -22,12 +22,16 @@ BOOT_TIMEOUT=240
 BOOT0_RETRIES=3
 BOOT0_TIMEOUT=20
 
+# 2026-12-25: the lab's Tuya plug powers the A7Z. The A7A has none: keep both commands empty for it,
+# or its scripts would cut the A7Z's power.
 # Energia. Tomada Tuya com controle local (credenciais em ~/.config/a733-lab/tuya.json):
 #POWER_ON_CMD="$HOME/venv-tuya/bin/python -I $LAB/power-tuya.py on"
 #POWER_OFF_CMD="$HOME/venv-tuya/bin/python -I $LAB/power-tuya.py off"
 # Exemplo para tomada com firmware Tasmota:
-POWER_ON_CMD="curl -fsS 'http://192.168.1.60/cm?cmnd=Power%20On'"
-POWER_OFF_CMD="curl -fsS 'http://192.168.1.60/cm?cmnd=Power%20Off'"
+#POWER_ON_CMD="curl -fsS 'http://192.168.1.60/cm?cmnd=Power%20On'"
+#POWER_OFF_CMD="curl -fsS 'http://192.168.1.60/cm?cmnd=Power%20Off'"
+POWER_ON_CMD=
+POWER_OFF_CMD=
 POWER_OFF_SECONDS=5
 
 # Testes de rede

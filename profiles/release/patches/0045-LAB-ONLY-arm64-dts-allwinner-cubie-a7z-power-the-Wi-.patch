@@ -1,0 +1,73 @@
+From bd8991c6c9609347bc1a974fb0ffecdf29883cd5 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Paulo=20Jos=C3=A9=20Rolim=20Braga=20Filho?=
+ <paulojjj@users.noreply.github.com>
+Date: Fri, 25 Dec 2026 11:24:48 -0300
+Subject: [PATCH] LAB-ONLY: arm64: dts: allwinner: cubie-a7z: power the Wi-Fi
+ module
+
+The FCU760K (AIC8800D80) on USB1 needs two GPIOs. Schematics V1.10,
+V1.11 and V2.00, pages 7 and 11, have the same circuit:
+- PM0, USB_WIFI_PWR: Q9 (NPN) turns on Q8 (P-MOS), DCDC1 to WIFI_3V3,
+  active high.
+- PM1, WL-REG-ON: CHIP_EN of the module, active high.
+
+Same model as the vendor device tree (wifi_power_en, wifi_chip_en:
+3.3 V, always on, active high, 1 ms) and as the Cubie A7A in this
+profile (decision 0007). No PMIC voltage changes; dcdc1 only gets a
+label.
+
+Regulator change approved by the human on 2026-12-25 (decision 0031,
+#232).
+---
+ .../dts/allwinner/sun60i-a733-cubie-a7z.dts   | 28 ++++++++++++++++++-
+ 1 file changed, 27 insertions(+), 1 deletion(-)
+
+diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
+index eba5d0d..30dc42c 100644
+--- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
++++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
+@@ -65,6 +65,32 @@
+ 		regulator-min-microvolt = <5000000>;
+ 		regulator-max-microvolt = <5000000>;
+ 	};
++
++	/* LAB-ONLY: WIFI_3V3 of the FCU760K module, DCDC1 through Q8/Q9 */
++	reg_wifi_pwr: regulator-wifi-power {
++		compatible = "regulator-fixed";
++		regulator-name = "wifi-power-en";
++		regulator-min-microvolt = <3300000>;
++		regulator-max-microvolt = <3300000>;
++		vin-supply = <&reg_dcdc1>;
++		gpio = <&r_pio 1 0 GPIO_ACTIVE_HIGH>; /* PM0 */
++		enable-active-high;
++		startup-delay-us = <1000>;
++		regulator-always-on;
++	};
++
++	/* LAB-ONLY: CHIP_EN of the module (net WL-REG-ON), a logic level, not a rail */
++	reg_wifi_chip: regulator-wifi-chip {
++		compatible = "regulator-fixed";
++		regulator-name = "wifi-chip-en";
++		regulator-min-microvolt = <3300000>;
++		regulator-max-microvolt = <3300000>;
++		vin-supply = <&reg_wifi_pwr>;
++		gpio = <&r_pio 1 1 GPIO_ACTIVE_HIGH>; /* PM1 */
++		enable-active-high;
++		startup-delay-us = <1000>;
++		regulator-always-on;
++	};
+ };
+ 
+ &cpu0 {
+@@ -219,7 +245,7 @@
+ 				regulator-max-microvolt = <1800000>;
+ 			};
+ 
+-			dcdc1 {
++			reg_dcdc1: dcdc1 {
+ 				/* Board 3.3 V loads and the SWOUT1/2 input. */
+ 				regulator-name = "vcc-3v3";
+ 				regulator-min-microvolt = <3300000>;
+-- 
+2.54.1
+

@@ -1,0 +1,43 @@
+From 834276f8aea6c2bf9221b2db2ef7b295c5e4fb80 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Paulo=20Jos=C3=A9=20Rolim=20Braga=20Filho?=
+ <paulojjj@users.noreply.github.com>
+Date: Fri, 25 Dec 2026 13:50:15 -0300
+Subject: [PATCH] LAB-ONLY: watchdog: sunxi: restart the Cubie A7Z through the
+ watchdog
+
+The vendor U-Boot of the Radxa image prints, with our device tree:
+
+  [SCP] ERROR: no /dram node: FDT_ERR_NOTFOUND
+  [SCP] ERROR: refusing to start ARISC without trained DRAM parameters
+
+Every reboot from that state stopped at "reboot: Restarting system". A
+watchdog reset from the same kernel works, so use it before PSCI on this
+board. Other boards keep the PSCI reset.
+
+Evidence: finding 0042 (#232).
+---
+ drivers/watchdog/sunxi_wdt.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/watchdog/sunxi_wdt.c b/drivers/watchdog/sunxi_wdt.c
+index a6500ebf2..8a90a845b 100644
+--- a/drivers/watchdog/sunxi_wdt.c
++++ b/drivers/watchdog/sunxi_wdt.c
+@@ -316,7 +316,13 @@ static int sunxi_wdt_probe(struct platform_device *pdev)
+ 
+ 	watchdog_init_timeout(&sunxi_wdt->wdt_dev, timeout, dev);
+ 	watchdog_set_nowayout(&sunxi_wdt->wdt_dev, nowayout);
+-	watchdog_set_restart_priority(&sunxi_wdt->wdt_dev, 128);
++	/*
++	 * LAB-ONLY: the vendor U-Boot of the Cubie A7Z does not start the SCP
++	 * without a /dram node in the DT, and PSCI SYSTEM_RESET then hangs.
++	 * Reset through the watchdog before trying PSCI (priority 129).
++	 */
++	watchdog_set_restart_priority(&sunxi_wdt->wdt_dev,
++				      of_machine_is_compatible("radxa,cubie-a7z") ? 130 : 128);
+ 
+ 	watchdog_set_drvdata(&sunxi_wdt->wdt_dev, sunxi_wdt);
+ 
+-- 
+2.54.1
+

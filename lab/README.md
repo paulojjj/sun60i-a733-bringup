@@ -1,6 +1,7 @@
 # Lab
 
-The lab is the Linux VM with the UART adapter and the smart plug. Only the **lab** role uses these
+The lab is the Linux VM with a UART adapter per board and one smart plug, which powers the **A7Z** since
+2026-12-25 (the A7A has no switchable power). Only the **lab** role uses these
 scripts. This setup is the **M0** issue and needs human hands just once.
 
 ## 1. Prepare the board (once, manual)
@@ -72,6 +73,8 @@ cp lab/lab.conf.example lab/lab.conf   # and adjust
   when the model does not name the board, the hostname) with `LAB_BOARD` and stops on a mismatch.
 - The profiles (`trixie`, `armbian`) and the scripts tied to the A7A's partitions, menu entries or
   addresses refuse `LAB_BOARD=a7z`.
+- `power-tuya.py` called directly ignores `LAB_BOARD`: it always switches the plug, that is, the A7Z.
+- `console.py` and `uboot.py` do not check the board; they rely on `SERIAL_DEV`.
 - `prep-*.sh` run on the board itself, are written for the A7A's card and do not check the board.
 
 ## 4. Usage
