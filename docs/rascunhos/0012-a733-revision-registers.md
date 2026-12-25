@@ -1,6 +1,8 @@
 # Draft 0012: A733 revision and pad voltage registers of our Cubie A7A
 
-Status: **DRAFT, not sent**. Waits for the human's review and express authorization (rule 4, issue #230).
+Status: **SENT** 2026-12-25 after the human reviewed this exact e-mail and authorized it in chat (rule 4):
+Message-ID `<20261225125156.9655-1-paulojjj@gmail.com>`, https://lore.kernel.org/r/20261225125156.9655-1-paulojjj@gmail.com (issue #230). Thread rechecked right before
+sending: no messages newer than the one answered and Vinicius Pedrosa's of 2026-12-24.
 
 Reply-all to `<CAGb2v64589urv4Uwek-i_j_7ZZWysQRos6d2joO9-Bi0vN+G1Q@mail.gmail.com>`. Data: finding 0041.
 
