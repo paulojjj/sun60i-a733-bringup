@@ -96,7 +96,7 @@ nothing on this kernel. Open.
 
 ## Chip revision and pad voltage (#230)
 `lab/a733-rev.sh`, 2026-12-25, kernel a7z2 (with the 0xaaaaaaaa fix, `series.txt` item 13), about 3 min after
-boot, one read:
+boot, one read. No log file was kept; the output is transcribed in `session-transcript-layout-rev.txt`:
 
 | Register | A7Z | A7A (finding 0041, without the fix) |
 |---|---|---|
@@ -107,4 +107,5 @@ boot, one read:
 | SGPIO_POW_VAL 0x07025348 | 0x00000005 | 0x00000005 |
 
 So item 13 has the right value for this board. GPIO_POW_VAL differs from the A7A. On the A7Z the kernel had
-already turned off the unused PD/PJ, PG and PC supplies; whether that explains the difference was not checked.
+already turned off the unused supplies of PC, PD, PE, PG, PJ and PK; whether that explains the difference
+was not checked.

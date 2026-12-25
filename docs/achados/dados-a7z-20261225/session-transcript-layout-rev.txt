@@ -1,0 +1,28 @@
+Copied from the console output of the agent session, 2026-12-25. No separate log file was kept for these commands.
+
+1. Image test on the VM (a7z-layout-test.sh); its working files were kept outside git
+PASS start / PASS contents / PASS p3 fsck / PASS p3 intact after mkfs of p4-p8 / PASS table / PASS again
+sfdisk --verify: No errors detected. 18089951 free sectors, the largest area is 8.6 GiB
+ALL PASS
+
+2. Root on the A7Z after the shrink, compared with the backup taken before it
+(tar --compare of ./usr ./boot ./etc ./root ./home, tar.gz streamed from the VM)
+./etc/resolv.conf: Mod time differs
+./boot/extlinux/extlinux.conf: Mod time differs
+./boot/extlinux/extlinux.conf: Size differs
+tar rc=1
+
+3. a7z-format.sh on the A7Z (the first try stopped before writing: wrong empty-partition check, fixed)
+/dev/mmcblk1p4 a7z-os2 ok
+/dev/mmcblk1p5 a7z-os3 ok
+/dev/mmcblk1p6 a7z-os4 ok
+/dev/mmcblk1p7 a7z-boot ok
+/dev/mmcblk1p8 a7z-data ok
+
+4. a733-rev.sh on the A7Z, kernel 7.4.0-a733bringup-a7z2+, 2 to 3 min after boot
+VER_REG 0x03000024 0x19038100 rev bits [2:0] = 0
+GPIO_POW_MOD_SEL  0x02000040 0x0aaaaaaa
+GPIO_POW_VAL      0x02000048 0x01004400
+SGPIO_POW_MOD_SEL 0x07025340 0x000aaaaa
+SGPIO_POW_VAL     0x07025348 0x00000005
+VER_REG was not read again after the script restored it.

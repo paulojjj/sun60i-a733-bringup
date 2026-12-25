@@ -26,7 +26,8 @@ for x in $L; do
     d=/dev/mmcblk1p${x%%:*}; l=${x#*:}; o=()
     [ "$l" != a7z-boot ] || o=(-O '^metadata_csum_seed,^orphan_file')   # simple ext4 for U-Boot
     mkfs.ext4 -q -L "$l" "${o[@]}" "$d"
-    e2fsck -f -n "$d" > /dev/null 2>&1 && echo "$d $l ok"
+    e2fsck -f -n "$d" > /dev/null 2>&1 || { echo "STOP: $d fails e2fsck after the format"; exit 1; }
+    echo "$d $l ok"
 done
 sync
 lsblk -o NAME,SIZE,FSTYPE,LABEL,UUID,MOUNTPOINT /dev/mmcblk1

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Reads the A733 chip revision and the pad voltage registers of the selected board, as Chen-Yu Tsai
-# asked on the list (#230, finding 0041). Runs on the VM, over SSH; the board must run our kernel.
+# asked on the list (#230, finding 0041). Runs on the VM, over SSH. Meant for our
+# kernel (not checked; the vendor kernel may not allow /dev/mem).
 # It reads /dev/mem. Its only write is bit 15 of VER_REG, needed to read the version, and it puts
 # the old value back. Usage: [LAB_BOARD=a7z] a733-rev.sh <user@host>
 set -euo pipefail

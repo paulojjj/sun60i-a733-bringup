@@ -84,9 +84,11 @@ cp lab/lab.conf.example lab/lab.conf   # and adjust
 itself. The checks refuse a card that already has the layout. Before a new run, make a backup and test the
 core on an image with `a7z-layout-test.sh`. A power loss during the shrink can destroy the root.
 
-- `a7z-layout-core.sh`: the change itself. The rollback of the table was never exercised.
+- `a7z-layout-core.sh`: the change itself. It checks neither the board nor whether p3 is mounted (only
+  `a7z-layout-initrd.sh` checks the model): never run it by hand on a live system. The rollback of the
+  table was never exercised.
 - `a7z-layout-initrd.sh`: builds the initramfs on the board; add its boot entry by hand, never as default.
-- `a7z-format.sh`: formats p4-p8, only if empty.
+- `a7z-format.sh`: formats p4-p8, only if empty. Its handling of an e2fsck failure changed after the run.
 
 `a733-rev.sh` reads the chip revision and pad voltage registers (#230). It uses `/dev/mem`: human approval needed.
 
