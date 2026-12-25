@@ -36,9 +36,12 @@ EOF
 chmod +x "$W/init"
 # Every tool must start inside the new root, or a missing library shows up only after the reboot.
 for b in e2fsck resize2fs dumpe2fs sfdisk; do
-    chroot "$W" "/sbin/$b" -V > /dev/null 2>&1 || chroot "$W" "/sbin/$b" --version > /dev/null 2>&1 \
-        || chroot "$W" "/sbin/$b" 2>&1 | grep -qi usage || { echo "ERROR: $b does not run in the initramfs" >&2; exit 1; }
+    msg=$(chroot "$W" "/sbin/$b" --version 2>&1 || true)
+    # e2fsprogs tools reject --version and print their version or usage
+    echo "$msg" | grep -qiE 'usage|util-linux|[0-9]+\.[0-9]+' && ! echo "$msg" | grep -qiE 'shared librar|not found|no such file' \
+        || { echo "ERROR: $b does not run in the initramfs: $msg" >&2; exit 1; }
 done
+[ "$(chroot "$W" /bin/sh -c 'echo a=1 | awk -F= "{print \$2}"')" = 1 ] || { echo "ERROR: busybox does not run in the initramfs" >&2; exit 1; }
 mkdir -p $OUT
 (cd "$W" && find . | cpio -o -H newc --quiet | gzip -9) > $OUT/initrd.gz
 sync; ls -l $OUT/initrd.gz
