@@ -4,8 +4,8 @@
 # Uso: deploy.sh <diretório-dos-artefatos>
 set -euo pipefail
 LAB=$(cd "$(dirname "$0")" && pwd)
-# shellcheck source=lab.conf.example
-source "$LAB/lab.conf"
+# shellcheck source=board.sh
+source "$LAB/board.sh"
 ART=${1:?uso: deploy.sh <artefatos>}
 
 for f in Image manifest.json modules.tar.gz "dtbs/$DTB_NAME"; do
@@ -19,6 +19,7 @@ T="$BOARD_USER@$BOARD_HOST"
 # shellcheck disable=SC2086
 SSH() { ssh $SSH_OPTS "$T" "$@"; }
 
+check_board "$T" || exit 1
 echo "==> Instalando $KREL em $BOARD_HOST"
 SSH 'mkdir -p /boot/teste /root/a733-testes && rm -f /boot/teste/*'
 # shellcheck disable=SC2086

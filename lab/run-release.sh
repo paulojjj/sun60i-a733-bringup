@@ -10,8 +10,9 @@
 # Exit status and resultado.json come from run.sh.
 set -uo pipefail
 LAB=$(cd "$(dirname "$0")" && pwd); ROOT=$(cd "$LAB/.." && pwd)
-# shellcheck source=lab.conf.example
-source "$LAB/lab.conf"
+# shellcheck source=board.sh
+source "$LAB/board.sh"
+only_a7a run-release.sh
 ART=$(cd "${1:?usage: run-release.sh <artifacts> [test ...]}" && pwd); shift
 AIC_FW_DEB=${AIC_FW_DEB:-$(ls "$HOME"/a733-downloads/aic8800-5.0/aic-debs/aic8800-firmware_*.deb 2>/dev/null | tail -1)}
 TRIXIE_HOST=$(LAB=$LAB; source "$LAB/profiles/trixie.conf"; echo "$TEST_BOARD_HOST")

@@ -17,8 +17,8 @@
 # trixie entry mounts / rw without an initramfs, so systemd never fscks it). Ends on the safe kernel. Output: logs/<date>-reboot-<mode>/ + resultado.json.
 set -uo pipefail
 LAB=$(cd "$(dirname "$0")" && pwd)
-# shellcheck source=lab.conf.example
-source "$LAB/lab.conf"
+# shellcheck source=board.sh
+source "$LAB/board.sh"
 
 PROFILE=""; TEST_ENTRY_LABEL=""
 if [ "${1:-}" = "--profile" ]; then PROFILE=$2; shift 2; fi
@@ -54,6 +54,7 @@ if [ -n "${ENTRY_B_LABEL:-}" ]; then
     [ -n "$ENTRY_B" ] || { echo "ERROR: no entry 'label $ENTRY_B_LABEL'" >&2; exit 1; }
 fi
 # The tests run from /root/a733-testes (p3; trixie sees it through its symlink).
+check_board "$BOARD_USER@$BOARD_HOST" || exit 1
 # shellcheck disable=SC2086
 scp $SSH_OPTS "$LAB"/testes/boot.sh "$LAB"/testes/boot-check.sh "$LAB"/testes/reboot-at.sh \
     "$BOARD_USER@$BOARD_HOST:/root/a733-testes/" > /dev/null && SSH_SAFE sync || {

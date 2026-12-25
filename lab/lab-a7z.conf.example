@@ -1,0 +1,33 @@
+# Cubie A7Z (#232). Copy to lab/lab-a7z.conf (not versioned) and adjust; used with LAB_BOARD=a7z.
+# Never copy the A7A's addresses or power commands here: they would act on the other board.
+
+# Address of the A7Z on the safe (vendor) kernel, and on the test kernel
+BOARD_HOST=192.168.1.51
+TEST_BOARD_HOST=192.168.1.52
+BOARD_USER=root
+SSH_OPTS="-o BatchMode=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=10"
+
+# Serial: CH340 adapter (1a86:7523) on the lab VM, checked on 2026-12-25
+SERIAL_DEV=/dev/ttyUSB0
+SERIAL_BAUD=115200
+
+# extlinux menu numbers: TO BE CONFIRMED on the serial log of a real A7Z boot
+SAFE_ENTRY=1
+TEST_ENTRY=2
+DTB_NAME=sun60i-a733-cubie-a7z.dtb
+
+BOOT_OK_REGEX='(root@[^ ]+:[^#]*# ?$|login:)'
+BOOT_TIMEOUT=240
+BOOT0_RETRIES=3
+BOOT0_TIMEOUT=20
+
+# Power: the lab's Tuya plug since 2026-12-25 (credentials in ~/.config/a733-lab/tuya.json).
+# power.sh refuses to run while these are empty.
+#POWER_ON_CMD="$HOME/venv-tuya/bin/python -I $LAB/power-tuya.py on"
+#POWER_OFF_CMD="$HOME/venv-tuya/bin/python -I $LAB/power-tuya.py off"
+POWER_ON_CMD=
+POWER_OFF_CMD=
+POWER_OFF_SECONDS=5
+
+IPERF_SERVER=192.168.1.10   # the VM, running `iperf3 -s`
+IPERF_SECONDS=30

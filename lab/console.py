@@ -4,7 +4,7 @@
   console.py boot --entry N [--power "cmd"] --log arq     escolhe a entrada do extlinux e espera o boot
   console.py exec --log arq [--timeout s] -- comando...   roda um comando no shell da serial
 
-Configuração lida de lab/lab.conf. Requer python3-serial (pyserial).
+Configuração lida de lab/lab.conf (LAB_BOARD=a7z: lab/lab-a7z.conf). Requer python3-serial (pyserial).
 """
 import argparse
 import os
@@ -23,8 +23,15 @@ LAB = os.path.dirname(os.path.abspath(__file__))
 
 
 def load_conf():
+    # Same rule as lab/board.sh (#232): never fall back to another board's file.
+    board = os.environ.get("LAB_BOARD") or "a7a"
+    names = {"a7a": "lab.conf", "a7z": "lab-a7z.conf"}
+    if board not in names:
+        sys.exit(f"ERROR: unknown LAB_BOARD '{board}' (a7a or a7z)")
     conf = {}
-    path = os.path.join(LAB, "lab.conf")
+    path = os.path.join(LAB, names[board])
+    if not os.path.isfile(path):
+        sys.exit(f"ERROR: LAB_BOARD={board} needs {path}")
     with open(path, encoding="utf-8") as fh:
         for line in fh:
             line = line.strip()

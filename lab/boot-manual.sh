@@ -4,6 +4,7 @@
 # espera a placa ligar, interrompe o U-Boot, carrega o kernel
 # e inicia com o Wi-Fi bloqueado no próprio kernel (module_blacklist) e sem SDDM.
 set -u
+[ "${LAB_BOARD:-a7a}" = a7a ] || { echo "ERROR: boot-manual.sh is for the A7A only" >&2; exit 1; }
 LOG=${1:?uso: boot-safe.sh LOG [--no-interrupt]}
 UB=$(dirname "$0")/uboot.py
 K=5.15.147-10-a733

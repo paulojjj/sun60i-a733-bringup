@@ -30,8 +30,9 @@
 set -uo pipefail
 LAB=$(cd "$(dirname "$0")" && pwd)
 ROOT=$(cd "$LAB/.." && pwd)
-# shellcheck source=lab.conf.example
-source "$LAB/lab.conf"
+# shellcheck source=board.sh
+source "$LAB/board.sh"
+only_a7a boot01-from-guide.sh
 
 LABEL=boot01
 BUILD=0; SIZE_MIB=20480; REUSE=0; DRY=0
@@ -59,6 +60,7 @@ TGT=${DISK}p$PN
 T="$BOARD_USER@$BOARD_HOST"
 # shellcheck disable=SC2086
 SSH() { ssh $SSH_OPTS "$T" "$@"; }
+check_board "$T" || exit 1
 CON() { python3 "$LAB/console.py" "$@"; }
 
 OUT="$ROOT/logs/$(date +%Y%m%d-%H%M%S)-boot01"

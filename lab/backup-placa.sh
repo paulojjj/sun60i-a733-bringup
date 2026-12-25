@@ -4,10 +4,12 @@
 # Uso: backup-placa.sh [destino]   (padrão: ~/a733-backup/<data>)
 set -euo pipefail
 LAB=$(cd "$(dirname "$0")" && pwd)
-source "$LAB/lab.conf"
+# shellcheck source=board.sh
+source "$LAB/board.sh"
 DEST=${1:-$HOME/a733-backup/$(date +%Y%m%d-%H%M%S)}
-mkdir -p "$DEST"
 T="$BOARD_USER@$BOARD_HOST"
+check_board "$T" || exit 1
+mkdir -p "$DEST"
 # shellcheck disable=SC2086
 ssh ${SSH_OPTS:-} "$T" "lsblk -o NAME,SIZE,FSTYPE,PARTUUID,MOUNTPOINT; df -h /; cat /boot/extlinux/extlinux.conf" > "$DEST/layout.txt"
 # shellcheck disable=SC2086

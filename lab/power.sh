@@ -2,11 +2,11 @@
 # Liga/desliga a placa pela tomada inteligente. Uso: power.sh on|off|cycle
 set -euo pipefail
 LAB=$(cd "$(dirname "$0")" && pwd)
-# shellcheck source=lab.conf.example
-source "$LAB/lab.conf"
+# shellcheck source=board.sh
+source "$LAB/board.sh"
 
 if [ -z "${POWER_ON_CMD:-}" ] || [ -z "${POWER_OFF_CMD:-}" ]; then
-    echo "ERRO: POWER_ON_CMD/POWER_OFF_CMD não configurados em lab/lab.conf." >&2
+    echo "ERRO: POWER_ON_CMD/POWER_OFF_CMD não configurados em $LAB_CONF." >&2
     echo "Sem controle de energia o lab não é autônomo: rotule a issue com needs-human." >&2
     exit 2
 fi
