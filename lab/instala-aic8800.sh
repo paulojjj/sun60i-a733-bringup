@@ -4,9 +4,11 @@
 # Uso: instala-aic8800.sh <dir-com-debs>
 set -euo pipefail
 LAB=$(cd "$(dirname "$0")" && pwd)
-source "$LAB/lab.conf"
+# shellcheck source=board.sh
+source "$LAB/board.sh"
 DIR=${1:?uso: instala-aic8800.sh <dir-com-debs>}
 T="$BOARD_USER@$BOARD_HOST"
+check_board "$T" || exit 1
 # shellcheck disable=SC2086
 ssh ${SSH_OPTS:-} "$T" "rm -rf /root/aic-debs && mkdir -p /root/aic-debs"
 # shellcheck disable=SC2086

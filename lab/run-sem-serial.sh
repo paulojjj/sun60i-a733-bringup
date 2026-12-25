@@ -8,7 +8,9 @@
 # Output: logs/<date>-semserial-<name>/{saida.txt,resultado.txt}
 set -uo pipefail
 LAB=$(cd "$(dirname "$0")" && pwd)
-source "$LAB/lab.conf"
+# shellcheck source=board.sh
+source "$LAB/board.sh"
+only_a7a run-sem-serial.sh
 N=${1:?name}; TO=${2:?timeout_s}; CMD=${3:?command}
 # With the TTL adapter plugged in, a power cycle without TX held in break can leave the board
 # unable to start (issue #10; happened on 2026-11-30 18:37). Use lab/run-sem-tx.sh in that case,
@@ -27,6 +29,7 @@ restaura() { # board must be reachable at $1 with the card's p3 at path $2
 }
 # 1. the board must be on the safe kernel
 ssh "${SO[@]}" "root@$S" true 2>/dev/null || { "$LAB/power.sh" cycle >/dev/null; espera "$S" || { log "ERROR: safe kernel unreachable"; exit 3; }; }
+check_board "root@$S" || exit 3
 ssh "${SO[@]}" "root@$S" "C=/boot/extlinux/extlinux.conf; grep -q '^label $E\$' \$C || exit 1; cp \$C \$C.bak-default-seguro && sed -i 's/^default seguro\$/default $E/' \$C && grep '^default' \$C && sync" 2>&1 | filt | grep -q "default $E" \
 	|| { log "ERROR: could not set default $E"; exit 3; }
 "$LAB/power.sh" cycle >/dev/null

@@ -8,7 +8,8 @@
 # por SSH, para sobreviver a um panic.
 set -uo pipefail
 LAB=$(cd "$(dirname "$0")" && pwd)
-source "$LAB/lab.conf"
+# shellcheck source=board.sh
+source "$LAB/board.sh"
 source "$LAB/vigia.sh"
 t=${1:?uso: ENTRY=n run-sem-tx.sh <teste> [timeout_s]}; TO=${2:-1200}
 E=${ENTRY:?defina ENTRY (entrada do menu do teste)}
@@ -24,6 +25,7 @@ VIGIA_HOST=$H
 SSHB() { ssh ${SSH_OPTS:-} -o ServerAliveInterval=10 -o ServerAliveCountMax=3 "$@"; }
 sync_placa() { SSHB -o ConnectTimeout=10 "$T" sync 2>/dev/null || true; }
 echo "==> logs em $OUT"
+check_board "$T" || exit 1
 SSHB "$T" "mkdir -p /root/a733-testes" && scp ${SSH_OPTS:-} "$LAB/testes/$t.sh" "$T:/root/a733-testes/" \
     || { echo "FALHA ao copiar o teste (placa no kernel seguro?)"; exit 1; }
 CONF="$HOME/.config/a733-lab/$t.conf"

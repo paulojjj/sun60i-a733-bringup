@@ -58,7 +58,23 @@ cp lab/lab.conf.example lab/lab.conf   # and adjust
   runner) with the labels `build` and `lab`.
 - Ensure ~30 GB free for the kernel tree and the build.
 
-## 3. Usage
+## 3. Two boards: LAB_BOARD
+
+`LAB_BOARD` selects the board; without it every script acts on the A7A.
+
+| `LAB_BOARD` | Board | Configuration (not versioned) |
+|---|---|---|
+| `a7a` (default) | Cubie A7A | `lab/lab.conf` |
+| `a7z` | Cubie A7Z | `lab/lab-a7z.conf` (from `lab-a7z.conf.example`) |
+
+- An unknown board or a missing file is an error; there is no fallback to the A7A.
+- Scripts that write to the board over SSH call `check_board` first: it compares the DT model (or,
+  on the vendor kernel, the hostname) with `LAB_BOARD` and stops on a mismatch.
+- The profiles (`trixie`, `armbian`) and the scripts tied to the A7A's partitions, menu entries or
+  addresses refuse `LAB_BOARD=a7z`.
+- `prep-*.sh` run on the board itself, are written for the A7A's card and do not check the board.
+
+## 4. Usage
 
 ```
 lab/power.sh cycle                       # power-cycles the board

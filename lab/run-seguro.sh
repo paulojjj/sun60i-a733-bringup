@@ -6,7 +6,8 @@
 # ENTRY: entrada do menu onde o teste roda (padrão SAFE_ENTRY; 3 = "wifi", sem module_blacklist).
 set -uo pipefail
 LAB=$(cd "$(dirname "$0")" && pwd)
-source "$LAB/lab.conf"
+# shellcheck source=board.sh
+source "$LAB/board.sh"
 source "$LAB/vigia.sh"
 t=${1:?uso: run-seguro.sh <teste> [timeout_s]}; TO=${2:-1200}
 [ -f "$LAB/testes/$t.sh" ] || { echo "ERRO: falta lab/testes/$t.sh"; exit 1; }
@@ -17,6 +18,7 @@ T="$BOARD_USER@$BOARD_HOST"
 # shellcheck disable=SC2086
 sync_placa() { ssh ${SSH_OPTS:-} -o ConnectTimeout=10 "$T" sync 2>/dev/null || true; }
 echo "==> logs em $OUT"
+check_board "$T" || exit 1
 E=${ENTRY:-$SAFE_ENTRY}
 # copia o teste (e as credenciais) ANTES de religar: a placa deve estar no seguro; no kernel de
 # teste ela tem outro IP (TEST_BOARD_HOST) e o SSH pode nem existir.

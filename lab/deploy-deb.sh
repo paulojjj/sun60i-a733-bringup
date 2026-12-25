@@ -8,8 +8,9 @@
 # aic8800-firmware_*.deb (needed by it if the board does not have it yet).
 set -euo pipefail
 LAB=$(cd "$(dirname "$0")" && pwd)
-# shellcheck source=lab.conf.example
-source "$LAB/lab.conf"
+# shellcheck source=board.sh
+source "$LAB/board.sh"
+only_a7a deploy-deb.sh
 # The trixie root has its own address (profile trixie), not the test entry's (#53).
 TEST_BOARD_HOST=$(LAB=$LAB; source "$LAB/profiles/trixie.conf"; echo "$TEST_BOARD_HOST")
 D=${1:?usage: deploy-deb.sh <dir with the .deb files>}
@@ -21,6 +22,7 @@ fi
 T="$BOARD_USER@${TEST_BOARD_HOST:?TEST_BOARD_HOST in lab.conf}"
 # shellcheck disable=SC2086
 SSH() { ssh $SSH_OPTS "$T" "$@"; }
+check_board "$T" || exit 1
 SSH 'grep -q trixie /etc/os-release && mountpoint -q /mnt/p3' \
     || { echo "ERROR: $T is not on trixie with p3 on /mnt/p3" >&2; exit 1; }
 SSH 'mkdir -p /root/a733-debs && rm -f /root/a733-debs/*.deb'

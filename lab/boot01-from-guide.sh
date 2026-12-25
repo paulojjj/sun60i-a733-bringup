@@ -30,8 +30,9 @@
 set -uo pipefail
 LAB=$(cd "$(dirname "$0")" && pwd)
 ROOT=$(cd "$LAB/.." && pwd)
-# shellcheck source=lab.conf.example
-source "$LAB/lab.conf"
+# shellcheck source=board.sh
+source "$LAB/board.sh"
+only_a7a boot01-from-guide.sh
 
 LABEL=boot01
 BUILD=0; SIZE_MIB=20480; REUSE=0; DRY=0
