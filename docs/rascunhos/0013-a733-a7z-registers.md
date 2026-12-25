@@ -13,12 +13,13 @@ Subject: Re: [PATCH] pinctrl: sunxi: Fix automatic voltage detection value on A7
 
 Hi Chen-Yu,
 
-On Fri, 25 Dec 2026 01:29:57 +0800, Chen-Yu Tsai wrote:
-> Norman, Paulo, Enzo, Alastair: could you check VER_REG (0x03000024 with
-> bit 15 set), GPIO_POW_VAL (0x02000048) and SGPIO_POW_VAL (0x07025348) on
-> your A7S / A7A / A7Z / Orange Pi 4 Pro boards?
+On Sat, 26 Dec 2026 00:34:30 +0900, Chen-Yu Tsai wrote:
+> Good news is that my coding agent seems to have figured out a pattern in
+> the values of GPIO_POW_VAL and SGPIO_POW_VAL that can be used to determine
+> the revision. I'll send a new version next week.
 
-I now have a Cubie A7Z (V1.10) as well, and it is Rev A:
+Here is one more data point to check that pattern against. I now have a
+Cubie A7Z (V1.10) as well, and unlike Vinicius's it is Rev A:
 
   VER_REG           0x03000024  0x19038100
   GPIO_POW_MOD_SEL  0x02000040  0x0aaaaaaa
@@ -26,23 +27,23 @@ I now have a Cubie A7Z (V1.10) as well, and it is Rev A:
   SGPIO_POW_MOD_SEL 0x07025340  0x000aaaaa
   SGPIO_POW_VAL     0x07025348  0x00000005
 
-Vinicius's A7Z is Rev B, so the board does not tell the revision.
-
-This was read on v7.4 with your patch and regulator_ignore_unused:
+This is v7.4 with your patch and regulator_ignore_unused:
 
   PD, PF, PH, PJ, VCC-IO  01  3.3 V
   PC, PE, PK              00  1.8 V
   PG                      00  1.8 V rail (BLDO5), but it was off
 
-Without regulator_ignore_unused, PD and PJ read 00 once SWOUT1 has been
-disabled (GPIO_POW_VAL 0x01004400).
+Without regulator_ignore_unused, GPIO_POW_VAL is 0x01004400 once the
+unused supplies are off: PD and PJ (SWOUT1) then read 00.
 
-SMCCC_SOC_ID may not help to get the revision: with the vendor firmware
-on both my A7A and A7Z the kernel prints "ARCH_SOC_ID not implemented".
+The root file system is on the SD card (PF), which works with your patch.
 
-With your patch the SD card (PF) works on this board: the root file
-system is on it.
+I can test the new version on both boards, but both are Rev A.
 
 Thanks,
 Paulo
 ```
+
+To: Chen-Yu Tsai. Cc: as draft 0012 (Linus Walleij, Enzo Adriano, Jernej Skrabec, Samuel Holland, Andre
+Przywara, Norman Herms, Vinicius Pedrosa, Alastair D'Silva, linux-gpio, linux-sunxi, linux-arm-kernel), plus
+Daniel Golle.
