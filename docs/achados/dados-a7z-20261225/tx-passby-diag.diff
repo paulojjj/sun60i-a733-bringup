@@ -1,0 +1,28 @@
+diff --git a/drivers/phy/allwinner/phy-sun4i-usb.c b/drivers/phy/allwinner/phy-sun4i-usb.c
+index c41d4bde4..a9dfd33d8 100644
+--- a/drivers/phy/allwinner/phy-sun4i-usb.c
++++ b/drivers/phy/allwinner/phy-sun4i-usb.c
+@@ -228,6 +228,10 @@ static void sun4i_usb_phy_write(struct sun4i_usb_phy *phy, u32 addr, u32 data,
+ 	spin_unlock_irqrestore(&phy_data->reg_lock, flags);
+ }
+ 
++/* DIAG ONLY: if not 0, replaces the PMU bits set for the A733, e.g. 0x8b01 as the vendor kernel */
++static uint lab_passby;
++module_param(lab_passby, uint, 0444);
++
+ static void sun4i_usb_phy_passby(struct sun4i_usb_phy *phy, int enable)
+ {
+ 	struct sun4i_usb_phy_data *phy_data = to_sun4i_usb_phy_data(phy);
+@@ -245,7 +249,12 @@ static void sun4i_usb_phy_passby(struct sun4i_usb_phy *phy, int enable)
+ 		bits |= SUNXI_EHCI_HS_FORCE | SUNXI_HSIC_CONNECT_INT |
+ 			SUNXI_HSIC;
+ 
++	if (lab_passby && of_machine_is_compatible("allwinner,sun60i-a733"))
++		bits = lab_passby;
++
+ 	reg_value = readl(phy->pmu);
++	if (lab_passby || of_machine_is_compatible("allwinner,sun60i-a733"))
++		pr_info("DIAG passby %d: pmu %#x bits %#x\n", enable, reg_value, bits);
+ 
+ 	if (enable)
+ 		reg_value |= bits;

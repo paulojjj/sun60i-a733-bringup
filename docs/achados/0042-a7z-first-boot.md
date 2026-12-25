@@ -158,6 +158,50 @@ changed at run time. TCP from the board, one boot, in this order (`tx-align.txt`
 
 With 64 the rate equals the vendor kernel's (224-239).
 
-Interpretation, not proven: EHCI1 on this chip fetches buffers that start at 8 modulo 16 more slowly. Why the
-vendor kernel does not show it was not checked (its buffers may be placed differently). The A7A has the module
-behind the DWC3, not EHCI. Other EHCI devices could be affected as well: not tested.
+### Which addresses are slow
+A diagnostic build of the driver copied every frame to a chosen offset from a 256-byte boundary
+(`tx-offset-map.txt`): at 0, 16, 32, 48 and 64 the TCP rate is 225-235 Mbit/s; at 1, 4, 8, 12, 20, 24, 40 and
+56 it is 91-92. UDP behaves the same (245-246 against 93). So the start address must be a multiple of 16.
+
+### Why the vendor kernel is fast
+Traced in the same way (`usb-tx-trace-vendor.txt`): there every transmit buffer, TCP and UDP, started at a
+multiple of 64, so the slow case did not occur. Whether it would be slow with other addresses was not tested.
+
+### Cause in our kernel: the INCRX align bit
+`sun4i_usb_phy_passby()` sets 0x701 in the PMU register of the port: bits 10 (INCR8), 9 (INCR4), 8 (INCRX align)
+and 0. A diagnostic kernel (`tx-passby-diag.diff`) replaced that value; driver default `align_param=8`, so TCP
+buffers at 8 modulo 16 (`tx-passby.txt`):
+
+| Bits | INCR16 | INCR8 | INCRX align | TCP from the board, Mbit/s, one value per run |
+|---|---|---|---|---|
+| 0x701 (mainline) | no | yes | yes | 92, 92, 92, 92 |
+| 0x8b01 (vendor source, with bit 15) | yes | no | yes | 92, 89 |
+| 0xb01 | yes | no | yes | 92, 92 |
+| **0x601** | no | yes | **no** | **231, 233** |
+| **0xa01** | yes | no | **no** | **241** |
+| 0x001 | no | no | no | 76 |
+
+TCP to the board stays at 279-285 with 0x701, 0x601 and 0xa01. The value was changed between boots. So the slow
+case needs both an address that is not a multiple of 16 and bit 8 set. The vendor source (BSP
+cubie-aiot-v1.4.8, `sunxi-hci.c`) also sets bit 8, and uses INCR16 instead of INCR8 on this chip.
+
+A likely reading is that with bit 8 the controller only starts a burst on an aligned address and falls back to
+single accesses otherwise. The manual was not checked.
+
+Two ways to fix it: `align_param=64` in the Wi-Fi driver, or not setting bit 8 for the A733 in `phy-sun4i-usb`,
+which should cover any device on these ports. Neither is applied yet. Not tested: other USB devices, the A7A,
+long loads without bit 8.
+
+## Intermittent boot hang (open)
+Found during these tests: the board stops at about 1 s and stays silent until the power is cut.
+
+| Kernel | Hangs / captured boots |
+|---|---|
+| a7z1 and a7z2 | 1 / 30 |
+| diagnostic kernel (a7z2 plus the PMU value and one log line) | 5 / 16 |
+
+One hang followed a power cut, the others a software reboot. In all six the console stops in the middle of a
+line, between the start of EHCI1 and the first pin controller messages, and in five the last byte is garbage.
+Hypothesis, not tested: a race between `earlycon` and the probe of the real UART driver, which takes over the
+same port at about 1.05 s. The text on the wire may lag behind the kernel, so the hang can be later than the
+last line suggests. Test: boot without `earlycon`. The watchdog does not help: nothing had started it yet.
