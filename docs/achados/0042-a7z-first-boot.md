@@ -137,5 +137,27 @@ PB reads 00 in both reads although its supply (VCC-IO) is on: it says nothing ab
 - During a run cwnd is 215, but only 74-96 segments are in flight, with more than 1 MB waiting in the
   socket; RTT goes from 1.7 to about 13 ms. The driver's own per-station queues are empty.
 
-Not tested: another kernel version, the kernel preemption model (`PREEMPT` here, `PREEMPT_VOLUNTARY` on the
-vendor kernel; it cannot be changed at run time in this build), tracing of the USB transfers. Open.
+## TCP send rate: cause found, buffer alignment (2026-12-25)
+A 0.4 s trace of the running board (`usb-tx-trace.sh`, results in `usb-tx-trace-summary.txt`; both with the
+driver default `align_param=8`):
+
+| | TCP | UDP |
+|---|---|---|
+| Transmit URBs in flight (median) | 79 | 69 |
+| Completions per 125 us microframe | almost always 1 | 2 or 3 |
+| DMA address modulo 64, all URBs | 8 | 16 |
+| URB length | 1532 | 1508 |
+
+So the USB queue was full and the controller sent only one TCP frame per microframe. The driver copies a frame
+to an aligned buffer only if its address is not a multiple of `align_param`, a module parameter that can be
+changed at run time. TCP from the board, one boot, in this order (`tx-align.txt`):
+
+| `align_param` | 8 | 64 | 512 | 8 | 64 | 64 | 16 | 32 | 8 | 64 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Mbit/s | 92 | 231 | 233 | 92 | 229 | 232 | 228 | 233 | 92 | 231 |
+
+With 64 the rate equals the vendor kernel's (224-239).
+
+Interpretation, not proven: EHCI1 on this chip fetches buffers that start at 8 modulo 16 more slowly. Why the
+vendor kernel does not show it was not checked (its buffers may be placed differently). The A7A has the module
+behind the DWC3, not EHCI. Other EHCI devices could be affected as well: not tested.
