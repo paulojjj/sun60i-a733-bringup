@@ -69,7 +69,7 @@ cp lab/lab.conf.example lab/lab.conf   # and adjust
 
 - An unknown board or a missing file is an error; there is no fallback to the A7A.
 - Scripts that write to the board over SSH call `check_board` first: it compares the DT model (or,
-  on the vendor kernel, the hostname) with `LAB_BOARD` and stops on a mismatch.
+  when the model does not name the board, the hostname) with `LAB_BOARD` and stops on a mismatch.
 - The profiles (`trixie`, `armbian`) and the scripts tied to the A7A's partitions, menu entries or
   addresses refuse `LAB_BOARD=a7z`.
 - `prep-*.sh` run on the board itself, are written for the A7A's card and do not check the board.

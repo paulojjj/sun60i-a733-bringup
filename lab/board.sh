@@ -14,8 +14,8 @@ esac
 source "$LAB_CONF"
 
 # check_board user@host: fails unless the host is the selected board. Call it before writing to the
-# board. The mainline DT model names the board; the vendor kernel only says "sun60iw2", and there
-# the hostname of the Radxa image (radxa-cubie-a7a, radxa-cubie-a7z) is used instead.
+# board. The DT model names the board on mainline and on the A7Z's vendor 6.6 kernel; the A7A's
+# vendor 5.15 only says "sun60iw2", and there the hostname of the Radxa image is used instead.
 check_board() {
     local id model
     # shellcheck disable=SC2086
