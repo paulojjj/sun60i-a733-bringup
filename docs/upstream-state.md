@@ -121,12 +121,14 @@ or the multi-MSI path** besides 686b5f47f8cc (S10). Related ones, none required 
 
 ## Wi-Fi: AIC8800 (USB) has no mainline driver (#61)
 
-| Item | State (checked 2026-12-07) | What we do |
+| Item | State (checked 2026-12-22) | What we do |
 |---|---|---|
 | Mainline driver, USB | none | prebuilt out-of-tree modules package (`scripts/build-aic8800.sh`, PR #83) |
-| RFC "wifi: aic: add AIC8800 SDIO FullMAC driver" (linux-wireless, v2, July 2026) | not merged; SDIO only; firmware licence missing | follow it; if a USB part appears, test on the board and reply with `Tested-by` (needs authorization, decision 0013) |
+| "wifi: aic: Add AIC8800D80 and D80N SDIO FullMAC driver" (linux-wireless, [v6](https://lore.kernel.org/linux-wireless/cover.1797474519.git.yanli.yang@bedmex.com/), 2026-12-17, author Zhirun Liu, AIC) | not merged; **SDIO only**, station mode; firmware not in the series. v6 review: Conor Dooley `changes-requested` (incomplete binding, Signed-off-by chain), Lachlan Hodges (locking, tasklets, magic numbers) | follow it; cannot be tested on the Cubie A7A (USB part). If a USB part appears, test on the board and reply with `Tested-by` (needs authorization, decision 0013) |
 | Earlier v1 (netdev, Oct 2025) | rejected; maintainers asked for a redesign | none |
-| Firmware licence | no licence file of its own; `debian/copyright` says `src/*` GPL-2 (binaries, no source) | already asked in `radxa-pkg/aic8800#109` (SDIO, no reply); our USB comment there: `docs/rascunhos/0002-aic8800-firmware-licence-upstream.md` (not sent). Upstream plan: `#30`, AIC did not answer |
+| Firmware in linux-firmware | **present** since 2026-10-12 (MR !1301, AIC8800D80 U02 BT + SDIO Wi-Fi) and 2026-11-14 (MR !1380, D80N + user configs), under `aic/`, licence `LICENSES/LICENSE.aic` (redistributable, unchanged binaries) | covers only the files listed in `WHENCE` |
+| USB firmware (Radxa package, `src/USB/driver_fw/fw/aic8800D80/`, commit `d0b8883c`) vs linux-firmware | compared 2026-12-22 (sha256): only `fw_adid_8800d80_u02.bin` is identical. `fmacfw_8800d80_u02.bin`, `fw_patch_8800d80_u02.bin`, `fw_patch_table_8800d80_u02.bin` and `aic_userconfig_8800d80.txt` differ (USB `fw_patch` build string "Aug 01 2025, git a26f071"; linux-firmware "Sep 23 2024, git fe00fa3"). `fw_patch_8800d80_u02_ext0.bin`, `lmacfw_rf_8800d80_u02.bin` and others are not in linux-firmware | the Wi-Fi USB firmware we load is **not** covered by `LICENSE.aic` as published. Ask AIC whether the licence also applies to the USB files: `docs/rascunhos/0010-aic8800-usb-firmware-licence.md` (sent 2026-12-22 as a private e-mail to Zhirun Liu, Cc Yanli Yang; waiting) |
+| Radxa | `radxa-pkg/aic8800#109`: our comment 2026-12-07 (draft 0002), follow-up 2026-12-21; RadxaYuntian replied [2026-12-22](https://github.com/radxa-pkg/aic8800/issues/109#issuecomment-7940088139): the licence "is a mess", follow the upstream driver, Radxa wants to switch to it when ready | no new licence from Radxa; the answer has to come from AIC |
 
 Recheck with the researcher before freezing the release kernel and every base bump.
 
