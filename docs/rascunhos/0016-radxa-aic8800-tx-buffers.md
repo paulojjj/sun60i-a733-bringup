@@ -1,6 +1,6 @@
 # Draft 0016 — radxa-pkg/aic8800 pull request: transmit buffers that are not sent
 
-Status: **draft, NOT sent**. The second agent's check is done (READY, 2026-12-26). Needs the human's review and authorization for this exact text.
+Status: **SENT** 2026-12-26, after the human reviewed the exact text and authorized it in chat: https://github.com/radxa-pkg/aic8800/pull/134
 
 ## Existing work, checked on 2026-12-26
 - radxa-pkg/aic8800 `main` (d0b8883, 5.0+git20260123.5f7be68d-12, the newest release): both defects present.
