@@ -19,6 +19,8 @@ DTB_NAME=sun60i-a733-cubie-a7z.dtb
 BOOT_OK_REGEX='(root@[^ ]+:[^#]*# ?$|login:)'
 BOOT_TIMEOUT=240
 BOOT0_RETRIES=3
+# This board's SPL does not print "HELLO! BOOT0"; later lines too, as the adapter may drop at power-on
+BOOT0_REGEX='DRAM BOOT|Training result|U-Boot 20'
 BOOT0_TIMEOUT=20
 
 # Power: the lab's Tuya plug since 2026-12-25 (credentials in ~/.config/a733-lab/tuya.json).
