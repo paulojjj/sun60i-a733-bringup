@@ -102,7 +102,7 @@ label $NAME
 	menu label $NAME: Debian 13 on p4, kernel $KREL
 	linux /boot/$NAME/Image
 	fdt /boot/$NAME/$DTB
-	append root=PARTUUID=$PARTUUID rootwait=60 rw console=ttyS0,115200 earlycon panic=10
+	append root=PARTUUID=$PARTUUID rootwait=60 rw console=ttyS0,115200 panic=10
 EOF
 sync
 grep -nE '^(default|label)' $E

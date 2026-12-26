@@ -1,0 +1,16 @@
+7.4.0-a733bringup-a7z3+
+339 iperf3 -s -D
+/usr/bin/python3
+gap 1 s: ok=60 failed=0
+reset by peer
+reset by peer
+refused
+refused
+refused
+gap 0 s: ok=55 failed=5
+#kernel
+TcpRetransSegs                  36                 0.0
+TcpInErrs                       0                  0.0
+TcpInCsumErrors                 0                  0.0
+TcpExtListenDrops               0                  0.0
+TcpExtTCPTimeouts               0                  0.0
