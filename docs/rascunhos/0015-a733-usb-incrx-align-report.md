@@ -1,8 +1,8 @@
 # Draft 0015 — A733 USB PHY: INCRx alignment bit and slow bulk OUT (reply to Vinicius Pedrosa's v4 2/3)
 
 Status: **ON HOLD, do not send** (2026-12-26). The check of the text before sending found that the H6 V200 (pp. 863-864) and A64
-user manuals say of bit 8: "This bit must enable if any bit of 11:9 is enabled". The slow send is the documented effect of the
-bit with unaligned buffers, and the change suggested below goes against those manuals. The right fix is aligned
+user manuals say of bit 8: "This bit must enable if any bit of 11:9 is enabled". The slow send is consistent with what they
+say of the bit, though the exact mechanism is not known, and the change suggested below goes against those manuals. The right fix is aligned
 buffers in the out-of-tree Wi-Fi driver. The sentence about documentation in the e-mail is also wrong: it exists for older SoCs.
 
 ## Search for an existing fix, 2026-12-26
@@ -23,7 +23,7 @@ The A733 entry (`sun60i_a733_cfg`) is added by Vinicius's series, still under re
 `<20261210112557.36960-3-vinicius.eduardo.pedrosa@gmail.com>`. A separate patch would have no base in the phy tree. He has
 an A7Z with the same Wi-Fi module and can check the result.
 
-## Before sending
+## Before sending (old plan, void while the draft is on hold)
 
 - [ ] A7A (looked at on 2026-12-26, read-only): its Wi-Fi is behind the DWC3, which this bit does not affect. EHCI1 only has
       the bottom USB-A port, where the flash drive runs at SuperSpeed on the DWC3, so EHCI1 has no device now. A test
