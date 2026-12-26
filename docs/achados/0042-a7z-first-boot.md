@@ -195,7 +195,8 @@ Two ways to fix it: `align_param=64` in the Wi-Fi driver, or not setting bit 8 f
 which should cover any device on these ports. The second is profile patch 0047 (below).
 
 ### Patch 0047, kernel a7z3 (2026-12-26)
-`7.4.0-a733bringup-a7z3+` clears bit 8 on the A733 (LAB-only). A/B in one session, three boots, driver default
+`7.4.0-a733bringup-a7z3+` does not set bit 8 on the A733 (LAB-only). The driver only adds bits: one left set by the
+bootloader would stay. The register read 0 before the write on the A7Z; not read on the A7A. A/B in one session, three boots, driver default
 `align_param=8`, 10 s runs (files `dados-a7z-20261226/a7z3-*.txt`):
 
 | Boot | Kernel | TCP from the board | TCP to the board | UDP from the board, 300M offered |
@@ -217,7 +218,7 @@ Not tested: other USB devices and the
 A7A, whose EHCI port uses the same code. No existing fix was found in mainline, linux-next or the phy tree (next and fixes) on
 2026-12-25; lore could not be searched.
 
-## Intermittent boot hang (avoided by dropping `earlycon`)
+## Intermittent boot hang (not seen without `earlycon`)
 Found during these tests: the board stops at about 1 s and stays silent until the power is cut.
 
 | Kernel | Hangs / captured boots |
@@ -242,16 +243,18 @@ Same diagnostic kernel, 60 boots, alternating the two entries (`dados-a7z-202612
 | without | **0 / 30** |
 
 Fisher's exact test, two-sided: p = 0.011. Six of the seven hangs followed a software reboot, so the power-cut problem of
-issue #10 does not explain them. After the first four, no recovery message of the p4 file system appeared
+issue #10 does not explain them. After all seven, no recovery message of the p4 file system appeared
 on the next boot, so the kernel stopped before mounting it; it was not only the console.
 
-In a good boot EHCI1 registers its bus at 0.894 s, `ttyS0` replaces the boot console between 1.03 and 1.10 s. In
+In a good campaign boot with `earlycon` (`dados-a7z-20261226/uart-handover.txt`), EHCI1 registers its bus at 0.904 s and `ttyS0`
+replaces the boot console between 1.065 and 1.103 s. In
 five hangs the console text stops in that EHCI1 line, in two a few lines later (boots 22 and 44). This fits text
 still being sent when the UART is taken over. The exact
 fault in the driver was not found, and it was not tested without the USB-serial adapter connected.
 
 `earlycon` is now out of the A7Z's boot entry and of `lab/prep-a7z-trixie.sh`. Cost: no messages from the first
-second if the kernel dies there. The A7A entries still use it; no such hang is recorded there in this finding.
+second if the kernel dies there. With 0 of 30, a rate of up to about 10 % is still possible, and
+the campaign used the diagnostic kernel, not a7z3. The A7A entries still use it; no such hang is recorded there in this finding.
 
 The campaign stopped once, after boot 22, when the VM lost the serial adapter (finding 0003), and once the menu was
 missed and the vendor system booted. Neither is counted.

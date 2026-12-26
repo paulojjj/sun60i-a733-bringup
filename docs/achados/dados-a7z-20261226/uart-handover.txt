@@ -1,0 +1,23 @@
+# journalctl boot -59 source timestamps, selected lines
+[    0.000000] Linux version 7.4.0-a733bringup-a7z2+ (aarch64-none-elf-gcc (Alpine Linux) 16.1.0, GNU ld (GNU Binutils) 2.45.1) #3 SMP PREEMPT Fri Dec 25 19:39:48 -03 2026
+[    0.000000] printk: legacy bootconsole [uart0] enabled
+[    0.000000] Kernel command line: root=PARTUUID=2e72d838-27c4-4483-8c71-cafce4be42ec rootwait=60 rw console=ttyS0,115200 earlycon panic=10
+[    0.356478] /soc@0/clock-controller@7010000: Fixed dependency cycle(s) with /soc@0/clock-controller@2002000
+[    0.365013] /soc@0/rtc@7090000: Fixed dependency cycle(s) with /soc@0/clock-controller@7010000
+[    0.372355] /soc@0/clock-controller@2002000: Fixed dependency cycle(s) with /soc@0/rtc@7090000
+[    0.379800] /soc@0/interrupt-controller@3400000: Fixed dependency cycle(s) with /soc@0/interrupt-controller@3400000
+[    0.389001] /soc@0/clock-controller@7010000: Fixed dependency cycle(s) with /soc@0/rtc@7090000
+[    0.397377] /soc@0/pinctrl@7025000: Fixed dependency cycle(s) with /soc@0/i2c@7083000/pmic@36/regulators/aldo1
+[    0.406290] /soc@0/i2c@7083000: Fixed dependency cycle(s) with /soc@0/pinctrl@7025000/r-i2c0-pl-pins
+[    0.892141] ehci-platform 4200000.usb: EHCI Host Controller
+[    0.900205] /soc@0/i2c@7083000/pmic@36: Fixed dependency cycle(s) with /soc@0/i2c@7083000/pmic@36/regulators/dcdc9
+[    0.904115] ehci-platform 4200000.usb: new USB bus registered, assigned bus number 2
+[    0.909510] /soc@0/i2c@7083000/pmic@36: Fixed dependency cycle(s) with /soc@0/i2c@7083000/pmic@36/regulators/aldo1
+[    0.916140] ehci-platform 4200000.usb: irq 84, io mem 0x04200000
+[    0.945536] ehci-platform 4200000.usb: USB 2.0 started, EHCI 1.00
+[    0.979611] usb usb2: SerialNumber: 4200000.usb
+[    1.058659] sun60i-a733-pinctrl 2000000.pinctrl: initialized sunXi PIO driver
+[    1.065311] printk: console [ttyS0] disabled
+[    1.088694] 2500000.serial: ttyS0 MMIO32:0x0000000002500000 (irq = 444, base_baud = 1500000) is a 16550A
+[    1.097037] printk: console [ttyS0] enabled
+[    1.102827] printk: legacy bootconsole [uart0] disabled
