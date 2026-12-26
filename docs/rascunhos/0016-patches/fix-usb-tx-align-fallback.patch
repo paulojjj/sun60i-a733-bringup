@@ -1,5 +1,4 @@
-From: Paulo José Rolim Braga Filho <paulojjj@gmail.com>
-Subject: [PATCH] fix: usb: send the original buffer if the aligned copy fails
+Subject: [PATCH] usb: send the original buffer if the aligned copy fails
 
 If kmalloc() of the aligned copy failed, the URB was filled with an
 uninitialised pointer. Send the original buffer instead.

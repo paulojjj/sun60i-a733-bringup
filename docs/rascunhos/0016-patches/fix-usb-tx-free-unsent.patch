@@ -1,5 +1,4 @@
-From: Paulo José Rolim Braga Filho <paulojjj@gmail.com>
-Subject: [PATCH] fix: usb: free transmit buffers that are not sent
+Subject: [PATCH] usb: free transmit buffers that are not sent
 
 After a failed usb_submit_urb(), and for buffers left in the post list,
 the aligned copy was not freed. A cfm frame was passed to

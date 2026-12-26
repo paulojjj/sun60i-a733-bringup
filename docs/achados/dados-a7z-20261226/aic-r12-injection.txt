@@ -1,0 +1,35 @@
+[0s] reboot sent
+[3s] BOOT0 seen
+[20s] typed 5
+[32s] b'root@a7z-trixie:~# '
+7.4.0-a733bringup-a7z4+
+slub_debug=FZU
+1
+  start: injected data=0 cfm=0 align=0 aligned copies held: 0 1 104156 kB 
+  tcp from board: [ 5] 0.00-10.00 sec 225 MBytes 189 Mbits/sec receiver
+  after a clean run: injected data=0 cfm=0 align=0 aligned copies held: 0 1 103340 kB 
+== old cleanup, 1 of 50 data submits fails
+  tcp from board: [ 5] 0.00-10.00 sec 16.8 MBytes 14.0 Mbits/sec receiver
+  after: injected data=250 cfm=0 align=0 aligned copies held: 250 1 104868 kB 
+== new cleanup, same injection
+  tcp from board: [ 5] 0.00-10.00 sec 16.8 MBytes 14.0 Mbits/sec receiver
+  after: injected data=499 cfm=0 align=0 aligned copies held: 250 1 105220 kB 
+== 1 of 50 aligned copies fails
+  tcp from board: [ 5] 0.00-10.00 sec 228 MBytes 191 Mbits/sec receiver
+f2743ef2fd94f85b78ada28afdc367ae89abf279bfe21bf9fd5808291a574e6c  -
+f2743ef2fd94f85b78ada28afdc367ae89abf279bfe21bf9fd5808291a574e6c  -
+  after: injected data=499 cfm=0 align=4771 aligned copies held: 250 1 105312 kB 
+== new cleanup, 1 of 2 cfm frames fails, reconnect
+  after: injected data=499 cfm=5 align=4771 aligned copies held: 250 1 105136 kB 
+  tcp from board: [ 5] 0.00-10.00 sec 220 MBytes 185 Mbits/sec receiver
+  end: injected data=499 cfm=5 align=4771 aligned copies held: 250 1 104964 kB 
+Connection '<name>' successfully deactivated (D-Bus active path: /org/freedesktop/NetworkMan
+Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/Acti
+Connection '<name>' successfully deactivated (D-Bus active path: /org/freedesktop/NetworkMan
+Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/Acti
+Connection '<name>' successfully deactivated (D-Bus active path: /org/freedesktop/NetworkMan
+Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/Acti
+Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/Acti
+[    6.988390] ** This means that this is a DEBUG kernel and it is     **
+running
+INJDONE

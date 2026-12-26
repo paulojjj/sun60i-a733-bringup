@@ -1,42 +1,57 @@
 # Draft 0016 — radxa-pkg/aic8800 pull request: transmit buffers that are not sent
 
-Status: **draft, NOT sent**. Needs the human's review and authorization.
+Status: **draft, NOT sent**. Needs the second agent's check, then the human's review and authorization for this exact text.
 
-## Duplicate check, 2026-12-26
-- radxa-pkg/aic8800 `main` (d0b8883, 5.0+git20260123.5f7be68d-12): both defects present; our patches 0004 and 0005 apply without fuzz.
-- Its 16 open pull requests: none changes these functions. #130 (load and unload) and #131 (timed-out commands) are near.
-- shenmintao/aic8800d80 `main` (6398556): same code, not fixed.
+## Existing work, checked on 2026-12-26
+- radxa-pkg/aic8800 `main` (d0b8883, 5.0+git20260123.5f7be68d-12, the newest release): both defects present.
+- Its 16 open pull requests (diffs read for these functions) and its closed ones (titles): none covers this. #130 (load and unload) and
+  #131 (timed-out commands) are near; #131 frees rejected commands, not frames.
+- The 15 public copies of `aicwf_usb.c` that GitHub code search returns, shenmintao/aic8800d80 (6398556) included: none has the fix.
+
+## The project's rules
+README: only how to build. No CONTRIBUTING, no template, no sign-off asked. Accepted pull requests (#115, #118, #128): branch from `main`,
+one file per fix in `debian/patches/` plus its line in `series`, short text, a testing section. A bot asks for a linked issue; it is
+optional (maintainer in #115).
 
 ## Form
-One pull request to `main`, two commits, each a file in `debian/patches/` plus a line in `series`, like #106, #110 and #130:
-`fix-usb-tx-align-fallback.patch` (our 0004) and `fix-usb-tx-free-unsent.patch` (our 0005). The files are in `0016-patches/`,
-made against `main` d0b8883 after its series, without fuzz. The USB driver compiles with them (7.4, arm64; line endings of the tree
-normalised first, as in `scripts/build-aic8800.sh`). To do before sending: the human's review and Signed-off-by, repeat the check
-above. The Debian package itself was not built, and the -12 version was not run on the board.
+Two commits, one per patch file of `0016-patches/`, each with its line at the end of `series`. Commit titles:
+`usb: send the original buffer if the aligned copy fails` and `usb: free transmit buffers that are not sent`.
+
+The files apply without fuzz after the series of d0b8883. Checked on a tree with its line endings normalised, as in
+`scripts/build-aic8800.sh`: GNU patch here rejects some older patches of the series over CRLF (closed #120). `aicwf_usb.c` itself has no CRLF.
 
 ## Title
-usb: fix the transmit buffers when a copy or a submit fails
+usb: fix transmit buffers when a copy or a submit fails
 
 ## Text
-Two small fixes in `aicwf_usb.c`, USB only:
+
+Hi, thanks for maintaining this package. These are two small fixes for error paths in the USB driver (`aicwf_usb.c`), one patch each:
 
 | Patch | Change |
 |---|---|
-| `fix-usb-tx-align-fallback` | If the aligned copy can't be allocated, the URB was filled with an uninitialised pointer. It now sends the original buffer. |
-| `fix-usb-tx-free-unsent` | A frame that is not sent (failed `usb_submit_urb()`, or left in the post list) now frees its aligned copy, and a `cfm` frame is freed with `kfree()`. It was passed to `dev_kfree_skb()`, but it is the driver's own `kmalloc()` copy (with `CONFIG_USB_NO_TRANS_DMA_MAP` it is the buffer's DMA memory, which is left alone). |
+| `fix-usb-tx-align-fallback` | In `aicwf_usb_bus_txdata()`, if the aligned copy can't be allocated, the URB gets an uninitialised pointer. It now gets the original buffer. |
+| `fix-usb-tx-free-unsent` | When `usb_submit_urb()` fails, or a frame is still queued when the bus starts again, the aligned copy is not freed. Also, a frame with `cfm` set goes to `dev_kfree_skb()`, although it is the driver's `kmalloc()` copy and not an sk_buff. All paths now use one helper, with the same rules as the normal completion. |
 
-I found both by reading the code, not from a crash.
+I found these by reading the code. I have not seen a crash from them.
 
-**Tested** on a Radxa Cubie A7Z (AIC8800D80 on USB), mainline-based 7.4 kernel, arm64, driver 5.0+git20260123.5f7be68d-11, with a
-test build that makes some submits and allocations fail, and `slub_debug=FZU`:
+**Tested** on a Radxa Cubie A7Z (AIC8800D80 on USB) with 5.0+git20260123.5f7be68d-12 on a mainline-based 7.4 arm64 kernel, `align_param=64` and
+`slub_debug=FZU`. A test build made some submits and allocations fail:
 
 | Check | Result |
 |---|---|
-| 273 failed data submits, before the fix (`align_param=64`) | 273 aligned copies never freed |
-| 274 failed data submits, after the fix | none left |
-| 5 failed submits of `cfm` frames, after the fix | no slab error, Wi-Fi reconnects |
-| 4799 failed aligned copies, after the fix | TCP keeps working, 100 MB with the right checksum |
+| 250 failed data submits, old cleanup | 250 aligned copies never freed |
+| 249 failed data submits, new cleanup | all freed |
+| 5 failed submits of `cfm` frames, new cleanup | no slab error, Wi-Fi reconnects |
+| 4771 failed aligned copies, with the fix | TCP keeps working, 100 MB with the right checksum |
 
-When a `cfm` frame is not sent, the original sk_buff still waits for a confirmation that never comes; these patches do not change that.
+With the default `align_param=8`, the TCP and UDP frames I looked at were already aligned, so there the leak should be rare.
 
-I did not run the old code with failed `cfm` submits. Not tested: other chips and `aicwf_usb_tx_prepare()`.
+Not tested: the old cleanup with `cfm` frames, the restart path (suspend and resume), other chips. When a `cfm` frame is not sent, its
+original sk_buff still waits for a confirmation that never comes; that is not changed here.
+
+I can split this into two pull requests if you prefer.
+
+## Sources of the claims
+Test: `docs/achados/dados-a7z-20261226/aic-r12-injection.txt`, `aic-r12-net.txt`, `aic-tx-injection.diff`. Alignment with the default:
+`dados-a7z-20261225/usb-tx-trace-summary.txt`. The numbers count allocations of `aicwf_usb_bus_txdata()` in slab `alloc_traces`. The constant 1 in the
+log is the `trace_printk()` banner of the driver, which contains "DEBUG" (their #106).
