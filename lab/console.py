@@ -53,8 +53,26 @@ class Console:
         self.log = open(log_path, "ab")
         self.buf = b""
 
+    def _reopen(self):
+        """The A7Z's CH340 drops off the USB bus and comes back when the plug switches (finding 0003)."""
+        self.note("serial adapter dropped; reopening")
+        self.port.close()
+        for _ in range(60):
+            time.sleep(0.25)
+            try:
+                self.port.open()
+                return
+            except serial.SerialException:
+                pass
+        self.note("serial adapter gone")
+        sys.exit("ERROR: serial adapter gone. Do not cut the power without it (issue #10).")
+
     def _pump(self):
-        data = self.port.read(4096)
+        try:
+            data = self.port.read(4096)
+        except serial.SerialException:
+            self._reopen()
+            data = b""
         if data:
             self.log.write(data)
             self.log.flush()
@@ -118,7 +136,7 @@ def cmd_boot(args, conf):
             con.note(f"FALHA: '{args.send_wait}' não apareceu em {args.send_timeout} s")
             print(f"FALHA: '{args.send_wait}' não apareceu depois de '{args.send}'")
             return 5
-        if not args.power and not con.expect(r"HELLO! BOOT0", int(args.send_timeout)):
+        if not args.power and not con.expect(conf.get("BOOT0_REGEX", r"HELLO! BOOT0"), int(args.send_timeout)):
             # Warm reboot without BOOT0 = the #10 failure mode on a reboot (counted by the caller).
             con.note("FALHA: BOOT0 não apareceu depois do reboot")
             print("FALHA: sem BOOT0 depois do reboot (issue #10)")
@@ -130,7 +148,7 @@ def cmd_boot(args, conf):
         for i in range(1, tries + 1):
             con.buf = b""
             power_cycle(con, args.power, conf)
-            if con.expect(r"HELLO! BOOT0", int(conf.get("BOOT0_TIMEOUT", 20))):
+            if con.expect(conf.get("BOOT0_REGEX", r"HELLO! BOOT0"), int(conf.get("BOOT0_TIMEOUT", 20))):
                 break
             con.note(f"BOOT0 não apareceu (tentativa {i}/{tries}); religando")
         else:
@@ -219,6 +237,14 @@ def cmd_exec(args, conf):
     return int(m.group(1))
 
 
+def cmd_power(args, conf):
+    if not (conf.get("POWER_OFF_CMD") and conf.get("POWER_ON_CMD")):
+        print("ERROR: POWER_OFF_CMD/POWER_ON_CMD not set", file=sys.stderr)
+        return 2
+    power_cycle(Console(conf["SERIAL_DEV"], conf.get("SERIAL_BAUD", 115200), args.log), None, conf)
+    return 0
+
+
 def cmd_escuta(args, conf):
     """Só grava o RX da serial, com o TX preso em break (nível baixo), até o tempo limite ou até
     existir o arquivo --parar. Serve para testar a placa sem o TX do adaptador em 3,3 V no pino
@@ -252,6 +278,8 @@ def main():
     e.add_argument("--timeout", type=int, default=120)
     e.add_argument("--reset-entry", help="if the board resets during the command, boot this extlinux entry (exit 125)")
     e.add_argument("command", nargs=argparse.REMAINDER)
+    c = sub.add_parser("power", help="power cycle with TX held low; needs POWER_OFF_CMD and POWER_ON_CMD")
+    c.add_argument("--log", required=True)
     w = sub.add_parser("escuta")
     w.add_argument("--log", required=True)
     w.add_argument("--timeout", type=int, default=1200)
@@ -260,7 +288,7 @@ def main():
     if args.cmd == "exec" and args.command and args.command[0] == "--":
         args.command = args.command[1:]
     conf = load_conf()
-    return {"boot": cmd_boot, "exec": cmd_exec, "escuta": cmd_escuta}[args.cmd](args, conf)
+    return {"boot": cmd_boot, "exec": cmd_exec, "escuta": cmd_escuta, "power": cmd_power}[args.cmd](args, conf)
 
 
 if __name__ == "__main__":

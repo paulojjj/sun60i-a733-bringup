@@ -77,6 +77,27 @@ cp lab/lab.conf.example lab/lab.conf   # and adjust
 - `console.py` and `uboot.py` do not check the board; they rely on `SERIAL_DEV`.
 - `prep-*.sh` run on the board itself, are written for the A7A's card and do not check the board.
 
+### Serial adapter: wiring and power cuts (both boards)
+
+Wiring, from the schematics (A7Z V1.10 p. 14, A7A V1.10): header pin 8 is `CPUX-TX` (SoC PB9, output of the
+board) and pin 10 is `CPUX-RX` (PB10, input). Pin 8 goes to the adapter's **input** and pin 10 to its
+**output**. The labels of USB adapters are not consistent: some name the pin after the signal of the other
+side. If the console is silent, check which adapter pin idles at 3.3 V: that one is the output. Do not
+connect VCC.
+
+Power cuts, finding 0003 (issue #10, with the A7Z case of 2026-12-25):
+
+- The adapter's output idles at 3.3 V and probably keeps part of the board powered during a cut. The next start may
+  then never reach BOOT0. Hold it low (UART break) while the power is off.
+- `console.py boot --power ...`, `console.py power` and `power.sh cycle` do that. `power.sh` refuses to cut the
+  power if `SERIAL_DEV` is missing. Do not call `power-tuya.py off` directly.
+- **No adapter in the VM: do not cut the power and do not power the board off.** The adapter may still be
+  wired and powered by the host. Get it back first. `NO_SERIAL_ADAPTER=1` is only for an adapter that is
+  physically disconnected.
+- The A7Z's CH340 drops off the USB bus and comes back when the plug switches. On 2026-12-25 the
+  hypervisor's own `ch341` driver kept it after one of these drops. Remedy on the Proxmox host: blacklist
+  `ch341` there, then delete and add the USB entry of the VM again (`qm set`).
+
 ### Card layout of the A7Z
 
 `a7z-layout-*.sh` and `a7z-format.sh` were used once, on 2026-12-25, to shrink the Radxa root (p3) to

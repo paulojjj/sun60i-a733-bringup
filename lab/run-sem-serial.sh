@@ -17,6 +17,10 @@ N=${1:?name}; TO=${2:?timeout_s}; CMD=${3:?command}
 # which holds TX during the cut. Guard restored from f59afbb (lost in the 2026-12-06 rewrite).
 [ -e "${SERIAL_DEV:-/dev/ttyUSB0}" ] && [ -z "${FORCA_SEM_SERIAL:-}" ] && {
 	echo "ERROR: serial adapter present (${SERIAL_DEV:-/dev/ttyUSB0}); use lab/run-sem-tx.sh (or FORCA_SEM_SERIAL=1)"; exit 1; }
+# The adapter can be missing on this VM and still be wired to the board and powered (A7Z, 2026-12-25).
+[ "${NO_SERIAL_ADAPTER:-0}" = 1 ] || {
+	echo "ERROR: disconnect the adapter from the board, then set NO_SERIAL_ADAPTER=1 (issue #10)"; exit 1; }
+export NO_SERIAL_ADAPTER
 E=${ENTRY:-trixie-lockup}; H=${HOST:-${TEST_BOARD_HOST:-10.1.91.112}}; S=$BOARD_HOST
 OUT="$LAB/../logs/$(date +%Y%m%d-%H%M%S)-semserial-$N"; mkdir -p "$OUT"
 SO=(-o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=accept-new)
