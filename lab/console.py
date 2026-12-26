@@ -153,6 +153,7 @@ def power_cycle(con, power_cmd, conf):
 def cmd_boot(args, conf):
     con = Console(conf["SERIAL_DEV"], conf.get("SERIAL_BAUD", 115200), args.log)
     con.note(f"boot entrada={args.entry}")
+    seen = None   # what BOOT0_REGEX matched; it may already be the U-Boot banner
     if args.send:
         # Warm reboot / poweroff campaign (#43): the command goes to the running shell on this same
         # serial session, so the 5 s extlinux menu cannot be missed between two sessions.
@@ -163,7 +164,9 @@ def cmd_boot(args, conf):
             con.note(f"FALHA: '{args.send_wait}' não apareceu em {args.send_timeout} s")
             print(f"FALHA: '{args.send_wait}' não apareceu depois de '{args.send}'")
             return 5
-        if not args.power and not con.expect(conf.get("BOOT0_REGEX", r"HELLO! BOOT0"), int(args.send_timeout)):
+        if not args.power:
+            seen = con.expect(conf.get("BOOT0_REGEX", r"HELLO! BOOT0"), int(args.send_timeout))
+        if not args.power and not seen:
             # Warm reboot without BOOT0 = the #10 failure mode on a reboot (counted by the caller).
             con.note("FALHA: BOOT0 não apareceu depois do reboot")
             print("FALHA: sem BOOT0 depois do reboot (issue #10)")
@@ -175,7 +178,8 @@ def cmd_boot(args, conf):
         for i in range(1, tries + 1):
             con.buf = b""
             power_cycle(con, args.power, conf)
-            if con.expect(conf.get("BOOT0_REGEX", r"HELLO! BOOT0"), int(conf.get("BOOT0_TIMEOUT", 20))):
+            seen = con.expect(conf.get("BOOT0_REGEX", r"HELLO! BOOT0"), int(conf.get("BOOT0_TIMEOUT", 20)))
+            if seen:
                 break
             con.note(f"BOOT0 não apareceu (tentativa {i}/{tries}); religando")
         else:
@@ -186,7 +190,8 @@ def cmd_boot(args, conf):
         # Stop autoboot (bootdelay=0) with Ctrl-C, only after the U-Boot banner so BOOT0 is not
         # disturbed (finding 0003, lab/uboot.py), then run commands that last for this boot only
         # (e.g. "setenv boot_targets mmc0; boot": no USB init in U-Boot). Nothing is saved.
-        if not con.expect(r"U-Boot 20\d\d", 120):
+        banner = seen and b"U-Boot 20" in seen.group(0)
+        if not banner and not con.expect(r"U-Boot 20\d\d", 120):
             con.note("FALHA: banner do U-Boot não apareceu"); print("FALHA: sem banner do U-Boot"); return 6
         end = time.time() + 60
         while time.time() < end and not con.expect(r"Hit any key", 0.05):

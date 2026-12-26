@@ -28,8 +28,12 @@ need_serial() {
 
 cycle() {
     if [ "${NO_SERIAL_ADAPTER:-0}" = 1 ]; then
-        eval "$POWER_OFF_CMD" >/dev/null; sleep "${POWER_OFF_SECONDS:-5}"; eval "$POWER_ON_CMD" >/dev/null
-        return
+        # Whatever the off command returns, never leave the board without power.
+        local rc=0
+        ( eval "$POWER_OFF_CMD" ) >/dev/null || rc=$?
+        sleep "${POWER_OFF_SECONDS:-5}"
+        eval "$POWER_ON_CMD" >/dev/null
+        return "$rc"
     fi
     python3 "$LAB/console.py" power --log "${POWER_LOG:-/dev/null}"
 }
