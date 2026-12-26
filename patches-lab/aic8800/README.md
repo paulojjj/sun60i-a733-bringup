@@ -25,3 +25,7 @@ The BSP kernel uses Radxa's `aic8800-usb-dkms` package and is not affected.
   PR #106 by Pranav0-0Aggarwal (open upstream): removes the unconditional `trace_printk()` in
   `rwnx_txdatacfm()`, which printed the "DEBUG kernel" banner on every boot and allocated ~11 MB of
   trace buffers. Drop it when Radxa merges PR #106 and `AIC_TAG` moves past it.
+- `0004-usb-send-the-original-buffer-if-the-aligned-copy-fails.patch` (#232, finding 0042). If the `kmalloc()` of the
+  aligned copy failed, the URB was filled with an uninitialised pointer. It now sends the original buffer. Found by
+  reading the code, never seen to happen. The A7Z sets `align_param=64`, so there every TCP frame takes the copy. No
+  pull request of radxa-pkg/aic8800 touches this code (60 newest checked on 2026-12-26).

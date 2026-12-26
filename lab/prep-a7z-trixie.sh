@@ -71,6 +71,8 @@ install -m 600 /etc/NetworkManager/system-connections/casa.nmconnection $MNT/etc
 # The interface is wlx<mac> here, not wlan0 as on the vendor kernel: do not tie the profile to a name.
 sed -i '/^interface-name=/d' $MNT/etc/NetworkManager/system-connections/casa.nmconnection
 echo 'LANG=C.UTF-8' > $MNT/etc/default/locale
+# EHCI1 sends buffers that do not start at a multiple of 16 at less than half the speed (finding 0042).
+printf 'options aic8800_fdrv align_param=64\n' > $MNT/etc/modprobe.d/aic8800-a7z.conf
 # The SoC watchdog resets a hung board, and the default entry (Radxa) boots.
 install -d $MNT/etc/systemd/system.conf.d
 printf '[Manager]\nRuntimeWatchdogSec=15s\n' > $MNT/etc/systemd/system.conf.d/10-a733-watchdog.conf

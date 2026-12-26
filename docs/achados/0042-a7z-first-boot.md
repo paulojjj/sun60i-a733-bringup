@@ -188,13 +188,40 @@ not a multiple of 16 and bit 8 set. With bursts off (0x001) the send is slow for
 does not help there (75 Mbit/s). The vendor source (BSP
 cubie-aiot-v1.4.8, `sunxi-hci.c`) also sets bit 8, and uses INCR16 instead of INCR8 on this chip.
 
-A likely reading is that with bit 8 the controller only starts a burst on an aligned address and falls back to
-single accesses otherwise. The manual was not checked.
+What the manuals say (checked on 2026-12-26, after 0047 was merged): the A733 User Manual V1.00 does not describe this
+register. The H6 V200 User Manual V1.1 (pp. 863-864) and the A64 User Manual V1.0 (p. 619) do. Bit 8 set: "start INCRx burst only on
+burst x-align address"; clear: "Start burst on any double word boundary". And a note: **"This bit must enable if any bit of
+11:9 is enabled."** Bits 9 and 10 are enabled here. So 0047 used a combination that those manuals forbid. The slow case is
+consistent with the first sentence, but the manuals say nothing about speed or about what happens to an unaligned buffer. The
+exact mechanism is not known: no bursts at all (0x001) is slower still, 76 against 92 Mbit/s. The transfers checked so far were
+right (below), but that does not make it safe. `align_param=64` in the Wi-Fi driver gives the same rate and keeps the bit.
 
 Two ways to fix it: `align_param=64` in the Wi-Fi driver, or not setting bit 8 for the A733 in `phy-sun4i-usb`,
-which should cover any device on these ports. The second is profile patch 0047 (below).
+which should cover any device on these ports. The second was profile patch 0047 (below), dropped because of that note.
 
-### Patch 0047, kernel a7z3 (2026-12-26)
+### Fix in use: aligned buffers, kernel a7z4 (2026-12-26)
+0047 is dropped. `/etc/modprobe.d/aic8800-a7z.conf` sets `align_param=64`, and driver patch `patches-lab/aic8800/0004` makes the
+copy safe when memory is short. The kernel source is the same as a7z2 (tree dfec77e461fb). It was built from the working tree
+before the commit, so `repo_sha` in its manifest (1fcc2e0) is the parent of the commit with these changes. Other USB devices on
+EHCI1 with unaligned buffers may still be slow. Data: `dados-a7z-20261226/a7z4.txt`.
+
+| 10 s runs | Mbit/s |
+|---|---|
+| TCP from the board, 3 boots, 9 runs | 233-240 |
+| TCP to the board, 5 runs of 6 | 280, 281, 231, 282, 273 (one run failed to start) |
+| UDP from the board, 300M offered, 2 runs of 3 | 246, 246, no loss (one run failed to start) |
+| same boot, `align_param` 8, 64, 8, 64 set at run time | 92, 229, 90, 222 |
+
+- Load, 300 s both ways at once: 63 Mbit/s from the board, 188 to it, 73 C, no kernel error.
+- Integrity: 400 MB sent three times by the board, same SHA-256 every time. Then a smaller file, sent by the board and
+  back, also the same; its size was not logged (meant to be 300 MB, cut short by a full tmpfs, 87 MB free at most).
+- The failed runs are the iperf3 `Connection reset by peer` described below.
+- `a7z2-align64.txt`: the same setting on a7z2, 226-238 Mbit/s from the board and 282-286 to it.
+- Not tested: the failure path of driver patch 0004, and the install script with the new file. The A7A's
+  Wi-Fi is behind the DWC3 and keeps the driver default of 8; it gets driver patch 0004 with its next driver build.
+- Known, not fixed: the driver does not free the aligned copy when `usb_submit_urb()` fails.
+
+### Dropped: patch 0047, kernel a7z3 (2026-12-26)
 `7.4.0-a733bringup-a7z3+` does not set bit 8 on the A733 (LAB-only). The driver only adds bits: one left set by the
 bootloader would stay. The register read 0 before the write on the A7Z; not read on the A7A. A/B in one session, three boots, driver default
 `align_param=8`, 10 s runs (files `dados-a7z-20261226/a7z3-*.txt`):
@@ -211,12 +238,12 @@ bootloader would stay. The register read 0 before the write on the A7Z; not read
 - Integrity: 400 MB of random data read from the board three times over ssh, same SHA-256 every time.
 - `Connection reset by peer` or `refused` at the start of some iperf3 runs. 60 runs of 1 s back to back, per boot: a7z3 0, a7z2
   0, a7z3 5 failures, and 5 again on that boot; with 1 s between runs, 0 of 60. No listen drops, TCP timeouts or
-  checksum errors. This points to the iperf3 server reopening its port between runs, not to the USB path. It was not seen
-  on a7z2 (60 runs), so that is not proven.
+  checksum errors. This points to the iperf3 server reopening its port between runs, not to the USB path. Later the same
+  error also appeared without 0047 (a7z2 and a7z4 with `align_param=64`), so 0047 is not its cause.
 
 Not tested: other USB devices and the
 A7A, whose EHCI port uses the same code. No existing fix was found in mainline, linux-next or the phy tree (next and fixes) on
-2026-12-25; lore could not be searched.
+2026-12-25, nor in the linux-sunxi and linux-phy archives (2026-12-26, draft 0015).
 
 ## Intermittent boot hang (not seen without `earlycon`)
 Found during these tests: the board stops at about 1 s and stays silent until the power is cut.

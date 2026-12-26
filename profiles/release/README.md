@@ -41,7 +41,6 @@ is left out.
 | 0042 | **LAB-ONLY** cubie-a7a: PM5 switch (upper USB-A and J4 VBUS, behind the hub on the DWC3) always on | ours (from 0020), finding 0009 (schematic V1.10 p. 14) | not part of the USB 2.0 host series; goes upstream with the DWC3/hub board enable, if ever |
 | 0045 | **LAB-ONLY** cubie-a7z: PM0/PM1 Wi-Fi enables (`regulator-fixed`), `reg_dcdc1` label | ours, decision 0031, #232 | LAB-only; does not touch the A7A device tree |
 | 0046 | **LAB-ONLY** watchdog: sunxi: restart the Cubie A7Z through the watchdog (PSCI reset hangs) | ours, finding 0042, #232 | LAB-only; other boards keep PSCI |
-| 0047 | **LAB-ONLY** phy: sun4i-usb: do not set INCRx alignment (PMU bit 8) on the A733: USB sends from addresses that are not a multiple of 16 run at less than half the speed | ours, finding 0042, #232 | LAB-only. Also applies to the A7A, **not tested there: check USB on the A7A before the next release** |
 
 ## LAB-only changes in the release kernel (DOD-KERN-02)
 
