@@ -4,7 +4,7 @@ Status: **draft, NOT sent**. Needs the second agent's check, then the human's re
 
 ## Existing work, checked on 2026-12-26
 - radxa-pkg/aic8800 `main` (d0b8883, 5.0+git20260123.5f7be68d-12, the newest release): both defects present.
-- Its 16 open pull requests (diffs read for these functions) and its closed ones (titles): none covers this. #130 (load and unload) and
+- Its 17 open pull requests (diffs read for these functions) and its closed ones (titles): none covers this. #130 (load and unload) and
   #131 (timed-out commands) are near; #131 frees rejected commands, not frames.
 - The 15 public copies of `aicwf_usb.c` that GitHub code search returns, shenmintao/aic8800d80 (6398556) included: none has the fix.
 
@@ -18,7 +18,7 @@ Two commits, one per patch file of `0016-patches/`, each with its line at the en
 `usb: send the original buffer if the aligned copy fails` and `usb: free transmit buffers that are not sent`.
 
 The files apply without fuzz after the series of d0b8883. Checked on a tree with its line endings normalised, as in
-`scripts/build-aic8800.sh`: GNU patch here rejects some older patches of the series over CRLF (closed #120). `aicwf_usb.c` itself has no CRLF.
+`scripts/build-aic8800.sh`: GNU patch here rejects some older patches of the series over CRLF (closed #120); their build converts the CRLF files with `dos2unix` in `.github/local/Makefile.local`. `aicwf_usb.c` itself has no CRLF.
 
 ## Title
 usb: fix transmit buffers when a copy or a submit fails
@@ -30,7 +30,7 @@ Hi, thanks for maintaining this package. These are two small fixes for error pat
 | Patch | Change |
 |---|---|
 | `fix-usb-tx-align-fallback` | In `aicwf_usb_bus_txdata()`, if the aligned copy can't be allocated, the URB gets an uninitialised pointer. It now gets the original buffer. |
-| `fix-usb-tx-free-unsent` | When `usb_submit_urb()` fails, or a frame is still queued when the bus starts again, the aligned copy is not freed. Also, a frame with `cfm` set goes to `dev_kfree_skb()`, although it is the driver's `kmalloc()` copy and not an sk_buff. All paths now use one helper, with the same rules as the normal completion. |
+| `fix-usb-tx-free-unsent` | When `usb_submit_urb()` fails, or a frame is still queued when the bus starts again, the aligned copy is not freed. Also, a frame with `cfm` set (EAPOL and some management frames) goes to `dev_kfree_skb()`, although it is the driver's own copy of the frame and not an sk_buff. Both places now free the buffer with the same helper as the normal completion. |
 
 I found these by reading the code. I have not seen a crash from them.
 
@@ -42,12 +42,17 @@ I found these by reading the code. I have not seen a crash from them.
 | 250 failed data submits, old cleanup | 250 aligned copies never freed |
 | 249 failed data submits, new cleanup | all freed |
 | 5 failed submits of `cfm` frames, new cleanup | no slab error, Wi-Fi reconnects |
-| 4771 failed aligned copies, with the fix | TCP keeps working, 100 MB with the right checksum |
+| 4771 failed allocations of the aligned copy, with the fix | TCP keeps working, 100 MB with the right checksum |
 
-With the default `align_param=8`, the TCP and UDP frames I looked at were already aligned, so there the leak should be rare.
+With the default `align_param=8`, all TCP and UDP frames in a short trace were already aligned, so there the leak should be rare.
 
-Not tested: the old cleanup with `cfm` frames, the restart path (suspend and resume), other chips. When a `cfm` frame is not sent, its
-original sk_buff still waits for a confirmation that never comes; that is not changed here.
+Not tested: the old cleanup with `cfm` frames, the restart path (suspend and resume), other chips, and the `CONFIG_ARCH_SUN60IW2P1` build,
+which has no aligned copy (I only compiled `aicwf_usb.c` with that option).
+
+Not changed here: when a `cfm` frame is not sent, its original sk_buff still waits for a confirmation that never comes, and frames still
+queued when the driver is unloaded are not freed.
+
+The patches also apply on top of #130 and #131.
 
 I can split this into two pull requests if you prefer.
 
