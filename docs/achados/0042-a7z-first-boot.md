@@ -218,7 +218,7 @@ EHCI1 with unaligned buffers may still be slow. Data: `dados-a7z-20261226/a7z4.t
 - The failed runs are the iperf3 `Connection reset by peer` described below.
 - `a7z2-align64.txt`: the same setting on a7z2, 226-238 Mbit/s from the board and 282-286 to it.
 - Not tested: the install script with the new file. The A7A's
-  Wi-Fi is behind the DWC3 and keeps the driver default of 8; it gets driver patch 0004 with its next driver build.
+  Wi-Fi is behind the DWC3 and keeps the driver default of 8; it gets driver patches 0004 and 0005 with its next driver build.
 
 ### Wi-Fi driver: frames that are not sent (driver patch 0005, 2026-12-26)
 Two places in `aicwf_usb.c` give a transmit buffer back without sending it: after a failed `usb_submit_urb()` and in
@@ -226,10 +226,11 @@ Two places in `aicwf_usb.c` give a transmit buffer back without sending it: afte
 - the aligned copy was not freed (with `align_param=64`, one per TCP frame);
 - `dev_kfree_skb()` was called also when the buffer holds the driver's own `kmalloc()` copy (`cfm` set), not an sk_buff.
 
-Patch 0005 uses one helper for these two places and the normal completion. Test with injected failures (`aic-tx-injection.diff`,
+Patch 0005 uses one helper for these two places and the normal completion. "Driver copies left" is the count of live allocations made in
+`aicwf_usb_bus_txdata()` (slab `alloc_traces`): the aligned copies and the driver's copies of `cfm` frames. Test with injected failures (`aic-tx-injection.diff`,
 `aic-tx-injection.txt`), a7z4 with `slub_debug=FZU`:
 
-| Injection | Aligned copies left | Kernel errors |
+| Injection | Driver copies left | Kernel errors |
 |---|---|---|
 | old cleanup, 273 data submits failed | **273** | 0 |
 | new cleanup, 274 more | **0 more** | 0 |
@@ -238,7 +239,12 @@ Patch 0005 uses one helper for these two places and the normal completion. Test 
 
 The old cleanup was not run on `cfm` frames, as it can corrupt memory of a running system: that defect was found by reading
 the code only. `aicwf_usb_tx_prepare()` was not exercised. Without injection, 2 boots (`aic-tx-0005-net.txt`): 220-230 Mbit/s from
-the board, 266-284 to it.
+the board (5 runs; a sixth failed to start), 266-284 to it. That was below the 233-240 measured without 0005, so both drivers were compared
+side by side, one boot each in the order old, new, new, old, 4 runs per boot (`aic-tx-0005-ab.txt`, driver identified by
+`srcversion`): old 215-233, new 227-236. So 0005 does not slow the send; the rate varies between runs and boots.
+
+Known limit, older than the patch: when a `cfm` frame is not sent, its original sk_buff and `sw_txhdr` stay in the table that waits for the
+firmware's confirmation (`usb_env.tx_host_id[]`), which never comes. Patch 0005 does not free those.
 
 ### Dropped: patch 0047, kernel a7z3 (2026-12-26)
 `7.4.0-a733bringup-a7z3+` does not set bit 8 on the A733 (LAB-only). The driver only adds bits: one left set by the

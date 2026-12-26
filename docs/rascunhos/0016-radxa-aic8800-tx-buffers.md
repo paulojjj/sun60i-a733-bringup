@@ -21,7 +21,7 @@ Two small fixes in `aicwf_usb.c`, USB only:
 | Patch | Change |
 |---|---|
 | `fix-usb-tx-align-fallback` | If the aligned copy can't be allocated, the URB was filled with an uninitialised pointer. It now sends the original buffer. |
-| `fix-usb-tx-free-unsent` | A frame that is not sent (failed `usb_submit_urb()`, or left in the post list) now frees its aligned copy, and a `cfm` frame is freed with `kfree()`. It was passed to `dev_kfree_skb()`, but it is the driver's own `kmalloc()` copy. |
+| `fix-usb-tx-free-unsent` | A frame that is not sent (failed `usb_submit_urb()`, or left in the post list) now frees its aligned copy, and a `cfm` frame is freed with `kfree()`. It was passed to `dev_kfree_skb()`, but it is the driver's own `kmalloc()` copy (with `CONFIG_USB_NO_TRANS_DMA_MAP` it is the buffer's DMA memory, which is left alone). |
 
 I found both by reading the code, not from a crash.
 
@@ -30,9 +30,11 @@ test build that makes some submits and allocations fail, and `slub_debug=FZU`:
 
 | Check | Result |
 |---|---|
-| 273 failed data submits, before the fix | 273 aligned copies never freed |
+| 273 failed data submits, before the fix (`align_param=64`) | 273 aligned copies never freed |
 | 274 failed data submits, after the fix | none left |
 | 5 failed submits of `cfm` frames, after the fix | no slab error, Wi-Fi reconnects |
 | 4799 failed aligned copies, after the fix | TCP keeps working, 100 MB with the right checksum |
+
+When a `cfm` frame is not sent, the original sk_buff still waits for a confirmation that never comes; these patches do not change that.
 
 I did not run the old code with failed `cfm` submits. Not tested: other chips and `aicwf_usb_tx_prepare()`.
