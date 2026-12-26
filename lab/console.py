@@ -12,6 +12,7 @@ import re
 import shlex
 import subprocess
 import sys
+import termios
 import time
 
 try:
@@ -20,6 +21,8 @@ except ImportError:
     sys.exit("ERRO: instale python3-serial (pyserial)")
 
 LAB = os.path.dirname(os.path.abspath(__file__))
+# What a port raises when its USB adapter goes away (SerialException is an OSError)
+PORT_ERRORS = (OSError, termios.error)
 
 
 def load_conf():
@@ -52,25 +55,38 @@ class Console:
         self.port = serial.Serial(dev, int(baud), timeout=0.2)
         self.log = open(log_path, "ab")
         self.buf = b""
+        self.brk = False
+        self.drops = 0
+
+    def set_break(self, on):
+        """Hold TX low (True) or release it. Remembered, so that _reopen() applies it again."""
+        self.brk = on
+        self.port.break_condition = on
 
     def _reopen(self):
         """The A7Z's CH340 drops off the USB bus and comes back when the plug switches (finding 0003)."""
         self.note("serial adapter dropped; reopening")
-        self.port.close()
+        self.drops += 1
+        try:
+            self.port.close()
+        except PORT_ERRORS:
+            pass
         for _ in range(60):
             time.sleep(0.25)
             try:
                 self.port.open()
+                self.port.break_condition = self.brk
                 return
-            except serial.SerialException:
-                pass
+            except PORT_ERRORS:
+                if self.port.is_open:
+                    self.port.close()
         self.note("serial adapter gone")
         sys.exit("ERROR: serial adapter gone. Do not cut the power without it (issue #10).")
 
     def _pump(self):
         try:
             data = self.port.read(4096)
-        except serial.SerialException:
+        except PORT_ERRORS:
             self._reopen()
             data = b""
         if data:
@@ -113,14 +129,25 @@ def power_cycle(con, power_cmd, conf):
         subprocess.run(power_cmd, shell=True, check=True)
         return
     env = dict(os.environ, LAB=LAB)
-    con.port.break_condition = True
+    con.set_break(True)   # an error here stops before the cut
+    drops = con.drops
     try:
         subprocess.run(off, shell=True, check=True, env=env, stdout=subprocess.DEVNULL)
-        time.sleep(float(conf.get("POWER_OFF_SECONDS", 5)))
+        end = time.time() + float(conf.get("POWER_OFF_SECONDS", 5))
+        while time.time() < end:
+            con._pump()   # notices a dropped adapter and sets the break again
     finally:
-        con.port.break_condition = False
-    time.sleep(0.2)
-    subprocess.run(on, shell=True, check=True, env=env, stdout=subprocess.DEVNULL)
+        # Whatever happened to the adapter, never leave the board without power.
+        try:
+            con.set_break(False)
+        except PORT_ERRORS:
+            con.drops += 1
+        time.sleep(0.2)
+        subprocess.run(on, shell=True, check=True, env=env, stdout=subprocess.DEVNULL)
+        if con.drops != drops:
+            con.note("WARNING: adapter dropped during the cut, TX not held low all the time")
+            print("WARNING: serial adapter dropped during the cut; TX was not held low all the time (issue #10)",
+                  file=sys.stderr)
 
 
 def cmd_boot(args, conf):
@@ -209,8 +236,9 @@ def cmd_exec(args, conf):
         # A command that resets the board (watchdog test, #206): if BOOT0 shows up before the end
         # marker, pick this extlinux entry in the menu instead of letting the default (the vendor
         # kernel) boot, so the run never has to leave from the vendor kernel (#10).
-        m = con.expect(rf"{tag}RC=(\d+)|HELLO! BOOT0", args.timeout)
-        if m and m.group(0).startswith(b"HELLO! BOOT0"):
+        boot0 = conf.get("BOOT0_REGEX", r"HELLO! BOOT0")
+        m = con.expect(rf"{tag}RC=(\d+)|{boot0}", args.timeout)
+        if m and m.group(1) is None:
             con.note(f"reset during exec: picking entry {args.reset_entry}")
             if not con.expect(r"Enter choice:", int(conf.get("MENU_TIMEOUT", 600))):
                 print("FALHA: menu do extlinux não apareceu depois do reset", file=sys.stderr)
@@ -251,13 +279,16 @@ def cmd_escuta(args, conf):
     (issue #21: suspeita de injeção de corrente no trilho de 3,3 V do Wi-Fi). Solta o break ao sair."""
     con = Console(conf["SERIAL_DEV"], conf.get("SERIAL_BAUD", 115200), args.log)
     con.note(f"escuta: TX em break por até {args.timeout}s")
-    con.port.break_condition = True
+    con.set_break(True)
     end = time.time() + args.timeout
     try:
         while time.time() < end and not (args.parar and os.path.exists(args.parar)):
             con._pump()
     finally:
-        con.port.break_condition = False
+        try:
+            con.set_break(False)
+        except PORT_ERRORS:
+            pass
         con.note("escuta: break solto")
     return 0
 

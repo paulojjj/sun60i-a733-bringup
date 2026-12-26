@@ -16,7 +16,11 @@ fi
 # an adapter lost by this VM may still be wired and powered. Set NO_SERIAL_ADAPTER=1 only if it is
 # physically disconnected from the board.
 need_serial() {
-    [ "${NO_SERIAL_ADAPTER:-0}" = 1 ] && return 0
+    if [ "${NO_SERIAL_ADAPTER:-0}" = 1 ]; then
+        [ ! -e "${SERIAL_DEV:-}" ] && return 0
+        echo "ERROR: NO_SERIAL_ADAPTER=1, but ${SERIAL_DEV} exists (issue #10)." >&2
+        exit 3
+    fi
     [ -c "${SERIAL_DEV:-}" ] && return 0
     echo "ERROR: serial adapter '${SERIAL_DEV:-}' not found: not cutting the power (issue #10)." >&2
     exit 3

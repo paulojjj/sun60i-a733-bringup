@@ -2,4 +2,4 @@
   recovered by break cut 1
 1 break ok bytes=0
 2 break ok bytes=0
-3 idle not counted: adapter lost
+# note added by hand: trial 3 (idle) not counted, the script stopped when the adapter was lost
