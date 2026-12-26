@@ -9,8 +9,10 @@ Status: **draft, NOT sent**. Needs the human's review and authorization.
 
 ## Form
 One pull request to `main`, two commits, each a file in `debian/patches/` plus a line in `series`, like #106, #110 and #130:
-`fix-usb-tx-align-fallback.patch` (our 0004) and `fix-usb-tx-free-unsent.patch` (our 0005). To do before sending: create them against
-`main` with paths from the root, build the package, repeat the check above.
+`fix-usb-tx-align-fallback.patch` (our 0004) and `fix-usb-tx-free-unsent.patch` (our 0005). The files are in `0016-patches/`,
+made against `main` d0b8883 after its series, without fuzz. The USB driver compiles with them (7.4, arm64; line endings of the tree
+normalised first, as in `scripts/build-aic8800.sh`). To do before sending: the human's review and Signed-off-by, repeat the check
+above. The Debian package itself was not built, and the -12 version was not run on the board.
 
 ## Title
 usb: fix the transmit buffers when a copy or a submit fails
