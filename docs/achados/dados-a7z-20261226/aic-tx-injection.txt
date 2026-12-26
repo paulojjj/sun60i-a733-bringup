@@ -1,0 +1,34 @@
+[0s] reboot sent
+[3s] BOOT0 seen
+[20s] typed 5
+[33s] b'root@a7z-trixie:~# '
+7.4.0-a733bringup-a7z4+
+slub_debug=FZU
+1
+  start: injected data=0 cfm=0 align=0 aligned copies held: 0 0 103024 kB 
+  tcp from board: [ 5] 0.00-10.00 sec 228 MBytes 191 Mbits/sec receiver
+  after a clean run: injected data=0 cfm=0 align=0 aligned copies held: 0 0 102584 kB 
+== old cleanup, 1 of 50 data submits fails
+  tcp from board: [ 5] 0.00-10.00 sec 18.4 MBytes 15.4 Mbits/sec receiver
+  after: injected data=273 cfm=0 align=0 aligned copies held: 273 0 104192 kB 
+== new cleanup, same injection
+  tcp from board: [ 5] 0.00-10.00 sec 18.4 MBytes 15.4 Mbits/sec receiver
+  after: injected data=547 cfm=0 align=0 aligned copies held: 273 0 104172 kB 
+== 1 of 50 aligned copies fails
+  tcp from board: [ 5] 0.00-10.00 sec 230 MBytes 193 Mbits/sec receiver
+ed7da2f03d2a4a45dae5ca9f37fb7bb262456de6fee539652c9af7c99af2c26f  -
+ed7da2f03d2a4a45dae5ca9f37fb7bb262456de6fee539652c9af7c99af2c26f  -
+  after: injected data=547 cfm=0 align=4799 aligned copies held: 273 0 104292 kB 
+== new cleanup, 1 of 2 cfm frames fails, reconnect
+  after: injected data=547 cfm=5 align=4799 aligned copies held: 273 0 104204 kB 
+  tcp from board: [ 5] 0.00-10.00 sec 216 MBytes 181 Mbits/sec receiver
+  end: injected data=547 cfm=5 align=4799 aligned copies held: 273 0 104308 kB 
+Connection '<name>' successfully deactivated (D-Bus active path: /org/freedesktop/NetworkMan
+Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/Acti
+Connection '<name>' successfully deactivated (D-Bus active path: /org/freedesktop/NetworkMan
+Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/Acti
+Connection '<name>' successfully deactivated (D-Bus active path: /org/freedesktop/NetworkMan
+Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/Acti
+Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/Acti
+running
+INJDONE
