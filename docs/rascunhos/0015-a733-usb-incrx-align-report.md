@@ -29,7 +29,13 @@ an A7Z with the same Wi-Fi module and can check the result.
 - [ ] Repeat the search and check for a v5 of the series.
 - [ ] Human review and authorization.
 
-## E-mail (plain text, reply to v4 2/3, same recipients)
+## E-mail (plain text, reply to v4 2/3)
+
+- In-Reply-To: `<20261210112557.36960-3-vinicius.eduardo.pedrosa@gmail.com>`
+- From: Paulo José Rolim Braga Filho <paulojjj@gmail.com>
+- To: Vinicius Pedrosa
+- Cc: Vinod Koul, Neil Armstrong, Manivannan Sadhasivam (kernel.org), Chen-Yu Tsai, Jernej Skrabec, Samuel Holland, Alastair
+  D'Silva, linux-phy, linux-arm-kernel, linux-sunxi, linux-kernel (without the devicetree people and list: no binding here)
 
 ```
 Subject: Re: [PATCH v4 2/3] phy: sun4i-usb: clear SIDDQ before the PHY reset on A733
@@ -62,7 +68,8 @@ With the unmodified driver (buffers at 8 modulo 16):
 With only bit 8 left out for the A733, two boots, and one boot of the
 kernel without that change in between: 222-226 Mbit/s against 91-92.
 Receive was 246-255 against 258-266 Mbit/s, too few runs to tell if that
-is a real drop. Three transfers of 400 MB from the board had the right checksum.
+is a real drop. Three transfers of 400 MB from the board had the right
+checksum.
 
 The vendor kernel sets the bit too, but all its transmit buffers were
 aligned to 64 bytes in my trace, so it would not show there.
