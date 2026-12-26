@@ -192,10 +192,30 @@ A likely reading is that with bit 8 the controller only starts a burst on an ali
 single accesses otherwise. The manual was not checked.
 
 Two ways to fix it: `align_param=64` in the Wi-Fi driver, or not setting bit 8 for the A733 in `phy-sun4i-usb`,
-which should cover any device on these ports. Neither is applied yet. Not tested: other USB devices, the A7A,
-long loads without bit 8.
+which should cover any device on these ports. The second is profile patch 0047 (below).
 
-## Intermittent boot hang (open)
+### Patch 0047, kernel a7z3 (2026-12-26)
+`7.4.0-a733bringup-a7z3+` clears bit 8 on the A733 (LAB-only). A/B in one session, three boots, driver default
+`align_param=8`, 10 s runs (files `dados-a7z-20261226/a7z3-*.txt`):
+
+| Boot | Kernel | TCP from the board | TCP to the board | UDP from the board, 300M offered |
+|---|---|---|---|---|
+| 1 | a7z3 | 225, 224, one run failed | 255, 246 | 246 |
+| 2 | a7z2 (control) | 91, 92, 91 | 258, 266 | 244 |
+| 3 | a7z3 | 222, 226, 224 | 250, 251 | 246 |
+
+- Load: 300 s in both directions at once, 67 Mbit/s from the board and 170 to it; no kernel error, 71 C at the end.
+- Integrity: 400 MB of random data read from the board three times over ssh, same SHA-256 every time.
+- `Connection reset by peer` or `refused` at the start of some iperf3 runs. 60 runs of 1 s back to back, per boot: a7z3 0, a7z2
+  0, a7z3 5 failures, and 5 again on that boot; with 1 s between runs, 0 of 60. No listen drops, TCP timeouts or
+  checksum errors. This points to the iperf3 server reopening its port between runs, not to the USB path. It was not seen
+  on a7z2 (60 runs), so that is not proven.
+
+Not tested: other USB devices and the
+A7A, whose EHCI port uses the same code. No existing fix was found in mainline, linux-next or the phy tree (next and fixes) on
+2026-12-25; lore could not be searched.
+
+## Intermittent boot hang (avoided by dropping `earlycon`)
 Found during these tests: the board stops at about 1 s and stays silent until the power is cut.
 
 | Kernel | Hangs / captured boots |
@@ -210,3 +230,26 @@ line, between the start of EHCI1 and the first messages of the main pin controll
 Hypothesis, not tested: a race between `earlycon` and the probe of the real UART driver, which takes over the
 same port at about that time. The text on the wire may lag behind the kernel, so the hang can be later than the
 last line suggests. Test: boot without `earlycon`. The watchdog does not help: nothing had started it yet.
+
+### Campaign with and without `earlycon` (2026-12-25/26)
+Same diagnostic kernel, 60 boots, alternating the two entries (`dados-a7z-20261226/hang-campaign.txt`):
+
+| Command line | Hangs / boots |
+|---|---|
+| with `earlycon` | **7 / 30** |
+| without | **0 / 30** |
+
+Fisher's exact test, two-sided: p = 0.011. Six of the seven hangs followed a software reboot, so the power-cut problem of
+issue #10 does not explain them. After the first four, no recovery message of the p4 file system appeared
+on the next boot, so the kernel stopped before mounting it; it was not only the console.
+
+In a good boot EHCI1 registers its bus at 0.894 s, `ttyS0` replaces the boot console between 1.03 and 1.10 s. In
+five hangs the console text stops in that EHCI1 line, in two a few lines later (boots 22 and 44). This fits text
+still being sent when the UART is taken over. The exact
+fault in the driver was not found, and it was not tested without the USB-serial adapter connected.
+
+`earlycon` is now out of the A7Z's boot entry and of `lab/prep-a7z-trixie.sh`. Cost: no messages from the first
+second if the kernel dies there. The A7A entries still use it; no such hang is recorded there in this finding.
+
+The campaign stopped once, after boot 22, when the VM lost the serial adapter (finding 0003), and once the menu was
+missed and the vendor system booted. Neither is counted.
