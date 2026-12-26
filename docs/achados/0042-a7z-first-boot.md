@@ -29,7 +29,8 @@ The Wi-Fi needs USB 2.0 host v3 8/8 (Alastair D'Silva) and the PM0/PM1 enables (
 
 ## Not tested
 Soak, USB-C, HDMI, PCIe, Bluetooth traffic. No A/B run without
-8/8 or without PM0/PM1, so this is not enough for a Tested-by. The low TCP TX rate is not explained (below).
+8/8 or without PM0/PM1, so this is not enough for a Tested-by. The low TCP TX rate is explained in
+"cause found" below.
 
 ## Wi-Fi send rate, same boot, 2026-12-25
 A7Z to VM (VM is on another subnet, through the lab firewall), 8-12 s runs. The raw iperf3 output was not
@@ -51,7 +52,7 @@ board 244, 236, 261; **TCP from the board 236, 237, 224**; UDP 264. With both CP
 1014 MHz (the clock our kernel runs at): 239, 236. ssh: 172, 199, 195.
 
 So the cap comes from our kernel or its driver build, not from the network, the radio or the CPU clock.
-Cause not found. The A7A sent 267-284 Mbit/s on 2026-12-23 with the same driver version, but there the
+Cause found later, see "cause found" below. The A7A sent 267-284 Mbit/s on 2026-12-23 with the same driver version, but there the
 module is behind a hub on the DWC3; here it is on EHCI1.
 
 ## Reboot from our kernel: the board hangs
@@ -92,7 +93,7 @@ only installation and has not been run on a new one.
 Still 89.5-92.5 Mbit/s with: `tcp_pacing_shift` of the driver 5, 7, 8, 10; `ehci_hcd.log2_irq_thresh` 0 and 3
 (`tx-irq-thresh.txt`). Then, on one boot and cumulatively, not one by one: Wi-Fi power save off, Bluetooth
 stopped and unloaded, fq_codel, TCP ECN and timestamps off. EHCI raises about 8,070 interrupts/s with TCP and with UDP, so that is not the limit. usbmon captured
-nothing on this kernel. Open.
+nothing on this kernel. The cause was found later (below).
 
 ## Chip revision and pad voltage (#230)
 `lab/a733-rev.sh`, 2026-12-25, kernel a7z2 (with the 0xaaaaaaaa fix, `series.txt` item 13), about 3 min after
@@ -148,7 +149,7 @@ driver default `align_param=8`):
 | DMA address modulo 64, all URBs | 8 | 16 |
 | URB length | 1532 | 1508 |
 
-So the USB queue was full and the controller sent only one TCP frame per microframe. The driver copies a frame
+So frames were waiting in the USB queue (the driver has 200 URBs) and the controller sent only one TCP frame per microframe. The driver copies a frame
 to an aligned buffer only if its address is not a multiple of `align_param`, a module parameter that can be
 changed at run time. TCP from the board, one boot, in this order (`tx-align.txt`):
 
@@ -160,7 +161,7 @@ With 64 the rate equals the vendor kernel's (224-239).
 
 ### Which addresses are slow
 A diagnostic build of the driver copied every frame to a chosen offset from a 256-byte boundary
-(`tx-offset-map.txt`): at 0, 16, 32, 48 and 64 the TCP rate is 225-235 Mbit/s; at 1, 4, 8, 12, 20, 24, 40 and
+(`tx-offset-map.txt`; the change to the driver is not in git): at 0, 16, 32, 48 and 64 the TCP rate is 225-235 Mbit/s; at 1, 4, 8, 12, 20, 24, 40 and
 56 it is 91-92. UDP behaves the same (245-246 against 93). So the start address must be a multiple of 16.
 
 ### Why the vendor kernel is fast
@@ -181,8 +182,10 @@ buffers at 8 modulo 16 (`tx-passby.txt`):
 | **0xa01** | yes | no | **no** | **241** |
 | 0x001 | no | no | no | 76 |
 
-TCP to the board stays at 279-285 with 0x701, 0x601 and 0xa01. The value was changed between boots. So the slow
-case needs both an address that is not a multiple of 16 and bit 8 set. The vendor source (BSP
+TCP to the board stays at 279-285 with 0x701, 0x601 and 0xa01. The value was changed between boots. Few runs
+per value: one for 0xa01, two for 0x601. So, with bursts enabled, the 92 Mbit/s case needs both an address that is
+not a multiple of 16 and bit 8 set. With bursts off (0x001) the send is slow for another reason: `align_param=64`
+does not help there (75 Mbit/s). The vendor source (BSP
 cubie-aiot-v1.4.8, `sunxi-hci.c`) also sets bit 8, and uses INCR16 instead of INCR8 on this chip.
 
 A likely reading is that with bit 8 the controller only starts a burst on an aligned address and falls back to
@@ -200,8 +203,10 @@ Found during these tests: the board stops at about 1 s and stays silent until th
 | a7z1 and a7z2 | 1 / 30 |
 | diagnostic kernel (a7z2 plus the PMU value and one log line) | 5 / 16 |
 
+The diagnostic kernel has the same release string as a7z2; only the build number differs (#3 against #2).
+
 One hang followed a power cut, the others a software reboot. In all six the console stops in the middle of a
-line, between the start of EHCI1 and the first pin controller messages, and in five the last byte is garbage.
+line, between the start of EHCI1 and the first messages of the main pin controller (2000000.pinctrl), and in five the last byte is garbage.
 Hypothesis, not tested: a race between `earlycon` and the probe of the real UART driver, which takes over the
-same port at about 1.05 s. The text on the wire may lag behind the kernel, so the hang can be later than the
+same port at about that time. The text on the wire may lag behind the kernel, so the hang can be later than the
 last line suggests. Test: boot without `earlycon`. The watchdog does not help: nothing had started it yet.
