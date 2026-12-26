@@ -1,0 +1,12 @@
+--- a/aic8800_fdrv/aicwf_usb.c
++++ b/aic8800_fdrv/aicwf_usb.c
+@@ -1822,6 +1822,9 @@
+             align = ((unsigned long)(usb_buf->usb_align_data)) & (align_param - 1);
+             buf_align = usb_buf->usb_align_data + (align_param - align);
+             memcpy(buf_align, buf, buf_len);
++        } else {
++            /* slower on some hosts, but valid */
++            buf_align = buf;
+         }
+     } else {
+         buf_align = buf;

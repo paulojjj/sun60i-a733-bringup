@@ -1,0 +1,61 @@
+# a7z4, align_param=64 from modprobe.d; three boots, then run-time control, load and integrity
+[0s] reboot sent
+[3s] BOOT0 seen
+[20s] typed 3
+[31s] b'root@a7z-trixie:~# '
+== entry 3: 7.4.0-a733bringup-a7z4+ 64 running 0 
+tcp tx: [ 5] 0.00-10.00 sec 281 MBytes 235 Mbits/sec receiver
+tcp tx: [ 5] 0.00-10.00 sec 286 MBytes 240 Mbits/sec receiver
+tcp tx: [ 5] 0.00-10.00 sec 284 MBytes 238 Mbits/sec receiver
+tcp rx: [ 5] 0.00-10.17 sec 340 MBytes 280 Mbits/sec receiver
+tcp rx: [ 5] 0.00-10.05 sec 337 MBytes 281 Mbits/sec receiver
+udp tx 300M: [ 5] 0.00-10.00 sec 294 MBytes 246 Mbits/sec 0.024 ms 0/212579 (0%) receiver
+errors: 0 2 
+[0s] reboot sent
+[3s] BOOT0 seen
+[20s] typed 3
+[31s] b'a7z-trixie login: '
+== entry 3: 7.4.0-a733bringup-a7z4+ 64 running 0 
+tcp tx: [ 5] 0.00-10.00 sec 282 MBytes 236 Mbits/sec receiver
+tcp tx: [ 5] 0.00-10.00 sec 285 MBytes 239 Mbits/sec receiver
+tcp tx: [ 5] 0.00-10.00 sec 284 MBytes 238 Mbits/sec receiver
+tcp rx: [ 5] 0.00-10.02 sec 276 MBytes 231 Mbits/sec receiver
+tcp rx: [ 5] 0.00-10.01 sec 336 MBytes 282 Mbits/sec receiver
+udp tx 300M: [ 5] 0.00-10.00 sec 293 MBytes 246 Mbits/sec 0.078 ms 0/212290 (0%) receiver
+errors: 0 2 
+[0s] reboot sent
+[3s] BOOT0 seen
+[20s] typed 3
+[31s] b'a7z-trixie login: '
+== entry 3: 7.4.0-a733bringup-a7z4+ 64 running 0 
+tcp tx: [ 5] 0.00-10.00 sec 281 MBytes 235 Mbits/sec receiver
+tcp tx: [ 5] 0.00-10.00 sec 281 MBytes 236 Mbits/sec receiver
+tcp tx: [ 5] 0.00-10.00 sec 278 MBytes 233 Mbits/sec receiver
+tcp rx: iperf3: error - unable to receive control message - port may not be available, the other side may have stopped running, etc.: Connection reset by peer
+tcp rx: [ 5] 0.00-10.01 sec 326 MBytes 273 Mbits/sec receiver
+udp tx 300M: iperf3: error - unable to receive control message - port may not be available, the other side may have stopped running, etc.: Connection reset by peer
+errors: 0 2 
+DONE
+align 8 (run time): [ 5] 0.00-10.00 sec 109 MBytes 91.6 Mbits/sec receiver
+align 64 (run time): [ 5] 0.00-10.00 sec 273 MBytes 229 Mbits/sec receiver
+align 8 (run time): [ 5] 0.00-10.00 sec 108 MBytes 90.3 Mbits/sec receiver
+align 64 (run time): [ 5] 0.00-10.00 sec 265 MBytes 222 Mbits/sec receiver
+[  5][TX-C]   0.00-300.00 sec  2.19 GBytes  62.7 Mbits/sec  348            sender
+[  5][TX-C]   0.00-300.02 sec  2.19 GBytes  62.6 Mbits/sec                  receiver
+[  7][RX-C]   0.00-300.00 sec  6.56 GBytes   188 Mbits/sec   71            sender
+[  7][RX-C]   0.00-300.02 sec  6.55 GBytes   188 Mbits/sec                  receiver
+73396
+5e46ce62556cf397f94a897a09c5d077c9d01c9aca2a7c643cce7c704d879390  -
+5e46ce62556cf397f94a897a09c5d077c9d01c9aca2a7c643cce7c704d879390  -
+5e46ce62556cf397f94a897a09c5d077c9d01c9aca2a7c643cce7c704d879390  -
+5e46ce62556cf397f94a897a09c5d077c9d01c9aca2a7c643cce7c704d879390  -
+head: error writing 'standard output': No space left on device
+eefb0af5ce65082b8319bb8d67e60fc708e583b780e65772bd2a5d2310e2834e  -
+eefb0af5ce65082b8319bb8d67e60fc708e583b780e65772bd2a5d2310e2834e  -
+eefb0af5ce65082b8319bb8d67e60fc708e583b780e65772bd2a5d2310e2834e  -
+0
+Mem:             972         140         741           0         107         832
+running
+7.4.0-a733bringup-a7z4+
+64
+ALLDONE
