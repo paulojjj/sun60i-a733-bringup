@@ -22,7 +22,9 @@ an A7Z with the same Wi-Fi module and can check the result.
 
 ## Before sending
 
-- [ ] Test on the A7A (EHCI port, reboot to be agreed with the human).
+- [ ] A7A (looked at on 2026-12-26, read-only): its Wi-Fi is behind the DWC3, which this bit does not affect. EHCI1 only has
+      the bottom USB-A port, where the flash drive runs at SuperSpeed on the DWC3, so EHCI1 has no device now. A test
+      there checks for regressions only, not this effect. Left for the A7A's next kernel; the e-mail says it covers one A7Z.
 - [ ] A second kind of USB device, if one is at hand.
 - [ ] Repeat the search and check for a v5 of the series.
 - [ ] Human review and authorization.
@@ -58,17 +60,17 @@ With the unmodified driver (buffers at 8 modulo 16):
   PMU bits 0x601 (bit 8 clear):    231, 233 Mbit/s
 
 With only bit 8 left out for the A733, two boots, and one boot of the
-kernel without that change in between: 222-226 Mbit/s against 91-92. Receive was 246-255
-against 258-266 Mbit/s, too few runs to tell if that is a real drop.
-Three transfers of 400 MB from the board had the right checksum.
+kernel without that change in between: 222-226 Mbit/s against 91-92.
+Receive was 246-255 against 258-266 Mbit/s, too few runs to tell if that
+is a real drop. Three transfers of 400 MB from the board had the right checksum.
 
 The vendor kernel sets the bit too, but all its transmit buffers were
 aligned to 64 bytes in my trace, so it would not show there.
 
 I only tested this Wi-Fi module on one A7Z, and I have not seen any
-documentation for the bit on the A733. Could you check whether you see the
-same on your board? If so, would you prefer to leave the bit out in the
-A733 config in this series, or should I send a patch on top?
+documentation for the bit on the A733. Could you check whether you see
+the same on your board? If so, would you prefer to leave the bit out in
+the A733 config in this series, or should I send a patch on top?
 
 Thanks,
 Paulo
