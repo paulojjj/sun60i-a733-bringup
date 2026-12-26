@@ -188,8 +188,12 @@ not a multiple of 16 and bit 8 set. With bursts off (0x001) the send is slow for
 does not help there (75 Mbit/s). The vendor source (BSP
 cubie-aiot-v1.4.8, `sunxi-hci.c`) also sets bit 8, and uses INCR16 instead of INCR8 on this chip.
 
-A likely reading is that with bit 8 the controller only starts a burst on an aligned address and falls back to
-single accesses otherwise. The manual was not checked.
+What the manuals say (checked on 2026-12-26, after 0047 was merged): the A733 User Manual V1.00 does not describe this
+register. The H6 V200 User Manual V1.1 (p. 863) and the A64 User Manual V1.0 do. Bit 8 set: "start INCRx burst only on
+burst x-align address"; clear: "Start burst on any double word boundary". And a note: **"This bit must enable if any bit of
+11:9 is enabled."** Bits 9 and 10 are enabled here. So the slow case is the documented behaviour of the bit (an unaligned
+buffer gets no burst), and 0047 uses a combination that those manuals forbid. The transfers checked so far were
+right (below), but that does not make it safe. `align_param=64` in the Wi-Fi driver gives the same rate and keeps the bit.
 
 Two ways to fix it: `align_param=64` in the Wi-Fi driver, or not setting bit 8 for the A733 in `phy-sun4i-usb`,
 which should cover any device on these ports. The second is profile patch 0047 (below).

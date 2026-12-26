@@ -1,6 +1,9 @@
 # Draft 0015 — A733 USB PHY: INCRx alignment bit and slow bulk OUT (reply to Vinicius Pedrosa's v4 2/3)
 
-Status: **draft, NOT sent**. Needs the human's review and an express authorization for the exact e-mail (rule 4).
+Status: **ON HOLD, do not send** (2026-12-26). The check of the text before sending found that the H6 V200 (p. 863) and A64
+user manuals say of bit 8: "This bit must enable if any bit of 11:9 is enabled". The slow send is the documented effect of the
+bit with unaligned buffers, and the change suggested below goes against those manuals. The right fix is aligned
+buffers in the out-of-tree Wi-Fi driver. The sentence about documentation in the e-mail is also wrong: it exists for older SoCs.
 
 ## Search for an existing fix, 2026-12-26
 
