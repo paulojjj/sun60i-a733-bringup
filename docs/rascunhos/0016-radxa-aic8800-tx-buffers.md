@@ -1,6 +1,6 @@
 # Draft 0016 — radxa-pkg/aic8800 pull request: transmit buffers that are not sent
 
-Status: **draft, NOT sent**. Needs the second agent's check, then the human's review and authorization for this exact text.
+Status: **draft, NOT sent**. The second agent's check is done (READY, 2026-12-26). Needs the human's review and authorization for this exact text.
 
 ## Existing work, checked on 2026-12-26
 - radxa-pkg/aic8800 `main` (d0b8883, 5.0+git20260123.5f7be68d-12, the newest release): both defects present.
@@ -34,8 +34,7 @@ Hi, thanks for maintaining this package. These are two small fixes for error pat
 
 I found these by reading the code. I have not seen a crash from them.
 
-**Tested** on a Radxa Cubie A7Z (AIC8800D80 on USB) with 5.0+git20260123.5f7be68d-12 on a mainline-based 7.4 arm64 kernel, `align_param=64` and
-`slub_debug=FZU`. A test build made some submits and allocations fail:
+**Tested** on a Radxa Cubie A7Z (AIC8800D80 on USB) with 5.0+git20260123.5f7be68d-12 on a mainline-based 7.4 arm64 kernel, `align_param=64` and `slub_debug=FZU`. A test build made some submits and allocations fail:
 
 | Check | Result |
 |---|---|
@@ -46,11 +45,9 @@ I found these by reading the code. I have not seen a crash from them.
 
 With the default `align_param=8`, all TCP and UDP frames in a short trace were already aligned, so there the leak should be rare.
 
-Not tested: the old cleanup with `cfm` frames, the restart path (suspend and resume), other chips, and the `CONFIG_ARCH_SUN60IW2P1` build,
-which has no aligned copy (I only compiled `aicwf_usb.c` with that option).
+Not tested: the old cleanup with `cfm` frames, the restart path (suspend and resume), other chips, and the `CONFIG_ARCH_SUN60IW2P1` build, which has no aligned copy (I only compiled `aicwf_usb.c` with that option).
 
-Not changed here: when a `cfm` frame is not sent, its original sk_buff still waits for a confirmation that never comes, and frames still
-queued when the driver is unloaded are not freed.
+Not changed here: when a `cfm` frame is not sent, its original sk_buff still waits for a confirmation that never comes, and frames still queued when the driver is unloaded are not freed.
 
 The patches also apply on top of #130 and #131.
 
