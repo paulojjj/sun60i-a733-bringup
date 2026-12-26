@@ -6,8 +6,8 @@ Status: **draft, not sent**. Target: `radxa-docs/docs`, pages `cubie/a7a/system-
 Checked on 2026-12-26: neither page mentions it; no issue found in `radxa-docs/docs` that reports it. Close, not the same:
 forum topic 30350 (sensor TX on the RX pin of an A7A, boot hang, open). Our own Armbian report already mentions it.
 
-Before sending: A/B test on the A7Z with the serial captured (cuts with and without TX held low), as only one failure
-case exists there, and a check that unplugging the adapter's TX wire also fixes the start.
+Before sending: more trials on the A7Z (only 0 of 1 against 2 of 2 after a power-off; a cut with Linux running does not fail
+there, 5 of 5), and a check that unplugging the adapter's TX wire also fixes the start.
 
 Proposed text (after the VCC warning):
 

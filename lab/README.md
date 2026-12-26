@@ -88,15 +88,15 @@ connect VCC.
 Power cuts, finding 0003 (issue #10, with the A7Z case of 2026-12-25):
 
 - The adapter's output idles at 3.3 V and probably keeps part of the board powered during a cut. The next start may
-  then never reach BOOT0. Hold it low (UART break) while the power is off.
+  then fail: on the A7A after a cut with Linux running, on the A7Z after a power-off (one recorded case). Hold it low
+  (UART break) while the power is off.
 - `console.py boot --power ...`, `console.py power` and `power.sh cycle` do that. `power.sh` refuses to cut the
   power if `SERIAL_DEV` is missing. Do not call `power-tuya.py off` directly.
 - **No adapter in the VM: do not cut the power and do not power the board off.** The adapter may still be
   wired and powered by the host. Get it back first. `NO_SERIAL_ADAPTER=1` is only for an adapter that is
   physically disconnected.
-- The A7Z's CH340 drops off the USB bus and comes back when the plug switches. On 2026-12-25 the
-  hypervisor's own `ch341` driver kept it after one of these drops. Remedy on the Proxmox host: blacklist
-  `ch341` there, then delete and add the USB entry of the VM again (`qm set`).
+- The A7Z's CH340 drops off the USB bus when the plug switches and sometimes does not come back to the VM.
+  Remedy on the Proxmox host: delete and add the USB entry of the VM again (`qm set`). Prefer software reboots.
 
 ### Card layout of the A7Z
 
