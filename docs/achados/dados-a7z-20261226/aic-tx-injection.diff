@@ -1,0 +1,51 @@
+--- aicwf_usb.c
++++ aicwf_usb.c
+@@ -211,6 +211,18 @@
+ #endif
+ }
+ 
++/* LAB fault injection: every Nth submit fails; lab_old=1 restores the old cleanup (data frames only) */
++static int lab_fail_data, lab_fail_cfm, lab_fail_align, lab_old;
++static unsigned int lab_n_data, lab_n_cfm, lab_n_align;
++module_param(lab_fail_data, int, 0644); module_param(lab_fail_cfm, int, 0644);
++module_param(lab_fail_align, int, 0644); module_param(lab_old, int, 0644);
++static unsigned int lab_c1, lab_c2, lab_c3;
++module_param(lab_n_data, uint, 0444); module_param(lab_n_cfm, uint, 0444); module_param(lab_n_align, uint, 0444);
++static bool lab_hit(int every, unsigned int *c, unsigned int *n)
++{
++    if (!every || (++*c % every)) return false;
++    (*n)++; return true;
++}
+ /* Free what a transmit buffer holds, whether it was sent or not */
+ static void aicwf_usb_tx_free_data(struct aicwf_usb_buf *usb_buf)
+ {
+@@ -1165,9 +1177,11 @@
+         }
+         data = usb_buf->skb->data;
+ 
++        if (usb_buf->cfm ? lab_hit(lab_fail_cfm, &lab_c1, &lab_n_cfm) : lab_hit(lab_fail_data, &lab_c2, &lab_n_data))
++            ret = -EIO;
++        else
+         ret = usb_submit_urb(usb_buf->urb, GFP_KERNEL);
+         if (ret) {
+-            AICWFDBG(LOGERROR, "aicwf_usb_bus_tx usb_submit_urb FAILED err:%d\n", ret);
+             #ifdef CONFIG_USB_TX_AGGR
+             aicwf_usb_tx_queue(usb_dev, &usb_dev->tx_post_list, usb_buf,
+                     &usb_dev->tx_post_count, &usb_dev->tx_post_lock);
+@@ -1181,6 +1195,7 @@
+ #ifndef CONFIG_USB_TX_AGGR
+ fail:
+         usb_txc_sta_flowctrl(usb_buf, usb_dev);
++        if (lab_old && !usb_buf->cfm) { dev_kfree_skb(usb_buf->skb); usb_buf->skb = NULL; } else
+         aicwf_usb_tx_free_data(usb_buf);
+         aicwf_usb_tx_queue(usb_dev, &usb_dev->tx_free_list, usb_buf,
+                     &usb_dev->tx_free_count, &usb_dev->tx_free_lock);
+@@ -1809,7 +1824,7 @@
+                 usb_buf->usb_align_data + (align_param - align), buf_len, aicwf_usb_tx_complete, usb_buf);
+ #else
+     if (!IS_ALIGNED((unsigned long)buf, align_param)) {
+-        usb_buf->usb_align_data = (u8*)kmalloc(sizeof(u8) * buf_len + align_param, GFP_ATOMIC);
++        usb_buf->usb_align_data = lab_hit(lab_fail_align, &lab_c3, &lab_n_align) ? NULL : (u8*)kmalloc(sizeof(u8) * buf_len + align_param, GFP_ATOMIC);
+         if (usb_buf->usb_align_data) {
+             align = ((unsigned long)(usb_buf->usb_align_data)) & (align_param - 1);
+             buf_align = usb_buf->usb_align_data + (align_param - align);

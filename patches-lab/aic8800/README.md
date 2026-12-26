@@ -27,5 +27,8 @@ The BSP kernel uses Radxa's `aic8800-usb-dkms` package and is not affected.
   trace buffers. Drop it when Radxa merges PR #106 and `AIC_TAG` moves past it.
 - `0004-usb-send-the-original-buffer-if-the-aligned-copy-fails.patch` (#232, finding 0042). If the `kmalloc()` of the
   aligned copy failed, the URB was filled with an uninitialised pointer. It now sends the original buffer. Found by
-  reading the code, never seen to happen. The A7Z sets `align_param=64`, so there every TCP frame takes the copy. No
+  reading the code, never seen to happen; tested with injected failures. The A7Z sets `align_param=64`, so there every TCP frame takes the copy. No
   pull request of radxa-pkg/aic8800 touches this code (60 newest checked on 2026-12-26).
+- `0005-usb-free-unsent-tx-buffers-correctly.patch` (#232, finding 0042). When a frame is not sent, free the aligned copy too, and
+  free the driver's own copy of `cfm` frames with `kfree()` instead of `dev_kfree_skb()`. Not fixed in Radxa's main
+  (5.0+git20260123.5f7be68d-12), its open pull requests or shenmintao/aic8800d80 (6398556), checked on 2026-12-26.

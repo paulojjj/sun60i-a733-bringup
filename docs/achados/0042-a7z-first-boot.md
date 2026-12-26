@@ -217,9 +217,28 @@ EHCI1 with unaligned buffers may still be slow. Data: `dados-a7z-20261226/a7z4.t
   back, also the same; its size was not logged (meant to be 300 MB, cut short by a full tmpfs, 87 MB free at most).
 - The failed runs are the iperf3 `Connection reset by peer` described below.
 - `a7z2-align64.txt`: the same setting on a7z2, 226-238 Mbit/s from the board and 282-286 to it.
-- Not tested: the failure path of driver patch 0004, and the install script with the new file. The A7A's
+- Not tested: the install script with the new file. The A7A's
   Wi-Fi is behind the DWC3 and keeps the driver default of 8; it gets driver patch 0004 with its next driver build.
-- Known, not fixed: the driver does not free the aligned copy when `usb_submit_urb()` fails.
+
+### Wi-Fi driver: frames that are not sent (driver patch 0005, 2026-12-26)
+Two places in `aicwf_usb.c` give a transmit buffer back without sending it: after a failed `usb_submit_urb()` and in
+`aicwf_usb_tx_prepare()`. Both had two defects:
+- the aligned copy was not freed (with `align_param=64`, one per TCP frame);
+- `dev_kfree_skb()` was called also when the buffer holds the driver's own `kmalloc()` copy (`cfm` set), not an sk_buff.
+
+Patch 0005 uses one helper for these two places and the normal completion. Test with injected failures (`aic-tx-injection.diff`,
+`aic-tx-injection.txt`), a7z4 with `slub_debug=FZU`:
+
+| Injection | Aligned copies left | Kernel errors |
+|---|---|---|
+| old cleanup, 273 data submits failed | **273** | 0 |
+| new cleanup, 274 more | **0 more** | 0 |
+| new cleanup, 5 `cfm` submits failed, 3 reconnections | 0 more | 0, Wi-Fi back |
+| 4799 aligned copies failed (patch 0004) | - | 0, TCP works, 100 MB with the right checksum |
+
+The old cleanup was not run on `cfm` frames, as it can corrupt memory of a running system: that defect was found by reading
+the code only. `aicwf_usb_tx_prepare()` was not exercised. Without injection, 2 boots (`aic-tx-0005-net.txt`): 220-230 Mbit/s from
+the board, 266-284 to it.
 
 ### Dropped: patch 0047, kernel a7z3 (2026-12-26)
 `7.4.0-a733bringup-a7z3+` does not set bit 8 on the A733 (LAB-only). The driver only adds bits: one left set by the
