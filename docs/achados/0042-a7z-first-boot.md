@@ -204,6 +204,8 @@ which should cover any device on these ports. The second is profile patch 0047 (
 | 2 | a7z2 (control) | 91, 92, 91 | 258, 266 | 244 |
 | 3 | a7z3 | 222, 226, 224 | 250, 251 | 246 |
 
+- Receive was slightly lower on a7z3 (246-255 against 258-266, 4 and 2 runs). Too few runs to tell whether it is real; the
+  earlier test by register value (0x701 against 0x601) showed no difference.
 - Load: 300 s in both directions at once, 67 Mbit/s from the board and 170 to it; no kernel error, 71 C at the end.
 - Integrity: 400 MB of random data read from the board three times over ssh, same SHA-256 every time.
 - `Connection reset by peer` or `refused` at the start of some iperf3 runs. 60 runs of 1 s back to back, per boot: a7z3 0, a7z2
