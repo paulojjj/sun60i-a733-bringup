@@ -29,7 +29,8 @@ The Wi-Fi needs USB 2.0 host v3 8/8 (Alastair D'Silva) and the PM0/PM1 enables (
 
 ## Not tested
 Soak, USB-C, HDMI, PCIe, Bluetooth traffic. No A/B run without
-8/8 or without PM0/PM1, so this is not enough for a Tested-by. The low TCP TX rate is not explained (below).
+8/8 or without PM0/PM1, so this is not enough for a Tested-by. The low TCP TX rate is explained in
+"cause found" below.
 
 ## Wi-Fi send rate, same boot, 2026-12-25
 A7Z to VM (VM is on another subnet, through the lab firewall), 8-12 s runs. The raw iperf3 output was not
@@ -51,7 +52,7 @@ board 244, 236, 261; **TCP from the board 236, 237, 224**; UDP 264. With both CP
 1014 MHz (the clock our kernel runs at): 239, 236. ssh: 172, 199, 195.
 
 So the cap comes from our kernel or its driver build, not from the network, the radio or the CPU clock.
-Cause not found. The A7A sent 267-284 Mbit/s on 2026-12-23 with the same driver version, but there the
+Cause found later, see "cause found" below. The A7A sent 267-284 Mbit/s on 2026-12-23 with the same driver version, but there the
 module is behind a hub on the DWC3; here it is on EHCI1.
 
 ## Reboot from our kernel: the board hangs
@@ -92,7 +93,7 @@ only installation and has not been run on a new one.
 Still 89.5-92.5 Mbit/s with: `tcp_pacing_shift` of the driver 5, 7, 8, 10; `ehci_hcd.log2_irq_thresh` 0 and 3
 (`tx-irq-thresh.txt`). Then, on one boot and cumulatively, not one by one: Wi-Fi power save off, Bluetooth
 stopped and unloaded, fq_codel, TCP ECN and timestamps off. EHCI raises about 8,070 interrupts/s with TCP and with UDP, so that is not the limit. usbmon captured
-nothing on this kernel. Open.
+nothing on this kernel. The cause was found later (below).
 
 ## Chip revision and pad voltage (#230)
 `lab/a733-rev.sh`, 2026-12-25, kernel a7z2 (with the 0xaaaaaaaa fix, `series.txt` item 13), about 3 min after
@@ -107,10 +108,10 @@ boot, one read. No log file was kept; the output is transcribed in `session-tran
 | SGPIO_POW_VAL 0x07025348 | 0x00000005 | 0x00000005 |
 
 So item 13 has the right value for this board. GPIO_POW_VAL differs from the A7A. On the A7Z the kernel had
-already turned off the unused supplies of PC, PD, PE, PG, PJ and PK; whether that explains the difference
-was not checked.
+already turned off the unused supplies of PC, PD, PE, PG, PJ and PK; see the second
+read below.
 
-Second read the same day, with `regulator_ignore_unused` on the command line, 47 s or more after boot (after
+Second read the same day, same kernel (a7z2), with `regulator_ignore_unused` on the command line, 47 s or more after boot (after
 the 31.8 s point). Output copied from the session, no log file kept. Only GPIO_POW_VAL changed: **0x01044440**.
 In sysfs `cldo5` (PC), `bldo1` (PE, PK) and `swout1` (PD, PJ) were enabled; `bldo5` (PG) was off: nothing had
 turned it on.
@@ -122,4 +123,90 @@ turned it on.
 | PC, PE, PK | 1.8 V, off / on | 00 | 00 |
 | PG | 1.8 V, off in both | 00 | 00 |
 
-So the difference from the A7A in PD and PJ came from the disabled supply. PG remains unknown.
+So the difference from the A7A in PD and PJ came from the disabled supply. PG remains unknown. The position of
+PB reads 00 in both reads although its supply (VCC-IO) is on: it says nothing about PB.
+
+## TCP send rate, third round (a7z2, 2026-12-25 evening)
+`tx-driver.txt`, `tx-queue-sample.txt`. Control in the same session: 92.4, 92.4 Mbit/s.
+- AIC8800 driver built without our three patches: 92.3, 91.8, 91.2. Our patches are not the cause.
+- UDP from the board with full-size packets (1472 bytes): 232; with 700 bytes: 201. TCP with a smaller MSS:
+  86-89. Not the packet size nor the packet rate.
+- UDP both ways at once: the send side carries 147 and 212 Mbit/s with 103 and 60 coming in. Not the
+  two-way traffic by itself.
+- Driver threads as SCHED_OTHER; interrupt on cpu6 and threads on cpu7; all on cpu0; RPS to the big cores:
+  92.1-92.3. Not the placement or priority. These were set one after the other on the same boot.
+- During a run cwnd is 215, but only 74-96 segments are in flight, with more than 1 MB waiting in the
+  socket; RTT goes from 1.7 to about 13 ms. The driver's own per-station queues are empty.
+
+## TCP send rate: cause found, buffer alignment (2026-12-25)
+A 0.4 s trace of the running board (`usb-tx-trace.sh`, results in `usb-tx-trace-summary.txt`; both with the
+driver default `align_param=8`):
+
+| | TCP | UDP |
+|---|---|---|
+| Transmit URBs in flight (median) | 79 | 69 |
+| Completions per 125 us microframe | almost always 1 | 2 or 3 |
+| DMA address modulo 64, all URBs | 8 | 16 |
+| URB length | 1532 | 1508 |
+
+So frames were waiting in the USB queue (the driver has 200 URBs) and the controller sent only one TCP frame per microframe. The driver copies a frame
+to an aligned buffer only if its address is not a multiple of `align_param`, a module parameter that can be
+changed at run time. TCP from the board, one boot, in this order (`tx-align.txt`):
+
+| `align_param` | 8 | 64 | 512 | 8 | 64 | 64 | 16 | 32 | 8 | 64 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Mbit/s | 92 | 231 | 233 | 92 | 229 | 232 | 228 | 233 | 92 | 231 |
+
+With 64 the rate equals the vendor kernel's (224-239).
+
+### Which addresses are slow
+A diagnostic build of the driver copied every frame to a chosen offset from a 256-byte boundary
+(`tx-offset-map.txt`; the change to the driver is not in git): at 0, 16, 32, 48 and 64 the TCP rate is 225-235 Mbit/s; at 1, 4, 8, 12, 20, 24, 40 and
+56 it is 91-92. UDP behaves the same (245-246 against 93). So the start address must be a multiple of 16.
+
+### Why the vendor kernel is fast
+Traced in the same way (`usb-tx-trace-vendor.txt`): there every transmit buffer, TCP and UDP, started at a
+multiple of 64, so the slow case did not occur. Whether it would be slow with other addresses was not tested.
+
+### Cause in our kernel: the INCRX align bit
+`sun4i_usb_phy_passby()` sets 0x701 in the PMU register of the port: bits 10 (INCR8), 9 (INCR4), 8 (INCRX align)
+and 0. A diagnostic kernel (`tx-passby-diag.diff`) replaced that value; driver default `align_param=8`, so TCP
+buffers at 8 modulo 16 (`tx-passby.txt`):
+
+| Bits | INCR16 | INCR8 | INCRX align | TCP from the board, Mbit/s, one value per run |
+|---|---|---|---|---|
+| 0x701 (mainline) | no | yes | yes | 92, 92, 92, 92 |
+| 0x8b01 (vendor source, with bit 15) | yes | no | yes | 92, 89 |
+| 0xb01 | yes | no | yes | 92, 92 |
+| **0x601** | no | yes | **no** | **231, 233** |
+| **0xa01** | yes | no | **no** | **241** |
+| 0x001 | no | no | no | 76 |
+
+TCP to the board stays at 279-285 with 0x701, 0x601 and 0xa01. The value was changed between boots. Few runs
+per value: one for 0xa01, two for 0x601. So, with bursts enabled, the 92 Mbit/s case needs both an address that is
+not a multiple of 16 and bit 8 set. With bursts off (0x001) the send is slow for another reason: `align_param=64`
+does not help there (75 Mbit/s). The vendor source (BSP
+cubie-aiot-v1.4.8, `sunxi-hci.c`) also sets bit 8, and uses INCR16 instead of INCR8 on this chip.
+
+A likely reading is that with bit 8 the controller only starts a burst on an aligned address and falls back to
+single accesses otherwise. The manual was not checked.
+
+Two ways to fix it: `align_param=64` in the Wi-Fi driver, or not setting bit 8 for the A733 in `phy-sun4i-usb`,
+which should cover any device on these ports. Neither is applied yet. Not tested: other USB devices, the A7A,
+long loads without bit 8.
+
+## Intermittent boot hang (open)
+Found during these tests: the board stops at about 1 s and stays silent until the power is cut.
+
+| Kernel | Hangs / captured boots |
+|---|---|
+| a7z1 and a7z2 | 1 / 30 |
+| diagnostic kernel (a7z2 plus the PMU value and one log line) | 5 / 16 |
+
+The diagnostic kernel has the same release string as a7z2; only the build number differs (#3 against #2).
+
+One hang followed a power cut, the others a software reboot. In all six the console stops in the middle of a
+line, between the start of EHCI1 and the first messages of the main pin controller (2000000.pinctrl), and in five the last byte is garbage.
+Hypothesis, not tested: a race between `earlycon` and the probe of the real UART driver, which takes over the
+same port at about that time. The text on the wire may lag behind the kernel, so the hang can be later than the
+last line suggests. Test: boot without `earlycon`. The watchdog does not help: nothing had started it yet.

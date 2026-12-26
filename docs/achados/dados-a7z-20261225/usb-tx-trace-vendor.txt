@@ -1,0 +1,10 @@
+## vtcp.txt 0.404s {'net_dev_start_xmit': 21302, 'eirq': 7555, 'txc': 21369, 'netif_receive_skb': 2089, 'sub': 23480}
+ tx urbs seen 200 submit->complete us p10/50/90 2496.0000000078253 4328.000000000998 5806.999999990126  in flight p10/50/90 58 99 141
+ tx completions per ehci irq [(3, 1905), (0, 588), (2, 295), (1, 65), (4, 34), (6, 14), (11, 12), (5, 11)]
+ xmit len [(1514, 8597)]
+## vudp.txt 0.403s {'eirq': 7696, 'txc': 23040, 'net_dev_start_xmit': 23042, 'sub': 23042}
+ tx urbs seen 200 submit->complete us p10/50/90 2020.000000001687 2839.99999999196 3768.000000007987  in flight p10/50/90 49 67 87
+ tx completions per ehci irq [(3, 3020), (2, 41), (4, 22), (1, 11), (0, 2), (7, 2), (9, 2), (5, 1)]
+ xmit len [(1490, 9288)]
+vtcp.txt len [(1532, 8624)] dma%64 [(0, 8624)] {'same page': 8624}
+vudp.txt len [(1508, 9287)] dma%64 [(0, 9287)] {'same page': 9287}

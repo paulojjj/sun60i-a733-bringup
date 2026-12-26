@@ -1,0 +1,21 @@
+align_param 8
+TX tcp: [ 5] 0.00-10.00 sec 110 MBytes 92.1 Mbits/sec receiver
+align_param 64
+TX tcp: [ 5] 0.00-10.00 sec 275 MBytes 231 Mbits/sec receiver
+align_param 512
+TX tcp: [ 5] 0.00-10.00 sec 278 MBytes 233 Mbits/sec receiver
+align_param 8
+TX tcp: [ 5] 0.00-10.00 sec 110 MBytes 92.1 Mbits/sec receiver
+align_param 64
+TX tcp: [ 5] 0.00-10.00 sec 272 MBytes 229 Mbits/sec receiver
+RX tcp: [ 5] 0.00-10.02 sec 325 MBytes 272 Mbits/sec receiver
+TX udp: [ 5] 0.00-10.00 sec 248 MBytes 208 Mbits/sec 0.111 ms 31261/210598 (15%) receiver
+TX tcp: [ 5] 0.00-10.00 sec 276 MBytes 232 Mbits/sec receiver
+align_param 16
+TX tcp: [ 5] 0.00-10.00 sec 272 MBytes 228 Mbits/sec receiver
+align_param 32
+TX tcp: [ 5] 0.00-10.00 sec 278 MBytes 233 Mbits/sec receiver
+align_param 8
+TX tcp: [ 5] 0.00-10.00 sec 110 MBytes 92.4 Mbits/sec receiver
+align_param 64
+TX tcp: [ 5] 0.00-10.00 sec 276 MBytes 231 Mbits/sec receiver

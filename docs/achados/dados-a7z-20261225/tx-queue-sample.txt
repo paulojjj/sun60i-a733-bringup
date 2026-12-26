@@ -1,0 +1,31 @@
+##### TCP TX
+-- sample 1
+rtt:13.168 cwnd:215 delivery_rate 90832400bps unacked:96 notsent:1285600 rtt:1.743 
+status: L=in hwq list, F=stop full, P=stop sta PS, V=stop vif PS, C=stop channel, S=stop CSA, M=stop MU
+---------------------------------
+* VIF [0] <wlan>
+** STA 0 (<mac>)
+tid|idx| status|credit|ready|retry
+  0|  0|       |    64|    0|    0
+  1|  1|       |    64|    0|    0
+  2|  2|       |    64|    0|    0
+-- sample 2
+rtt:13.298 cwnd:215 delivery_rate 83251104bps unacked:86 notsent:1481080 rtt:1.743 
+status: L=in hwq list, F=stop full, P=stop sta PS, V=stop vif PS, C=stop channel, S=stop CSA, M=stop MU
+---------------------------------
+* VIF [0] <wlan>
+** STA 0 (<mac>)
+tid|idx| status|credit|ready|retry
+  0|  0|       |    64|    0|    0
+  1|  1|       |    64|    0|    0
+  2|  2|       |    64|    0|    0
+-- sample 3
+rtt:12.011 cwnd:215 delivery_rate 91737936bps unacked:74 notsent:1415920 rtt:1.743 
+status: L=in hwq list, F=stop full, P=stop sta PS, V=stop vif PS, C=stop channel, S=stop CSA, M=stop MU
+---------------------------------
+* VIF [0] <wlan>
+** STA 0 (<mac>)
+tid|idx| status|credit|ready|retry
+  0|  0|       |    64|    0|    0
+  1|  1|       |    64|    0|    0
+  2|  2|       |    64|    0|    0
