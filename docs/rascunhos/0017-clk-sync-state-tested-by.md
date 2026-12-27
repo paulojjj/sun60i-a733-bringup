@@ -1,10 +1,10 @@
 # Draft 0017 — Tested-by for "clk: implement sync_state support" v4 (Brian Masney)
 
-Status: **draft, NOT sent**. Needs the second agent's check, then the human's review and authorization for this exact e-mail (rule 4).
+Status: **draft, NOT sent**. The second agent's check is done (READY, 2026-12-27). Needs the human's review and authorization for this exact e-mail (rule 4).
 
 ## Existing work, 2026-12-27
 - linux-clk archive fetched today: v4 (2026-12-06) is the newest version. No later version, not in clk-next, linux-next or mainline
-  (checked 2026-12-26). Review comments of 2026-12-22 (Danilo Krummrich) ask for documentation and an unneeded export; they do not
+  (checked 2026-12-27). Review comments of 2026-12-22 (Danilo Krummrich) ask for documentation and two exports that may not be needed; they do not
   change the behaviour tested here.
 - Nobody reported a test on Allwinner in the thread.
 
@@ -46,8 +46,8 @@ and booted with "earlycon keep_bootcon":
   without the series, clk_ignore_unused:   boots (1 boot)
   with the series:                         boots (3 boots)
 
-With the series, the clocks of that controller are kept, as the log
-shows:
+With the series, the clocks of the main clock controller are kept, as
+the log shows:
 
   sun60i-a733-ccu 2002000.clock-controller: sync_state() pending due to 2500000.serial
 
