@@ -7,12 +7,10 @@
 mmc0 N Y
 ahb-store N Y
 bus-mmc0 N Y
-# the same three on a7z4, one read per second (enable count, hardware enable), 2026-12-27:
-mmc0 enable=0 hw=N; ahb-store enable=0 hw=N; bus-mmc0 enable=0 hw=N; 
-mmc0 enable=0 hw=N; ahb-store enable=0 hw=N; bus-mmc0 enable=0 hw=N; 
-mmc0 enable=0 hw=N; ahb-store enable=0 hw=N; bus-mmc0 enable=0 hw=N; 
-mmc0 enable=0 hw=N; ahb-store enable=0 hw=N; bus-mmc0 enable=0 hw=N; 
-mmc0 enable=0 hw=N; ahb-store enable=0 hw=N; bus-mmc0 enable=0 hw=N; 
-mmc0 enable=0 hw=N; ahb-store enable=0 hw=N; bus-mmc0 enable=0 hw=N; 
-mmc0 enable=0 hw=N; ahb-store enable=0 hw=N; bus-mmc0 enable=0 hw=N; 
-mmc0 enable=0 hw=N; ahb-store enable=0 hw=N; bus-mmc0 enable=0 hw=N; 
+# the same three on a7z4 (enable count, hardware enable), 2026-12-27:
+right after a write: mmc0 enable=1 hw=Y; ahb-store enable=1 hw=Y; bus-mmc0 enable=1 hw=Y; 
+idle for 1 s: mmc0 enable=0 hw=N; ahb-store enable=0 hw=N; bus-mmc0 enable=0 hw=N; 
+right after a write: mmc0 enable=1 hw=Y; ahb-store enable=1 hw=Y; bus-mmc0 enable=1 hw=Y; 
+idle for 1 s: mmc0 enable=0 hw=N; ahb-store enable=0 hw=N; bus-mmc0 enable=0 hw=N; 
+right after a write: mmc0 enable=1 hw=Y; ahb-store enable=1 hw=Y; bus-mmc0 enable=1 hw=Y; 
+idle for 1 s: mmc0 enable=0 hw=N; ahb-store enable=0 hw=N; bus-mmc0 enable=0 hw=N; 
