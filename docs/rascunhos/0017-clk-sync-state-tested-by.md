@@ -12,6 +12,9 @@ Status: **draft, NOT sent**. Needs the second agent's check, then the human's re
 - Kernel: the a7z4 source (tree dfec77e461fb: v7.4, A733 series from the lists, LAB patches) plus the 9 patches, applied with `git am -3`; same
   configuration. The control is a7z4 itself.
 - The hang: one boot without the series (2026-12-26), three with it.
+- The A733 clock driver and the A7Z device tree are in mainline master since after v7.4 (checked 2026-12-27); our base is v7.4 plus the list
+  versions and LAB patches, one of them in the clock driver.
+- Tag limited to patches 1, 4 and 5, the clock path.
 - Not covered: interconnect (`CONFIG_INTERCONNECT` is off), power domains beyond booting, other boards.
 
 ## Recipients
@@ -26,6 +29,7 @@ Subject: Re: [PATCH v4 0/9] driver: core: add a shared sync_state helper for clo
 Hi Brian,
 
 On Sun, 06 Dec 2026 20:49:33 -0500, Brian Masney wrote:
+> Because they install the same function pointer, there is no collision,
 > and every relevant framework gets a chance to run its sync_state
 > handling once all consumers of dev have probed.
 
@@ -42,18 +46,25 @@ and booted with "earlycon keep_bootcon":
   without the series, clk_ignore_unused:   boots (1 boot)
   with the series:                         boots (3 boots)
 
-With the series, the log shows why:
+With the series, the clocks of that controller are kept, as the log
+shows:
 
   sun60i-a733-ccu 2002000.clock-controller: sync_state() pending due to 2500000.serial
 
-In a normal boot, unused clocks are still disabled: clk_summary shows the
-same hardware state with and without the series, except for three clocks
-of the SD card controller, which go on and off at run time.
+In a normal boot, clk_summary shows the same hardware state with and
+without the series, so I saw no unused clock left on by it. The only
+differences are mmc0, bus-mmc0 and their parent ahb-store, which go on
+and off at run time with the SD card.
 
-The kernel is v7.4 with A733 patches that are not merged yet.
-CONFIG_INTERCONNECT is off, so I only tested the clock part.
+The kernel is v7.4 plus Allwinner patches from the lists (the A733 clock
+driver among them, now in mainline) and a few local ones. Both kernels
+have the same patches and configuration, apart from this series.
+CONFIG_INTERCONNECT is off, and I did not check the power domain part
+beyond booting.
 
-Tested-by: Paulo José Rolim Braga Filho <paulojjj@gmail.com> # clk, Radxa Cubie A7Z
+For patches 1, 4 and 5:
+
+Tested-by: Paulo José Rolim Braga Filho <paulojjj@gmail.com> # Radxa Cubie A7Z
 
 Best regards,
 Paulo
