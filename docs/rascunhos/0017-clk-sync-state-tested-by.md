@@ -29,15 +29,14 @@ On Sun, 06 Dec 2026 20:49:33 -0500, Brian Masney wrote:
 > and every relevant framework gets a chance to run its sync_state
 > handling once all consumers of dev have probed.
 
-Thank you for this series. It fixes a boot hang on my Radxa Cubie A7Z
-(Allwinner A733, sunxi-ng clock driver).
+Thank you for this series. It fixes a boot hang that I can force on my
+Radxa Cubie A7Z (Allwinner A733, sunxi-ng clock driver).
 
 earlycon does not hold the clock of its UART. If the UART driver has not
 probed when the unused clocks are disabled, that clock goes off while
-earlycon is still printing, and the board hangs. To make this happen on
-every boot, I kept 8250_dw from probing with
-initcall_blacklist=dw8250_platform_driver_init, and booted with
-"earlycon keep_bootcon":
+earlycon is still printing, and the board hangs. To force this, I kept
+8250_dw from probing with initcall_blacklist=dw8250_platform_driver_init
+and booted with "earlycon keep_bootcon":
 
   without the series:                      hangs (1 boot)
   without the series, clk_ignore_unused:   boots (1 boot)
