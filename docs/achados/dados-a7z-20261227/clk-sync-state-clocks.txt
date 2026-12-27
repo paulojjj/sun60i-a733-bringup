@@ -7,13 +7,12 @@
 mmc0 N Y
 ahb-store N Y
 bus-mmc0 N Y
-# the same three on a7z4, one read per second, 2026-12-27:
-7.4.0-a733bringup-a7z4+
-mmc0 enable=1 hw=50000; ahb-store enable=1 hw=50000; bus-mmc0 enable=1 hw=50000; 
-mmc0 enable=1 hw=50000; ahb-store enable=1 hw=50000; bus-mmc0 enable=1 hw=50000; 
-mmc0 enable=0 hw=50000; ahb-store enable=0 hw=50000; bus-mmc0 enable=0 hw=50000; 
-mmc0 enable=0 hw=50000; ahb-store enable=0 hw=50000; bus-mmc0 enable=0 hw=50000; 
-mmc0 enable=1 hw=50000; ahb-store enable=1 hw=50000; bus-mmc0 enable=1 hw=50000; 
-mmc0 enable=0 hw=50000; ahb-store enable=0 hw=50000; bus-mmc0 enable=0 hw=50000; 
-mmc0 enable=0 hw=50000; ahb-store enable=0 hw=50000; bus-mmc0 enable=0 hw=50000; 
-mmc0 enable=0 hw=50000; ahb-store enable=0 hw=50000; bus-mmc0 enable=0 hw=50000; 
+# the same three on a7z4, one read per second (enable count, hardware enable), 2026-12-27:
+mmc0 enable=0 hw=N; ahb-store enable=0 hw=N; bus-mmc0 enable=0 hw=N; 
+mmc0 enable=0 hw=N; ahb-store enable=0 hw=N; bus-mmc0 enable=0 hw=N; 
+mmc0 enable=0 hw=N; ahb-store enable=0 hw=N; bus-mmc0 enable=0 hw=N; 
+mmc0 enable=0 hw=N; ahb-store enable=0 hw=N; bus-mmc0 enable=0 hw=N; 
+mmc0 enable=0 hw=N; ahb-store enable=0 hw=N; bus-mmc0 enable=0 hw=N; 
+mmc0 enable=0 hw=N; ahb-store enable=0 hw=N; bus-mmc0 enable=0 hw=N; 
+mmc0 enable=0 hw=N; ahb-store enable=0 hw=N; bus-mmc0 enable=0 hw=N; 
+mmc0 enable=0 hw=N; ahb-store enable=0 hw=N; bus-mmc0 enable=0 hw=N; 
