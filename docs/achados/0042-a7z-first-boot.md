@@ -270,7 +270,7 @@ Not tested: other USB devices and the
 A7A, whose EHCI port uses the same code. No existing fix was found in mainline, linux-next or the phy tree (next and fixes) on
 2026-12-25, nor in the linux-sunxi and linux-phy archives (2026-12-26, draft 0015).
 
-## Intermittent boot hang (not seen without `earlycon`)
+## Intermittent boot hang (not seen without `earlycon`; cause at the end)
 Found during these tests: the board stops at about 1 s and stays silent until the power is cut.
 
 | Kernel | Hangs / captured boots |
@@ -281,7 +281,8 @@ Found during these tests: the board stops at about 1 s and stays silent until th
 The diagnostic kernel has the same release string as a7z2; only the build number differs (#3 against #2).
 
 One hang followed a power cut, the others a software reboot. In all six the console stops in the middle of a
-line, between the start of EHCI1 and the first messages of the main pin controller (2000000.pinctrl), and in five the last byte is garbage.
+line, between the start of EHCI1 and the first messages of the main pin controller (2000000.pinctrl). (An earlier version took the garbage
+after the last byte as a sign of the hang; ordinary power cuts leave the same bytes, see `cut` logs, so it is not.)
 Hypothesis, not tested: a race between `earlycon` and the probe of the real UART driver, which takes over the
 same port at about that time. The text on the wire may lag behind the kernel, so the hang can be later than the
 last line suggests. Test: boot without `earlycon`. The watchdog does not help: nothing had started it yet.
@@ -310,3 +311,31 @@ the campaign used the diagnostic kernel, not a7z3. The A7A entries still use it;
 
 The campaign stopped once, after boot 22, when the VM lost the serial adapter (finding 0003), and once the menu was
 missed and the vendor system booted. Neither is counted.
+
+### Cause of the hang: the UART clock is switched off under `earlycon` (2026-12-26)
+`earlycon` writes to the UART without holding its clock. `clk_disable_unused()` (late initcall) switches off every clock nobody has
+enabled. If `8250_dw` has not probed yet, `bus-uart0` goes off while `earlycon` prints; `serial_putc()` in `8250_early.c` then polls
+the line status without a time limit, with the console locked. `bus-uart0` has no flag that protects it in `ccu-sun60i-a733.c`.
+
+Test on a7z4, `8250_dw` kept from probing (`initcall_blacklist=dw8250_platform_driver_init`), `earlycon keep_bootcon`, one boot each
+(`earlycon-clock-test.txt`):
+
+| Command line | Result |
+|---|---|
+| plus `clk_ignore_unused` | boots, SSH works, `earlycon` keeps printing; `bus-uart0` on with enable count 0 |
+| without it | **hangs**: text stops in mid-line, silent for 71 s, no network; power cut needed |
+
+This shows that switching off unused clocks hangs the board when `earlycon` is active and the UART driver has not probed. That the hangs of
+the campaign are the same case is an inference, with this support: over 64 recorded boots with `earlycon`, the time from the pin
+controller (which the UART needs) to the clock switch-off was as short as 2.7 ms, in three boots; over 55 boots without `earlycon`
+it was never under 60 ms (`earlycon-clock-boots.txt`; a hung boot leaves no journal). In those fast boots the switch-off comes at about
+0.933 s, and the characters at which the hangs stop leave the UART at about that time (estimated from the message times and 115200 baud).
+
+An idea that was discarded: `dw8250_setup_port()` writes all ones to offset 0xc0, the RS485 control register on the A733. It runs without
+any lock against `earlycon`, but the test above needs no 8250_dw probe to hang.
+
+Existing work: the class of problem is known. i.MX keeps the console clocks on itself (`imx_register_uart_clocks()`); a generic patch for
+`stdout` clocks (André Draszik, v6, 2024) was not merged. Brian Masney's "clk: implement sync_state support" (v4, 2026-12-06, under review)
+switches clocks off only after the consumers have probed, which should cover this. So: test that series, no patch of our own.
+Until then: no `earlycon`, or `earlycon clk_ignore_unused` when early messages are needed. The A7A entries use `earlycon` with the
+same clock driver, so they are exposed too.

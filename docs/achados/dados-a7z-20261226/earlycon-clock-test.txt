@@ -1,0 +1,17 @@
+# a7z4, same command line except clk_ignore_unused; 8250_dw driver blacklisted, earlycon keep_bootcon
+entry 6 bytes 24269 silent for 25 s
+clocks line: ['clk: Not disabling unused clocks']
+ttyS lines: ['append: root=PARTUUID=2e72d838-27c4-4483-8c71-cafce4be42ec rootwait=60 rw console=ttyS0,115200 earlycon keep_bootcon initcall_blacklist=dw8250_platform_driver_init panic=10 clk_ignore_unused', 'Kernel command line: root=PARTUUID=2e72d838-27c4-4483-8c71-cafce4be42ec rootwait=60 rw console=ttyS0,115200 earlycon keep_bootcon initcall_blacklist=dw8250_platform_driver_init panic=10 clk_ignore_unused']
+tail: 'r initialized\nBluetooth: MGMT ver 1.23\nBluetooth: RFCOMM TTY layer initialized\nBluetooth: RFCOMM socket layer initialized\nBluetooth: RFCOMM ver 1.11\nvdd-gpu: disabling\nvcc-pe-pk-mcsi: disabling\nvcc-lvds0: disabling\nvcc-pc-combo: disabling\nvcc-pd-pj: disabling\n'
+ssh: 7.4.0-a733bringup-a7z4+
+ 23:15:14 up 0 min,  0 users,  load average: 0.10, 0.04, 0.01
+root=PARTUUID=2e72d838-27c4-4483-8c71-cafce4be42ec rootwait=60 rw console=ttyS0,115200 earlycon keep_bootcon initcall_blacklist=dw8250_platform_driver_init panic=10 clk_ignore_unused
+             bus-uart0               0       0        0        24000000    0          0     50000      Y               deviceless                      no_connection_id         
+uart0                -W- (ECB p  )
+
+----
+entry 5 bytes 15236 silent for 71 s
+clocks line: []
+ttyS lines: ['append: root=PARTUUID=2e72d838-27c4-4483-8c71-cafce4be42ec rootwait=60 rw console=ttyS0,115200 earlycon keep_bootcon initcall_blacklist=dw8250_platform_driver_init panic=10 ', 'Kernel command line: root=PARTUUID=2e72d838-27c4-4483-8c71-cafce4be42ec rootwait=60 rw console=ttyS0,115200 earlycon keep_bootcon initcall_blacklist=dw8250_platform_driver_init panic=10 ']
+tail: '\ngpio gpiochip1: Static allocation of GPIO base is deprecated, use dynamic allocation.\nusb usb2: SerialNumber: 4200000.usb\nhub 2-0:1.0: USB hub found\nsun60i-a733-pinctrl 2000000.pinctrl: initialized sunXi PIO driver\nhub 2-0:1.0: 1 port detected\nusb usb1: New U'
+ssh: 
