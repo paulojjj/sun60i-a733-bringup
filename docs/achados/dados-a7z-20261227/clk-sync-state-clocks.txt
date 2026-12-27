@@ -1,0 +1,10 @@
+[    0.263432] clk: Disabling unused clocks not associated with a device
+[    0.263485] PM: genpd: Disabling unused power domains
+[    0.502010] Freeing unused kernel memory: 2624K
+
+/sys/kernel/debug/clk/clk_summary
+# clocks whose hardware state differs between a7z4 (first) and the series kernel, 324 names compared
+mmc0 N Y
+ahb-store N Y
+bus-mmc0 N Y
+# same three read on a7z4, once per second, 2026-12-27: on in 1 of 6 reads
