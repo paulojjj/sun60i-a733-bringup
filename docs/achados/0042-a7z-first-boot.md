@@ -282,7 +282,7 @@ The diagnostic kernel has the same release string as a7z2; only the build number
 
 One hang followed a power cut, the others a software reboot. In all six the console stops in the middle of a
 line, between the start of EHCI1 and the first messages of the main pin controller (2000000.pinctrl). (An earlier version took the garbage
-after the last byte as a sign of the hang; ordinary power cuts leave the same bytes, see `cut` logs, so it is not.)
+after the last byte as a sign of the hang; ordinary power cuts leave the same bytes on the serial, so it is not.)
 Hypothesis, not tested: a race between `earlycon` and the probe of the real UART driver, which takes over the
 same port at about that time. The text on the wire may lag behind the kernel, so the hang can be later than the
 last line suggests. Test: boot without `earlycon`. The watchdog does not help: nothing had started it yet.
@@ -302,8 +302,8 @@ on the next boot, so the kernel stopped before mounting it; it was not only the 
 In a good campaign boot with `earlycon` (`dados-a7z-20261226/uart-handover.txt`), EHCI1 registers its bus at 0.904 s and `ttyS0`
 replaces the boot console between 1.065 and 1.103 s. In
 five hangs the console text stops in that EHCI1 line, in two a few lines later (boots 22 and 44). This fits text
-still being sent when the UART is taken over. The exact
-fault in the driver was not found, and it was not tested without the USB-serial adapter connected.
+still being sent when the UART is taken over. The cause
+was found later (last section): it is not in the UART driver. Not tested without the USB-serial adapter connected.
 
 `earlycon` is now out of the A7Z's boot entry and of `lab/prep-a7z-trixie.sh`. Cost: no messages from the first
 second if the kernel dies there. With 0 of 30, a rate of up to about 10 % is still possible, and
@@ -326,8 +326,8 @@ Test on a7z4, `8250_dw` kept from probing (`initcall_blacklist=dw8250_platform_d
 | without it | **hangs**: text stops in mid-line, silent for 71 s, no network; power cut needed |
 
 This shows that switching off unused clocks hangs the board when `earlycon` is active and the UART driver has not probed. That the hangs of
-the campaign are the same case is an inference, with this support: over 64 recorded boots with `earlycon`, the time from the pin
-controller (which the UART needs) to the clock switch-off was as short as 2.7 ms, in three boots; over 55 boots without `earlycon`
+the campaign are the same case is an inference, with this support: over 65 recorded boots with `earlycon`, the time from the pin
+controller (which the UART needs) to the clock switch-off was as short as 2.7 ms, in three boots; over 56 boots without `earlycon`
 it was never under 60 ms (`earlycon-clock-boots.txt`; a hung boot leaves no journal). In those fast boots the switch-off comes at about
 0.933 s, and the characters at which the hangs stop leave the UART at about that time (estimated from the message times and 115200 baud).
 
