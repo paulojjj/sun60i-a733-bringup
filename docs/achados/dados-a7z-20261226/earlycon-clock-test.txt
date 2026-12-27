@@ -1,4 +1,4 @@
-# a7z4, same command line except clk_ignore_unused; 8250_dw driver blacklisted, earlycon keep_bootcon
+# a7z4, same command line except clk_ignore_unused; 8250_dw driver blacklisted, earlycon keep_bootcon; lines with addresses and ping statistics removed (ok: 3 of 3 answered, hang: 0 of 3)
 entry 6 bytes 24269 silent for 25 s
 clocks line: ['clk: Not disabling unused clocks']
 ttyS lines: ['append: root=PARTUUID=2e72d838-27c4-4483-8c71-cafce4be42ec rootwait=60 rw console=ttyS0,115200 earlycon keep_bootcon initcall_blacklist=dw8250_platform_driver_init panic=10 clk_ignore_unused', 'Kernel command line: root=PARTUUID=2e72d838-27c4-4483-8c71-cafce4be42ec rootwait=60 rw console=ttyS0,115200 earlycon keep_bootcon initcall_blacklist=dw8250_platform_driver_init panic=10 clk_ignore_unused']

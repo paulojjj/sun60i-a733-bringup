@@ -270,7 +270,7 @@ Not tested: other USB devices and the
 A7A, whose EHCI port uses the same code. No existing fix was found in mainline, linux-next or the phy tree (next and fixes) on
 2026-12-25, nor in the linux-sunxi and linux-phy archives (2026-12-26, draft 0015).
 
-## Intermittent boot hang (not seen without `earlycon`; cause at the end)
+## Intermittent boot hang (not seen without `earlycon`; probable cause at the end)
 Found during these tests: the board stops at about 1 s and stays silent until the power is cut.
 
 | Kernel | Hangs / captured boots |
@@ -283,7 +283,7 @@ The diagnostic kernel has the same release string as a7z2; only the build number
 One hang followed a power cut, the others a software reboot. In all six the console stops in the middle of a
 line, between the start of EHCI1 and the first messages of the main pin controller (2000000.pinctrl). (An earlier version took the garbage
 after the last byte as a sign of the hang; ordinary power cuts leave the same bytes on the serial, so it is not.)
-Hypothesis, not tested: a race between `earlycon` and the probe of the real UART driver, which takes over the
+First hypothesis, replaced by the last section: a race between `earlycon` and the probe of the real UART driver, which takes over the
 same port at about that time. The text on the wire may lag behind the kernel, so the hang can be later than the
 last line suggests. Test: boot without `earlycon`. The watchdog does not help: nothing had started it yet.
 
@@ -302,8 +302,8 @@ on the next boot, so the kernel stopped before mounting it; it was not only the 
 In a good campaign boot with `earlycon` (`dados-a7z-20261226/uart-handover.txt`), EHCI1 registers its bus at 0.904 s and `ttyS0`
 replaces the boot console between 1.065 and 1.103 s. In
 five hangs the console text stops in that EHCI1 line, in two a few lines later (boots 22 and 44). This fits text
-still being sent when the UART is taken over. The cause
-was found later (last section): it is not in the UART driver. Not tested without the USB-serial adapter connected.
+still being sent when the UART is taken over. A probable
+cause was found later (last section), outside the UART driver. Not tested without the USB-serial adapter connected.
 
 `earlycon` is now out of the A7Z's boot entry and of `lab/prep-a7z-trixie.sh`. Cost: no messages from the first
 second if the kernel dies there. With 0 of 30, a rate of up to about 10 % is still possible, and
@@ -312,7 +312,7 @@ the campaign used the diagnostic kernel, not a7z3. The A7A entries still use it;
 The campaign stopped once, after boot 22, when the VM lost the serial adapter (finding 0003), and once the menu was
 missed and the vendor system booted. Neither is counted.
 
-### Cause of the hang: the UART clock is switched off under `earlycon` (2026-12-26)
+### Probable cause of the hang: the UART clock is switched off under `earlycon` (2026-12-26)
 `earlycon` writes to the UART without holding its clock. `clk_disable_unused()` (late initcall) switches off every clock nobody has
 enabled. If `8250_dw` has not probed yet, `bus-uart0` goes off while `earlycon` prints; `serial_putc()` in `8250_early.c` then polls
 the line status without a time limit, with the console locked. `bus-uart0` has no flag that protects it in `ccu-sun60i-a733.c`.
@@ -325,17 +325,23 @@ Test on a7z4, `8250_dw` kept from probing (`initcall_blacklist=dw8250_platform_d
 | plus `clk_ignore_unused` | boots, SSH works, `earlycon` keeps printing; `bus-uart0` on with enable count 0 |
 | without it | **hangs**: text stops in mid-line, silent for 71 s, no network; power cut needed |
 
-This shows that switching off unused clocks hangs the board when `earlycon` is active and the UART driver has not probed. That the hangs of
-the campaign are the same case is an inference, with this support: over 65 recorded boots with `earlycon`, the time from the pin
-controller (which the UART needs) to the clock switch-off was as short as 2.7 ms, in three boots; over 56 boots without `earlycon`
-it was never under 60 ms (`earlycon-clock-boots.txt`; a hung boot leaves no journal). In those fast boots the switch-off comes at about
-0.933 s, and the characters at which the hangs stop leave the UART at about that time (estimated from the message times and 115200 baud).
+This shows that switching off unused clocks hangs the board when `earlycon` prints and the UART driver never probes. That the
+hangs of the campaign are the same case is an inference:
+- For: `earlycon-clock-boots.txt` (made on the board by `earlycon-clock-boots.py`) has 61 boots with `earlycon` and both times. The clock
+  switch-off came as little as 2.7 ms after the pin controller, which the UART needs, in three boots, at 0.923 to 0.934 s. In the 56
+  boots without `earlycon` it was never under 60 ms. These boots did not hang; a hung boot leaves no journal. They show that the margin
+  can almost vanish, not that it was crossed.
+- For: the hangs stop at characters that should leave the UART at about 0.92-0.94 s. This is an estimate from the message times and 115200
+  baud (full lines queued one after the other); it assumes that the hung boots had the timing of the recorded ones.
+- Open: in the campaign `8250_dw` was not blocked. Its probe switches the clock on, which could end the wait of `serial_putc()`. Why the board did
+  not recover is not shown. One possibility, not tested: the CPU stuck in `earlycon` is the one that should run that probe.
 
-An idea that was discarded: `dw8250_setup_port()` writes all ones to offset 0xc0, the RS485 control register on the A733. It runs without
-any lock against `earlycon`, but the test above needs no 8250_dw probe to hang.
+Another idea is not excluded for the campaign: `dw8250_setup_port()` writes all ones to offset 0xc0 and restores the old value right after,
+without a lock against `earlycon`. On the A733 that offset is `UART_485_CTL` (A733 User Manual V1.00, 18.10.9.21, p. 1467). The test
+above only shows that a hang does not need it.
 
 Existing work: the class of problem is known. i.MX keeps the console clocks on itself (`imx_register_uart_clocks()`); a generic patch for
 `stdout` clocks (André Draszik, v6, 2024) was not merged. Brian Masney's "clk: implement sync_state support" (v4, 2026-12-06, under review)
-switches clocks off only after the consumers have probed, which should cover this. So: test that series, no patch of our own.
+switches clocks off only after the consumers have probed, which should cover the tested case. So: test that series, no patch of our own.
 Until then: no `earlycon`, or `earlycon clk_ignore_unused` when early messages are needed. The A7A entries use `earlycon` with the
 same clock driver, so they are exposed too.
