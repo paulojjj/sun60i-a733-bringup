@@ -1,7 +1,7 @@
 # Draft 0017 — Tested-by for "clk: implement sync_state support" v4 (Brian Masney)
 
-Status: **draft, NOT sent**. Rechecked on 2026-12-28 (READY); needs the human's review and authorization for this exact
-e-mail (rule 4).
+Status: **SENT** 2026-12-28 after the human reviewed this exact e-mail and authorized it in chat (rule 4):
+Message-ID `<20261228225308.14967-1-paulojjj@gmail.com>`, https://lore.kernel.org/r/20261228225308.14967-1-paulojjj@gmail.com (issue #232).
 
 ## Existing work, 2026-12-28
 - linux-clk archive fetched on 2026-12-27 and 2026-12-28: v4 (2026-12-06) is the newest version. No later version, not in clk-next, linux-next or mainline
