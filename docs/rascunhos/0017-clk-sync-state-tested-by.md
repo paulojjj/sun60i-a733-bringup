@@ -54,15 +54,14 @@ the log shows:
 
 In a normal boot, one clk_summary capture of each kernel shows the same
 hardware state with and without the series, so I saw no unused clock
-left on by it. The only differences are mmc0, bus-mmc0 and their parent ahb-store, which go on
-and off at run time with the SD card.
+left on by it. The only differences are mmc0, bus-mmc0 and their parent
+ahb-store, which go on and off at run time with the SD card.
 
 The kernel is v7.4 plus Allwinner patches from the lists (the A733 clock
 driver among them, now in mainline) and local ones, one of which adds
 the CPU PLL clocks to the clock code. Both kernels have the same patches
-and configuration, apart from this series.
-CONFIG_INTERCONNECT is off, and I did not check the power domain part
-beyond booting.
+and configuration, apart from this series. CONFIG_INTERCONNECT is off,
+and I did not check the power domain part beyond booting.
 
 The whole series was applied, but this tag is only for the clock path:
 patch 1 here, and also patches 4 and 5 if you want to add it there.
