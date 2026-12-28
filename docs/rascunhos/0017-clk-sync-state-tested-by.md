@@ -1,11 +1,11 @@
 # Draft 0017 — Tested-by for "clk: implement sync_state support" v4 (Brian Masney)
 
-Status: **draft, NOT sent**. Changed on 2026-12-28 after a second full check; needs a recheck, then the human's review and authorization for
-this exact e-mail (rule 4).
+Status: **draft, NOT sent**. Rechecked on 2026-12-28 (READY); needs the human's review and authorization for this exact
+e-mail (rule 4).
 
-## Existing work, 2026-12-27
+## Existing work, 2026-12-28
 - linux-clk archive fetched on 2026-12-27 and 2026-12-28: v4 (2026-12-06) is the newest version. No later version, not in clk-next, linux-next or mainline
-  (checked 2026-12-27). Review comments of 2026-12-22 (Danilo Krummrich) ask for documentation and two exports that may not be needed; they do not
+  (checked 2026-12-28). Review comments of 2026-12-22 (Danilo Krummrich) ask for documentation and two exports that may not be needed; they do not
   change the behaviour tested here.
 - Nobody reported a test on Allwinner in the thread.
 
