@@ -19,6 +19,8 @@ express authorization. Issue #61. Follows draft 0010.
 - SDIO files of issue #109 (commit `fc7cbdd1`): 2 of the 6 listed files have a hash in the confirmed list
   (`fw_adid_8800d80_u02.bin`, `aic_userconfig_8800d80.txt`). In linux-firmware only
   `fw_adid_8800d80_u02.bin` is identical.
+- The same 6 SDIO files at tag `-12`: 5 have a hash in the confirmed list, `fmacfw_8800d80_u02.bin` does not.
+- A second agent checked the text; its two wording fixes are applied.
 - #109 was read again: 3 comments, the last one from 2026-12-22; nobody has posted these terms.
 
 ## Comment
@@ -51,6 +53,6 @@ ca738f5ea5aca6021c4f48b60ff35e835dfdaf072a8490e3ba8ba0a42440e3e5  fw_patch_8800d
 5abae35d6718d031f93ae8287d008b6b9ee9504c47dd212239907e30c006bba8  lmacfw_rf_8800d80_u02.bin
 ```
 
-@morre95, for the SDIO files in your question (commit `fc7cbdd1`), I compared the SHA-256 hashes. Only `fw_adid_8800d80_u02.bin` and `aic_userconfig_8800d80.txt` are the same as files in this list. The other four are different builds, so this confirmation does not cover them. linux-firmware has SDIO files for the AIC8800D80 under `LICENSE.aic` in [`aic/aic8800d80/`](https://gitlab.com/kernel-firmware/linux-firmware/-/tree/main/aic/aic8800d80), but they are also different builds, except `fw_adid_8800d80_u02.bin`. I have not tested them with the driver from this repository.
+@morre95, for the SDIO files in your question (commit `fc7cbdd1`), I compared the SHA-256 hashes. Only `fw_adid_8800d80_u02.bin` and `aic_userconfig_8800d80.txt` are identical to files in this list, so this confirmation does not cover the other four. At tag `5.0+git20260123.5f7be68d-12`, five of your six SDIO files have hashes in this list; only `fmacfw_8800d80_u02.bin` does not. linux-firmware also has SDIO files under `LICENSE.aic` in [`aic/aic8800d80/`](https://gitlab.com/kernel-firmware/linux-firmware/-/tree/main/aic/aic8800d80), but only `fw_adid_8800d80_u02.bin` there is identical to yours, and there is no `fw_patch_8800d80_u02_ext0.bin`. I have not tested those files with the driver from this repository.
 
-@RadxaYuntian, if it is useful for the package, a copy of `LICENSE.aic` next to these files, or a note in `debian/copyright`, would let distributions find the terms. I can prepare a small pull request if you would like that.
+@RadxaYuntian, `LICENSE.aic` asks that its notice and text are kept with the files, so it may be useful to add a copy next to these files and an entry in `debian/copyright`. I can prepare a small pull request if you would like that.
