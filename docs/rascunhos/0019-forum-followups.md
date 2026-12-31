@@ -1,6 +1,9 @@
 # Draft 0019: follow-ups on the Radxa and Armbian forums
 
-Status: **draft, NOT posted**. The human posts them (agents never post on forums, CLAUDE.md rule 4).
+Status: **posted by the human** on 2026-12-31, both identical to the texts below (compared with the public pages):
+- Radxa: https://forum.radxa.com/t/31924/4 (12:52 UTC)
+- Armbian: https://forum.armbian.com/topic/63529-radxa-cubie-a7a-allwinner-a733-on-a-mainline-based-74-kernel-status-report/#comment-246085 (12:53 UTC)
+
 Issues #57, #64.
 
 ## Checks (2026-12-31)
