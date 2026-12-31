@@ -35,3 +35,16 @@ Two updates to my report:
 
 - Cubie A7Z: the same kernel tree now also boots on a Cubie A7Z (V1.10, 1 GB), headless, from microSD, with Wi-Fi working. It needs local patches from my repository: one powers the Wi-Fi, another reboots through the watchdog, because the normal reboot hangs. Avoid earlycon: in my tests 7 of 30 boots hung with it, and none of 30 without it. There is no CPU frequency scaling yet. I have not tested HDMI, PCIe or USB-C there, and it has not had long stability tests.
 ```
+
+## Correction of text B (2026-12-31)
+
+"This is solved" was too strong: Radxa does not consider its package covered (draft 0018). The human edited the
+Armbian post; the public page was compared with this text and is identical:
+
+```
+Two updates to my report:
+
+- Wi-Fi firmware licence (corrected, I first wrote that this was solved): AIC confirmed that the AIC8800D80 USB firmware in Radxa's package (15 files, identified by SHA-256) may be redistributed unchanged under LICENSE.aic, the licence already used in linux-firmware. Radxa says that the files in its package came from a different channel, so the linux-firmware licence does not cover them, and that it cannot change their licence without AIC's permission. It suggests taking the firmware from upstream instead, but linux-firmware currently lists only SDIO Wi-Fi firmware for this chip, not USB. So I still do not redistribute the firmware. Both statements are here: https://github.com/radxa-pkg/aic8800/issues/109
+
+- Cubie A7Z: the same kernel tree now also boots on a Cubie A7Z (V1.10, 1 GB), headless, from microSD, with Wi-Fi working. It needs local patches from my repository: one powers the Wi-Fi, another reboots through the watchdog, because the normal reboot hangs. Avoid earlycon: in my tests 7 of 30 boots hung with it, and none of 30 without it. There is no CPU frequency scaling yet. I have not tested HDMI, PCIe or USB-C there, and it has not had long stability tests.
+```

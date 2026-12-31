@@ -57,3 +57,22 @@ ca738f5ea5aca6021c4f48b60ff35e835dfdaf072a8490e3ba8ba0a42440e3e5  fw_patch_8800d
 @morre95, for the SDIO files in your question (commit `fc7cbdd1`), I compared the SHA-256 hashes. Only `fw_adid_8800d80_u02.bin` and `aic_userconfig_8800d80.txt` are identical to files in this list, so this confirmation does not cover the other four. At tag `5.0+git20260123.5f7be68d-12`, five of your six SDIO files have hashes in this list; only `fmacfw_8800d80_u02.bin` does not. linux-firmware also has SDIO files under `LICENSE.aic` in [`aic/aic8800d80/`](https://gitlab.com/kernel-firmware/linux-firmware/-/tree/main/aic/aic8800d80), but only `fw_adid_8800d80_u02.bin` there is identical to yours, and there is no `fw_patch_8800d80_u02_ext0.bin`. I have not tested those files with the driver from this repository.
 
 @RadxaYuntian, `LICENSE.aic` asks that its notice and text are kept with the files, so it may be useful to add a copy next to these files and an entry in `debian/copyright`. I can prepare a small pull request if you would like that.
+
+## Answer from Radxa and our reply (2026-12-31)
+
+RadxaYuntian answered (https://github.com/radxa-pkg/aic8800/issues/109#issuecomment-8246333146): the files in the package came from a different channel, so the
+linux-firmware licence does not cover them even when they are identical, and Radxa cannot change their licence
+unless AIC explicitly allows it.
+
+What was too much in our comment: the suggestion to add the licence to the package, after Radxa had already
+recommended the upstream driver, and the SDIO comparison, which could be read as a permission. Our reply, checked by a
+second agent and posted with the human's authorization of the exact text (https://github.com/radxa-pkg/aic8800/issues/109#issuecomment-8262531678):
+
+```
+@RadxaYuntian, thank you for explaining, and sorry for insisting on this. I understand that you cannot change the licence of these files without explicit permission from AIC, so please disregard my suggestion and the offer of a pull request.
+
+Two clarifications to my comment above, for other readers:
+
+- AIC's confirmation is about the USB files only. My comparison of the SDIO files only shows which hashes are the same. Please do not read it as a permission for the SDIO files.
+- I checked linux-firmware today: for the AIC8800D80 it lists SDIO Wi-Fi firmware and Bluetooth files, but no USB Wi-Fi firmware.
+```
