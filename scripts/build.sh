@@ -28,6 +28,18 @@ fi
 
 die() { echo "ERRO: $*" >&2; exit 1; }
 
+# FAST=1: lab test kernels only, never a release. No debug info, and with FAST_MODULES=<lsmod output of
+# the board> only the modules in that list (the others are not built). The kernel release ends in -fast
+# and the manifest says so. The default build does not change.
+FAST=${FAST:-0}
+case $FAST in 0|1) ;; *) die "FAST must be 0 or 1." ;; esac
+if [ "$FAST" = 1 ]; then
+    [ "${GITHUB_REF_TYPE:-}" != tag ] || die "FAST=1 is not allowed for a release tag."
+    [ -z "${FAST_MODULES:-}" ] || [ -s "$FAST_MODULES" ] || die "FAST_MODULES=$FAST_MODULES is missing or empty."
+else
+    [ -z "${FAST_MODULES:-}" ] || die "FAST_MODULES needs FAST=1."
+fi
+
 [ "$BASE_REF" != "DEFINIR" ] || die "BASE_REF não definido em base.conf (decisão pendente, gate humano)."
 
 GIT_ID=(-c user.name="a733-bringup-build" -c user.email="build@localhost")
@@ -100,6 +112,7 @@ if [ -z "${KREL_SUFFIX+set}" ] && [ "${GITHUB_REF_TYPE:-}" = tag ]; then
     KREL_SUFFIX="-$TAG"
     echo "==> Tag build $GITHUB_REF_NAME: KREL_SUFFIX=$KREL_SUFFIX"
 fi
+[ "$FAST" = 0 ] || KREL_SUFFIX="${KREL_SUFFIX:-}-fast"
 echo "==> Configuração"
 mkdir -p "$BLD"
 if [ -n "${BASE_CONFIG:-}" ]; then
@@ -109,6 +122,15 @@ else
 fi
 "$SRC/scripts/kconfig/merge_config.sh" -m -O "$BLD" "$BLD/.config" "$ROOT"/config/*.config ${PROFILE_CONFIGS[@]+"${PROFILE_CONFIGS[@]}"}
 make -C "$SRC" O="$BLD" ${MAKE_CC[@]+"${MAKE_CC[@]}"} olddefconfig >/dev/null
+if [ "$FAST" = 1 ]; then
+    echo "==> FAST=1: no debug info${FAST_MODULES:+, modules of $FAST_MODULES}"
+    "$SRC/scripts/config" --file "$BLD/.config" --disable DEBUG_INFO_DWARF5 --disable DEBUG_INFO_DWARF4 \
+        --disable DEBUG_INFO_DWARF_TOOLCHAIN_DEFAULT --enable DEBUG_INFO_NONE
+    make -C "$SRC" O="$BLD" ${MAKE_CC[@]+"${MAKE_CC[@]}"} olddefconfig >/dev/null
+    # "yes ''" takes the default for every question
+    [ -z "${FAST_MODULES:-}" ] || { yes '' || true; } | \
+        make -C "$SRC" O="$BLD" ${MAKE_CC[@]+"${MAKE_CC[@]}"} LSMOD="$(realpath "$FAST_MODULES")" localmodconfig >/dev/null
+fi
 "$SRC/scripts/config" --file "$BLD/.config" --set-str LOCALVERSION "${LOCALVERSION}${KREL_SUFFIX:-}" --disable LOCALVERSION_AUTO
 
 echo "==> Compilando com $JOBS jobs"
@@ -142,6 +164,7 @@ cat > "$OUT/manifest.json" <<EOF
   "kernel_tree": "$(git -C "$SRC" rev-parse 'HEAD^{tree}')",
   "config_sha256": "$(grep -v '^CONFIG_LOCALVERSION=' "$BLD/.config" | sha256sum | cut -d' ' -f1)",
   "profile": "${PROFILE:-none}",
+  "fast": $([ "$FAST" = 1 ] && echo true || echo false),
   "patch_count": $(wc -l < "$OUT/patches.txt"),
   "built_at": "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 }

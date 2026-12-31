@@ -28,6 +28,22 @@ another directory). `KREL_SUFFIX=-rN` appends `-rN` to the kernel release (secti
 of a release tag gets the tag as suffix when `KREL_SUFFIX` is unset: tag `trixie-rc4` gives
 `7.4.0-rc6-a733bringup-trixie-rc4+` (#209).
 
+**Fast build, for test kernels only** (not for a release; the script refuses it on a tag build):
+
+```sh
+ssh root@<board> lsmod > lsmod.txt        # on the board you will test, with everything you need in use
+FAST=1 FAST_MODULES=lsmod.txt PROFILE=release scripts/build.sh
+```
+
+`FAST=1` leaves out the debug information. `FAST_MODULES` also leaves out every module that is not in
+that list. The kernel release ends in `-fast` and `manifest.json` has `"fast": true`. A feature that was
+not loaded when the list was made (nftables, overlayfs, a USB adapter...) is missing from this kernel, so
+do not use it to say that something does not work.
+
+Measured on the lab VM (2026-12-31, low priority, other jobs running, one build each, module list of a
+Cubie A7A): without ccache 36 min for the normal build, 33 min with `FAST=1`, 16 min with `FAST_MODULES` too;
+the last one takes 78 s when everything is in ccache. No kernel built this way was booted yet.
+
 Profile `release` = the kernel tested on the board (`profiles/release/README.md`, PR #77). TODO (#52): tagged commit and toolchain to use for DOD-BOOT-01.
 
 ## 3. Make the card and install trixie
