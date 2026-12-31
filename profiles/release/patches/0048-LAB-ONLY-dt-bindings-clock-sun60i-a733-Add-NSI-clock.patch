@@ -1,0 +1,26 @@
+From a57608475f3eb5164fade9c7ee6854dcfd30ff85 Mon Sep 17 00:00:00 2001
+From: paulojjj <paulojjj@users.noreply.github.com>
+Date: Thu, 31 Dec 2026 20:29:40 -0300
+Subject: [PATCH 100/102] LAB ONLY: dt-bindings: clock: sun60i-a733: Add NSI
+ clock
+
+Add an ID for the clock of the NSI, the system interconnect of the A733
+(NSI_CLK_REG, offset 0x580, User Manual V1.00 section 4.1.6.74).
+---
+ include/dt-bindings/clock/allwinner,sun60i-a733-ccu.h | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/include/dt-bindings/clock/allwinner,sun60i-a733-ccu.h b/include/dt-bindings/clock/allwinner,sun60i-a733-ccu.h
+index 1e751cfd7..6ca9945d8 100644
+--- a/include/dt-bindings/clock/allwinner,sun60i-a733-ccu.h
++++ b/include/dt-bindings/clock/allwinner,sun60i-a733-ccu.h
+@@ -289,5 +289,6 @@
+ #define CLK_FANOUT3		276
+ #define CLK_BUS_USB2		277
+ #define CLK_USB2_SYS		278
++#define CLK_NSI			279
+ 
+ #endif /* _DT_BINDINGS_CLK_ALLWINNER_SUN60I_A733_CCU_H_ */
+-- 
+2.54.1
+
