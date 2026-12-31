@@ -1,0 +1,37 @@
+[0s] reboot sent
+[3s] BOOT0 seen
+[20s] typed 3
+[31s] b'a7z-trixie login: '
+== entry 3: 7.4.0-a733bringup-a7z3+ 8 running 0 
+tcp tx: [ 5] 0.00-10.00 sec 268 MBytes 225 Mbits/sec receiver
+tcp tx: [ 5] 0.00-10.00 sec 268 MBytes 224 Mbits/sec receiver
+tcp tx: iperf3: error - unable to receive control message - port may not be available, the other side may have stopped running, etc.: Connection reset by peer
+tcp rx: [ 5] 0.00-10.11 sec 307 MBytes 255 Mbits/sec receiver
+tcp rx: [ 5] 0.00-10.00 sec 294 MBytes 246 Mbits/sec receiver
+udp tx 300M: [ 5] 0.00-10.00 sec 293 MBytes 246 Mbits/sec 0.049 ms 101/212241 (0.048%) receiver
+errors: 0 2 
+[0s] reboot sent
+[3s] BOOT0 seen
+[20s] typed 4
+[31s] b'a7z-trixie login: '
+== entry 4: 7.4.0-a733bringup-a7z2+ 8 running 0 
+tcp tx: [ 5] 0.00-10.00 sec 109 MBytes 91.3 Mbits/sec receiver
+tcp tx: [ 5] 0.00-10.00 sec 110 MBytes 92.4 Mbits/sec receiver
+tcp tx: [ 5] 0.00-10.00 sec 108 MBytes 91.0 Mbits/sec receiver
+tcp rx: [ 5] 0.00-10.01 sec 308 MBytes 258 Mbits/sec receiver
+tcp rx: [ 5] 0.00-10.01 sec 318 MBytes 266 Mbits/sec receiver
+udp tx 300M: [ 5] 0.00-10.00 sec 290 MBytes 244 Mbits/sec 0.176 ms 0/210352 (0%) receiver
+errors: 0 2 
+[0s] reboot sent
+[3s] BOOT0 seen
+[20s] typed 3
+[31s] b'root@a7z-trixie:~# '
+== entry 3: 7.4.0-a733bringup-a7z3+ 8 running 0 
+tcp tx: [ 5] 0.00-10.00 sec 265 MBytes 222 Mbits/sec receiver
+tcp tx: [ 5] 0.00-10.00 sec 269 MBytes 226 Mbits/sec receiver
+tcp tx: [ 5] 0.00-10.00 sec 267 MBytes 224 Mbits/sec receiver
+tcp rx: [ 5] 0.00-10.01 sec 298 MBytes 250 Mbits/sec receiver
+tcp rx: [ 5] 0.00-10.03 sec 300 MBytes 251 Mbits/sec receiver
+udp tx 300M: [ 5] 0.00-10.00 sec 294 MBytes 246 Mbits/sec 0.037 ms 0/212627 (0%) receiver
+errors: 0 2 
+DONE

@@ -18,6 +18,14 @@ if [ "$(uname -m)" != "aarch64" ]; then
     export CROSS_COMPILE=${CROSS_COMPILE:-aarch64-linux-gnu-}
 fi
 
+# ccache, when installed (USE_CCACHE=0 turns it off): a new worktree reuses the objects of the others.
+# Relative paths (base_dir) and no build directory in the hash allow hits across worktrees.
+MAKE_CC=()
+if [ "${USE_CCACHE:-1}" = 1 ] && command -v ccache >/dev/null; then
+    export CCACHE_BASEDIR=${CCACHE_BASEDIR:-$WORK} CCACHE_NOHASHDIR=${CCACHE_NOHASHDIR:-1}
+    MAKE_CC=("CC=ccache ${CROSS_COMPILE:-}gcc")
+fi
+
 die() { echo "ERRO: $*" >&2; exit 1; }
 
 [ "$BASE_REF" != "DEFINIR" ] || die "BASE_REF não definido em base.conf (decisão pendente, gate humano)."
@@ -97,14 +105,14 @@ mkdir -p "$BLD"
 if [ -n "${BASE_CONFIG:-}" ]; then
     cp "$ROOT/$BASE_CONFIG" "$BLD/.config"
 else
-    make -C "$SRC" O="$BLD" defconfig >/dev/null
+    make -C "$SRC" O="$BLD" ${MAKE_CC[@]+"${MAKE_CC[@]}"} defconfig >/dev/null
 fi
 "$SRC/scripts/kconfig/merge_config.sh" -m -O "$BLD" "$BLD/.config" "$ROOT"/config/*.config ${PROFILE_CONFIGS[@]+"${PROFILE_CONFIGS[@]}"}
-make -C "$SRC" O="$BLD" olddefconfig >/dev/null
+make -C "$SRC" O="$BLD" ${MAKE_CC[@]+"${MAKE_CC[@]}"} olddefconfig >/dev/null
 "$SRC/scripts/config" --file "$BLD/.config" --set-str LOCALVERSION "${LOCALVERSION}${KREL_SUFFIX:-}" --disable LOCALVERSION_AUTO
 
 echo "==> Compilando com $JOBS jobs"
-make -C "$SRC" O="$BLD" -j"$JOBS" Image dtbs modules
+make -C "$SRC" O="$BLD" ${MAKE_CC[@]+"${MAKE_CC[@]}"} -j"$JOBS" Image dtbs modules
 
 echo "==> Empacotando em $OUT"
 rm -rf "$OUT"; mkdir -p "$OUT/dtbs"
@@ -114,11 +122,11 @@ cp "$BLD/.config" "$OUT/config"
 # Every commit on top of the base, oldest first: the patch list of this kernel (DOD-KERN-01).
 git -C "$SRC" log --reverse --format='%h %s' "$BASE_SHA"..HEAD > "$OUT/patches.txt"
 STAGE=$(mktemp -d)
-make -C "$SRC" O="$BLD" INSTALL_MOD_PATH="$STAGE" INSTALL_MOD_STRIP=1 modules_install >/dev/null
+make -C "$SRC" O="$BLD" ${MAKE_CC[@]+"${MAKE_CC[@]}"} INSTALL_MOD_PATH="$STAGE" INSTALL_MOD_STRIP=1 modules_install >/dev/null
 tar -C "$STAGE" -czf "$OUT/modules.tar.gz" lib
 rm -rf "$STAGE"
 
-KREL=$(make -s -C "$SRC" O="$BLD" kernelrelease)
+KREL=$(make -s -C "$SRC" O="$BLD" ${MAKE_CC[@]+"${MAKE_CC[@]}"} kernelrelease)
 REPO_SHA=$(git -C "$ROOT" rev-parse HEAD 2>/dev/null || echo "desconhecido")
 # kernel_tree (the source tree hash) and config_sha256 (the config without LOCALVERSION, which
 # carries KREL_SUFFIX) do not depend on commit dates or the build name: two builds of the same

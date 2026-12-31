@@ -1,0 +1,21 @@
+== 7.4.0-a733bringup-a7z4+  freq: 5805.0  signal: -57 dBm  tx bitrate: 288.2 MBit/s 80MHz HE-MCS 5 HE-NSS 1 HE-GI 0 HE-DCM 0 
+tx [ 5] 0.00-10.00 sec 237 MBytes 199 Mbits/sec receiver
+tx [ 5] 0.00-10.00 sec 240 MBytes 202 Mbits/sec receiver
+tx [ 5] 0.00-10.00 sec 234 MBytes 196 Mbits/sec receiver
+rx [ 5] 0.00-10.24 sec 243 MBytes 199 Mbits/sec receiver
+== 7.4.0-a733bringup-a7zss+  freq: 5805.0  signal: -56 dBm  tx bitrate: 288.2 MBit/s 80MHz HE-MCS 5 HE-NSS 1 HE-GI 0 HE-DCM 0 
+tx [ 5] 0.00-10.00 sec 234 MBytes 196 Mbits/sec receiver
+tx [ 5] 0.00-10.00 sec 234 MBytes 196 Mbits/sec receiver
+tx [ 5] 0.00-10.00 sec 231 MBytes 194 Mbits/sec receiver
+rx [ 5] 0.00-10.27 sec 256 MBytes 209 Mbits/sec receiver
+== 7.4.0-a733bringup-a7z4+  freq: 5805.0  signal: -57 dBm  tx bitrate: 324.2 MBit/s 80MHz HE-MCS 6 HE-NSS 1 HE-GI 0 HE-DCM 0 
+tx [ 5] 0.00-10.00 sec 250 MBytes 210 Mbits/sec receiver
+tx [ 5] 0.00-10.00 sec 255 MBytes 214 Mbits/sec receiver
+tx [ 5] 0.00-10.00 sec 256 MBytes 215 Mbits/sec receiver
+rx [ 5] 0.00-10.13 sec 275 MBytes 228 Mbits/sec receiver
+== 7.4.0-a733bringup-a7zss+  freq: 5805.0  signal: -56 dBm  tx bitrate: 216.1 MBit/s 80MHz HE-MCS 4 HE-NSS 1 HE-GI 0 HE-DCM 0 
+tx [ 5] 0.00-10.00 sec 252 MBytes 212 Mbits/sec receiver
+tx [ 5] 0.00-10.00 sec 250 MBytes 210 Mbits/sec receiver
+tx [ 5] 0.00-10.00 sec 252 MBytes 211 Mbits/sec receiver
+rx [ 5] 0.00-10.08 sec 270 MBytes 224 Mbits/sec receiver
+DONE

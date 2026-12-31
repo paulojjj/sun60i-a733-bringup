@@ -5,8 +5,9 @@
 # Output: logs/<date>-fallback/ (serial.log, teste-fallback.txt).
 set -uo pipefail
 LAB=$(cd "$(dirname "$0")" && pwd)
-# shellcheck source=lab.conf.example
-source "$LAB/lab.conf"
+# shellcheck source=board.sh
+source "$LAB/board.sh"
+only_a7a run-fallback.sh
 LABEL=${1:-trixie-pkg-prev}
 OUT="$LAB/../logs/$(date +%Y%m%d-%H%M%S)-fallback"; mkdir -p "$OUT"; SER="$OUT/serial.log"
 CON() { python3 "$LAB/console.py" "$@"; }

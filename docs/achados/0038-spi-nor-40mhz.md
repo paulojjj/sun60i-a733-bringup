@@ -1,5 +1,7 @@
 # 0038: Cubie A7A SPI-NOR with the DMA/SPI series: intermittent read errors, no reproducible cause (#213)
 
+> Update 2026-12-23: the likely cause is the wrong A733 pad voltage mode in v7.4, see finding 0041.
+
 Date: 2026-12-20. Series under test: Jerome Brunet, "arm64: dts: allwinner: a733: Add DMA and SPI
 support" v1 (`<20261217-a733-dma-spi-v1-0-6c4db198b44e@baylibre.com>`), 3/3 enables the SPI-NOR of
 the Cubie A7A at `spi-max-frequency = <40000000>`. Chen-Yu Tsai applied it "with some tweaks" to

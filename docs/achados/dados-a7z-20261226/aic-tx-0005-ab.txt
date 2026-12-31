@@ -1,0 +1,23 @@
+== driver old 4676464E05F135C215ACE63
+[ 5] 0.00-10.00 sec 262 MBytes 219 Mbits/sec receiver
+[ 5] 0.00-10.00 sec 270 MBytes 226 Mbits/sec receiver
+[ 5] 0.00-10.00 sec 265 MBytes 222 Mbits/sec receiver
+[ 5] 0.00-10.00 sec 260 MBytes 218 Mbits/sec receiver
+== driver new FB18A291A25345C30CFE5C8
+[ 5] 0.00-10.00 sec 279 MBytes 234 Mbits/sec receiver
+[ 5] 0.00-10.00 sec 271 MBytes 227 Mbits/sec receiver
+[ 5] 0.00-10.00 sec 281 MBytes 236 Mbits/sec receiver
+[ 5] 0.00-10.00 sec 279 MBytes 234 Mbits/sec receiver
+== driver new FB18A291A25345C30CFE5C8
+[ 5] 0.00-10.00 sec 280 MBytes 235 Mbits/sec receiver
+[ 5] 0.00-10.00 sec 278 MBytes 233 Mbits/sec receiver
+[ 5] 0.00-10.00 sec 279 MBytes 234 Mbits/sec receiver
+[ 5] 0.00-10.00 sec 278 MBytes 233 Mbits/sec receiver
+== driver old 4676464E05F135C215ACE63
+[ 5] 0.00-10.00 sec 273 MBytes 229 Mbits/sec receiver
+[ 5] 0.00-10.00 sec 277 MBytes 233 Mbits/sec receiver
+[ 5] 0.00-10.00 sec 278 MBytes 233 Mbits/sec receiver
+[ 5] 0.00-10.00 sec 256 MBytes 215 Mbits/sec receiver
+0e755391ff4b17213fcc90fb1d2bd689f67b066278680a48964a908b18f995d1  /lib/modules/7.4.0-a733bringup-a7z4+/updates/aic8800_fdrv.ko
+[43s] NO BOOT0 in 40 s
+DRVDONE

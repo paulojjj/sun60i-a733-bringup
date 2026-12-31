@@ -1,0 +1,117 @@
+Fri Dec 25 13:02:04 -03 2026
+Linux a7z-trixie 7.4.0-a733bringup-a7z1+ #1 SMP PREEMPT Fri Dec 25 12:43:41 -03 2026 aarch64 GNU/Linux
+ 13:02:04 up 1 min,  0 users,  load average: 0.69, 0.28, 0.10
+root=PARTUUID=2e72d838-27c4-4483-8c71-cafce4be42ec rootwait=60 rw console=ttyS0,115200 earlycon panic=10
+== state
+running
+== dmesg err/warn
+[    0.000000] KASLR disabled due to lack of seed
+[    0.000000] ITS: No ITS available, not enabling LPIs
+[    0.878947] gpio gpiochip0: Static allocation of GPIO base is deprecated, use dynamic allocation.
+[    0.895318] sun55i-a523-r-pinctrl 7025000.pinctrl: supply vcc-pl not found, using dummy regulator
+[    0.925209] thermal thermal_zone1: power_allocator: sustainable_power will be estimated
+[    0.938973] thermal thermal_zone2: power_allocator: sustainable_power will be estimated
+[    0.950232] thermal thermal_zone4: power_allocator: sustainable_power will be estimated
+[    0.991820] gpio gpiochip1: Static allocation of GPIO base is deprecated, use dynamic allocation.
+[    1.103938] Warning: unable to open an initial console.
+[    5.100635] aic_load_fw: loading out-of-tree module taints kernel.
+[    0.397737] /soc@0/pinctrl@7025000: Fixed dependency cycle(s) with /soc@0/i2c@7083000/pmic@36/regulators/aldo1
+[    0.591003] kvm [1]: disabling GICv2 emulation
+[    0.895318] sun55i-a523-r-pinctrl 7025000.pinctrl: supply vcc-pl not found, using dummy regulator
+[    0.903686] /soc@0/i2c@7083000/pmic@36: Fixed dependency cycle(s) with /soc@0/i2c@7083000/pmic@36/regulators/dcdc9
+[    0.913283] /soc@0/i2c@7083000/pmic@36: Fixed dependency cycle(s) with /soc@0/i2c@7083000/pmic@36/regulators/aldo1
+[    1.047712] clk: Disabling unused clocks
+[    1.054432] PM: genpd: Disabling unused power domains
+[    6.453770] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[    8.006063] ieee80211 phy0: using permissive self-managed regulatory rules (country "00")
+[   31.793858] vdd-gpu: disabling
+[   31.794219] vcc-ufs-io: disabling
+[   31.794535] vcc-pe-pk-mcsi: disabling
+[   31.794844] vcc-lvds0: disabling
+[   31.795156] vcc-pg: disabling
+[   31.795463] vcc18-hdmi: disabling
+[   31.795773] vcc-pc-combo: disabling
+[   31.796084] vcc-ufs: disabling
+[   31.796396] vcc-pd-pj: disabling
+== temp
+/sys/class/thermal/thermal_zone0/temp:63674
+/sys/class/thermal/thermal_zone1/temp:63178
+/sys/class/thermal/thermal_zone2/temp:61628
+/sys/class/thermal/thermal_zone3/temp:63798
+/sys/class/thermal/thermal_zone4/temp:62620
+== regulators
+ regulator                      use open bypass  opmode voltage current     min     max
+---------------------------------------------------------------------------------------
+ regulator-dummy                  2    1      0 unknown     0mV     0mA     0mV     0mV 
+    7025000.pinctrl-vcc-pl        1                                 0mA     0mV     0mV
+ vcc5v0-sys                       2    1      0 unknown  5000mV     0mA  5000mV  5000mV 
+    ps                           12   20      0 unknown  5000mV     0mA  5000mV  5000mV 
+       ldo2v5-input               3   10      0 unknown  2400mV     0mA  2400mV  2400mV 
+          vcc-pe-pk-mcsi          0    0      0 unknown  1800mV     0mA  1800mV  1800mV 
+          vcc-lvds0               0    0      0 unknown  1800mV     0mA  1800mV  1800mV 
+          bldo3                   0    0      0 unknown  1200mV     0mA     0mV     0mV 
+          bldo4                   0    0      0 unknown  1800mV     0mA     0mV     0mV 
+          vcc-pg                  0    0      0 unknown  1800mV     0mA  1800mV  1800mV 
+          vcc18-lpddr             1    0      0 unknown  1800mV     0mA  1800mV  1800mV 
+          vcc18-hdmi              0    0      0 unknown  1800mV     0mA  1800mV  1800mV 
+          vcc-pll-dram            1    0      0 unknown  1800mV     0mA  1800mV  1800mV 
+          cldo4                   0    0      0 unknown  1800mV     0mA     0mV     0mV 
+          vcc-pc-combo            0    0      0 unknown  1800mV     0mA  1800mV  1800mV 
+       vcc-3v3                    3    3      0 unknown  3300mV     0mA  3300mV  3300mV 
+          wifi-power-en           2    1      0 unknown  3300mV     0mA  3300mV  3300mV 
+             wifi-chip-en         1    0      0 unknown  3300mV     0mA  3300mV  3300mV 
+          vcc-pd-pj               0    0      0 unknown  3300mV     0mA     0mV     0mV 
+          vcc-io-ph-usb           3    3      0 unknown  3300mV     0mA     0mV     0mV 
+             4020000.mmc-vmmc     1                                 0mA  3300mV  3400mV
+             2000000.pinctrl-vcc-pf   1                                 0mA     0mV     0mV
+             2000000.pinctrl-vcc-pb   1                                 0mA     0mV     0mV
+       vdd-sys                    1    0      0 unknown   800mV     0mA   800mV   800mV 
+       vdd-cpub                   1    0      0 unknown   800mV     0mA   800mV  1050mV 
+       vdd-gpu                    0    0      0 unknown   800mV     0mA   800mV   960mV 
+       vdd-cpul                   1    0      0 unknown   800mV     0mA   800mV  1050mV 
+       vcc-draml                  1    0      0 unknown   800mV     0mA   800mV   800mV 
+       vcc-dram                   1    0      0 unknown  1100mV     0mA  1100mV  1100mV 
+       vcc-ufs-io                 0    0      0 unknown  1200mV     0mA  1200mV  1200mV 
+       eldo-input                 1    6      0 unknown  1240mV     0mA  1240mV  1240mV 
+          eldo1                   0    0      0 unknown  1075mV     0mA     0mV     0mV 
+          eldo2                   0    0      0 unknown   800mV     0mA     0mV     0mV 
+          eldo3                   0    0      0 unknown  1200mV     0mA     0mV     0mV 
+          eldo4                   0    0      0 unknown  1200mV     0mA     0mV     0mV 
+          eldo5                   0    0      0 unknown  1200mV     0mA     0mV     0mV 
+          vdd-cpus                1    0      0 unknown   800mV     0mA   800mV   800mV 
+       vcc-pl-usb                 2    4      0 unknown  3300mV     0mA  3300mV  3300mV 
+          7025000.pinctrl-vcc-pm   1                                 0mA     0mV     0mV
+          aldo2                   0    0      0 unknown  2800mV     0mA     0mV     0mV 
+          aldo3                   0    0      0 unknown  2800mV     0mA     0mV     0mV 
+          aldo4                   0    0      0 unknown  2800mV     0mA     0mV     0mV 
+       aldo5                      0    0      0 unknown  3300mV     0mA     0mV     0mV 
+       aldo6                      0    0      0 unknown  1800mV     0mA     0mV     0mV 
+       vcc-efuse                  1    0      0 unknown  1800mV     0mA  1800mV  1800mV 
+       dldo2                      0    0      0 unknown  3300mV     0mA     0mV     0mV 
+       dldo3                      0    0      0 unknown  2800mV     0mA     0mV     0mV 
+       dldo4                      0    0      0 unknown  3300mV     0mA     0mV     0mV 
+       dldo5                      0    0      0 unknown  2800mV     0mA     0mV     0mV 
+       vcc-ufs                    0    0      0 unknown  2500mV     0mA  2500mV  2500mV 
+       vcc-rtc                    1    0      0 unknown  1800mV     0mA  1800mV  1800mV 
+== cpu clocks
+    cpu-dsu                          1       1        0        780000000   0          0     50000      Y      deviceless                      no_connection_id         
+    cpu-b                            1       1        0        1014000000  0          0     50000      Y      deviceless                      no_connection_id         
+    cpu-l                            1       1        0        1014000000  0          0     50000      Y      deviceless                      no_connection_id         
+       bus-r-cpucfg                  1       1        0        26000000    0          0     50000      Y         deviceless                      no_connection_id         
+       bus-r-cpu-bist                0       0        0        26000000    0          0     50000      N         deviceless                      no_connection_id         
+                   ahb-cpus          1       1        0        200000000   0          0     50000      Y                     deviceless                      no_connection_id         
+== wifi
+	freq: 5680.0
+	RX: 451144877 bytes (310519 packets)
+	TX: 176558277 bytes (126158 packets)
+	signal: -52 dBm
+	rx bitrate: 480.3 MBit/s 80MHz HE-MCS 9 HE-NSS 1 HE-GI 0 HE-DCM 0
+	tx bitrate: 360.3 MBit/s 80MHz HE-MCS 7 HE-NSS 1 HE-GI 0 HE-DCM 0
+/:  Bus 001.Port 001: Dev 001, Class=root_hub, Driver=ehci-platform/1p, 480M
+    |__ Port 001: Dev 003, If 0, Class=Wireless, Driver=btusb, 480M
+    |__ Port 001: Dev 003, If 1, Class=Wireless, Driver=btusb, 480M
+    |__ Port 001: Dev 003, If 2, Class=Vendor Specific Class, Driver=aic8800_fdrv, 480M
+/:  Bus 002.Port 001: Dev 001, Class=root_hub, Driver=ohci-platform/1p, 12M
+== bt
+hci0
+Controller <mac> a7z-trixie [default]

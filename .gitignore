@@ -2,5 +2,6 @@ work/
 out/
 logs/
 lab/lab.conf
+lab/lab-*.conf
 *.pyc
 __pycache__/

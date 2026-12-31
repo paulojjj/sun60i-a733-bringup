@@ -1,0 +1,176 @@
+=== 1 a24 10:54:05
+spi-max-frequency 24000000 kernel 7.4.0-a733bringup-pva+ boot 0b0599ee-8407-450f-a8de-cd178f59b0d5
+[    1.054627] spi spi0.0: setup mode 0, 8 bits/w, 24000000 Hz max --> 0
+[    1.054856] spi-nor spi0.0: unrecognized JEDEC id bytes: ff f0 1f 80 00 00
+spi0 clk: parent=sys-24M rate=24000000
+cpu: 1794000 1404000 temp 52514
+NO_MTD
+=== 2 b24 10:54:34
+spi-max-frequency 24000000 kernel 7.4.0-a733bringup-pvb+ boot c8ed1733-285b-44e5-afac-48992670cb3b
+[    1.055310] spi spi0.0: setup mode 0, 8 bits/w, 24000000 Hz max --> 0
+spi0 clk: parent=sys-24M rate=24000000
+cpu: 1196000 1404000 temp 51460
+ef6017
+478bcbb2a78bbeb6dbb522eecf13550d  big1
+478bcbb2a78bbeb6dbb522eecf13550d  big2
+478bcbb2a78bbeb6dbb522eecf13550d  big3
+478bcbb2a78bbeb6dbb522eecf13550d  big4
+478bcbb2a78bbeb6dbb522eecf13550d  small1
+478bcbb2a78bbeb6dbb522eecf13550d  small2
+big1 vs big2: 0 bytes differ; bits per byte:
+big1 vs big3: 0 bytes differ; bits per byte:
+big1 vs big4: 0 bytes differ; bits per byte:
+small1 vs small2: 0 bytes differ; bits per byte:
+big1 vs small1: 0 bytes differ; bits per byte:
+read speed 2904 kB/s
+=== 3 a24 10:56:00
+spi-max-frequency 24000000 kernel 7.4.0-a733bringup-pva+ boot 715e2142-3dc2-4a97-8bee-9b4942ecc181
+[    1.055374] spi spi0.0: setup mode 0, 8 bits/w, 24000000 Hz max --> 0
+[    1.055619] spi-nor spi0.0: unrecognized JEDEC id bytes: ff f0 1f 80 00 00
+spi0 clk: parent=sys-24M rate=24000000
+cpu: 1794000 1404000 temp 52328
+NO_MTD
+=== 4 b24 10:56:29
+spi-max-frequency 24000000 kernel 7.4.0-a733bringup-pvb+ boot 6839a8dc-c749-44d1-b47c-510d584aabcf
+[    1.048032] spi spi0.0: setup mode 0, 8 bits/w, 24000000 Hz max --> 0
+spi0 clk: parent=sys-24M rate=24000000
+cpu: 1196000 1404000 temp 52328
+ef6017
+478bcbb2a78bbeb6dbb522eecf13550d  big1
+478bcbb2a78bbeb6dbb522eecf13550d  big2
+478bcbb2a78bbeb6dbb522eecf13550d  big3
+478bcbb2a78bbeb6dbb522eecf13550d  big4
+478bcbb2a78bbeb6dbb522eecf13550d  small1
+478bcbb2a78bbeb6dbb522eecf13550d  small2
+big1 vs big2: 0 bytes differ; bits per byte:
+big1 vs big3: 0 bytes differ; bits per byte:
+big1 vs big4: 0 bytes differ; bits per byte:
+small1 vs small2: 0 bytes differ; bits per byte:
+big1 vs small1: 0 bytes differ; bits per byte:
+read speed 2894 kB/s
+=== 5 a24 10:58:01
+spi-max-frequency 24000000 kernel 7.4.0-a733bringup-pva+ boot 2a19fce4-39f0-430b-9b04-27077a70388f
+[    1.055732] spi spi0.0: setup mode 0, 8 bits/w, 24000000 Hz max --> 0
+[    1.055964] spi-nor spi0.0: unrecognized JEDEC id bytes: ff f0 1f 80 00 00
+spi0 clk: parent=sys-24M rate=24000000
+cpu: 1794000 1404000 temp 52018
+NO_MTD
+=== 6 b24 10:58:30
+spi-max-frequency 24000000 kernel 7.4.0-a733bringup-pvb+ boot 5b85b02d-a893-42b7-9232-8d8b5cfbd091
+[    1.055295] spi spi0.0: setup mode 0, 8 bits/w, 24000000 Hz max --> 0
+spi0 clk: parent=sys-24M rate=24000000
+cpu: 1196000 1404000 temp 51646
+ef6017
+478bcbb2a78bbeb6dbb522eecf13550d  big1
+478bcbb2a78bbeb6dbb522eecf13550d  big2
+478bcbb2a78bbeb6dbb522eecf13550d  big3
+478bcbb2a78bbeb6dbb522eecf13550d  big4
+478bcbb2a78bbeb6dbb522eecf13550d  small1
+478bcbb2a78bbeb6dbb522eecf13550d  small2
+big1 vs big2: 0 bytes differ; bits per byte:
+big1 vs big3: 0 bytes differ; bits per byte:
+big1 vs big4: 0 bytes differ; bits per byte:
+small1 vs small2: 0 bytes differ; bits per byte:
+big1 vs small1: 0 bytes differ; bits per byte:
+read speed 2894 kB/s
+=== 7 a24 10:59:52
+spi-max-frequency 24000000 kernel 7.4.0-a733bringup-pva+ boot be9309be-0a81-4f58-a0a2-6a945efac11a
+[    1.055537] spi spi0.0: setup mode 0, 8 bits/w, 24000000 Hz max --> 0
+[    1.055792] spi-nor spi0.0: unrecognized JEDEC id bytes: ff f0 1f 80 00 00
+spi0 clk: parent=sys-24M rate=24000000
+cpu: 1196000 1404000 temp 51646
+NO_MTD
+=== 8 b24 11:00:25
+spi-max-frequency 24000000 kernel 7.4.0-a733bringup-pvb+ boot 9143fcb8-14e1-49ff-bc91-c95c9ee8a9f1
+[    1.061548] spi spi0.0: setup mode 0, 8 bits/w, 24000000 Hz max --> 0
+spi0 clk: parent=sys-24M rate=24000000
+cpu: 1196000 1404000 temp 52266
+ef6017
+478bcbb2a78bbeb6dbb522eecf13550d  big1
+478bcbb2a78bbeb6dbb522eecf13550d  big2
+478bcbb2a78bbeb6dbb522eecf13550d  big3
+478bcbb2a78bbeb6dbb522eecf13550d  big4
+478bcbb2a78bbeb6dbb522eecf13550d  small1
+478bcbb2a78bbeb6dbb522eecf13550d  small2
+big1 vs big2: 0 bytes differ; bits per byte:
+big1 vs big3: 0 bytes differ; bits per byte:
+big1 vs big4: 0 bytes differ; bits per byte:
+small1 vs small2: 0 bytes differ; bits per byte:
+big1 vs small1: 0 bytes differ; bits per byte:
+read speed 2915 kB/s
+=== 9 a24 11:01:51
+spi-max-frequency 24000000 kernel 7.4.0-a733bringup-pva+ boot 2a3c94e4-5101-4180-8781-8e7dadcb9539
+[    1.061226] spi spi0.0: setup mode 0, 8 bits/w, 24000000 Hz max --> 0
+[    1.061464] spi-nor spi0.0: unrecognized JEDEC id bytes: ff f0 1f 80 00 00
+spi0 clk: parent=sys-24M rate=24000000
+cpu: 1196000 1404000 temp 51150
+NO_MTD
+=== 10 b24 11:02:23
+spi-max-frequency 24000000 kernel 7.4.0-a733bringup-pvb+ boot 1fe12eda-8e5f-4609-9f72-d3f4bcc0aa7f
+[    1.098747] spi spi0.0: setup mode 0, 8 bits/w, 24000000 Hz max --> 0
+spi0 clk: parent=sys-24M rate=24000000
+cpu: 1196000 1404000 temp 51088
+ef6017
+478bcbb2a78bbeb6dbb522eecf13550d  big1
+478bcbb2a78bbeb6dbb522eecf13550d  big2
+478bcbb2a78bbeb6dbb522eecf13550d  big3
+478bcbb2a78bbeb6dbb522eecf13550d  big4
+478bcbb2a78bbeb6dbb522eecf13550d  small1
+478bcbb2a78bbeb6dbb522eecf13550d  small2
+big1 vs big2: 0 bytes differ; bits per byte:
+big1 vs big3: 0 bytes differ; bits per byte:
+big1 vs big4: 0 bytes differ; bits per byte:
+small1 vs small2: 0 bytes differ; bits per byte:
+big1 vs small1: 0 bytes differ; bits per byte:
+read speed 2894 kB/s
+=== 11 a24 11:03:51
+spi-max-frequency 24000000 kernel 7.4.0-a733bringup-pva+ boot b6df6ee5-78a0-4ef0-8af0-aca0b83f1ba5
+[    1.047657] spi spi0.0: setup mode 0, 8 bits/w, 24000000 Hz max --> 0
+[    1.047886] spi-nor spi0.0: unrecognized JEDEC id bytes: ff f0 1f 80 00 00
+spi0 clk: parent=sys-24M rate=24000000
+cpu: 1196000 1404000 temp 51398
+NO_MTD
+=== 12 b24 11:04:20
+spi-max-frequency 24000000 kernel 7.4.0-a733bringup-pvb+ boot 101bdc87-c774-445b-b544-baa08e0405a6
+[    1.095451] spi spi0.0: setup mode 0, 8 bits/w, 24000000 Hz max --> 0
+spi0 clk: parent=sys-24M rate=24000000
+cpu: 1196000 1404000 temp 50902
+ef6017
+478bcbb2a78bbeb6dbb522eecf13550d  big1
+478bcbb2a78bbeb6dbb522eecf13550d  big2
+478bcbb2a78bbeb6dbb522eecf13550d  big3
+478bcbb2a78bbeb6dbb522eecf13550d  big4
+478bcbb2a78bbeb6dbb522eecf13550d  small1
+478bcbb2a78bbeb6dbb522eecf13550d  small2
+big1 vs big2: 0 bytes differ; bits per byte:
+big1 vs big3: 0 bytes differ; bits per byte:
+big1 vs big4: 0 bytes differ; bits per byte:
+small1 vs small2: 0 bytes differ; bits per byte:
+big1 vs small1: 0 bytes differ; bits per byte:
+read speed 2894 kB/s
+=== 13 a24 11:05:39
+spi-max-frequency 24000000 kernel 7.4.0-a733bringup-pva+ boot 4bd5659c-8449-4e6e-b793-22717b0945e3
+[    1.046822] spi spi0.0: setup mode 0, 8 bits/w, 24000000 Hz max --> 0
+[    1.047051] spi-nor spi0.0: unrecognized JEDEC id bytes: ff f0 1f 80 00 00
+spi0 clk: parent=sys-24M rate=24000000
+cpu: 1196000 1404000 temp 51584
+NO_MTD
+=== 14 b24 11:06:09
+spi-max-frequency 24000000 kernel 7.4.0-a733bringup-pvb+ boot a902ef1f-4068-45fc-b07e-41b0137397db
+[    1.061032] spi spi0.0: setup mode 0, 8 bits/w, 24000000 Hz max --> 0
+spi0 clk: parent=sys-24M rate=24000000
+cpu: 1794000 1404000 temp 51150
+ef6017
+478bcbb2a78bbeb6dbb522eecf13550d  big1
+478bcbb2a78bbeb6dbb522eecf13550d  big2
+478bcbb2a78bbeb6dbb522eecf13550d  big3
+478bcbb2a78bbeb6dbb522eecf13550d  big4
+478bcbb2a78bbeb6dbb522eecf13550d  small1
+478bcbb2a78bbeb6dbb522eecf13550d  small2
+big1 vs big2: 0 bytes differ; bits per byte:
+big1 vs big3: 0 bytes differ; bits per byte:
+big1 vs big4: 0 bytes differ; bits per byte:
+small1 vs small2: 0 bytes differ; bits per byte:
+big1 vs small1: 0 bytes differ; bits per byte:
+read speed 2894 kB/s
+DONE 11:07:39

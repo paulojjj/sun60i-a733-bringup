@@ -1,0 +1,24 @@
+diag kernel (a7z2 + PMU bits selectable), driver default align_param=8 unless noted
+[    0.888868] DIAG passby 1: pmu 0x0 bits 0x8b01
+[0x8b01] TX tcp: [ 5] 0.00-10.00 sec 110 MBytes 92.3 Mbits/sec receiver
+[0x8b01] TX tcp: [ 5] 0.00-10.00 sec 106 MBytes 89.1 Mbits/sec receiver
+[    0.890156] DIAG passby 1: pmu 0x0 bits 0xb01
+[0xb01] TX tcp: [ 5] 0.00-10.00 sec 110 MBytes 92.3 Mbits/sec receiver
+[0xb01] TX tcp: [ 5] 0.00-10.00 sec 110 MBytes 92.0 Mbits/sec receiver
+[    0.889769] DIAG passby 1: pmu 0x0 bits 0x701
+[0x701] TX tcp: [ 5] 0.00-10.00 sec 110 MBytes 92.4 Mbits/sec receiver
+[0x701] TX tcp: [ 5] 0.00-10.00 sec 110 MBytes 92.1 Mbits/sec receiver
+[    0.890489] DIAG passby 1: pmu 0x0 bits 0x601
+[bits 0x601; the script label was wrong] TX tcp: [ 5] 0.00-10.00 sec 276 MBytes 231 Mbits/sec receiver
+[bits 0x601; the script label was wrong] TX tcp align_param=64: [ 5] 0.00-10.00 sec 279 MBytes 234 Mbits/sec receiver
+[    0.894233] DIAG passby 1: pmu 0x0 bits 0x1
+[0x001] TX tcp: [ 5] 0.00-10.00 sec 90.6 MBytes 76.0 Mbits/sec receiver
+[0x001] TX tcp align_param=64: [ 5] 0.00-10.00 sec 89.2 MBytes 74.9 Mbits/sec receiver
+bits/align 0x701 8  TX tcp: [ 5] 0.00-10.00 sec 110 MBytes 92.4 Mbits/sec receiver
+bits/align 0x701 8  RX tcp: [ 5] 0.00-10.01 sec 340 MBytes 285 Mbits/sec receiver
+bits/align 0xa01 8  TX tcp: [ 5] 0.00-10.00 sec 287 MBytes 241 Mbits/sec receiver
+bits/align 0xa01 8  RX tcp: [ 5] 0.00-10.01 sec 336 MBytes 281 Mbits/sec receiver
+bits/align 0x701 8  TX tcp: [ 5] 0.00-10.00 sec 110 MBytes 92.1 Mbits/sec receiver
+bits/align 0x701 8  RX tcp: [ 5] 0.00-10.00 sec 335 MBytes 281 Mbits/sec receiver
+bits/align 0x601 8  TX tcp: [ 5] 0.00-10.00 sec 278 MBytes 233 Mbits/sec receiver
+bits/align 0x601 8  RX tcp: [ 5] 0.00-10.01 sec 333 MBytes 279 Mbits/sec receiver

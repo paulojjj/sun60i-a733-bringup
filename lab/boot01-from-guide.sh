@@ -30,8 +30,9 @@
 set -uo pipefail
 LAB=$(cd "$(dirname "$0")" && pwd)
 ROOT=$(cd "$LAB/.." && pwd)
-# shellcheck source=lab.conf.example
-source "$LAB/lab.conf"
+# shellcheck source=board.sh
+source "$LAB/board.sh"
+only_a7a boot01-from-guide.sh
 
 LABEL=boot01
 BUILD=0; SIZE_MIB=20480; REUSE=0; DRY=0
@@ -59,6 +60,7 @@ TGT=${DISK}p$PN
 T="$BOARD_USER@$BOARD_HOST"
 # shellcheck disable=SC2086
 SSH() { ssh $SSH_OPTS "$T" "$@"; }
+check_board "$T" || exit 1
 CON() { python3 "$LAB/console.py" "$@"; }
 
 OUT="$ROOT/logs/$(date +%Y%m%d-%H%M%S)-boot01"
@@ -82,6 +84,10 @@ cp "$ART/manifest.json" "$OUT/"
 PROF=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get("profile",""))' "$ART/manifest.json")
 KREL=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["kernelrelease"])' "$ART/manifest.json")
 [ "$PROF" = release ] || die "$ART is not a PROFILE=release build (profile=$PROF)"
+
+# The run ends with two power cycles: without a plug, stop before anything is written (#232).
+[ "$DRY" = 1 ] || { [ -n "${POWER_ON_CMD:-}" ] && [ -n "${POWER_OFF_CMD:-}" ]; } \
+    || die "no POWER_ON_CMD/POWER_OFF_CMD in $LAB_CONF: this run needs power control"
 
 # --- safety checks on the board (safe kernel) ---------------------------------------------------
 SSH true || die "board $BOARD_HOST not reachable over SSH (is it on the safe entry?)"

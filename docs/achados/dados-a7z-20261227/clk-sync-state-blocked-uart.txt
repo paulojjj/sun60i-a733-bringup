@@ -1,0 +1,33 @@
+## ss-block
+entry 5 bytes 24806 silent for 25 s
+clocks line: ['clk: Disabling unused clocks not associated with a device']
+ttyS lines: ['append: root=PARTUUID=2e72d838-27c4-4483-8c71-cafce4be42ec rootwait=60 rw console=ttyS0,115200 panic=10 earlycon keep_bootcon initcall_blacklist=dw8250_platform_driver_init', 'Kernel command line: root=PARTUUID=2e72d838-27c4-4483-8c71-cafce4be42ec rootwait=60 rw console=ttyS0,115200 panic=10 earlycon keep_bootcon initcall_blacklist=dw8250_platform_driver_init']
+tail: 'oth: RFCOMM socket layer initialized\nBluetooth: RFCOMM ver 1.11\nsun60i-a733-ccu 2002000.clock-controller: sync_state() pending due to 2500000.serial\nvdd-gpu: disabling\nvcc-pe-pk-mcsi: disabling\nvcc-lvds0: disabling\nvcc-pc-combo: disabling\nvcc-pd-pj: disabling\n'
+ssh: 7.4.0-a733bringup-a7zss+
+ 10:17:19 up 0 min,  0 users,  load average: 0.14, 0.05, 0.02
+root=PARTUUID=2e72d838-27c4-4483-8c71-cafce4be42ec rootwait=60 rw console=ttyS0,115200 panic=10 earlycon keep_bootcon initcall_blacklist=dw8250_platform_driver_init
+             bus-uart0               0       0        0        24000000    0          0     50000      Y               deviceless                      no_connection_id         
+uart0                -W- (ECB p  )
+
+## ss-block2
+entry 5 bytes 24352 silent for 10 s
+clocks line: ['clk: Disabling unused clocks not associated with a device']
+ttyS lines: ['append: root=PARTUUID=2e72d838-27c4-4483-8c71-cafce4be42ec rootwait=60 rw console=ttyS0,115200 panic=10 earlycon keep_bootcon initcall_blacklist=dw8250_platform_driver_init', 'Kernel command line: root=PARTUUID=2e72d838-27c4-4483-8c71-cafce4be42ec rootwait=60 rw console=ttyS0,115200 panic=10 earlycon keep_bootcon initcall_blacklist=dw8250_platform_driver_init']
+tail: 'oth: RFCOMM socket layer initialized\nBluetooth: RFCOMM ver 1.11\nsun60i-a733-ccu 2002000.clock-controller: sync_state() pending due to 2500000.serial\nvdd-gpu: disabling\nvcc-pe-pk-mcsi: disabling\nvcc-lvds0: disabling\nvcc-pc-combo: disabling\nvcc-pd-pj: disabling\n'
+ssh: 7.4.0-a733bringup-a7zss+
+ 10:29:33 up 0 min,  0 users,  load average: 0.53, 0.18, 0.06
+root=PARTUUID=2e72d838-27c4-4483-8c71-cafce4be42ec rootwait=60 rw console=ttyS0,115200 panic=10 earlycon keep_bootcon initcall_blacklist=dw8250_platform_driver_init
+             bus-uart0               0       0        0        24000000    0          0     50000      Y               deviceless                      no_connection_id         
+uart0                -W- (ECB p  )
+
+## ss-block3
+entry 5 bytes 24222 silent for 10 s
+clocks line: ['clk: Disabling unused clocks not associated with a device']
+ttyS lines: ['append: root=PARTUUID=2e72d838-27c4-4483-8c71-cafce4be42ec rootwait=60 rw console=ttyS0,115200 panic=10 earlycon keep_bootcon initcall_blacklist=dw8250_platform_driver_init', 'Kernel command line: root=PARTUUID=2e72d838-27c4-4483-8c71-cafce4be42ec rootwait=60 rw console=ttyS0,115200 panic=10 earlycon keep_bootcon initcall_blacklist=dw8250_platform_driver_init']
+tail: 'oth: RFCOMM socket layer initialized\nBluetooth: RFCOMM ver 1.11\nsun60i-a733-ccu 2002000.clock-controller: sync_state() pending due to 2500000.serial\nvdd-gpu: disabling\nvcc-pe-pk-mcsi: disabling\nvcc-lvds0: disabling\nvcc-pc-combo: disabling\nvcc-pd-pj: disabling\n'
+ssh: 7.4.0-a733bringup-a7zss+
+ 10:30:39 up 0 min,  0 users,  load average: 0.59, 0.19, 0.07
+root=PARTUUID=2e72d838-27c4-4483-8c71-cafce4be42ec rootwait=60 rw console=ttyS0,115200 panic=10 earlycon keep_bootcon initcall_blacklist=dw8250_platform_driver_init
+             bus-uart0               0       0        0        24000000    0          0     50000      Y               deviceless                      no_connection_id         
+uart0                -W- (ECB p  )
+

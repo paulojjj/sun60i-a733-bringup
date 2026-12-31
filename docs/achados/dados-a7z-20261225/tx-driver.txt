@@ -1,0 +1,24 @@
+== patched driver (control)
+TX 1: [ 5] 0.00-10.00 sec 110 MBytes 92.4 Mbits/sec receiver
+TX 2: [ 5] 0.00-10.00 sec 110 MBytes 92.4 Mbits/sec receiver
+RX: [ 5] 0.00-10.01 sec 342 MBytes 287 Mbits/sec receiver
+== driver without our 3 patches
+TX 1: [ 5] 0.00-10.00 sec 110 MBytes 92.3 Mbits/sec receiver
+TX 2: [ 5] 0.00-10.00 sec 110 MBytes 91.8 Mbits/sec receiver
+TX 3: [ 5] 0.00-10.00 sec 109 MBytes 91.2 Mbits/sec receiver
+RX: [ 5] 0.00-10.04 sec 323 MBytes 270 Mbits/sec receiver
+== UDP shape tests (kernel a7z2)
+UDP TX len 1472: [ 5] 0.00-10.00 sec 277 MBytes 232 Mbits/sec 0.053 ms 1948/199191 (0.98%) receiver
+UDP TX len 1448: [ 5] 0.00-10.00 sec 288 MBytes 241 Mbits/sec 0.057 ms 0/208414 (0%) receiver
+UDP TX len 700: [ 5] 0.00-10.00 sec 240 MBytes 201 Mbits/sec 0.015 ms 97/359171 (0.027%) receiver
+UDP both ways 50M: [ 5][TX-C] 0.00-8.00 sec 47.7 MBytes 50.0 Mbits/sec 0.302 ms 0/34535 (0%) receiver|[ 7][RX-C] 0.00-8.00 sec 47.7 MBytes 50.0 Mbits/sec 0.296 ms 0/34527 (0%) receiver|
+UDP both ways 150M: [ 5][TX-C] 0.00-8.00 sec 140 MBytes 147 Mbits/sec 0.154 ms 2233/103579 (2.2%) receiver|[ 7][RX-C] 0.00-8.00 sec 98.1 MBytes 103 Mbits/sec 0.062 ms 0/71065 (0%) receiver|
+UDP both ways 250M: [ 5][TX-C] 0.00-8.01 sec 203 MBytes 212 Mbits/sec 0.077 ms 25523/172250 (15%) receiver|[ 7][RX-C] 0.00-8.01 sec 57.5 MBytes 60.2 Mbits/sec 0.251 ms 0/41612 (0%) receiver|
+TCP TX mss 1400: [ 5] 0.00-10.00 sec 106 MBytes 88.6 Mbits/sec receiver
+TCP TX mss 1000: [ 5] 0.00-10.00 sec 102 MBytes 85.8 Mbits/sec receiver
+== scheduling tests (patched driver files restored, unpatched still loaded)
+TX driver threads SCHED_OTHER: [ 5] 0.00-10.00 sec 110 MBytes 92.1 Mbits/sec receiver
+TX irq cpu6, threads cpu7: [ 5] 0.00-10.00 sec 110 MBytes 92.2 Mbits/sec receiver
+TX all on cpu0: [ 5] 0.00-10.00 sec 110 MBytes 92.1 Mbits/sec receiver
+TX RPS to big cores: [ 5] 0.00-10.00 sec 110 MBytes 92.3 Mbits/sec receiver
+TX after restoring the driver, fresh boot: [ 5] 0.00-10.00 sec 110 MBytes 92.3 Mbits/sec receiver

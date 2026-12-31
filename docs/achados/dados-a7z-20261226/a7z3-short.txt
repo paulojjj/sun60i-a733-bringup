@@ -1,0 +1,8 @@
+entry 3 7.4.0-a733bringup-a7z3+: ok=60 failed=0
+entry 4 7.4.0-a733bringup-a7z2+: ok=60 failed=0
+5: iperf3: error - unable to receive control message - port may not be available, the other side may have stopped running, etc.: Connection reset by peer
+15: iperf3: error - unable to receive control message - port may not be available, the other side may have stopped running, etc.: Connection reset by peer
+22: iperf3: error - unable to connect to server - server may have stopped running or use a different port, firewall issue, etc.: Connection refused
+26: iperf3: error - unable to receive control message - port may not be available, the other side may have stopped running, etc.: Connection reset by peer
+35: iperf3: error - unable to connect to server - server may have stopped running or use a different port, firewall issue, etc.: Connection refused
+entry 3 7.4.0-a733bringup-a7z3+: ok=55 failed=5

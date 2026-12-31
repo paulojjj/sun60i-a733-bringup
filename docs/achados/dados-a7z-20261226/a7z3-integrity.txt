@@ -1,0 +1,8 @@
+9f075a84fb4486549a18c947a05f682763f5d87665525f439d4975006164293b  /dev/shm/r
+tmpfs           487M  400M   87M  83% /dev/shm
+9f075a84fb4486549a18c947a05f682763f5d87665525f439d4975006164293b  -
+9f075a84fb4486549a18c947a05f682763f5d87665525f439d4975006164293b  -
+9f075a84fb4486549a18c947a05f682763f5d87665525f439d4975006164293b  -
+[    0.089260] thermal thermal_zone4: power_allocator: sustainable_power will be estimated
+[    0.099088] gpio gpiochip1: Static allocation of GPIO base is deprecated, use dynamic allocation.
+[    4.879202] aic_load_fw: loading out-of-tree module taints kernel.

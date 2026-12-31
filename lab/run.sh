@@ -7,8 +7,8 @@
 # PER_BOOT="boot link": também roda esses testes a cada boot (campanha de N boots, issue #20).
 set -uo pipefail
 LAB=$(cd "$(dirname "$0")" && pwd)
-# shellcheck source=lab.conf.example
-source "$LAB/lab.conf"
+# shellcheck source=board.sh
+source "$LAB/board.sh"
 source "$LAB/vigia.sh"
 
 BOOTS=1
@@ -68,6 +68,7 @@ echo "==> logs em $OUT"
 if [ "$SKIP_KERNEL_DEPLOY" = 1 ]; then
     # Kernel installed as a package (#53): copy only the test scripts, through the safe kernel
     # (SOFT=1: through the running trixie, whose /root/a733-testes is the same p3 directory).
+    check_board "$BOARD_USER@$DEPLOY_HOST" || exit 1
     # shellcheck disable=SC2086
     { ssh $SSH_OPTS "$BOARD_USER@$DEPLOY_HOST" 'mkdir -p /root/a733-testes' &&
       scp $SSH_OPTS "$LAB"/testes/*.sh "$BOARD_USER@$DEPLOY_HOST:/root/a733-testes/" &&

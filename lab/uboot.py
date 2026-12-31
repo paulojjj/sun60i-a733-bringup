@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Serial da Cubie A7A no U-Boot do BSP (achado 0003). Usado por lab/boot-manual.sh.
+"""Serial da placa (LAB_BOARD, padrão a7a) no U-Boot do BSP (achado 0003). Usado por lab/boot-manual.sh.
 
   uboot.py interrupt LOG [--timeout s]   espera a placa ligar, para o autoboot com Ctrl-C, roda printenv
   uboot.py cmd LOG [--timeout s] -- "c1" "c2" ...   manda comandos no prompt do U-Boot
@@ -12,13 +12,15 @@ import time
 
 import serial
 
-DEV, BAUD = "/dev/ttyUSB0", 115200
+from console import load_conf
+
 PROMPT = re.compile(rb"\r?\n([A-Za-z0-9_-]*\s?[#>=]+) ?$")
 
 
 class Port:
     def __init__(self, log):
-        self.s = serial.Serial(DEV, BAUD, timeout=0.05)
+        conf = load_conf()
+        self.s = serial.Serial(conf["SERIAL_DEV"], int(conf.get("SERIAL_BAUD", 115200)), timeout=0.05)
         self.log = open(log, "ab")
         self.buf = b""
 

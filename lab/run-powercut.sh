@@ -10,8 +10,8 @@
 # Output: logs/<date>-powercut/ + resultado.json.
 set -uo pipefail
 LAB=$(cd "$(dirname "$0")" && pwd)
-# shellcheck source=lab.conf.example
-source "$LAB/lab.conf"
+# shellcheck source=board.sh
+source "$LAB/board.sh"
 
 PROFILE=""; TEST_ENTRY_LABEL=""
 if [ "${1:-}" = "--profile" ]; then PROFILE=$2; shift 2; fi
@@ -35,6 +35,7 @@ if [ -n "$TEST_ENTRY_LABEL" ]; then
     TEST_ENTRY=$(SSH_SAFE "awk '/^label /{n++} \$0==\"label $TEST_ENTRY_LABEL\"{print n; exit}' /boot/extlinux/extlinux.conf")
     [ -n "$TEST_ENTRY" ] || { echo "ERROR: no entry 'label $TEST_ENTRY_LABEL'" >&2; exit 1; }
 fi
+check_board "$BOARD_USER@$BOARD_HOST" || exit 1
 # shellcheck disable=SC2086
 scp $SSH_OPTS "$LAB"/testes/boot.sh "$LAB"/testes/boot-check.sh "$LAB"/testes/fio-cut.sh \
     "$BOARD_USER@$BOARD_HOST:/root/a733-testes/" > /dev/null && SSH_SAFE sync || {

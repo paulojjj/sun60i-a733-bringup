@@ -1,0 +1,10 @@
+## tcp.txt 0.402s {'eirq': 7997, 'txc': 7995, 'tsq': 7708, 'sub': 9292, 'netif_receive_skb': 1222, 'net_dev_start_xmit': 8067}
+ tx urbs seen 200 submit->complete us p10/50/90 7443.0000000802465 9585.000000015498 11815.000000069631  in flight p10/50/90 61 79 95
+ tx completions per ehci irq [(1, 3026), (0, 113), (3, 38), (2, 35)]
+ xmit len [(1514, 3240)]
+## udp.txt 0.403s {'sub': 21267, 'eirq': 7995, 'txc': 21175, 'net_dev_start_xmit': 21267}
+ tx urbs seen 200 submit->complete us p10/50/90 2399.999999965985 3267.000000050757 4147.999999986496  in flight p10/50/90 51 69 88
+ tx completions per ehci irq [(3, 2090), (2, 1126), (1, 4), (4, 2), (0, 1), (5, 1)]
+ xmit len [(1490, 8576)]
+tcp.txt len [(1532, 3211)] dma%64 [(8, 3211)] {'same page': 3211}
+udp.txt len [(1508, 8539)] dma%64 [(16, 8539)] {'same page': 8539}
