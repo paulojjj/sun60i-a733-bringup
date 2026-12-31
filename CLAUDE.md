@@ -43,7 +43,10 @@ Each role is a subagent in `.claude/agents/`. Act **only** in the role you were 
    authorization and the lore link in the issue. Agents never post to forums or anywhere else public.
 5. **Attempt cap.** After 3 manager rejections on the same issue, stop and label it
    `needs-human` with a summary of what was tried.
-6. **One issue, one branch, one PR.** Branch `t/<number>-<slug>`. Never push directly to `main`.
+6. **One PR per result, not per record.** Branch `t/<number>-<slug>`; never push directly to `main`.
+   Open a PR for code, patches, scripts, a finding or a decision. Do not open one only to record
+   status (e-mail sent, matrix row, link, typo): put it in the PR of the related work, or in an issue
+   comment until that PR exists. Keep unrelated changes in separate PRs. Delete the branch after the merge.
 7. **Do not invent hardware facts.** Register values, delays, clocks and GPIOs come from the BSP,
    the A733 manual, Radxa schematics or measurement — always with the source cited.
 
