@@ -1,7 +1,8 @@
 # Draft 0018: publish AIC's confirmation of the USB firmware licence (radxa-pkg/aic8800#109)
 
-Status: **draft, NOT posted**. Needs the check by a second agent, the human's review of the exact text and an
-express authorization. Issue #61. Follows draft 0010.
+Status: **posted** 2026-12-31 with the human's express authorization of the exact text:
+https://github.com/radxa-pkg/aic8800/issues/109#issuecomment-8244009894
+Issue #61. Follows draft 0010.
 
 ## Background
 
