@@ -1,4 +1,4 @@
-# 0043: NSI interconnect at 100 MHz or 600 MHz: no gain for headless use
+# 0043: NSI interconnect at 100 MHz or 600 MHz: little gain for headless use
 
 Issue #250. Measured on the Cubie A7A (A733 Rev A), 2026-12-31.
 
@@ -6,7 +6,9 @@ Issue #250. Measured on the Cubie A7A (A733 Rev A), 2026-12-31.
 
 Our kernel leaves the A733 system interconnect (NSI) at 100 MHz; the vendor kernel runs it at 600 MHz. Raising it to 600 MHz changed almost nothing in what we use: the only repeatable difference was about 1.6 % more Ethernet transmit when sending and receiving at the same time.
 
-**The patches are not in the release profile.** They are kept in `0043-nsi-clock/` for when the GPU or another heavy bus master is used.
+**Decision (human, 2026-12-31): run it at 600 MHz anyway**, as the vendor does; it may help the GPU or NVMe later. Release patches 0048-0050 add the clock and set the rate in the Cubie A7A device tree only, because the A7Z was not tested. The Cubie A7Z keeps the boot firmware's rate.
+
+The tested kernel had the rate in the SoC dtsi instead of the board file; the decompiled A7A device trees are identical.
 
 ## Method
 
@@ -44,7 +46,7 @@ No supply change was found with this rate: the vendor NSI driver has no regulato
 
 - GPU, NPU and video, which our headless system does not use. rabs reports 3.8 to 4.9 times in a GL test (https://forum.radxa.com/t/31851, post 5); we did not reproduce it.
 - PCIe/NVMe (nothing connected) and faster USB disks: our drive is the limit at about 120 MiB/s.
-- Stability over hours at 600 MHz, and the Cubie A7Z.
+- Stability over hours at 600 MHz, power and temperature, and the Cubie A7Z.
 
 ## Upstream
 

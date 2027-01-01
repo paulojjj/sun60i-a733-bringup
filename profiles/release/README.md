@@ -41,6 +41,7 @@ is left out.
 | 0042 | **LAB-ONLY** cubie-a7a: PM5 switch (upper USB-A and J4 VBUS, behind the hub on the DWC3) always on | ours (from 0020), finding 0009 (schematic V1.10 p. 14) | not part of the USB 2.0 host series; goes upstream with the DWC3/hub board enable, if ever |
 | 0045 | **LAB-ONLY** cubie-a7z: PM0/PM1 Wi-Fi enables (`regulator-fixed`), `reg_dcdc1` label | ours, decision 0031, #232 | LAB-only; does not touch the A7A device tree |
 | 0046 | **LAB-ONLY** watchdog: sunxi: restart the Cubie A7Z through the watchdog (PSCI reset hangs) | ours, finding 0042, #232 | LAB-only; other boards keep PSCI |
+| 0048-0050 | **LAB-ONLY** clk: A733 NSI interconnect clock (ID, clock) and 600 MHz in the Cubie A7A device tree | ours, finding 0043, #250 | LAB-only; an upstream version may need an interconnect driver |
 
 ## LAB-only changes in the release kernel (DOD-KERN-02)
 
