@@ -1,0 +1,52 @@
+6.6.98-8-aw2511
+       pll-peri0-600m-auto           0       0        0        26000000    0          0     50000      N         deviceless                      no_connection_id
+       dram0-gate                    0       0        0        26000000    0          0     50000      Y         deviceless                      no_connection_id
+       dma0-mclk                     1       1        0        26000000    0          0     50000      Y         4601000.dma-controller          mbus
+       ve-mclk                       1       2        0        26000000    0          0     50000      N         1c10000.ve2                     mbus_ve
+       ve-dec-mclk                   1       2        0        26000000    0          0     50000      N         1c0e000.ve                      mbus_ve
+       iommu0-mbus-gate              0       0        0        26000000    0          0     50000      Y         deviceless                      no_connection_id
+       iommu1-mbus-gate              0       0        0        26000000    0          0     50000      Y         deviceless                      no_connection_id
+       desys-mbus-gate               1       2        0        26000000    0          0     50000      N         5000000.de                      mbus_vo_sys
+       ve-mbus-gate                  1       2        0        26000000    0          0     50000      N         1c10000.ve2                     mbus_gate
+       ve-dec-mbus-gate              1       2        0        26000000    0          0     50000      N         1c0e000.ve                      mbus_gate
+       gpu0-mbus-gate                1       1        0        26000000    0          0     50000      Y         deviceless                      no_connection_id
+       npu-mbus-gate                 1       2        0        26000000    0          0     50000      N         npu@3600000                     clk_mbus_gate
+       vid-in-mbus-gate              1       1        0        26000000    0          0     50000      N         deviceless                      no_connection_id
+       serdes-mbus-gate              0       0        0        26000000    0          0     50000      Y         deviceless                      no_connection_id
+       msilite0-mbus-gate            0       0        0        26000000    0          0     50000      Y         deviceless                      no_connection_id
+       store-mbus-gate               3       3        0        26000000    0          0     50000      Y         4520000.ufs                     store_mbus
+                                                                                                                 4021000.sdmmc                   mmc_mbus
+                                                                                                                 4020000.sdmmc                   mmc_mbus
+                                                                                                                 4022000.sdmmc                   mmc_mbus
+       msilite2-mbus-gate            0       0        0        26000000    0          0     50000      Y         deviceless                      no_connection_id
+       nsi-cfg                       1       1        0        26000000    0          0     50000      Y         2020000.nsi-controller          nsi-cfg
+                                                                                                                 2020000.nsi-controller          nsi-cfg
+                   gic               0       0        0        100000000   0          0     50000      Y                     2020000.nsi-controller          gic
+                pll-peri0-600m       4       5        0        600000000   0          0     50000      Y                  gpu@1800000                     clk_600
+                                                                                                                          2020000.nsi-controller          bus-p
+                                                                                                                          2020000.nsi-controller          nsi-p
+                                                                                                                          2020000.nsi-controller          nsi-p
+                                                                                                                          2020000.nsi-controller          bus-p
+                   mbus              1       1        0        600000000   0          0     50000      Y                     2020000.nsi-controller          bus
+                                                                                                                             2020000.nsi-controller          bus
+                   nsi               1       1        0        600000000   0          0     50000      Y                     a020000.dmcfreq                 bus
+                                                                                                                             2020000.nsi-controller          nsi
+                                                                                                                             2020000.nsi-controller          nsi
+          pll-ddr                    0       0        0        1800000000  0          0     50000      Y            2020000.nsi-controller          pll
+                                                                                                                    2020000.nsi-controller          pll
+             sdram                   0       0        0        1800000000  0          0     50000      Y               a020000.dmcfreq                 no_connection_id
+                                                                                                                       a020000.dmcfreq                 dram
+             dram0                   0       0        0        450000000   0          0     50000      Y               2020000.nsi-controller          cpu_direct
+                                                                                                                       2020000.nsi-controller          cpu_direct
+                                                                                                                       2020000.nsi-controller          cpu_direct
+vdd_sys 900000
+axp8191-dcdc6 800000
+axp8191-dcdc7 1100000
+axp8191-dcdc8 1200000
+axp8191-dcdc9 1240000
+axp8191-dcdc1 3300000
+axp8191-dcdc2 800000
+axp8191-dcdc3 800000
+axp8191-dcdc4 800000
+axp8191-dcdc5 800000
+__E1__
