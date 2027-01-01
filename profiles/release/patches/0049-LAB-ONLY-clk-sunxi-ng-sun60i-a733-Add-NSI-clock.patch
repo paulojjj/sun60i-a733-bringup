@@ -1,0 +1,77 @@
+From 10870dae17ecf9b12c1e352bfbe4f432ab48db11 Mon Sep 17 00:00:00 2001
+From: paulojjj <paulojjj@users.noreply.github.com>
+Date: Thu, 31 Dec 2026 20:29:40 -0300
+Subject: [PATCH 49/50] LAB ONLY: clk: sunxi-ng: sun60i-a733: Add NSI clock
+
+The clock of the NSI is not modelled, so the kernel leaves it as the
+boot firmware set it. On the Cubie A7A that is PLL_PERI0_600M / 6 =
+100 MHz (register 0xc3000005), while the vendor kernel runs it at
+600 MHz (0xc3000000).
+
+Add the clock, with the sources and fields of the User Manual V1.00
+section 4.1.6.74. As in the vendor driver, a rate change keeps the
+source. The rate itself is not set here.
+---
+ drivers/clk/sunxi-ng/ccu-sun60i-a733.c | 24 +++++++++++++++++++++---
+ 1 file changed, 21 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/clk/sunxi-ng/ccu-sun60i-a733.c b/drivers/clk/sunxi-ng/ccu-sun60i-a733.c
+index 222acc5fa..5db5d44b2 100644
+--- a/drivers/clk/sunxi-ng/ccu-sun60i-a733.c
++++ b/drivers/clk/sunxi-ng/ccu-sun60i-a733.c
+@@ -9,8 +9,7 @@
+  * to make the PLL, bus and MBUS clock registers accessible to the
+  * non-secure world.
+  *
+- * CPU_PERI_CLK_REG has no documented consumer, while NSI_CLK_REG has no
+- * known kernel consumer, so they are not modelled here.
++ * CPU_PERI_CLK_REG has no documented consumer, so it is not modelled here.
+  *
+  * TODO: The real parents of some bus gates, including its-pcie0-aclk,
+  * msi-lite, npu, sgpio, lpc and i2spcm, are not documented in the
+@@ -519,6 +518,23 @@ static SUNXI_CCU_M_DATA_WITH_MUX_GATE(gic_clk, "gic", gic_parents, 0x560,
+ 
+ static SUNXI_CCU_GATE_DATA(bus_its_pcie0_aclk_clk, "bus-its-pcie0-aclk", hosc, 0x574, BIT(1), 0);
+ 
++/* The NSI is the system interconnect. No driver claims it: keep it on. */
++static const struct clk_parent_data nsi_parents[] = {
++	{ .hw = &sys_24M_clk.hw },
++	{ .hw = &pll_ddr_clk.common.hw },
++	{ .hw = &pll_periph0_800M_clk.common.hw },
++	{ .hw = &pll_periph0_600M_clk.hw },
++	{ .hw = &pll_periph0_480M_clk.common.hw },
++	{ .hw = &pll_de_3x_clk.common.hw },
++};
++static SUNXI_CCU_M_DATA_WITH_MUX_GATE_FEAT(nsi_clk, "nsi", nsi_parents, 0x580,
++					   0, 5,	/* M */
++					   24, 3,	/* mux */
++					   BIT(31),	/* gate */
++					   CLK_IS_CRITICAL |
++					   CLK_SET_RATE_NO_REPARENT,
++					   CCU_FEATURE_UPDATE_BIT);
++
+ static const struct clk_parent_data mbus_parents[] = {
+ 	{ .hw = &sys_24M_clk.hw },
+ 	{ .hw = &pll_periph0_600M_clk.hw },
+@@ -1687,6 +1703,7 @@ static struct ccu_common *sun60i_a733_ccu_clks[] = {
+ 	&trace_clk.common,
+ 	&gic_clk.common,
+ 	&bus_its_pcie0_aclk_clk.common,
++	&nsi_clk.common,
+ 	&mbus_clk.common,
+ 	&mbus_iommu0_sys_clk.common,
+ 	&apb_iommu0_sys_clk.common,
+@@ -2199,8 +2216,9 @@ static struct clk_hw_onecell_data sun60i_a733_hw_clks = {
+ 		[CLK_FANOUT3]		= &fanout3_clk.common.hw,
+ 		[CLK_BUS_USB2]		= &bus_usb2_clk.common.hw,
+ 		[CLK_USB2_SYS]		= &usb2_sys_clk.common.hw,
++		[CLK_NSI]		= &nsi_clk.common.hw,
+ 	},
+-	.num	= CLK_USB2_SYS + 1,
++	.num	= CLK_NSI + 1,
+ };
+ 
+ static const struct ccu_reset_map sun60i_a733_ccu_resets[] = {
+-- 
+2.54.1
+
