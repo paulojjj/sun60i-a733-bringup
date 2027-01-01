@@ -6,7 +6,7 @@ Issue #250. Measured on the Cubie A7A (A733 Rev A), 2026-12-31.
 
 Our kernel leaves the A733 system interconnect (NSI) at 100 MHz; the vendor kernel runs it at 600 MHz. Raising it to 600 MHz changed almost nothing in what we use: the only repeatable difference was about 1.6 % more Ethernet transmit when sending and receiving at the same time.
 
-**Decision (human, 2026-12-31): run it at 600 MHz anyway**, as the vendor does; it may help the GPU or NVMe later. Release patches 0048-0050 add the clock and set the rate in the Cubie A7A device tree only, because the A7Z was not tested at that time. The Cubie A7Z keeps the boot firmware's rate, which is already 600 MHz (see below).
+**Decision (human, 2026-12-31): run it at 600 MHz anyway**, as the vendor does; it may help the GPU or NVMe later. Release patches 0048-0050 add the clock and set the rate in the Cubie A7A device tree only, because the A7Z was not tested at that time. The boot firmware of our Cubie A7Z already sets 600 MHz (see below); patch 0051 states it in that device tree too (human decision, 2026-12-31), for boot firmware that leaves 100 MHz.
 
 The tested kernel had the rate in the SoC dtsi instead of the board file; the decompiled A7A device trees are identical.
 

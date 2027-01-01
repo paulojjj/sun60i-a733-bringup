@@ -1,0 +1,40 @@
+From 6efb8831b33bab057e1c1025984e64a1f0919716 Mon Sep 17 00:00:00 2001
+From: paulojjj <paulojjj@users.noreply.github.com>
+Date: Thu, 31 Dec 2026 23:32:34 -0300
+Subject: [PATCH] LAB ONLY: arm64: dts: allwinner: cubie-a7z: Run the NSI at
+ 600 MHz
+
+State the rate that the vendor device tree asks for (clock-frequency of
+nsi-controller@2020000), from the same source, PLL_PERI0_600M.
+
+The boot firmware of our Cubie A7Z already sets this rate, so nothing
+changes there. It matters if the boot firmware leaves 100 MHz, as the one
+of our Cubie A7A does: at 100 MHz the Wi-Fi transmit of the Cubie A7Z
+falls by about 20 %.
+
+No supply changes with this rate: vdd-sys (DCDC2) was measured at 800 mV
+on this board at 100 and 600 MHz, and on the vendor kernel at 600 MHz.
+---
+ arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
+index 30dc42cd3..7fff587a4 100644
+--- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
++++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
+@@ -93,6 +93,12 @@ reg_wifi_chip: regulator-wifi-chip {
+ 	};
+ };
+ 
++&ccu {
++	assigned-clocks = <&ccu CLK_NSI>;
++	assigned-clock-parents = <&ccu CLK_PLL_PERIPH0_600M>;
++	assigned-clock-rates = <600000000>;
++};
++
+ &cpu0 {
+ 	cpu-supply = <&reg_dcdc5>;
+ };
+-- 
+2.54.1
+
