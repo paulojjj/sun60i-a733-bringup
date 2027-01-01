@@ -1,0 +1,27 @@
+Thu Dec 31 21:04:08 -03 2026
+KERNEL 7.4.0-a733bringup-nsi-fast+
+CLK nsi 600000000
+CLK mbus 600000000
+CPUFREQ 1794000 2002000  TEMP 63922 63736 61938 64480 63426 
+MEM cpu0 read 5243 write 8242 copy 2860 MB/s latency_ps 198512 
+MEM cpu7 read 10269 write 8288 copy 5110 MB/s latency_ps 199465 
+MEMALL read 7880 write 27557 copy 6494 latency_ps_avg 383846
+ETH tx 938 rx 939
+SD seq 22.1 MiB/s 22 iops | rand4k 5.7 MiB/s 1466 iops
+USB3 sda seq 121.4 MiB/s 121 iops | rand4k 8.7 MiB/s 2222 iops
+DMESG_ERR 1
+[    0.965258] rtc-hym8563 1-0051: hctosys: unable to read the hardware clock
+IW freq: 5720.0
+IW signal: -56 dBm
+IW rx bitrate: 360.3 MBit/s 80MHz HE-MCS 7 HE-NSS 1 HE-GI 0 HE-DCM 0
+IW tx bitrate: 360.3 MBit/s 80MHz HE-MCS 7 HE-NSS 1 HE-GI 0 HE-DCM 0
+METRIC wifi_iperf_rx 173 Mbit/s
+METRIC wifi_iperf_tx 238 Mbit/s
+RESULT wifi_rx_floor PASS 173 >= 50 Mbit/s
+RESULT wifi_tx_floor PASS 238 >= 100 Mbit/s
+COMBO eth 929 931  Mbit/s | usb 120.1 sd 21.9 MiB/s | read 4659 write 4566 copy 2215 MB/s latency_ps 465454 
+COMBO eth 927 930  Mbit/s | usb 118.8 sd 21.8 MiB/s | read 5145 write 4849 copy 2269 MB/s latency_ps 418167 
+ETHREP 1 tx 938  rx 939  bidir 929 926 
+ETHREP 2 tx 938  rx 939  bidir 927 929 
+ETHREP 3 tx 938  rx 939  bidir 928 929 
+ETHREP 4 tx 938  rx 939  bidir 923 930 

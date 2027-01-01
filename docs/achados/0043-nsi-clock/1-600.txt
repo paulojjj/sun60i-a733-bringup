@@ -1,0 +1,23 @@
+Thu Dec 31 20:59:32 -03 2026
+KERNEL 7.4.0-a733bringup-nsi-fast+
+CLK nsi 600000000
+CLK mbus 600000000
+CPUFREQ 1794000 2002000  TEMP 60140 60822 59210 61380 60140 
+MEM cpu0 read 5253 write 8238 copy 2839 MB/s latency_ps 198673 
+MEM cpu7 read 10254 write 8278 copy 5107 MB/s latency_ps 199190 
+MEMALL read 7810 write 27317 copy 6308 latency_ps_avg 385700
+ETH tx 939 rx 939
+SD seq 22.1 MiB/s 22 iops | rand4k 5.9 MiB/s 1517 iops
+USB3 sda seq 121.7 MiB/s 121 iops | rand4k 8.8 MiB/s 2255 iops
+DMESG_ERR 1
+[    0.918008] rtc-hym8563 1-0051: hctosys: unable to read the hardware clock
+IW freq: 5720.0
+IW signal: -56 dBm
+IW rx bitrate: 324.2 MBit/s 80MHz HE-MCS 6 HE-NSS 1 HE-GI 0 HE-DCM 0
+IW tx bitrate: 360.3 MBit/s 80MHz HE-MCS 7 HE-NSS 1 HE-GI 0 HE-DCM 0
+METRIC wifi_iperf_rx 190 Mbit/s
+METRIC wifi_iperf_tx 239 Mbit/s
+RESULT wifi_rx_floor PASS 190 >= 50 Mbit/s
+RESULT wifi_tx_floor PASS 239 >= 100 Mbit/s
+COMBO eth 928 931  Mbit/s | usb 118.0 sd 22.0 MiB/s | read 5151 write 4874 copy 2321 MB/s latency_ps 472867 
+COMBO eth 928 931  Mbit/s | usb 117.4 sd 22.0 MiB/s | read 5150 write 4866 copy 2344 MB/s latency_ps 396585 

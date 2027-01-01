@@ -1,0 +1,11 @@
+KERNEL 7.4.0-a733bringup-trixie-rc4+
+CLK mbus 600000000
+CPUFREQ 1794000 2002000  TEMP 58590 58652 57908 59520 58776 
+MEM cpu0 read 5252 write 8243 copy 3195 MB/s latency_ps 196652 
+MEM cpu7 read 10279 write 8287 copy 5128 MB/s latency_ps 197806 
+MEMALL read 8080 write 31018 copy 6599 latency_ps_avg 383494
+ETH tx 939 rx 939
+SD seq 21.7 MiB/s 21 iops | rand4k 6.0 MiB/s 1525 iops
+USB3 sda seq 120.9 MiB/s 120 iops | rand4k 8.9 MiB/s 2279 iops
+DMESG_ERR 1
+[    0.969334] rtc-hym8563 1-0051: hctosys: unable to read the hardware clock
