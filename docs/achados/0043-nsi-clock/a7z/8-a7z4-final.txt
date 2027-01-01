@@ -1,0 +1,33 @@
+Thu Dec 31 22:17:42 -03 2026
+ENTRY 3
+KERNEL 7.4.0-a733bringup-a7z4+ UP 19
+CLK mbus 600000000
+VDD-SYS 800000
+TEMP 64418 63674 61132 64418 63860
+MEM cpu0 read 4162 write 8277 copy 2676 MB/s latency_ps 174060
+MEM cpu7 read 10672 write 8321 copy 6053 MB/s latency_ps 179959
+MEMALL n 8 read 11511 write 26907 copy 8475 latency_ps_avg 216267
+SD read 22.53 22.08 MiB/s
+SD sum /root/nsi-ab/sd.dat: OK
+STATE running TEMP 63984 62372 61380 63860 62620
+DMESG_ERR 0
+ALIGN 64
+IW freq: 5720.0
+IW signal: -49 dBm
+IW rx bitrate: 480.3 MBit/s 80MHz HE-MCS 9 HE-NSS 1 HE-GI 0 HE-DCM 0
+IW tx bitrate: 432.4 MBit/s 80MHz HE-MCS 8 HE-NSS 1 HE-GI 0 HE-DCM 0
+METRIC wifi_iperf_rx 284 Mbit/s
+METRIC wifi_iperf_tx 232 Mbit/s
+RESULT wifi_rx_floor PASS 284 >= 50 Mbit/s
+RESULT wifi_tx_floor PASS 232 >= 100 Mbit/s
+IW freq: 5720.0
+IW signal: -50 dBm
+IW rx bitrate: 600.4 MBit/s 80MHz HE-MCS 11 HE-NSS 1 HE-GI 0 HE-DCM 0
+IW tx bitrate: 432.4 MBit/s 80MHz HE-MCS 8 HE-NSS 1 HE-GI 0 HE-DCM 0
+METRIC wifi_iperf_rx 288 Mbit/s
+METRIC wifi_iperf_tx 239 Mbit/s
+RESULT wifi_rx_floor PASS 288 >= 50 Mbit/s
+RESULT wifi_tx_floor PASS 239 >= 100 Mbit/s
+read 10880 write 8160 copy 5831 MB/s latency_ps 184747
+COMBO wifi_tx 227 Mbit/s
+COMBO sd 22.18 MiB/s

@@ -1,0 +1,11 @@
+KERNEL 7.4.0-a733bringup-a7z4+ UP 74183
+CLK mbus 600000000
+VDD-SYS 800000
+TEMP 58528 57598 57040 58156 57412
+MEM cpu0 read 4173 write 8279 copy 2687 MB/s latency_ps 172343
+MEM cpu7 read 10440 write 8326 copy 6069 MB/s latency_ps 182190
+MEMALL n 8 read 11999 write 24805 copy 9229 latency_ps_avg 216517
+SD read 22.61 22.60 MiB/s
+SD sum /root/nsi-ab/sd.dat: OK
+STATE running TEMP 58838 58528 57660 58714 58838
+DMESG_ERR 0
